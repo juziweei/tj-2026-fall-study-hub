@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04_滤波分割与目标检测 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="04_滤波分割与目标检测.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="04">04 · 滤波、分割与目标检测</h3>
+<h4 id="_1">掩模处理的本质是局部乘积求和</h4>
+<p>图像可写为二维离散函数 <span class="math-source">$f(i,j)$</span>。大小为 <span class="math-source">$k\times k$</span> 的核在图像上移动，把邻域像素与核权重逐项相乘、再求和，得到输出图像中的一个值。奇数 <span class="math-source">$k$</span> 便于确定中心，令 <span class="math-source">$a=(k-1)/2$</span>，数学卷积形式为：</p>
+<p><span class="math-source">$$g(i,j)=\sum_{m=-a}^{a}\sum_{n=-a}^{a}f(i-m,j-n)h(m,n)$$</span></p>
+<p>如果实现采用 <span class="math-source">$f(i+m,j+n)$</span> 而不翻转核，严格说是互相关；对中心对称的均值核、高斯核两者一致，对有方向性的差分核则可能改变符号或方向。课堂“掩模/掩码”的核心都是局部加权运算。（10/23 14:35–21:35）</p>
+<p>中心为 1、其他位置为 0 的核保留中心像素，是恒等滤波；全 1 的核先得到邻域和，除以 <span class="math-source">$k^2$</span> 才是邻域均值。核大小、边界处理以及运算复杂度都是实现的一部分。图像边缘没有完整邻域，必须选定填充、复制、反射或只输出有效区域等方式，不能默认边界结果不受选择影响。</p>
+<p><a href="../配图/2026-10-23_空间滤波.jpg" target="_blank" rel="noopener"><img alt="空间滤波的乘积求和" src="../配图/2026-10-23_空间滤波.jpg" /></a></p>
+<h4 id="_2">均值、加权均值与高斯平滑</h4>
+<p>三乘三均值核和一种常见的加权均值核为：</p>
+<p><span class="math-source">$$h_{\mathrm{mean}}=\frac19\begin{bmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{bmatrix},\qquad h_{\mathrm{weighted}}=\frac1{16}\begin{bmatrix}1&amp;2&amp;1\\2&amp;4&amp;2\\1&amp;2&amp;1\end{bmatrix}$$</span></p>
+<p>权重和为 1 可以使常量区域保持原亮度。归一化因子应取权重总和的倒数：第二个核总和为 16，不能仍然除以 9。均值降低局部随机波动，同时也把跨越真实边界的像素混合起来，造成边缘变模糊。（10/23 21:55–25:30）</p>
+<p>以零均值、各向同性情况为例，标准高斯函数为：</p>
+<p><span class="math-source">$$h(x)=\frac1{\sqrt{2\pi}\sigma}\exp\left(-\frac{x^2}{2\sigma^2}\right),\qquad h(x,y)=\frac1{2\pi\sigma^2}\exp\left(-\frac{x^2+y^2}{2\sigma^2}\right)$$</span></p>
+<p>其中 <span class="math-source">$\sigma$</span> 是标准差、<span class="math-source">$\sigma^2$</span> 是方差。<span class="math-source">$\sigma$</span> 越大，分布越宽，固定范围内权重相对更均匀；通常会带来更强的平滑和更明显的细节损失。有限离散核由高斯函数采样后还应重新归一化。课堂一维公式存在排印疑点，正确形式及差别见<a href="../核对记录.html">核对记录</a>，不要把缺平方的指数直接代入。（10/23 23:45–30:35）</p>
+<p>【配套演算】邻域为 <span class="math-source">$\begin{bmatrix}10&amp;10&amp;10\\10&amp;100&amp;10\\10&amp;10&amp;10\end{bmatrix}$</span>，均值输出为 <span class="math-source">$(8\times10+100)/9=20$</span>；上述加权核输出为 <span class="math-source">$(12\times10+4\times100)/16=32.5$</span>。中心权重较大，因此对这个中心亮点保留更多响应；这不意味着它对所有噪声或所有任务都更优。</p>
+<h4 id="_3">边缘为什么与导数有关</h4>
+<p>亮度沿某方向变化很快，通常会产生较大的梯度。一维平滑阶跃的边缘附近，一阶导数幅值出现局部极大，二阶导数在相应位置附近发生过零；真实噪声也会引起高频变化，因此不能只把“导数非零”都当成目标边缘。（10/23 31:45–37:30）</p>
+<p>离散一阶差分可写为 <span class="math-source">$f(x+1,y)-f(x,y)$</span> 和 <span class="math-source">$f(x,y+1)-f(x,y)$</span>。Roberts 使用对角方向的差分；Prewitt 在三乘三邻域计算方向差分；Sobel 则在垂直于差分的方向加入较强的中心加权，结合局部平滑与求差。</p>
+<p>课堂 Sobel 核为：</p>
+<p><span class="math-source">$$K_x=\begin{bmatrix}-1&amp;0&amp;1\\-2&amp;0&amp;2\\-1&amp;0&amp;1\end{bmatrix},\qquad K_y=\begin{bmatrix}-1&amp;-2&amp;-1\\0&amp;0&amp;0\\1&amp;2&amp;1\end{bmatrix}$$</span></p>
+<p>计算得到方向响应 <span class="math-source">$G_x,G_y$</span> 后，梯度幅值与方向为：</p>
+<p><span class="math-source">$$G=\sqrt{G_x^2+G_y^2},\qquad\theta=\operatorname{atan2}(G_y,G_x)$$</span></p>
+<p>课堂写作 <span class="math-source">$\arctan(G_y/G_x)$</span>；使用 atan2 是兼顾象限和 <span class="math-source">$G_x=0$</span> 的实现说明。梯度方向垂直于局部等灰度线，不应把它直接叫作边缘切线方向。将两个核同时反号会使方向变化 <span class="math-source">$180^\circ$</span>，幅值不变。</p>
+<p><a href="../配图/2026-10-23_Sobel算子.jpg" target="_blank" rel="noopener"><img alt="Sobel 的两个方向核" src="../配图/2026-10-23_Sobel算子.jpg" /></a></p>
+<p>【配套演算】邻域为 <span class="math-source">$\begin{bmatrix}0&amp;0&amp;1\\0&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}$</span>，按上述核直接乘积求和可得 <span class="math-source">$G_x=4,G_y=0$</span>。图像沿水平方向变亮，所以检测到的是竖直边界；不要把“x 方向梯度”误认为“水平边缘”。</p>
+<h4 id="canny">Canny 的步骤各解决什么问题</h4>
+<p>课堂给出的处理链包含高斯平滑、梯度计算、局部极大值筛选、双阈值和边缘连接。（10/23 44:45、49:00–50:30）</p>
+<ol>
+<li>平滑降低噪声引起的伪梯度，但平滑尺度过大会损失细节。</li>
+<li>计算梯度的幅值与方向，得到候选边缘响应。</li>
+<li>沿梯度方向进行非极大值抑制，保留局部峰值，避免一条边变成宽带。</li>
+<li>采用高、低两个阈值，保留强边缘，并根据连接关系保留与强边缘相连的弱响应。</li>
+</ol>
+<p>双阈值连接不是简单“所有大于低阈值的像素都留下”。课堂示例提到阈值之间可采用一定比例，这只是设置示例，不能据此认定任意图像都有唯一固定阈值。阈值、平滑尺度和连接规则共同影响结果。</p>
+<h4 id="_4">阈值分割：全局还是局部</h4>
+<p>二值分割的最简单形式为：</p>
+<p><span class="math-source">$$g(x,y)=\begin{cases}1,&amp;f(x,y)&gt;T\\0,&amp;f(x,y)\leq T\end{cases}$$</span></p>
+<p>全局阈值适用于目标与背景灰度具有较稳定分离的情形。当照明不均匀时，同一物体不同位置的灰度会变化，单个阈值可能同时漏掉暗处目标和误收亮背景。局部自适应方法为每个位置根据邻域计算阈值，课堂形式为“局部均值或中值减去常数 <span class="math-source">$C$</span>”。米粒示例采用 <span class="math-source">$45\times45$</span> 邻域、<span class="math-source">$C=3$</span>，属于该图像的参数示例。（10/23 50:55–55:25）</p>
+<p>直方图统计各灰度出现的像素数，能反映灰度分布，却不记录这些像素在哪里。两个直方图相同的图像可以有完全不同的空间结构。图像经平滑后像素值发生变化，直方图也可能变化。</p>
+<p><a href="../配图/2026-10-23_自适应阈值.jpg" target="_blank" rel="noopener"><img alt="局部自适应阈值" src="../配图/2026-10-23_自适应阈值.jpg" /></a></p>
+<h4 id="_5">区域生长与边界分割</h4>
+<p>区域生长从一个或多个种子像素开始，把满足相似性条件的相邻像素纳入区域。条件可以与灰度、颜色、纹理、梯度或区域统计量有关。4 邻域只含上下左右，8 邻域还含四个对角位置，因此两种连通性可能得到不同区域。（10/23 56:00–60:15）</p>
+<p>血管示例说明，阈值放宽会使区域扩展得更远，但过宽时会泄漏到周围组织；过窄则可能断裂或漏掉细结构。种子位置、相似性定义和停止规则都影响结果。基于边界的方法则强调像素差异，试图寻找闭合边界，再把内部定义为前景；边缘检测结果不一定天然闭合，因此边缘图不等于已完成分割。</p>
+<h4 id="k-means">K-means：分配与更新交替进行</h4>
+<p>给定 <span class="math-source">$K$</span> 个中心，K-means 把每个特征向量分配给最近中心，再用该簇样本均值更新中心，重复直到分配或中心基本稳定。常见目标为：</p>
+<p><span class="math-source">$$J=\sum_{i=1}^{N}\|x_i-\mu_{c_i}\|^2$$</span></p>
+<p>固定中心时选最近中心能减小对应项；固定分配时以均值为中心能最小化簇内平方距离。交替优化并不保证找到全局最优，初始化和 <span class="math-source">$K$</span> 都会影响结果。维度间单位或量级差异很大时，距离会被尺度较大的分量支配。（10/23 61:00–68:00）</p>
+<p>用于图像分割时，可把像素灰度或 RGB 作为特征。<span class="math-source">$K$</span> 小时分割较粗，<span class="math-source">$K$</span> 增大能保留更多颜色层次，但“更多簇”并不自动等于“更正确的目标”。若只比较颜色，同色但空间分离的区域可能进入同一簇；簇标签也没有“人”“车”等天然语义。课堂车道示例利用路面与标线的颜色差异，并结合后续处理。（10/23 68:00–70:40）</p>
+<p><a href="../配图/2026-10-23_K均值.jpg" target="_blank" rel="noopener"><img alt="K-means 的迭代示意" src="../配图/2026-10-23_K均值.jpg" /></a></p>
+<h4 id="violajones">Viola–Jones：特征、快速计算、选择与级联</h4>
+<p>人脸检测的经典处理链包括 Haar 矩形特征、积分图、Boosting 特征选择和级联分类器。它寻找的是人脸位置，不是识别人脸身份。（10/23 71:00–87:00）</p>
+<p><strong>Haar 特征</strong>比较相邻矩形区域的像素和或平均值，用明暗结构描述局部边缘、线条等模式。例如眼窝与鼻梁存在一定明暗关系，但光照和姿态变化会破坏这种模式。课堂相邻两页分别采用“白减黑”和“黑减白”的表述，属于符号约定差异；使用时须统一特征定义与分类阈值。若矩形面积不同，比较均值或作相应面积归一化，不能无条件将和的差解释为平均亮度差。</p>
+<p><strong>积分图</strong>定义为某位置左上方所有像素（含该位置）的累积和：</p>
+<p><span class="math-source">$$S(x,y)=\sum_{u\leq x,\,v\leq y}I(u,v)$$</span></p>
+<p>矩形左上角为 <span class="math-source">$(x_1,y_1)$</span>、右下角为 <span class="math-source">$(x_2,y_2)$</span>，其像素和为：</p>
+<p><span class="math-source">$$R=S(x_2,y_2)-S(x_1-1,y_2)-S(x_2,y_1-1)+S(x_1-1,y_1-1)$$</span></p>
+<p>这就是容斥：减去上侧和左侧多余区域，再把被减两次的左上重叠区域加回。先花 <span class="math-source">$O(WH)$</span> 建立积分图，单个矩形和只需四次数值访问及加减，即 <span class="math-source">$O(1)$</span>；整个图像的全部检测并不因此变成 <span class="math-source">$O(1)$</span>。（10/23 75:10–78:00）</p>
+<p><a href="../配图/2026-10-23_积分图.jpg" target="_blank" rel="noopener"><img alt="积分图和矩形求和" src="../配图/2026-10-23_积分图.jpg" /></a></p>
+<p><strong>Boosting</strong>将多个弱分类器加权组合。课堂以二分类为例，弱分类器应优于随机猜测；每轮加大前面难以正确分类的样本权重，使新分类器更关注这些样本。采用 <span class="math-source">$h_t(x)\in\{-1,+1\}$</span> 的约定时：</p>
+<p><span class="math-source">$$H(x)=\operatorname{sgn}\left(\sum_t\alpha_t h_t(x)\right),\qquad \alpha_t=\frac12\ln\frac{1-\epsilon_t}{\epsilon_t}$$</span></p>
+<p><span class="math-source">$\epsilon_t$</span> 为该轮带权误差。误差接近 0.5 时权重接近 0；小于 0.5 时权重为正，可靠程度越高影响越大。这里是课堂二分类形式，不能原样当成所有多分类 Boosting 的统一公式。（10/23 79:20–84:00）</p>
+<p><strong>级联分类器</strong>让便宜、简单的阶段先快速排除明显非人脸窗口，仅让可能的人脸进入后续复杂阶段。任一阶段拒绝，窗口就退出。它与“给所有窗口算完全部特征再决定”具有不同的平均计算成本。早期阶段误拒真实人脸，后面无法补救，因此速度与召回率需要一起考虑。侧脸、遮挡、光照改变均可能导致失败。（10/23 84:10–87:00）</p>
+<h4 id="hog">HOG 与其他方法的课堂范围</h4>
+<p>课堂提到主动轮廓、主动形状模型，并展示 HOG 梯度方向统计的概念。HOG 用局部区域的梯度方向分布描述形状；梯度可由差分计算，幅值和方向的基本形式与前文一致。块归一化、完整检测器训练等细节未在这段回放展开，不把它们标为本讲已经完整讲授的内容。</p>
+<h4 id="_6">易错点与复习问题</h4>
+<p>【复习考点】手算一次局部滤波和 Sobel 响应；解释平滑为何同时去噪与模糊边界；比较全局阈值、局部阈值、区域生长和聚类；推导积分图矩形求和；说明 Boosting 与级联分别解决什么问题。</p>
+<p>滤波核的归一化应看权重和；标准差不是方差；卷积/互相关的方向约定不能混用；K-means 输出的是簇，不能凭簇编号解释语义；积分图的单次矩形查询快，不意味着不需要预处理；检测人脸不等于完成大作业的身份与表情联合评价。</p>
+<p><a href="../回放笔记/2026-10-23_图像处理与大作业补充.html">10 月 23 日回放与时间轴</a> · <a href="../例题与复习练习.html">配套演算</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>

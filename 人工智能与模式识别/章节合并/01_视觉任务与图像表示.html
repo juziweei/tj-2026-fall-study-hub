@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01_视觉任务与图像表示 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="01_视觉任务与图像表示.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="01">01 · 视觉任务与图像表示</h3>
+<h4 id="_1">从图像数值到识别结果</h4>
+<p>计算机视觉从图像或视频中恢复位置、形状、类别、运动等信息；模式识别把观测表示为可比较的特征，再决定样本属于什么类别。像素只是数值，“这是一张人脸”“这个人在微笑”是建立在这些数值上的解释。</p>
+<p>传统视觉系统常按“成像与预处理 → 目标定位或分割 → 特征提取 → 分类与评价”组织。例如区分苹果和香蕉，可以用颜色、形状、长宽比构造特征，再进行分类。但同一目标会随光照、姿态、遮挡和背景改变，依赖少数人工规则容易失效。深度学习让网络从数据中学习表示，仍然需要正确的数据、任务定义及评价。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输出是什么</th>
+<th>智能座舱中的对应问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分类</td>
+<td>整张图或已裁出的目标的类别</td>
+<td>这张人脸是什么表情</td>
+</tr>
+<tr>
+<td>目标检测</td>
+<td>类别和位置框</td>
+<td>人脸在哪里</td>
+</tr>
+<tr>
+<td>语义分割</td>
+<td>每个像素的类别</td>
+<td>哪些像素属于人脸或背景</td>
+</tr>
+<tr>
+<td>实例分割</td>
+<td>像素类别及具体对象编号</td>
+<td>两个人的脸分别对应哪些像素</td>
+</tr>
+<tr>
+<td>身份识别</td>
+<td>已知身份类别或匹配结果</td>
+<td>这个人是谁</td>
+</tr>
+<tr>
+<td>图像生成/变换</td>
+<td>一张新的图像</td>
+<td>生成难以辨认身份、仍保留表情的匿名脸</td>
+</tr>
+</tbody>
+</table></div>
+<p>“框出人脸”“判断身份”“判断表情”具有不同的监督标签与输出，不能因为都处理人脸就当作同一任务。大作业中的匿名化也是图像变换；仅把身份标签改成“未知”并没有改变图像。</p>
+<p>视觉应用不局限于车辆：生物特征识别可利用人脸、指纹、虹膜或步态；姿态与运动跟踪用于人机交互和体育分析；缺陷识别用于工业检测；商品、顾客与行为识别用于商店场景；医学影像也需要定位、分割和分类。应用不同，标签、误差代价和可用数据也不同，不能把一个演示系统的成功直接推广到所有场景。（9/18 27:50–37:55）</p>
+<h4 id="_2">视觉困难为什么会出现</h4>
+<p>光照改变会使同一物体的像素整体变亮、变暗或产生局部阴影；姿态变化会改变可见轮廓；遮挡会使局部特征消失；复杂背景会出现与目标相似的边缘或颜色。同类对象内部差异很大，不同类对象之间又可能很相似。课堂“寻找目标”的复杂场景示例说明：局部相似不能自动保证正确识别，目标尺度、上下文和空间位置都可能影响结果。（9/18 38:35–52:00）</p>
+<p>评价算法不能只看一张容易的图片，应考虑不同条件下的表现。训练阶段可用标签指导模型学习，测试阶段必须检查它能否处理未用于训练的样本。分类器在训练图上输出正确答案，不等于在新图像上可靠。</p>
+<h4 id="_3">成像、采样和量化</h4>
+<p>针孔模型把空间点投影到二维像平面。将投影平面放在光心前方并采用同向坐标约定时，可写为：</p>
+<p><span class="math-source">$$u=f\frac{X}{Z},\qquad v=f\frac{Y}{Z}$$</span></p>
+<p>这是对课堂成像示意的几何解释：距离 <span class="math-source">$Z$</span> 越大，投影越小；同一图像坐标并不唯一确定空间距离。实际像素坐标还需焦距像素单位、主点位置等相机参数。若把真实像平面画在光心后方，投影符号会相反，不能不看坐标约定就照搬正负号。</p>
+<p>光学成像后，传感器把光信号转为电信号，再经过采样和量化得到数字图像。CCD、CMOS 属于图像传感器技术；数字图像本身是按位置排列的离散数值。空间采样决定图像有多少像素，灰度量化决定每个像素能取多少个等级。更多像素和更细的量化是不同概念。</p>
+<p>灰度图常记为 <span class="math-source">$I\in\mathbb{R}^{H\times W}$</span>，RGB 图常记为 <span class="math-source">$I\in\mathbb{R}^{H\times W\times3}$</span>。这里的实数记号是计算表达，原始图像文件可以使用无符号整数存储。神经网络输入可能把像素转成浮点数、除以 255 或做标准化；变成浮点数组后占用的内存也会改变。</p>
+<h4 id="_4">像素、位深与原始存储量</h4>
+<p>一个 8 位灰度像素有 <span class="math-source">$2^8=256$</span> 个可能取值，通常为 0–255。二值图在概念上仅有两个状态，理论上 1 bit 即可表达；具体程序可能为每个像素分配一个字节，因此不能只凭“二值图”判断实际文件大小。RGB 若每通道 8 bit，则每个像素为 24 bit。</p>
+<p>忽略文件头、压缩和对齐开销，原始存储量为：</p>
+<p><span class="math-source">$$B=\frac{WHCb}{8}$$</span></p>
+<p>其中 <span class="math-source">$C$</span> 为通道数，<span class="math-source">$b$</span> 为每通道位数。课堂以高分辨率图像说明像素数量与数据量的关系。（9/18 83:25–89:45）</p>
+<p>【配套演算】<span class="math-source">$4000\times3000$</span> 图像共有 1200 万像素。8 位灰度为 12,000,000 字节，即 12 MB；理论按位打包的二值图为 1.5 MB；8 位三通道 RGB 为 36 MB。这里 MB 使用十进制 <span class="math-source">$10^6$</span> 字节；若换成 MiB，需要再除以 <span class="math-source">$2^{20}$</span>。JPEG 或 PNG 是压缩文件，大小还受内容、编码和参数影响，不能直接用这个公式计算。</p>
+<p><a href="../配图/2026-09-18_像素与分辨率.jpg" target="_blank" rel="noopener"><img alt="像素与分辨率的课堂示意" src="../配图/2026-09-18_像素与分辨率.jpg" /></a></p>
+<h4 id="rgb-hsv">RGB 与 HSV 各描述什么</h4>
+<p>RGB 用红、绿、蓝三个通道表示颜色。数值范围必须与数据类型同时说明：8 位通常取 0–255，归一化浮点常取 0–1。灰度是单通道亮度表示，不是“只拿 RGB 的任意一个通道”。将三个通道合为灰度时会丢失颜色信息，采用的转换权重应与所用方法保持一致。</p>
+<p>HSV 把颜色分为色调 <span class="math-source">$H$</span>、饱和度 <span class="math-source">$S$</span> 和明度 <span class="math-source">$V$</span>。概念上色调沿色环变化，红、绿、蓝分别约为 <span class="math-source">$0^\circ,120^\circ,240^\circ$</span>；饱和度描述颜色与灰色的接近程度；明度取决于最大通道强度。课堂给出了 RGB 到 HSV 的分情况转换。（10/9 77:00–81:20）</p>
+<p>令归一化 RGB 为 <span class="math-source">$r,g,b\in[0,1]$</span>，<span class="math-source">$M=\max(r,g,b)$</span>，<span class="math-source">$m=\min(r,g,b)$</span>，<span class="math-source">$\Delta=M-m$</span>，则：</p>
+<p><span class="math-source">$$V=M,\qquad S=\begin{cases}0,&amp;M=0\\\Delta/M,&amp;M&gt;0\end{cases}$$</span></p>
+<p>当 <span class="math-source">$\Delta&gt;0$</span> 时：</p>
+<p><span class="math-source">$$H=60^\circ\times\begin{cases}((g-b)/\Delta)\bmod6,&amp;M=r\\(b-r)/\Delta+2,&amp;M=g\\(r-g)/\Delta+4,&amp;M=b\end{cases}$$</span></p>
+<p>当 <span class="math-source">$\Delta=0$</span>，颜色位于灰度轴，色调没有确定意义，程序通常选 0 作为约定值。实现中对红色分支取模，使色调回到一个完整色环区间。不同软件的整数编码范围可能不同，使用时要检查输入输出约定。</p>
+<p>【配套演算】<span class="math-source">$(r,g,b)=(1,0.5,0)$</span>，得到 <span class="math-source">$M=1,m=0,\Delta=1$</span>，故 <span class="math-source">$V=1,S=1,H=30^\circ$</span>，对应橙色附近。<span class="math-source">$(0.5,0.5,0.5)$</span> 的 <span class="math-source">$S=0,V=0.5$</span>，其色调不能作为有效分类依据。</p>
+<p><a href="../配图/2026-10-09_HSV转换.jpg" target="_blank" rel="noopener"><img alt="课堂 RGB 到 HSV 转换" src="../配图/2026-10-09_HSV转换.jpg" /></a></p>
+<h4 id="_5">与自动驾驶和大作业的联系</h4>
+<p>自动驾驶感知要把相机或其他传感器观测转为可供规划使用的环境信息。模块化系统将感知、决策规划与控制分开处理；端到端学习把更多环节共同优化。无论怎样组织，都不能省去任务输出和误差的检查。</p>
+<p>大作业要求保留表情并隐藏身份，表明同一张图像可以携带多种信息：某种变换保留颜色或轮廓，并不必然保留身份或表情。判断变换有效需要两个维度的实验，而不是仅凭肉眼认为“变模糊了”。</p>
+<h4 id="_6">易错点与复习问题</h4>
+<p>【复习考点】区分检测、语义分割、实例分割与分类的输出；解释空间分辨率与位深的区别；会计算未压缩数据量；会处理 RGB→HSV 中 <span class="math-source">$M=0$</span>、<span class="math-source">$\Delta=0$</span> 的特殊情况；能说明光照和遮挡怎样破坏简单特征。这些是复习归纳，不代表老师承诺逐项出题。</p>
+<p>不能把“灰度图”当成“二值图”；不能把 RGB 三通道各有 256 级写成整张图只有 256 种颜色；不能把一张测试图识别成功当作算法整体可靠；不能将目标检测框的数量当成身份类别数。</p>
+<p><a href="../回放笔记/2026-09-18_绪论与项目要求.html">对应回放：9 月 18 日</a> · <a href="../回放笔记/2026-10-09_环境感知与颜色.html">RGB/HSV 讲解：10 月 9 日</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>

@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-10-09_环境感知与颜色 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-10-09_环境感知与颜色.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="2026-10-09">2026-10-09 · 环境感知与颜色</h3>
+<h3 id="_1">课前回顾｜从识别目标到车辆感知</h3>
+<p><strong>01:43–03:26</strong>，老师从上次提到的车辆、行人识别切入，先讲感知在整车系统里的位置。相机和雷达提供环境观测，感知与定位结果进入决策规划，再由控制系统执行转向、加减速等动作。识别出前方行人只完成了感知环节。<strong>05:47–06:48</strong>，老师收回演示，转问不同传感器各能提供什么：比较探测范围、对环境的敏感度和测量特点，就能解释为什么一辆车会配多种传感器。<a href="../课堂画面/2026-10-09/0005_t00-01-40_s000100.jpg">01:40 整车系统框图</a> · <a href="../课堂画面/2026-10-09/0019_t00-06-15_s000375.jpg">06:15 环境感知传感器对照</a></p>
+<h4 id="_2">感知需要同时回答哪些问题</h4>
+<p>车辆需要知道目标在哪里、距离多少、相对运动怎样，以及目标是什么。相机擅长提供纹理、颜色和类别信息；毫米波雷达提供距离与径向速度信息；激光雷达提供较直接的三维几何；超声波适合近距离测量。传感器互补的原因来自物理测量方式，而不是“数量越多自然越好”。融合还需要时空对齐、标定和一致的数据含义。（10/9 06:15–11:35）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>基本测量信号</th>
+<th>主要信息</th>
+<th>需考虑的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>毫米波雷达</td>
+<td>电磁波回波与频率/相位变化</td>
+<td>距离、径向速度、方向</td>
+<td>角度与细节分辨能力、反射条件、多目标干扰</td>
+</tr>
+<tr>
+<td>激光雷达</td>
+<td>激光返回时间或其他光学测距量</td>
+<td>距离、三维点云、反射强度</td>
+<td>稀疏采样、遮挡、视场与天气影响</td>
+</tr>
+<tr>
+<td>超声波</td>
+<td>声波传播时间</td>
+<td>近距离障碍物距离</td>
+<td>温度、表面角度、传播与串扰、距离范围</td>
+</tr>
+<tr>
+<td>相机</td>
+<td>可见光图像</td>
+<td>外观、语义、二维位置</td>
+<td>光照、曝光、模糊、遮挡、尺度和深度歧义</td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂展示的具体频率、线数、视场和量程是设备示例，不代表所有产品的统一规格。传感器不能只按“最远探测距离”选用，还要看盲区、分辨率、刷新速度、安装与目标反射特性。</p>
+<h4 id="_3">毫米波雷达：距离、速度、方向</h4>
+<p>电磁波传播速度近似为 <span class="math-source">$c=3\times10^8\ \mathrm{m/s}$</span>。如果发射至回波接收时间为 <span class="math-source">$\Delta t$</span>，单程距离为：</p>
+<p><span class="math-source">$$R=\frac{c\Delta t}{2}$$</span></p>
+<p>分母 2 来自信号往返两程。课堂介绍了 24 GHz、77 GHz 等车载雷达应用示例；从严格波段定义看，毫米波常对应约 30–300 GHz，不能据此把 24 GHz 算成波长小于 10 mm。（10/9 11:50–18:20）</p>
+<p>目标沿视线的运动会引起多普勒频移。单基地雷达、低速近似下：</p>
+<p><span class="math-source">$$f_D=\frac{2v_r}{\lambda},\qquad v_r=\frac{\lambda f_D}{2},\qquad\lambda=\frac{c}{f_0}$$</span></p>
+<p><span class="math-source">$v_r$</span> 是径向相对速度，不是任意方向的速度模长。符号取决于接近/远离约定。调频连续波雷达把回波与发射信号混频，距离与速度共同影响差频；上、下扫频结果可以组合分离两种作用。具体差频加减号必须跟扫频、频移符号约定一致，不宜脱离课图硬背。（10/9 18:20–24:35）</p>
+<p>双接收天线间距为 <span class="math-source">$d$</span>，远场平面波入射角为 <span class="math-source">$\theta$</span> 时，路径差为 <span class="math-source">$d\sin\theta$</span>，相位差满足：</p>
+<p><span class="math-source">$$\Delta\phi=\frac{2\pi d\sin\theta}{\lambda},\qquad \theta=\arcsin\frac{\lambda\Delta\phi}{2\pi d}$$</span></p>
+<p>相位有周期性；从相位得到唯一角度需要天线布置与角度范围条件。课堂由传统距离、速度、方位测量引出可增加高度信息的 4D 雷达；“4D”并不是四个空间坐标。（10/9 22:25–26:20）</p>
+<p>【配套演算】回波延迟 <span class="math-source">$1\ \mu\mathrm{s}$</span>，距离为 150 m；若忘记除以 2，会误算成 300 m。77 GHz 下波长约 3.896 mm，若多普勒频移为 1000 Hz，则径向速度约 1.948 m/s。若 <span class="math-source">$d=\lambda/2$</span> 且相位差为 <span class="math-source">$\pi/2$</span>，则 <span class="math-source">$\sin\theta=1/2$</span>，得到 <span class="math-source">$30^\circ$</span>。</p>
+<p><a href="../配图/2026-10-09_毫米波测距.jpg" target="_blank" rel="noopener"><img alt="毫米波测距的往返信号" src="../配图/2026-10-09_毫米波测距.jpg" /></a></p>
+<p><a href="../配图/2026-10-09_毫米波测角.jpg" target="_blank" rel="noopener"><img alt="双接收天线的测角几何" src="../配图/2026-10-09_毫米波测角.jpg" /></a></p>
+<h4 id="_4">激光雷达：点云不是完整连续的表面</h4>
+<p>飞行时间测距同样使用往返传播关系。根据测得的距离和光束方向，可以得到三维坐标；点云常用 <span class="math-source">$(x,y,z)$</span> 加反射强度描述。旋转扫描在不同水平角、俯仰角处取得点，机械式、固态、MEMS、Flash 等实现方式并不相同。（10/9 33:25–54:30）</p>
+<p>“64 线”等说法与垂直方向光束或扫描通道有关，不能直接理解为图像的 64 行连续像素。垂直视场、角分辨率、扫描方式和距离共同决定点密度；同一角间隔在远处对应更大的实际间距。</p>
+<p>小角度条件下，距离 <span class="math-source">$R$</span> 处相邻两束的间隔约为：</p>
+<p><span class="math-source">$$\Delta s\approx R\Delta\theta$$</span></p>
+<p>角度需用弧度；更直观的几何形式可用 <span class="math-source">$R\tan\Delta\theta$</span>。课堂以约 <span class="math-source">$0.4^\circ$</span> 角间隔、200 m 距离说明点间隔可达约 1.40 m，因此细小目标可能落在扫描空隙中。（10/9 50:30–52:40）</p>
+<p>传感器安装高度为 <span class="math-source">$H$</span>，最向下的激光相对水平的俯角为 <span class="math-source">$\alpha$</span>，平坦地面上的最近交点距离近似为 <span class="math-source">$H/\tan\alpha$</span>。这是几何盲区示例，实际近距能力还受硬件最小量程和车体遮挡影响，不能把一个式子当作完整盲区模型。</p>
+<p><a href="../配图/2026-10-09_激光点云.jpg" target="_blank" rel="noopener"><img alt="激光雷达扫描点的数据结构" src="../配图/2026-10-09_激光点云.jpg" /></a></p>
+<h4 id="_5">超声波：近距离与传播环境</h4>
+<p>超声波频率高于人耳通常可听的范围，课堂以 20 kHz 为界说明其概念。声波在空气中的速度远低于光速，课堂近似取 340 m/s。相同往返关系为：</p>
+<p><span class="math-source">$$R=\frac{v_s\Delta t}{2}$$</span></p>
+<p>【配套演算】回波时间为 10 ms，用 <span class="math-source">$v_s=340\ \mathrm{m/s}$</span> 计算距离为 1.7 m。把毫秒直接当秒代入会放大 1000 倍；把光速用于声波传播也会完全失去物理意义。</p>
+<p>温度变化会影响声速；斜面可能把回波反射到接收器之外；多探头要考虑覆盖和互相干扰。泊车时探头输出可用于发现近距离障碍与空位。若车辆沿车位边缘运动，检测到“空缺”的时间长为 <span class="math-source">$\Delta t_g$</span>，匀速近似下长度约为 <span class="math-source">$v\Delta t_g$</span>；真实场景还需要车辆运动估计、传感器安装位置和探测角度修正。（10/9 55:20–65:10）</p>
+<h4 id="_6">视觉传感器与典型应用</h4>
+<p>视觉采集过程包括光学成像、图像传感器、模数转换、图像处理及数据输出。单目、双目、三目和环视相机的观测结构不同。双目通过对应点视差恢复几何，在相机已标定、对应点可靠的条件下，可用 <span class="math-source">$Z=fB/d$</span> 理解深度与视差的反比关系；这里 <span class="math-source">$B$</span> 是基线距离，<span class="math-source">$d$</span> 是视差，<span class="math-source">$f$</span> 与 <span class="math-source">$d$</span> 必须使用一致的像素单位。这是对课堂双目原理的补充公式，实际还需考虑标定和误匹配。</p>
+<p>道路视觉具有实时性要求；逆光、雨雾、阴影、车身振动和目标快速运动都可能影响可用图像。提高分辨率会增加数据处理量，不能忽略计算延迟。感知结果若过旧，规划使用的就不是当前状态。（10/9 82:00–90:20；10/16 00:00–10:00）</p>
+<p><strong>车道线检测</strong>可以先确定感兴趣区域，再做灰度化、边缘或阈值处理，利用几何模型拟合线条，例如 Hough 变换；学习方法则可预测像素类别或车道线表示。直线、弯道、磨损标线和阴影对应不同难点，不应只用一张清晰直道图片检验方法。</p>
+<p><strong>行人和车辆感知</strong>包括定位、分类以及跨帧跟踪。单帧可以提取形状外观，多帧增加运动线索；融合雷达或点云能提供距离与几何。把三维点投影到相机图像，需要相机内参与两个传感器之间的外参，并处理时刻、遮挡和视场差异。（10/16 10:00–22:00；10/23 08:00–12:30）</p>
+<p><strong>交通标志识别</strong>可以先利用颜色与形状提出候选区域，再对区域统一尺寸并分类。课堂示例把图块归一到 <span class="math-source">$48\times48$</span>，提到 Otsu 自动阈值用于减轻某些光照影响。这个尺寸是示例处理设置，不能当成全部识别模型的规定输入。交通灯、交通标志也不能仅靠颜色区分，形状、位置、上下文和亮度都可能重要。（10/16 22:00–25:00）</p>
+<h4 id="_7">复习问题与常见误解</h4>
+<p>【复习考点】从传播路径推导为何测距要除以 2；区分径向速度与真实速度；解释相位测角的几何关系；从角分辨率估算远距离点间隔；说明相机和雷达为何互补。</p>
+<p>量程远不等于远处细节分辨率高；点云有三维坐标不等于知道目标类别；图像语义颜色与点云深度伪彩色含义不同。融合前不能把不同坐标系的数值直接相加；双目测距不能忽略对应点与标定条件。</p>
+<h4 id="rgb-hsv">RGB 与 HSV 的图像表示</h4>
+<p>RGB 用红、绿、蓝三个通道表示颜色。数值范围必须与数据类型同时说明：8 位通常取 0–255，归一化浮点常取 0–1。灰度是单通道亮度表示，不是“只拿 RGB 的任意一个通道”。将三个通道合为灰度时会丢失颜色信息，采用的转换权重应与所用方法保持一致。</p>
+<p>HSV 把颜色分为色调 <span class="math-source">$H$</span>、饱和度 <span class="math-source">$S$</span> 和明度 <span class="math-source">$V$</span>。概念上色调沿色环变化，红、绿、蓝分别约为 <span class="math-source">$0^\circ,120^\circ,240^\circ$</span>；饱和度描述颜色与灰色的接近程度；明度取决于最大通道强度。课堂给出了 RGB 到 HSV 的分情况转换。（10/9 77:00–81:20）</p>
+<p>令归一化 RGB 为 <span class="math-source">$r,g,b\in[0,1]$</span>，<span class="math-source">$M=\max(r,g,b)$</span>，<span class="math-source">$m=\min(r,g,b)$</span>，<span class="math-source">$\Delta=M-m$</span>，则：</p>
+<p><span class="math-source">$$V=M,\qquad S=\begin{cases}0,&amp;M=0\\\Delta/M,&amp;M&gt;0\end{cases}$$</span></p>
+<p>当 <span class="math-source">$\Delta&gt;0$</span> 时：</p>
+<p><span class="math-source">$$H=60^\circ\times\begin{cases}((g-b)/\Delta)\bmod6,&amp;M=r\\(b-r)/\Delta+2,&amp;M=g\\(r-g)/\Delta+4,&amp;M=b\end{cases}$$</span></p>
+<p>当 <span class="math-source">$\Delta=0$</span>，颜色位于灰度轴，色调没有确定意义，程序通常选 0 作为约定值。实现中对红色分支取模，使色调回到一个完整色环区间。不同软件的整数编码范围可能不同，使用时要检查输入输出约定。</p>
+<p>【配套演算】<span class="math-source">$(r,g,b)=(1,0.5,0)$</span>，得到 <span class="math-source">$M=1,m=0,\Delta=1$</span>，故 <span class="math-source">$V=1,S=1,H=30^\circ$</span>，对应橙色附近。<span class="math-source">$(0.5,0.5,0.5)$</span> 的 <span class="math-source">$S=0,V=0.5$</span>，其色调不能作为有效分类依据。</p>
+<p><a href="../配图/2026-10-09_HSV转换.jpg" target="_blank" rel="noopener"><img alt="课堂 RGB 到 HSV 转换" src="../配图/2026-10-09_HSV转换.jpg" /></a></p>
+<h3 id="_8">回放时间轴</h3>
+<ul>
+<li>00:00-01:40：签到与课堂开始</li>
+<li>01:40-06:15：自动驾驶结构与视觉项目演示</li>
+<li>06:15-11:50：传感器种类、覆盖与互补</li>
+<li>11:50-18:20：毫米波雷达波段、主动测量与距离</li>
+<li>18:20-24:35：多普勒测速、调频差频与 4D 雷达</li>
+<li>24:35-33:25：相位测角、雷达范围与车辆应用</li>
+<li>33:25-41:50：激光雷达测距、线数与扫描视场</li>
+<li>41:50-45:45：点云结构、安装与近距几何</li>
+<li>45:45-50:30：课间及课堂事务</li>
+<li>50:30-55:20：远距离点密度、激光雷达实现方式</li>
+<li>55:20-65:20：超声波原理、近距测量与泊车</li>
+<li>65:20-77:00：光与颜色、RGB、灰度和图像通道</li>
+<li>77:00-82:00：HSV 表示与 RGB 转换</li>
+<li>82:00-90:20：视觉传感器结构及道路感知特点</li>
+<li>90:20-95:00：车道、行人、车辆及交通标志应用</li>
+<li>95:00-99:52：课后事务与录制尾段</li>
+</ul><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>

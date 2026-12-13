@@ -1,0 +1,207 @@
+[
+  {
+    "index": 1,
+    "filename": "0001_t00-00-00_s000000.jpg",
+    "second": 0
+  },
+  {
+    "index": 2,
+    "filename": "0002_t00-03-15_s000195.jpg",
+    "second": 195
+  },
+  {
+    "index": 3,
+    "filename": "0003_t00-03-35_s000215.jpg",
+    "second": 215
+  },
+  {
+    "index": 4,
+    "filename": "0004_t00-04-25_s000265.jpg",
+    "second": 265
+  },
+  {
+    "index": 5,
+    "filename": "0005_t00-05-45_s000345.jpg",
+    "second": 345
+  },
+  {
+    "index": 6,
+    "filename": "0006_t00-06-05_s000365.jpg",
+    "second": 365
+  },
+  {
+    "index": 7,
+    "filename": "0007_t00-08-55_s000535.jpg",
+    "second": 535
+  },
+  {
+    "index": 8,
+    "filename": "0008_t00-12-30_s000750.jpg",
+    "second": 750
+  },
+  {
+    "index": 9,
+    "filename": "0009_t00-13-45_s000825.jpg",
+    "second": 825
+  },
+  {
+    "index": 10,
+    "filename": "0010_t00-16-20_s000980.jpg",
+    "second": 980
+  },
+  {
+    "index": 11,
+    "filename": "0011_t00-16-55_s001015.jpg",
+    "second": 1015
+  },
+  {
+    "index": 12,
+    "filename": "0012_t00-18-40_s001120.jpg",
+    "second": 1120
+  },
+  {
+    "index": 13,
+    "filename": "0013_t00-18-55_s001135.jpg",
+    "second": 1135
+  },
+  {
+    "index": 14,
+    "filename": "0014_t00-19-40_s001180.jpg",
+    "second": 1180
+  },
+  {
+    "index": 15,
+    "filename": "0015_t00-20-15_s001215.jpg",
+    "second": 1215
+  },
+  {
+    "index": 16,
+    "filename": "0016_t00-20-30_s001230.jpg",
+    "second": 1230
+  },
+  {
+    "index": 17,
+    "filename": "0017_t00-21-45_s001305.jpg",
+    "second": 1305
+  },
+  {
+    "index": 18,
+    "filename": "0018_t00-25-10_s001510.jpg",
+    "second": 1510
+  },
+  {
+    "index": 19,
+    "filename": "0019_t00-25-20_s001520.jpg",
+    "second": 1520
+  },
+  {
+    "index": 20,
+    "filename": "0020_t00-25-55_s001555.jpg",
+    "second": 1555
+  },
+  {
+    "index": 21,
+    "filename": "0021_t00-29-50_s001790.jpg",
+    "second": 1790
+  },
+  {
+    "index": 22,
+    "filename": "0022_t00-33-45_s002025.jpg",
+    "second": 2025
+  },
+  {
+    "index": 23,
+    "filename": "0023_t00-34-00_s002040.jpg",
+    "second": 2040
+  },
+  {
+    "index": 24,
+    "filename": "0024_t00-34-10_s002050.jpg",
+    "second": 2050
+  },
+  {
+    "index": 25,
+    "filename": "0025_t00-35-10_s002110.jpg",
+    "second": 2110
+  },
+  {
+    "index": 26,
+    "filename": "0026_t00-36-20_s002180.jpg",
+    "second": 2180
+  },
+  {
+    "index": 27,
+    "filename": "0027_t00-37-10_s002230.jpg",
+    "second": 2230
+  },
+  {
+    "index": 28,
+    "filename": "0028_t00-37-20_s002240.jpg",
+    "second": 2240
+  },
+  {
+    "index": 29,
+    "filename": "0029_t00-38-35_s002315.jpg",
+    "second": 2315
+  },
+  {
+    "index": 30,
+    "filename": "0030_t00-40-00_s002400.jpg",
+    "second": 2400
+  },
+  {
+    "index": 31,
+    "filename": "0031_t00-41-10_s002470.jpg",
+    "second": 2470
+  },
+  {
+    "index": 32,
+    "filename": "0032_t00-41-40_s002500.jpg",
+    "second": 2500
+  },
+  {
+    "index": 33,
+    "filename": "0033_t00-41-55_s002515.jpg",
+    "second": 2515
+  },
+  {
+    "index": 34,
+    "filename": "0034_t00-42-00_s002520.jpg",
+    "second": 2520
+  },
+  {
+    "index": 35,
+    "filename": "0035_t00-42-50_s002570.jpg",
+    "second": 2570
+  },
+  {
+    "index": 36,
+    "filename": "0036_t00-50-05_s003005.jpg",
+    "second": 3005
+  },
+  {
+    "index": 37,
+    "filename": "0037_t01-32-15_s005535.jpg",
+    "second": 5535
+  },
+  {
+    "index": 38,
+    "filename": "0038_t01-32-40_s005560.jpg",
+    "second": 5560
+  },
+  {
+    "index": 39,
+    "filename": "0039_t01-32-50_s005570.jpg",
+    "second": 5570
+  },
+  {
+    "index": 40,
+    "filename": "0040_t01-32-55_s005575.jpg",
+    "second": 5575
+  },
+  {
+    "index": 41,
+    "filename": "0041_t01-33-20_s005600.jpg",
+    "second": 5600
+  }
+]
