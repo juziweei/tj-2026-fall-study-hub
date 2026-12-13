@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>13_2026-11-16_利用附着系数与制动效率、操纵稳定性入门 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="13_2026-11-16_利用附着系数与制动效率、操纵稳定性入门.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 第 13 讲 · 利用附着系数与制动效率、操纵稳定性入门</h3>
+<p>2026-11-16｜第四章 p.40–44；第五章 p.1–15｜录制 99:33。<a href="../Canvas课件/4%20汽车的制动性.pdf">第四章原课件</a> · <a href="../Canvas课件/5%20汽车的操纵稳定性.pdf">第五章原课件</a></p>
+<h3>课前回顾 · 同一块路面，两轴为什么不会同时抱死？</h3>
+<p>录制开头延续第四章 p.40–41 的图。给定制动强度 <span class="math-source">$z=a_b/g$</span> 后，前后轴实际分到的地面制动力由制动器分配决定，而制动时载荷又向前轴转移。把每轴制动力除以当时该轴的法向载荷，就得到它需要的附着系数。在同一个 <span class="math-source">$z$</span> 处读两条曲线，较高的那条对应先耗尽附着的轴。到 05:45，投影转入 p.42 的计算式。</p>
+<h3>从轴荷反求最大减速度 · 第四章 p.40–44</h3>
+<p>给定制动强度 <span class="math-source">$z$</span>，每轴需要的附着系数为实际制动力与该轴法向载荷之比：</p>
+<p><span class="math-source">$$\varphi_f(z)=\frac{\beta zL}{b+zh},\qquad \varphi_r(z)=\frac{(1-\beta)zL}{a-zh}.$$</span></p>
+<p>为使两轴均不抱死，路面必须满足</p>
+<p><span class="math-source">$$\varphi\ge\max(\varphi_f,\varphi_r).$$</span></p>
+<p>由前轴条件解得</p>
+<p><span class="math-source">$$z_f=\frac{b\varphi}{L\beta-\varphi h},$$</span></p>
+<p>由后轴条件解得</p>
+<p><span class="math-source">$$z_r=\frac{a\varphi}{L(1-\beta)+\varphi h}.$$</span></p>
+<p>在相应分母为正、模型有效时，最大允许制动强度取先到达的限制。常见分段写法：<span class="math-source">$\varphi&lt;\varphi_0$</span> 时取 <span class="math-source">$z_f$</span>，<span class="math-source">$\varphi&gt;\varphi_0$</span> 时取 <span class="math-source">$z_r$</span>，同步时 <span class="math-source">$z=\varphi$</span>。若前式分母非正，前轴不产生该形式的有限上界，不能拿负的 <span class="math-source">$z_f$</span> 与正数机械取最小值。</p>
+<p>制动效率为达到首轴极限时的制动强度与路面附着系数之比：</p>
+<p><span class="math-source">$$E=\frac{z_{max}}\varphi\le1.$$</span></p>
+<p>它表示在保持车轮不抱死前提下的附着利用程度，不能与制动器自身机械效率混淆。只有后轴制动时 <span class="math-source">$z=a\varphi/(L+\varphi h)$</span>；只有前轴制动时 <span class="math-source">$z=b\varphi/(L-\varphi h)$</span>，同样需检查模型边界。</p>
+<p><strong>读图练习。</strong> 在横轴标出目标 <span class="math-source">$z$</span>，分别读前、后轴所需附着系数。若两数为 0.42 与 0.35、路面只有 0.40，则前轴已经超出附着能力，后轴尚有余量。反求最大制动强度时，画水平线 <span class="math-source">$\varphi=0.40$</span>，先遇到哪条轴的极限就用哪条方程。制动效率用这个极限 <span class="math-source">$z$</span> 除以 0.40；路面附着系数本身没有被制动器改变。</p>
+<p><a href="../配图/2026-11-16_1952499_00520.jpg" target="_blank" rel="noopener"><img alt="08:40 p.42，制动力与动态轴荷之比，固定分配系数的影响" src="../配图/2026-11-16_1952499_00520.jpg"/></a></p>
+<h3>从一次转向动作读出两种响应 · 第五章 p.5–12</h3>
+<p>操纵稳定性是指驾驶员不过分紧张、疲劳时，汽车能按其通过转向系与转向车轮给定的方向行驶，并能在外界干扰下抵抗干扰、恢复或保持稳定行驶的能力。操纵性侧重指令与实际轨迹在时间和空间上的一致；稳定性侧重受扰后的运动是否收敛。</p>
+<p>把汽车看作系统，输入可取转向盘角位移或转向盘力矩，输出包括横摆角速度、侧向加速度、侧倾角等。后面的二自由度模型直接以前轮转角 <span class="math-source">$\delta$</span> 为输入，不能把它与转向盘转角直接等同，两者还隔着转向传动比和系统柔度。</p>
+<p>前轮角阶跃表示转角迅速变化后保持不变。汽车从等速直线进入等速圆周运动，中间随时间变化的过程是瞬态响应；过渡结束后的圆周运动是稳态响应。稳态不意味着横摆角速度为零，而是横摆角速度等状态量不再变化。</p>
+<p><a href="../配图/ch5_p08.png" target="_blank" rel="noopener"><img alt="转向输入后的稳态与瞬态" src="../配图/ch5_p08.png"/></a></p>
+<p>固定转角、逐渐提高车速：转弯半径增大为不足转向，不变为中性转向，减小为过多转向。适度不足转向通常是课程讨论的期望特性，但不足转向不是越强越好，仍要兼顾转向响应与车辆使用要求。</p>
+<p>开环评价给定转向输入后测汽车自身响应，便于重复比较；人—车闭环中，驾驶员根据轨迹偏差不断修正输入，结果同时受驾驶员影响。客观试验测横摆角速度、侧向加速度等物理量，主观评价记录驾驶员感受，二者不能互相替代。</p>
+<p><strong>对照 p.9、p.10 两张图。</strong> 第一张比较同一转角下不同车速最终走出的圆，适合判断不足、中性、过多转向。第二张固定车速，只观察打方向后横摆角速度随时间怎样逼近稳态。若题目给的是一条“时间—横摆角速度”曲线，先标出稳态值、首次峰值和误差带，再读时间指标。仅凭出现超调，无法判车辆为过多转向。</p>
+<p><a href="../配图/2026-11-16_1952499_03950.jpg" target="_blank" rel="noopener"><img alt="65:50 p.9，保持转角并提高车速，比较三类稳态转向" src="../配图/2026-11-16_1952499_03950.jpg"/></a></p>
+<h3>为什么只保留两个自由度 · 第五章 p.13–15</h3>
+<p>把左右车轮分别合成前、后两个等效轮，忽略侧倾、俯仰和垂向运动，取纵向速度近似恒定。剩下车体横向平移及绕铅垂轴转动。轮胎在小侧偏角范围内可取线性侧偏特性；如果试验进入明显饱和，或要解释防倾杆改变后的左右轮载差，就要恢复被省略的效应。课末 p.15 的速度矢量图引出下一讲的问题：随车坐标系本身在转，怎样从两个时刻的速度算出真实加速度？</p>
+<p><a href="../配图/2026-11-16_1952499_04785.jpg" target="_blank" rel="noopener"><img alt="79:45 p.13–14，线性二自由度模型的假设和适用范围" src="../配图/2026-11-16_1952499_04785.jpg"/></a></p>
+<h3>开头要求会分析的制动过程</h3>
+<p>老师开场用“百分百要会”强调的是<strong>不同附着路面上的完整制动过程分析</strong>。对固定制动力分配，先标出同步附着系数 <span class="math-source">$\varphi_0$</span>。若 <span class="math-source">$\varphi&lt;\varphi_0$</span>，车辆沿分配线增加制动力至前轴先抱死，再沿前轴附着约束变化；若 <span class="math-source">$\varphi&gt;\varphi_0$</span>，先达到极限的是后轴，后段改用后轴附着约束。达到同步条件时两轴同时到达极限。答题应在图中标出第一次抱死的点和接下来的路径。</p>
+<p>53:33 前后，老师把前轮转角阶跃输入下的稳态响应、瞬态响应及其评价指标列为与考试相关的内容。看到试验曲线时先写输入是什么、车速有无变化、纵轴测的是什么，再据上述指标分析。</p>
+<p>15:58–16:15 老师说第四章制动性作业已发布。Canvas 截止时间为 11 月 27 日 12:00，12 月 1 日查询显示已提交。<a href="../作业原题/第4章%20汽车的制动性.pdf">第四章原题</a> · <a href="../第4章%20汽车的制动性%20作业解答.pdf">作业解答与作图</a></p>
+<p><strong>接作业第 3 题的前三问。</strong> 按题给 <span class="math-source">$a=1.45$</span> m、<span class="math-source">$b=1.25$</span> m、<span class="math-source">$h_g=1.45$</span> m、<span class="math-source">$\beta=0.65$</span>，轴距为 2.70 m。同步附着系数 <span class="math-source">$\varphi_0=(\beta L-b)/h_g=0.348$</span>。路面 <span class="math-source">$\varphi=0.70&gt;\varphi_0$</span>，后轮先达到附着极限，故 <span class="math-source">$z_{\max}=a\varphi/[L(1-\beta)+h_g\varphi]=1.015/1.960=0.518$</span>。制动效率为 <span class="math-source">$z_{\max}/0.70=74.0\%$</span>，最大不抱死减速度约为 <span class="math-source">$0.518g=5.08$</span> m/s²。原题同页还给出发动机与传动系数据，这三问由轴荷、分配比例和路面附着条件即可求解。</p>
+<h3>回放时间轴</h3>
+<ul><li>00:00-05:45：第四章 p.40–41，回看给定制动强度时前后轴各需要多少附着</li><li>05:45-10:40：p.42，制动力与动态轴荷之比，固定分配系数的影响</li><li>10:40-16:40：p.43–44，单轴先达到附着极限、最大制动强度及制动效率</li><li>16:40-23:50：第五章起始页，操纵稳定性的研究对象与本章结构</li><li>23:50-32:00：p.5–6，操纵性与稳定性、输入和响应量</li><li>32:00-44:10：从时域和频域观察同一个系统，比较角位移输入与力输入</li><li>44:10-49:48：课间休息</li><li>49:48-53:25：出勤提醒；继续区分横摆角速度、侧向加速度等评价量</li><li>53:25-60:25：p.7–8，转向盘阶跃输入，观察横摆角速度的变化</li><li>60:25-69:30：p.9，保持转角并提高车速，比较三类稳态转向</li><li>69:30-78:35：p.10–12，瞬态响应指标，人—车闭环和开环评价</li><li>78:35-87:45：p.13–14，线性二自由度模型的假设和适用范围</li><li>87:45-94:22：p.15，车身坐标系中两个时刻的速度矢量与投影</li><li>94:22-99:33：老师宣布下课，余下为录制尾段</li></ul>
+<p><a href="../原始字幕/2026-11-16_原文.txt">完整课堂转写</a> · <a href="../原始字幕/2026-11-16_字幕.srt">带时间字幕</a> · <a href="../原始字幕/2026-11-16_时间轴.txt">连续时间轴</a> · <a href="../复习目录.html">返回复习目录</a></p></main></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>第04章_汽车的制动性 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="第04章_汽车的制动性.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第四章 · 汽车的制动性</h3>
+<p>来源：<a href="../Canvas课件/4%20汽车的制动性.pdf">Canvas 原课件</a>，PDF p.1–44。11 月 16 日讲完 p.42–44。本章保留完整知识链，并在逐讲笔记中单独标明实际进度。除另有说明，采用平直路面、忽略风阻与滚阻、前后轴准静态载荷转移模型。以下制动力和减速度均写正的幅值。</p>
+<h3>1. 评价制动性不能只看刹停距离（p.5–6）</h3>
+<p>制动系统应使汽车减速、停车，在长下坡保持所需车速，并能可靠驻车。评价主要分为：</p>
+<ul><li><strong>制动效能</strong>：制动距离、制动减速度。</li><li><strong>效能恒定性</strong>：连续制动、温升或涉水后，制动能力能否保持和恢复。</li><li><strong>方向稳定性</strong>：制动时能否避免明显跑偏、后轴侧滑，并保持所需转向能力。</li></ul>
+<p>课件引用的车型数据与法规表用于说明指标，不能脱离试验初速、载荷、路面、制动起点等条件直接比较，也不作为现行法规限值。</p>
+<h3>2. 制动器制动力、地面制动力与附着（p.7–8）</h3>
+<p>制动器摩擦力矩为 <span class="math-source">$T_\mu$</span>，折算到轮缘的制动器制动力：</p>
+<p><span class="math-source">$$F_\mu=\frac{T_\mu}{r}.$$</span></p>
+<p>它描述制动器的能力，与制动压力、摩擦材料、结构和半径有关。地面制动力 <span class="math-source">$F_{xb}$</span> 是轮胎与地面作用的实际纵向外力。在忽略车轮转动惯量及滚阻的本章简化中，未达到附着极限前 <span class="math-source">$F_{xb}\approx F_\mu$</span>；极限处满足</p>
+<p><span class="math-source">$$F_{xb}\le\varphi F_z.$$</span></p>
+<p>继续增大制动器力矩，地面制动力不会无限增加，而可能使车轮抱死。若计入车轮转动惯量，应从车轮力矩平衡推导，不能在所有瞬态中都令 <span class="math-source">$F_{xb}=T_\mu/r$</span>。</p>
+<p>制动滑移率：</p>
+<p><span class="math-source">$$s_b=\frac{v-\omega r_s}{v},\qquad v&gt;0.$$</span></p>
+<p>纯滚动附近 <span class="math-source">$s_b\approx0$</span>，抱死时 <span class="math-source">$\omega=0$</span>，<span class="math-source">$s_b=1$</span>。纵向附着峰值通常在部分滑移区，抱死滑动对应另一附着水平；同时，大纵向利用会压缩侧向力能力。ABS 通过调节制动压力，使车轮避免持续抱死，兼顾制动效能和方向控制。它不能突破给定路面的轮胎附着极限，也不能保证所有特殊路面上制动距离都比抱死更短。</p>
+<h3>3. 制动距离：先明确从哪个时刻开始计量（p.10–14）</h3>
+<p>课件的制动距离从驾驶员开始踩制动踏板算起，到车辆停止为止，不含发现危险到开始踩踏板的驾驶员反应距离。遇到危险后的总停车距离还需加上反应距离。</p>
+<p>设初速为 <span class="math-source">$v_0$</span>（m/s）；驾驶员反应时间为 <span class="math-source">$t_r$</span>；制动系统纯迟滞为 <span class="math-source">$t_d$</span>；减速度从 0 线性增至 <span class="math-source">$a_b$</span> 的时间为 <span class="math-source">$t_b$</span>；之后保持恒定减速度。各阶段：</p>
+<ol><li>反应段：<span class="math-source">$s_r=v_0t_r$</span>，不计入课件定义的制动距离。</li><li>系统迟滞段：<span class="math-source">$s_d=v_0t_d$</span>。</li><li>制动力增长段：<span class="math-source">$a(t)=a_bt/t_b$</span>，积分得 <span class="math-source">$v(t)=v_0-a_bt^2/(2t_b)$</span>，故 <span class="math-source">$s_b=v_0t_b-a_bt_b^2/6$</span>。</li><li>持续制动段：初速 <span class="math-source">$v_1=v_0-a_bt_b/2$</span>，距离 <span class="math-source">$s_c=v_1^2/(2a_b)$</span>。</li></ol>
+<p>相加得到：</p>
+<p><span class="math-source">$$s_{br}=v_0\left(t_d+\frac{t_b}{2}\right)+\frac{v_0^2}{2a_b}-\frac{a_bt_b^2}{24}.$$</span></p>
+<p>常忽略最后的小修正项。若初速 <span class="math-source">$u_0$</span> 用 km/h：</p>
+<p><span class="math-source">$$s_{br}\approx\frac{u_0}{3.6}\left(t_d+\frac{t_b}{2}\right)+\frac{u_0^2}{25.92a_b},\qquad s_{stop}=\frac{u_0t_r}{3.6}+s_{br}.$$</span></p>
+<p>此推导要求车辆在增长段结束时仍未停止；低速、长增长时间时，应在实际停车时刻截断积分。不能把 km/h 直接代入 <span class="math-source">$v_0^2/(2a_b)$</span>。</p>
+<p><a href="../配图/ch4_p12.png" target="_blank" rel="noopener"><img alt="制动过程与制动距离的分段计算" src="../配图/ch4_p12.png"/></a></p>
+<p>图源：原课件 p.12。图中不同时间段要与文字定义对应；放松制动器发生在停止后时，不再增加停车距离。</p>
+<h4>算例：同样的减速度，为何反应与起效时间仍很重要</h4>
+<p>取 <span class="math-source">$u_0=100\,km/h$</span>、<span class="math-source">$a_b=0.8g=7.848\,m/s^2$</span>、<span class="math-source">$t_d=0.20\,s$</span>、<span class="math-source">$t_b=0.30\,s$</span>。近似制动距离为</p>
+<p><span class="math-source">$$s_{br}\approx27.778\times0.35+\frac{10000}{25.92\times7.848}=58.88\,m.$$</span></p>
+<p>保留修正项约为 58.85 m。若反应时间为 1 s，总停车距离约 86.63 m。单纯恒减速段只有约 49.16 m，不能把它与包含系统起效时间或驾驶员反应时间的结果混用。以上为自拟算例，不是特定车型实测。</p>
+<h4>MFDD、制动强度与附着利用</h4>
+<p>课件采用平均充分发出的减速度，选初速的 80% 与 10% 之间的区间：</p>
+<p><span class="math-source">$$MFDD=\frac{u_b^2-u_e^2}{25.92(s_e-s_b)}.$$</span></p>
+<p><span class="math-source">$u_b,u_e$</span> 用 km/h，距离用 m。制动强度定义为</p>
+<p><span class="math-source">$$z=\frac{F_{xb1}+F_{xb2}}G=\frac{a_b}{g}.$$</span></p>
+<p>在上述简化模型下，所有轮胎都充分利用同一附着系数时才可达到 <span class="math-source">$z=\varphi$</span>。一般实际制动强度小于路面可提供的附着上限。</p>
+<h3>4. 热衰退与水衰退（p.15–16）</h3>
+<p>制动把机械能转为热，连续制动或长下坡会产生显著温升。摩擦副温度变化会改变摩擦系数，进而改变制动力矩；摩擦系数不一定在整个温度范围单调下降，应看材料曲线和工作区间。高温下制动效能下降称热衰退，冷却后的恢复能力也是评价内容。</p>
+<p>制动器结构会放大或减弱摩擦系数变化的影响。课件定义制动效能因数为单位轮缸推力所产生的制动摩擦力比值：<span class="math-source">$K_{ef}=F/F_{pu}$</span>。鼓式制动器的自增力作用可提高效能，但也可能增强对摩擦系数变化的敏感性；盘式制动器通常更利于散热和排水。水衰退指水进入摩擦副等造成的暂时效能下降，恢复时间和结构排水能力需考虑。</p>
+<h3>5. 跑偏、前轮抱死与后轮抱死（p.18–24）</h3>
+<p>【老师强调｜11 月 4 日 79:18–79:51】p.21 必须会画受力图并解释稳定性，不能只背抱死顺序的结论。</p>
+<p>左右制动力不一致会产生横摆力矩，引起跑偏；悬架导向与转向拉杆运动不协调也可使制动时车轮转向。衡量跑偏可看车辆航向角与质心横向位移。左右制动力不等和前后制动力分配不当是两个不同问题。</p>
+<div class="table-scroll"><table><thead><tr><th>状态</th><th>侧向能力变化</th><th>典型结果</th></tr></thead><tbody><tr><td>前轮先抱死</td><td>前轮难以提供所需转向侧向力，后轴仍有一定稳定作用</td><td>趋于沿原方向或弯道切线运动，失去转向能力</td></tr><tr><td>后轮先抱死</td><td>后轴侧向约束显著削弱，前轮侧向力可能继续产生使横摆扩大的作用</td><td>小扰动可能发展成后轴侧滑、甩尾</td></tr><tr><td>前后同时抱死</td><td>附着利用在简化模型中较充分，但各轮侧向控制能力均受损</td><td>不应等同于保持转向的最佳现代控制状态</td></tr></tbody></table></div>
+<p><a href="../配图/ch4_p21.png" target="_blank" rel="noopener"><img alt="前轮与后轮抱死的稳定性差异" src="../配图/ch4_p21.png"/></a></p>
+<p>图源：原课件 p.21。“前轮先抱死较稳定”只是相对于后轮先抱死的横摆稳定性比较，不意味着能够按驾驶员意图转弯或是安全的正常目标。</p>
+<h3>6. 制动载荷转移（p.25）</h3>
+<p>设轴距 <span class="math-source">$L=a+b$</span>，<span class="math-source">$a$</span> 为前轴至质心距离，<span class="math-source">$b$</span> 为质心至后轴距离，质心高 <span class="math-source">$h$</span>。前后轴法向反力为：</p>
+<p><span class="math-source">$$F_{z1}=\frac{G}{L}(b+zh),\qquad F_{z2}=\frac{G}{L}(a-zh).$$</span></p>
+<p>推导：竖向平衡给出两轴载荷之和为 <span class="math-source">$G$</span>；纵向制动力合力与质心高度形成俯仰力矩，前轴增载 <span class="math-source">$ma_bh/L=Gzh/L$</span>，后轴等量减载。记忆应抓住<strong>制动时前轴增载、后轴减载</strong>，与加速时相反。</p>
+<p>模型需 <span class="math-source">$a-zh&gt;0$</span>，否则后轴离地等情况已超出当前两轴均接地的前提。负载变化会同时改变 <span class="math-source">$G,a,b,h$</span>，不能只在原公式中替换质量而保持所有几何参数不变。</p>
+<h3>7. 理想制动力分配 I 曲线（p.26–29）</h3>
+<p>为了在给定路面上前后轴同时达到附着极限，应满足</p>
+<p><span class="math-source">$$F_{\mu1}+F_{\mu2}=\varphi G,\qquad \frac{F_{\mu1}}{F_{\mu2}}=\frac{b+\varphi h}{a-\varphi h}.$$</span></p>
+<p>以附着系数为参数最容易计算和作图：</p>
+<p><span class="math-source">$$F_{\mu1}(\varphi)=\frac{\varphi G}{L}(b+\varphi h),\qquad F_{\mu2}(\varphi)=\frac{\varphi G}{L}(a-\varphi h).$$</span></p>
+<p>消去 <span class="math-source">$\varphi$</span> 得到前轴制动力为横轴、后轴制动力为纵轴的 I 曲线：</p>
+<p><span class="math-source">$$F_{\mu2}=\frac12\left[\frac{G}{h}\sqrt{b^2+\frac{4hL}{G}F_{\mu1}}-\frac{Gb}{h}-2F_{\mu1}\right].$$</span></p>
+<p><span class="math-source">$h=0$</span> 时使用参数式的极限，不代入含 <span class="math-source">$1/h$</span> 的表达式。作图法可把 <span class="math-source">$F_1+F_2=\varphi G$</span> 的等减速度斜线，与对应载荷比的射线相交，逐点连成曲线。</p>
+<p><a href="../配图/ch4_p28.png" target="_blank" rel="noopener"><img alt="理想制动力分配的作图法" src="../配图/ch4_p28.png"/></a></p>
+<p>图源：原课件 p.28。质心升高使制动转移更强，需要更偏前的分配；质心后移使后轴承担的理想比例增加；保持静态轴荷比例而加长轴距，会减弱相对载荷转移。</p>
+<h3>8. 固定分配系数与同步附着系数（p.30–31）</h3>
+<p>定义前轴制动器制动力占比：</p>
+<p><span class="math-source">$$\beta=\frac{F_{\mu1}}{F_{\mu1}+F_{\mu2}},\qquad F_{\mu2}=\frac{1-\beta}{\beta}F_{\mu1}.$$</span></p>
+<p>固定 <span class="math-source">$\beta$</span> 对应过原点的直线。它与 I 曲线的非零交点表示某一特定路面上前后轴同时达到极限。由</p>
+<p><span class="math-source">$$\beta=\frac{b+\varphi_0h}{L}$$</span></p>
+<p>得到同步附着系数</p>
+<p><span class="math-source">$$\varphi_0=\frac{L\beta-b}{h}.$$</span></p>
+<p>它由车辆的分配和结构参数决定，<strong>不是实际路面附着系数</strong>。空满载变化时 <span class="math-source">$\varphi_0$</span> 也可能改变。若结果小于零或超出讨论的附着范围，说明在该范围内未必存在可用的非零同步点，不能硬套常见示意图。</p>
+<h3>9. 抱死顺序、f 线与 r 线（p.32–39）</h3>
+<p>【老师强调｜11 月 9 日 75:59–76:30、81:44–81:58、86:08–86:50】要能描述从初始制动到首轴抱死、再到两轴均达到极限的过程，两个顺序结论不可写反。</p>
+<p>实际路面附着系数为 <span class="math-source">$\varphi$</span>。在普通正参数情形：</p>
+<ul><li><span class="math-source">$\varphi&lt;\varphi_0$</span>：前轴先达到附着极限。</li><li><span class="math-source">$\varphi&gt;\varphi_0$</span>：后轴先达到附着极限。</li><li><span class="math-source">$\varphi=\varphi_0$</span>：前后轴同时达到极限。</li></ul>
+<p>在抱死前，实际地面制动力随制动压力沿 <span class="math-source">$\beta$</span> 线增加；抱死后，制动器制动力与地面制动力不再相等。若课件简化为相同恒定附着系数，只有前轴抱死时满足 f 线：</p>
+<p><span class="math-source">$$F_{xb2}=\frac{L-\varphi h}{\varphi h}F_{xb1}-\frac{Gb}{h}.$$</span></p>
+<p>只有后轴抱死时满足 r 线：</p>
+<p><span class="math-source">$$F_{xb2}=-\frac{\varphi h}{L+\varphi h}F_{xb1}+\frac{\varphi Ga}{L+\varphi h}.$$</span></p>
+<p>前轴抱死后，后轴继续增加制动力，使总减速度增加，前轴进一步增载，故前轴可传递的地面制动力也增加；后轴抱死后，前轴制动力继续增加使后轴进一步减载，故后轴地面制动力反而下降。这是两组线斜率不同的物理原因。</p>
+<p>曲线应只取满足相应抱死状态和非负载荷、制动力的物理区段。实际峰值附着与滑动附着不同，抱死瞬间的力可能发生下降，不能把上述理想连续线当作所有实车的精确瞬态轨迹。</p>
+<h3>10. 利用附着系数与不抱死的最大制动强度（p.40–44）</h3>
+<p>11 月 9 日讲定义及 p.41 曲线，11 月 16 日续讲 p.42–44 的极限制动强度与制动效率。</p>
+<p>给定制动强度 <span class="math-source">$z$</span>，每轴需要的附着系数为实际制动力与该轴法向载荷之比：</p>
+<p><span class="math-source">$$\varphi_f(z)=\frac{\beta zL}{b+zh},\qquad \varphi_r(z)=\frac{(1-\beta)zL}{a-zh}.$$</span></p>
+<p>为使两轴均不抱死，路面必须满足</p>
+<p><span class="math-source">$$\varphi\ge\max(\varphi_f,\varphi_r).$$</span></p>
+<p>由前轴条件解得</p>
+<p><span class="math-source">$$z_f=\frac{b\varphi}{L\beta-\varphi h},$$</span></p>
+<p>由后轴条件解得</p>
+<p><span class="math-source">$$z_r=\frac{a\varphi}{L(1-\beta)+\varphi h}.$$</span></p>
+<p>在相应分母为正、模型有效时，最大允许制动强度取先到达的限制。常见分段写法：<span class="math-source">$\varphi&lt;\varphi_0$</span> 时取 <span class="math-source">$z_f$</span>，<span class="math-source">$\varphi&gt;\varphi_0$</span> 时取 <span class="math-source">$z_r$</span>，同步时 <span class="math-source">$z=\varphi$</span>。若前式分母非正，前轴不产生该形式的有限上界，不能拿负的 <span class="math-source">$z_f$</span> 与正数机械取最小值。</p>
+<p>制动效率为达到首轴极限时的制动强度与路面附着系数之比：</p>
+<p><span class="math-source">$$E=\frac{z_{max}}\varphi\le1.$$</span></p>
+<p>它表示在保持车轮不抱死前提下的附着利用程度，不能与制动器自身机械效率混淆。只有后轴制动时 <span class="math-source">$z=a\varphi/(L+\varphi h)$</span>；只有前轴制动时 <span class="math-source">$z=b\varphi/(L-\varphi h)$</span>，同样需检查模型边界。</p>
+<h4>完整算例：判断抱死顺序并计算最大减速度</h4>
+<p>设 <span class="math-source">$L=2.6\,m$</span>，<span class="math-source">$a=1.1\,m$</span>，<span class="math-source">$b=1.5\,m$</span>，<span class="math-source">$h=0.55\,m$</span>，<span class="math-source">$\beta=0.70$</span>。</p>
+<ol><li>同步附着系数 <span class="math-source">$\varphi_0=(2.6\times0.70-1.5)/0.55=0.582$</span>。</li><li>路面 <span class="math-source">$\varphi=0.40&lt;\varphi_0$</span>，前轴先抱死；<span class="math-source">$z_{max}=1.5\times0.40/(1.82-0.22)=0.375$</span>，<span class="math-source">$a_{b,max}=3.679\,m/s^2$</span>，<span class="math-source">$E=93.75\%$</span>。</li><li>路面 <span class="math-source">$\varphi=0.80&gt;\varphi_0$</span>，后轴先抱死；<span class="math-source">$z_{max}=1.1\times0.80/(0.78+0.44)=0.7213$</span>，<span class="math-source">$a_{b,max}=7.076\,m/s^2$</span>，<span class="math-source">$E=90.16\%$</span>。</li><li>结论：同一固定分配在低附着路面偏前，在高附着路面可能偏后；提高路面附着并不自动意味着始终由前轴先达到极限。</li></ol>
+<h3>11. 复习自测</h3>
+<ul><li>【复习考点】制动距离与总停车距离的起点有何不同？能否从线性增长的减速度推导距离公式？</li><li>【复习考点】为什么增大制动压力不能无限缩短制动距离？为什么后轴先抱死容易失稳？</li><li>【复习考点】先由载荷转移写出 I 曲线参数式，再导出同步附着系数；不要只背结论。</li><li>【复习考点】给定 <span class="math-source">$\beta,L,a,b,h,\varphi$</span>，能否判断抱死顺序、求不抱死最大减速度和制动效率？</li><li>【复习考点】抱死后地面制动力为什么不再沿固定 <span class="math-source">$\beta$</span> 线增长？f 线和 r 线的斜率分别说明什么？</li></ul>
+<h3>12 月 1 日更新</h3>
+<ul><li>2026-11-16 · <a href="../回放笔记/13_2026-11-16_利用附着系数与制动效率、操纵稳定性入门.html">利用附着系数与制动效率、操纵稳定性入门</a> · 第四章 p.40–44；第五章 p.1–15</li></ul></main></body></html>

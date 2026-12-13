@@ -1,0 +1,159 @@
+{
+  "course": "汽车理论",
+  "checked_at": "2026-12-13",
+  "files": [
+    {
+      "id": 6449687,
+      "name": "1 作用在汽车上的外力.pdf",
+      "kind": "Canvas课件",
+      "bytes": 4854362,
+      "updated_at": "2026-09-11T03:40:58Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449687",
+      "local_path": "Canvas课件/1 作用在汽车上的外力.pdf"
+    },
+    {
+      "id": 6449865,
+      "name": "The Dynamics Response of Tyres to Brake Torque Variations and Road Unevenesses.pdf",
+      "kind": "参考资料",
+      "bytes": 4799172,
+      "updated_at": "2026-09-11T03:55:20Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449865",
+      "local_path": "参考资料/The Dynamics Response of Tyres to Brake Torque Variations and Road Unevenesses.pdf"
+    },
+    {
+      "id": 6449866,
+      "name": "Tyre and Vehicle Dynamics.pdf",
+      "kind": "参考资料",
+      "bytes": 8414614,
+      "updated_at": "2026-09-11T03:55:24Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449866",
+      "local_path": "参考资料/Tyre and Vehicle Dynamics.pdf"
+    },
+    {
+      "id": 6449867,
+      "name": "Vehicle Dynamics - Modeling and Simulation.pdf",
+      "kind": "参考资料",
+      "bytes": 23853683,
+      "updated_at": "2026-09-11T03:55:28Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449867",
+      "local_path": "参考资料/Vehicle Dynamics - Modeling and Simulation.pdf"
+    },
+    {
+      "id": 6449864,
+      "name": "《汽车理论》_余志生_第四版.pdf",
+      "kind": "参考资料",
+      "bytes": 53882135,
+      "updated_at": "2026-09-11T04:00:09Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449864",
+      "local_path": "参考资料/《汽车理论》_余志生_第四版.pdf"
+    },
+    {
+      "id": 6449868,
+      "name": "汽车操纵动力学-郭孔辉.pdf",
+      "kind": "参考资料",
+      "bytes": 9707605,
+      "updated_at": "2026-09-11T04:00:04Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449868",
+      "local_path": "参考资料/汽车操纵动力学-郭孔辉.pdf"
+    },
+    {
+      "id": 6449869,
+      "name": "汽车轮胎学.pdf",
+      "kind": "参考资料",
+      "bytes": 11970113,
+      "updated_at": "2026-09-11T04:00:13Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449869",
+      "local_path": "参考资料/汽车轮胎学.pdf"
+    },
+    {
+      "id": 6449880,
+      "name": "第1章 作用在汽车上的外力.pdf",
+      "kind": "作业原题",
+      "bytes": 137102,
+      "updated_at": "2026-09-11T03:54:59Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449880",
+      "local_path": "作业原题/第1章 作用在汽车上的外力.pdf"
+    },
+    {
+      "id": 6450933,
+      "name": "第2章 汽车的动力性.pdf",
+      "kind": "作业原题",
+      "bytes": 336409,
+      "updated_at": "2026-09-11T03:54:59Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6450933",
+      "local_path": "作业原题/第2章 汽车的动力性.pdf"
+    },
+    {
+      "id": 6450935,
+      "name": "第3章 汽车的经济性.pdf",
+      "kind": "作业原题",
+      "bytes": 108923,
+      "updated_at": "2026-09-11T03:54:59Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6450935",
+      "local_path": "作业原题/第3章 汽车的经济性.pdf"
+    },
+    {
+      "id": 6449688,
+      "name": "2 汽车的动力性.pdf",
+      "kind": "Canvas课件",
+      "bytes": 4611965,
+      "updated_at": "2026-09-28T02:25:59Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449688",
+      "local_path": "Canvas课件/2 汽车的动力性.pdf"
+    },
+    {
+      "id": 6449691,
+      "name": "3 汽车的经济性及参数匹配.pdf",
+      "kind": "Canvas课件",
+      "bytes": 3701723,
+      "updated_at": "2026-10-21T06:16:50Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449691",
+      "local_path": "Canvas课件/3 汽车的经济性及参数匹配.pdf"
+    },
+    {
+      "id": 6449693,
+      "name": "4 汽车的制动性.pdf",
+      "kind": "Canvas课件",
+      "bytes": 3387558,
+      "updated_at": "2026-11-02T03:39:43Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449693",
+      "local_path": "Canvas课件/4 汽车的制动性.pdf"
+    },
+    {
+      "id": 6449697,
+      "name": "5 汽车的操纵稳定性.pdf",
+      "kind": "Canvas课件",
+      "bytes": 5623266,
+      "updated_at": "2026-11-09T02:15:21Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449697",
+      "local_path": "Canvas课件/5 汽车的操纵稳定性.pdf"
+    },
+    {
+      "id": 6449686,
+      "name": "课程结构及要求.pdf",
+      "kind": "Canvas课件",
+      "bytes": 147785,
+      "updated_at": "2026-09-11T03:40:32Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449686",
+      "local_path": "Canvas课件/课程结构及要求.pdf"
+    },
+    {
+      "id": 6449778,
+      "name": "6 汽车的噪声与振动性能.pdf",
+      "kind": "Canvas课件",
+      "bytes": 4422765,
+      "updated_at": "2026-12-02T05:22:16Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/files/6449778",
+      "local_path": "Canvas课件/6 汽车的噪声与振动性能.pdf"
+    },
+    {
+      "id": 121983,
+      "name": "第4章 汽车的制动性.pdf",
+      "kind": "作业原题",
+      "bytes": 241548,
+      "updated_at": "2026-11-16T00:00:00Z",
+      "source": "https://canvas.tongji.edu.cn/courses/115219/assignments/121983",
+      "local_path": "作业原题/第4章 汽车的制动性.pdf"
+    }
+  ]
+}

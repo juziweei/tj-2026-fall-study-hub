@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>习题详解 · 汽车理论</title><link href="阅读资源/style.css" rel="stylesheet"/><link href="阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="阅读资源/katex/katex.min.js"></script><script defer="" src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="复习目录.html">复习目录</a><a href="汽车理论_总复习笔记.html">总复习</a><a href="章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="第三章作业伴学.html">第三章作业伴学</a><a href="习题详解.html">习题详解</a><a href="公式速查.html">公式速查</a><a href="课件索引.html">原课件</a><a href="课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="习题详解.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 作业详解与新增练习</h3>
+<p>对应 Canvas 已发布的前三章作业共 <strong>20 道大题</strong>，另附第四章作业解答（<a href="第4章%20汽车的制动性%20作业解答.pdf">第4章 汽车的制动性 作业解答.pdf</a>）及 12 月第 17–18 讲新增自测练习（更新至 <strong>2026-12-13</strong>）。第五章作业（Canvas 121985）与团队作业（Canvas 122511）原题请以 Canvas 为准；第六章不单独布置作业。本讲义为复习用参考解，不是教师标准答案；应按课程要求独立组织手写作业。</p>
+<p><a href="作业原题/第1章%20作用在汽车上的外力.pdf">第一章原题</a> · <a href="作业原题/第2章%20汽车的动力性.pdf">第二章原题</a> · <a href="作业原题/第3章%20汽车的经济性.pdf">第三章原题</a> · <a href="作业原题/第4章%20汽车的制动性.pdf">第四章原题</a> · <a href="公式速查.html">公式速查</a></p>
+<h3>十二月新增自测练习（第五章收尾与第六章声学）</h3>
+<ol><li><strong>侧翻阈值与附着极限对比（2026-12-02，第五章 p.70）</strong>：平路刚体模型中轮距 <span class="math-source">$B=1.60\,\mathrm{m}$</span>、质心高 <span class="math-source">$h_g=0.80\,\mathrm{m}$</span>，理论侧翻阈值是多少？若路面附着系数仅 <span class="math-source">$\varphi=0.7$</span>，如何判断？<ul><li><strong>解答</strong>：平路刚体侧翻阈值 <span class="math-source">$a_y/g = B/(2h_g) = 1.60/(2\times 0.80) = 1.0$</span>。若只受轮胎附着约束，横向加速度约在 <span class="math-source">$0.7g$</span> 即达附着极限，因而<strong>先侧滑</strong>（不发生曲线侧翻；但侧滑撞击路缘仍可能触发绊倒侧翻）。</li></ul></li><li><strong>声压级与不相干声源叠加（2026-12-07，第六章 p.14–16）</strong>：测得有效声压 <span class="math-source">$P=0.20\,\mathrm{Pa}$</span>，对应多大声压级？若有两个相互独立、同级的声源同时发声呢？<ul><li><strong>解答</strong>：<span class="math-source">$P/P_0 = 0.20/(2\times 10^{-5}) = 10^4$</span>，单个声源声压级 <span class="math-source">$L_P = 20\lg(10^4) = 80\,\mathrm{dB}$</span>。两个同级不相干声源叠加时均方声压加倍，<span class="math-source">$L_{P,\text{总}} = 80 + 10\lg 2 \approx 83.0\,\mathrm{dB}$</span>（不能把分贝数直接相加）。</li></ul></li></ol>
+<h3>第一章 · 作用在汽车上的外力（9 题）</h3>
+<h4>1. 轮胎与气动六分力：名称、坐标与原点</h4>
+<p>六分力包括沿三轴的三个力与绕三轴的三个力矩，不能只答三个方向的力。按本课程图示：</p>
+<div class="table-scroll"><table><thead><tr><th>对象</th><th>原点与方向</th><th>三个力</th><th>三个力矩</th></tr></thead><tbody><tr><td>轮胎</td><td>轮胎接地中心；<span class="math-source">$x$</span> 向车轮前进方向，<span class="math-source">$z$</span> 向上，第三轴按右手系确定</td><td>纵向力 <span class="math-source">$F_x$</span>、侧向力 <span class="math-source">$F_y$</span>、法向力 <span class="math-source">$F_z$</span></td><td>翻转力矩 <span class="math-source">$T_x$</span>、滚动阻力矩 <span class="math-source">$T_y$</span>、回正力矩 <span class="math-source">$T_z$</span></td></tr><tr><td>整车气动</td><td>图示轮距与轴距中线交点在地面的投影；<span class="math-source">$x$</span> 指向车后，<span class="math-source">$z$</span> 向上，第三轴按右手系确定</td><td>空气阻力 <span class="math-source">$F_{xw}$</span>、侧向力 <span class="math-source">$F_{yw}$</span>、升力 <span class="math-source">$F_{zw}$</span></td><td>侧倾力矩 <span class="math-source">$T_{xw}$</span>、俯仰力矩 <span class="math-source">$T_{yw}$</span>、横摆力矩 <span class="math-source">$T_{zw}$</span></td></tr></tbody></table></div>
+<p>两幅图的 <span class="math-source">$x$</span> 轴约定不同，作答应在图中画出正方向。移动原点会改变力矩数值，所以名称与原点应一起交代；这些是本课程采用的图示约定，不把不同标准的坐标系混为一种。</p>
+<p><a href="配图/ch1_p09.png" target="_blank" rel="noopener"><img alt="轮胎六分力的原点与方向" src="配图/ch1_p09.png"/></a></p>
+<p>图源：第一章 p.9；气动坐标与六分力见第一章 p.55。</p>
+<h4>2. 作图说明滚动阻力的形成</h4>
+<p>画轮胎接地区的法向压力分布：静止时近似对称；滚动时前部受压、后部恢复，橡胶迟滞导致加载和卸载不完全重合，压力合力向前偏移。再画合力 <span class="math-source">$F_z$</span> 及其相对轮心竖直线的偏移 <span class="math-source">$a$</span>。</p>
+<p><span class="math-source">$$T_f=F_za,\qquad F_f=\frac{T_f}{r}=fF_z,\qquad f=\frac ar.$$</span></p>
+<p>迟滞回线包围面积是一次变形循环的耗能。硬路面以胎体迟滞等损失为主，软路面还包含土壤压实和推土等耗能。理想弹性变形能全部恢复，本身不会持续产生滚动耗能。</p>
+<p><a href="配图/ch1_p16.png" target="_blank" rel="noopener"><img alt="滚动阻力的接地压力与等效力矩" src="配图/ch1_p16.png"/></a></p>
+<p>图源：第一章 p.16。答题时只用“压力合力偏移”或“将其移回并附加滚阻力矩”中的一种等效表示，不把同一滚阻计算两次。</p>
+<h4>3. 补画原图中两只车轮的前进方向与纵向力</h4>
+<p><strong>原图左、右两只车轮给出的 <span class="math-source">$T_f$</span> 方向相反，不能把它们都画成同向行驶。</strong> 根据滚阻力矩总与车轮滚动方向相反判断：</p>
+<div class="table-scroll"><table><thead><tr><th>原图</th><th>滚阻力矩</th><th>转动与前进方向</th><th>车轴作用在轮上的力</th><th>地面作用在轮上的力</th></tr></thead><tbody><tr><td>左侧从动轮</td><td>顺时针</td><td>逆时针滚动，<span class="math-source">$v$</span> 向左</td><td>轮心处向左</td><td>接地点向右</td></tr><tr><td>右侧驱动轮</td><td>逆时针</td><td>顺时针滚动，<span class="math-source">$v$</span> 向右；驱动转矩 <span class="math-source">$T_t$</span> 顺时针</td><td>牵引且近似匀速时，轮心处向左</td><td>接地点向右</td></tr></tbody></table></div>
+<p><a href="配图/作业1_第3题受力图.svg" target="_blank" rel="noopener"><img alt="按原题力矩方向补出的车轮受力图" src="配图/作业1_第3题受力图.svg"/></a></p>
+<p>图为依据原题重新绘制的解题示意。蓝色为地面纵向力，橙色为车轴对车轮的力；保留已给的向下轴荷 <span class="math-source">$W$</span>，另画向上法向反力 <span class="math-source">$F_z$</span>。滚阻用纯力矩表示，法向合力不再重复偏置。</p>
+<p>忽略角加速度和轴承阻力：从动轮 <span class="math-source">$F_x=T_f/r$</span>，其地面力逆着前进方向；驱动轮 <span class="math-source">$F_x=(T_t-T_f)/r$</span>，正常牵引时顺着前进方向。纵向匀速平衡时，车轴力与地面力大小相等、方向相反。若考虑车轮平动和转动加速度，力与矩中分别增加相应惯性项，不能仅靠“驱动轮”三个字判断所有瞬态中的轴向力大小。</p>
+<h4>4. 附着力、附着系数、附着率与驱动形式比较</h4>
+<p>可传递的纵向地面力上限为 <span class="math-source">$F_\varphi=\varphi F_z$</span>；<span class="math-source">$\varphi$</span> 描述给定轮胎与路面的附着能力；附着率 <span class="math-source">$C_\varphi=|F_x|/F_z$</span> 是某工况对附着系数的最低需求。可行条件为 <span class="math-source">$C_\varphi\le\varphi$</span>。附着利用率则比较某驱动形式可用附着力与理想全轮驱动可用附着力，不能与附着率混淆。</p>
+<p>前驱加速、上坡时前轴减载，后驱后轴增载；但还要看各车的静态轴荷。前置前驱可能在较低附着路面具有较大驱动轴静载，不能一概说后驱必胜。理想可变分配四驱能利用更多车轮的附着能力；固定转矩分配四驱可能先让一轴达到极限，另一轴余量尚未用完。第二章第 5 题给出具体数值比较。</p>
+<h4>5. 滑动率与 ABS 的必要性</h4>
+<p>本课以轮心速度 <span class="math-source">$v_x$</span>、角速度 <span class="math-source">$\omega$</span> 和参考静力半径 <span class="math-source">$r_s$</span> 定义：</p>
+<p><span class="math-source">$$S_a=\frac{\omega r_s-v_x}{\omega r_s}\times100\%,\qquad S_b=\frac{v_x-\omega r_s}{v_x}\times100\%.$$</span></p>
+<p>第一式用于驱动且分母非零，第二式用于制动且 <span class="math-source">$v_x&gt;0$</span>。驱动空转趋向 <span class="math-source">$S_a=100\%$</span>，制动抱死为 <span class="math-source">$S_b=100\%$</span>。数值会受所选参考半径和定义影响，计算前应统一。</p>
+<p><a href="配图/ch1_p29.png" target="_blank" rel="noopener"><img alt="纵向与侧向附着系数随制动滑移率变化" src="配图/ch1_p29.png"/></a></p>
+<p>图源：第一章 p.29。绘图时横轴为制动滑移率，纵向附着曲线先上升到峰值，再向抱死滑动区下降；侧向能力随滑移率增大明显降低。ABS 调节制动压力，避免持续抱死并尽量利用部分滑移区的附着，同时保留方向控制能力。典型峰值区间只是曲线示例，随路面和轮胎而变；不能把某个固定百分比说成所有路面的唯一最佳值。</p>
+<h4>6. 非转向轮有无回正力矩</h4>
+<p><strong>有。</strong> “非转向”是该轮没有作为主动转向轮进行转角控制，不意味着它没有侧偏角。汽车转弯时后轮也可产生侧偏，接地区胎面单元的横向变形沿接地长度发展，侧向合力作用点位于接地中心之后，形成回正力矩。</p>
+<p>在小侧偏、尚未大量滑移的简化下，大小近似 <span class="math-source">$|T_z|\approx |F_y|e$</span>，其中 <span class="math-source">$e$</span> 为气动拖距或轮胎拖距；方向趋于减小侧偏。大侧偏时滑移区扩大、拖距减小，回正力矩可能下降，不能把它与 <span class="math-source">$F_y$</span> 永远当作固定比例。</p>
+<p><a href="配图/ch1_p36.png" target="_blank" rel="noopener"><img alt="侧向力作用点偏移与回正力矩" src="配图/ch1_p36.png"/></a></p>
+<p>图源：第一章 p.36。作图要标轮平面、速度方向、侧偏角、接地中心、侧向合力和拖距；力矩作用于轮胎与悬架系统，并不要求车轮能绕转向主销自由转动。</p>
+<h4>7. 同速转弯加速、制动和突松油门时的回正力矩</h4>
+<p>按第一章 p.41 的局部接地受力示意，在侧向力作用点和侧向变形位置按图保持的比较中，驱动纵向力产生的附加力矩与原回正力矩同向，制动纵向力的附加力矩反向。因此：</p>
+<ul><li>转弯加速：驱动力增大，图示附加回正作用增强。</li><li>转弯制动：制动力抵消一部分回正作用，回正力矩减小。</li><li>转弯突然松油门：驱动力迅速减小；若出现发动机制动，纵向作用进一步转为制动方向，原有附加回正作用减少，可能使驾驶员保持的转向力与新平衡不匹配。</li></ul>
+<p><a href="配图/ch1_p41.png" target="_blank" rel="noopener"><img alt="转弯时纵向力对回正力矩的附加作用" src="配图/ch1_p41.png"/></a></p>
+<p>图源：第一章 p.41。答题必须画出纵向力、横向作用点偏移及其产生的力矩方向。上述是课件限定受力图的结论；真实车辆还会发生前后轴载荷转移、轮胎组合滑移、悬架与助力变化，不能据此断言任意车辆的实际转向盘力矩只由油门决定。</p>
+<h4>8. 外倾角与前束角怎样匹配</h4>
+<p>小角度线性区，把外倾产生的侧向力与侧偏产生的侧向力叠加：</p>
+<p><span class="math-source">$$F_y=k_\alpha\alpha+k_\gamma\gamma.$$</span></p>
+<p>希望直线行驶时抵消由外倾引起的不必要侧向力，令 <span class="math-source">$F_y=0$</span>，得到</p>
+<p><span class="math-source">$$\alpha_0=-\frac{k_\gamma}{k_\alpha}\gamma.$$</span></p>
+<p>通过适当的前束使轮胎形成所需的等效侧偏角。两侧车轮需按各自坐标映射到整车，不能把一个轮的正负号直接复制给另一轮。课件给出的侧偏刚度是带符号的斜率，若改用正刚度幅值，公式符号也要一致改变；<span class="math-source">$k_\alpha,k_\gamma$</span> 的角度单位必须相同。</p>
+<p><a href="配图/ch1_p48.png" target="_blank" rel="noopener"><img alt="外倾侧向力与前束的匹配" src="配图/ch1_p48.png"/></a></p>
+<p>图源：第一章 p.48。实际定位还要兼顾轮胎磨耗、阻力、悬架变形与运动学，不能只按一个静态抵消式决定所有定位参数。</p>
+<h4>9. 如何减小空气阻力</h4>
+<p>由 <span class="math-source">$F_w=C_DA\rho v_{rel}^2/2$</span> 可见，车辆设计主要通过减小 <span class="math-source">$C_D$</span> 和迎风面积 <span class="math-source">$A$</span>；在既定车身条件下，降低相对空气速度也能显著降低阻力，但不是车身设计手段。</p>
+<p>减小形状阻力应使流动平顺、减少大尺度分离，特别关注尾部压力恢复与尾流；平整底部、优化轮罩与外露附件、合理导流和密封可减少局部损失；冷却气流入口与出口需在散热需求下优化；减少表面粗糙与突起可降低摩擦和干扰。不能仅把车头做得尖就认定阻力最小，尾部和底部常同样关键。还需兼顾升力、侧风稳定性、散热及布置要求。（第一章 p.55–63）</p>
+<h3>第二章 · 汽车的动力性（5 题）</h3>
+<h4>1. 评价指标及行驶条件</h4>
+<p>三个指标为最高车速、加速时间、最大爬坡度。分别说明水平稳态、规定初终速度及换挡过程、满载等速爬坡等测定条件，不能比较不同试验条件下的数字。</p>
+<p>动力源条件来自行驶方程：</p>
+<p><span class="math-source">$$F_t=F_f+F_w+F_i+\delta ma_x.$$</span></p>
+<p>同时满足驱动轮的附着条件 <span class="math-source">$|F_{x,drive}|\le\varphi F_{z,drive}$</span>。在本课忽略项相容的简化下，可以说维持给定车速的阻力不超过可用驱动力，可用驱动力又不能超过驱动轴附着上限。详细受力时 <span class="math-source">$F_t=T_t/r$</span> 与地面实际力并不完全相同：还要扣去驱动轮自身滚阻与转动惯性项。还需检查发动机转速、持续功率及前后轮正常接地。</p>
+<h4>2. 内燃机为何需要变速器，CVT 为何可视为理想传动方案</h4>
+<p>内燃机不能从零转速稳定输出工作，其可用转速范围有限，最大转矩也只覆盖一定区域；汽车却需要起步大牵引力、低速爬坡和高速行驶。低挡放大轮端转矩，高挡扩大可用车速范围，变速器在发动机与行驶需求之间匹配速度和转矩，起步还需要离合或液力装置等。</p>
+<p>理想无级变速器可连续调节传动比。在速比范围足够、效率相同等假设下，全负荷加速可使发动机保持最大功率转速 <span class="math-source">$n_P$</span>：</p>
+<p><span class="math-source">$$i_g(u)=\frac{0.377rn_P}{i_0u},\qquad F_t(u)=\frac{3600P_{e,max}\eta_T}{u}.$$</span></p>
+<p>若以经济性为目标，则跟踪相应需求功率下的最低燃油消耗工作线，工作转速不必等于最大功率转速。实际 CVT 的速比范围、效率、转矩能力和控制会限制结果；“理想”是理论匹配意义，不表示任意实车必优于所有有级变速器。</p>
+<h4>3. 变矩器无因次特性、透过性与匹配</h4>
+<p>泵轮输入、涡轮输出，定义</p>
+<p><span class="math-source">$$i=\frac{n_T}{n_P},\qquad K=\frac{T_T}{T_P},\qquad \eta=Ki.$$</span></p>
+<p>无因次特性以速比 <span class="math-source">$i$</span> 为横坐标，给出转矩比 <span class="math-source">$K$</span>、效率 <span class="math-source">$\eta$</span>、泵轮转矩系数随 <span class="math-source">$i$</span> 的变化。无因次化可分离尺寸、转速等因素，便于相似系列比较和与发动机匹配。</p>
+<p><a href="配图/作业2_变矩器特性.svg" target="_blank" rel="noopener"><img alt="透过性与非透过性变矩器的概念示意" src="配图/作业2_变矩器特性.svg"/></a></p>
+<p>图为概念示意而非实测曲线；泵轮系数为分别归一化后的示意值。两种类型的 <span class="math-source">$K,\eta$</span> 也不必相同，图中只用相同示例形状突出泵轮吸收特性的区别。课件原图见第二章 p.51–53。</p>
+<p>非透过性变矩器的泵轮转矩系数基本不随 <span class="math-source">$i$</span> 改变，固定发动机供油状态下，外部负载变化对泵轮与发动机共同工作点的影响较小。透过性变矩器中该系数随 <span class="math-source">$i$</span> 改变，负载变化可传到发动机侧，发动机转速、转矩随之调整。乘用车通常希望兼顾起步增矩、负载适应、较宽工况效率及与发动机转矩特性的匹配，因此常采用合适透过性的方案，具体优劣仍取决于配套特性。</p>
+<p>共同工作点的求法：选 <span class="math-source">$i$</span> → 取泵轮系数 → 画该速比下的泵轮吸收转矩曲线 → 与发动机特性交点得 <span class="math-source">$n_P,T_P$</span> → 算 <span class="math-source">$n_T=in_P,T_T=KT_P$</span> → 经后级传动换算车速、牵引力。系数公式必须连同单位制使用：若定义无因次 <span class="math-source">$C_T$</span>，可写 <span class="math-source">$T_P=C_T\rho\omega_P^2D^5$</span>；课件另用含 <span class="math-source">$g$</span>、<span class="math-source">$n_P$</span> 的系数写法，不能直接拿 SI 的 <span class="math-source">$C_T$</span> 数值代入。</p>
+<p>失速时 <span class="math-source">$i=0$</span>，效率为零，不能长时间用它提供持续车辆功率。液力偶合工况 <span class="math-source">$K=1$</span> 时，若还有转差则 <span class="math-source">$\eta=i&lt;1$</span>；锁止离合器接合形成机械连接是另一种状态。</p>
+<h4>4. 给定转矩表和传动参数，计算有效惯量、最大驱动力及对应车速</h4>
+<h5>4.1 先明确原题中的惯量约定</h5>
+<p>题目给发动机惯量 <span class="math-source">$0.8$</span>；一挡、五挡变速器惯量分别 <span class="math-source">$1.3,0.3$</span>；主减速器惯量 <span class="math-source">$1.2$</span>；车轮惯量 <span class="math-source">$11.0$</span>，单位均为 <span class="math-source">$in\cdot lbf\cdot s^2$</span>。原题未明确各总成惯量的参考轴，也未明确 <span class="math-source">$11.0$</span> 是每轮还是全车合计，因此数值不能脱离约定称为唯一答案。</p>
+<p>以下取：发动机惯量在曲轴，变速器惯量在输入轴，主减速器惯量在输入轴，<span class="math-source">$11.0$</span> 为单轮，四轮总和为 <span class="math-source">$44.0$</span>。若授课统一约定不同，用同样的折算关系改参考轴和轮数。</p>
+<p>一挡总传动比 <span class="math-source">$i_t=4.28\times2.92=12.4976$</span>。以全部真实转动动能等效到车轮轴为定义：</p>
+<p><span class="math-source">$$\frac12I_{eq,w}\omega_w^2=\sum_j\frac12I_j\omega_j^2,$$</span></p>
+<p><span class="math-source">$$I_{eq,w}=(I_e+I_{g1})(i_{g1}i_0)^2+I_0i_0^2+\sum I_w.$$</span></p>
+<p>代入：</p>
+<p><span class="math-source">$$I_{eq,w}=2.1\times12.4976^2+1.2\times2.92^2+44=382.231\;in\cdot lbf\cdot s^2.$$</span></p>
+<p>用 <span class="math-source">$1\;in\cdot lbf\cdot s^2=0.112984829\;kg\cdot m^2$</span>，得到 <span class="math-source">$43.1863\;kg\cdot m^2$</span>。若等效到发动机轴，则</p>
+<p><span class="math-source">$$I_{eq,e}=\frac{382.230692}{12.4976^2}=2.44722\;in\cdot lbf\cdot s^2.$$</span></p>
+<p>若题目“有效惯量”特指课件行驶方程中按传动效率折算的轮端惯性项，则相应为</p>
+<p><span class="math-source">$$I_{eff,w}=2.1\times12.4976^2\times0.966\times0.99+1.2\times2.92^2\times0.99+44=367.808\;in\cdot lbf\cdot s^2.$$</span></p>
+<p>这最后一个数用于所采用的驱动力平衡约定，不能把它解释为系统实际储存的转动动能。若 <span class="math-source">$11.0$</span> 原本是四轮合计，上述两个轮端结果分别减去 <span class="math-source">$33.0$</span>，成为 <span class="math-source">$349.231$</span> 和 <span class="math-source">$334.808$</span>；发动机轴结果随之除以总传动比平方。最终提交时写清采用哪一定义即可避免无解释的两个“标准答案”。</p>
+<h5>4.2 一挡和五挡最大驱动力</h5>
+<p>在题目要求忽略旋转惯性影响、但保留传动效率的条件下，固定挡位 <span class="math-source">$F_t=T_ei_gi_0\eta_g\eta_0/r$</span>。从完整转矩表寻找最大值：<span class="math-source">$201\;lbf\cdot ft$</span>，对应 <span class="math-source">$4400\;r/min$</span>。</p>
+<p><span class="math-source">$$T_{max}=201\times1.355817948=272.5194\;N\cdot m,\qquad r=12.59\times0.0254=0.319786\;m.$$</span></p>
+<div class="table-scroll"><table><thead><tr><th>挡位</th><th>传动比</th><th>总效率</th><th>最大驱动力</th><th>最大驱动力点对应车速</th></tr></thead><tbody><tr><td>I</td><td><span class="math-source">$4.28\times2.92$</span></td><td><span class="math-source">$0.966\times0.99=0.95634$</span></td><td><span class="math-source">$10185.37\;N$</span></td><td><span class="math-source">$42.430\;km/h$</span></td></tr><tr><td>V</td><td><span class="math-source">$1.00\times2.92$</span></td><td><span class="math-source">$0.970\times0.99=0.96030$</span></td><td><span class="math-source">$2389.61\;N$</span></td><td><span class="math-source">$181.602\;km/h$</span></td></tr></tbody></table></div>
+<p>车速优先使用题目给出的滚动周长 <span class="math-source">$c=6.59\;ft=2.008632\;m$</span>：</p>
+<p><span class="math-source">$$u=\frac{n_ec}{i_gi_0}\frac{60}{1000}.$$</span></p>
+<p>若用给定半径经 <span class="math-source">$2\pi r$</span> 求周长，因原题半径和周长的舍入差异，得到约 <span class="math-source">$42.444$</span> 与 <span class="math-source">$181.660\;km/h$</span>，差异不足 0.04%。应统一选一种而不混用中间值。这些是<strong>最大驱动力对应车速</strong>，不是各挡可达到的最高车速；后者还需要转速限制、行驶阻力和附着校核。</p>
+<h4>5. 比较 F.F. 与 F.R. 附着利用，并求 F.F. 附着限制下的性能</h4>
+<h5>5.1 已知量、几何关系与模型</h5>
+<p>给定 <span class="math-source">$m=1600\;kg$</span>，<span class="math-source">$L=2.6\;m$</span>，<span class="math-source">$h=0.57\;m$</span>，<span class="math-source">$f=0.02$</span>，<span class="math-source">$C_D=0.45$</span>，<span class="math-source">$A=2.00\;m^2$</span>，<span class="math-source">$\delta=1$</span>，取 <span class="math-source">$g=9.81\;m/s^2$</span>，<span class="math-source">$G=15696\;N$</span>。F.F. 静态前轴占比为 61.5%，F.R. 为 55.7%。</p>
+<p>设 <span class="math-source">$a$</span> 是前轴至质心距离、<span class="math-source">$b$</span> 是质心至后轴距离，则静态前轴占比为 <span class="math-source">$b/L$</span>：</p>
+<p><span class="math-source">$$b_F=1.599,\ a_F=1.001;\qquad b_R=1.4482,\ a_R=1.1518\quad\mathrm{(m)}.$$</span></p>
+<p>忽略旋转惯性附加项、空气升力和未提供的风压中心力矩；按课堂简化轴荷模型计算，滚阻保留。驱动轴实际地面力检查附着，驱动轮自身滚阻已在驱动转矩与地面力的转换中扣去，因此整车地面力平衡中只另扣从动轴滚阻，不能再把整车滚阻重复扣一遍。</p>
+<h5>5.2 附着利用率比较</h5>
+<p><span class="math-source">$$\lambda_F=\frac{b_F+fh}{L+(\varphi+f)h},\qquad \lambda_R=\frac{a_R-fh}{L-(\varphi+f)h}.$$</span></p>
+<p>这来自极限加速时的动态轴荷。以 F.F. 为例，<span class="math-source">$F_{z1}=G(b_F-h a_x/g)/L$</span>，极限时 <span class="math-source">$F_x=\varphi F_{z1}$</span>，由 <span class="math-source">$ma_x=\varphi F_{z1}-fF_{z2}$</span> 联立求解。</p>
+<div class="table-scroll"><table><thead><tr><th>路面附着系数</th><th>F.F. 利用率</th><th>F.R. 利用率</th><th>在本题给定静态轴荷下</th></tr></thead><tbody><tr><td>0.2</td><td>59.089%</td><td>46.084%</td><td>F.F. 较高</td></tr><tr><td>0.7</td><td>53.495%</td><td>52.083%</td><td>F.F. 仍略高</td></tr></tbody></table></div>
+<p>可见附着提高时，加速载荷转移使前驱利用率下降、后驱上升，但本题两个比较点都不能写成“后驱必优”。理想可充分分配转矩的四驱利用率为 100%；固定前后分配不一定能达到它。</p>
+<h5>5.3 水平匀速时的附着限制最高车速</h5>
+<p>此工况 <span class="math-source">$a_x=0$</span>，使用静态轴荷，不能沿用最大加速时的前轴载荷。前轴地面力须同时克服空气阻力与后轴滚阻：</p>
+<p><span class="math-source">$$F_x=F_w+fF_{z2},\qquad F_x\le\varphi F_{z1},$$</span></p>
+<p><span class="math-source">$$\frac{C_DAu^2}{21.15}\le\frac{G}{L}(\varphi b_F-fa_F).$$</span></p>
+<p>故</p>
+<p><span class="math-source">$$u_{\varphi,max}=\sqrt{\frac{21.15G(\varphi b_F-fa_F)}{LC_DA}}.$$</span></p>
+<p>得到 <span class="math-source">$\varphi=0.2$</span> 时 <span class="math-source">$206.226\;km/h$</span>，<span class="math-source">$\varphi=0.7$</span> 时 <span class="math-source">$394.908\;km/h$</span>。这是在题目简化模型下仅由附着决定的数学上限；没有发动机特性、气动升力与转速限制，不能把这些数写成该车真实最高车速。</p>
+<h5>5.4 最大爬坡度（忽略风阻）</h5>
+<p>等速上坡时</p>
+<p><span class="math-source">$$F_{z1}=\frac{G}{L}(b_F\cos\alpha-h\sin\alpha),\quad F_{z2}=\frac{G}{L}(a_F\cos\alpha+h\sin\alpha).$$</span></p>
+<p>附着极限与纵向平衡为 <span class="math-source">$\varphi F_{z1}=G\sin\alpha+fF_{z2}$</span>。整理并除以 <span class="math-source">$\cos\alpha$</span>：</p>
+<p><span class="math-source">$$i_{max}=\tan\alpha_{max}=\frac{\varphi b_F-fa_F}{L+(\varphi+f)h}.$$</span></p>
+<p>这里的 <span class="math-source">$\tan\alpha$</span> 通过方程直接得到，未把大坡度强行近似为 <span class="math-source">$\sin\alpha$</span>。</p>
+<div class="table-scroll"><table><thead><tr><th>附着系数</th><th>最大坡度</th><th>坡度角</th></tr></thead><tbody><tr><td>0.2</td><td><span class="math-source">$i=0.109995$</span>，约 11.00%</td><td><span class="math-source">$6.277^\circ$</span></td></tr><tr><td>0.7</td><td><span class="math-source">$i=0.365161$</span>，约 36.52%</td><td><span class="math-source">$20.060^\circ$</span></td></tr></tbody></table></div>
+<h5>5.5 水平路面最大加速度（忽略风阻）</h5>
+<p>令 <span class="math-source">$q=a_x/g$</span>，则 <span class="math-source">$F_{z1}=G(b_F-hq)/L$</span>，<span class="math-source">$F_{z2}=G(a_F+hq)/L$</span>。由 <span class="math-source">$ma_x=\varphi F_{z1}-fF_{z2}$</span> 得</p>
+<p><span class="math-source">$$q_{max}=\frac{\varphi b_F-fa_F}{L+(\varphi+f)h},\qquad a_{x,max}=gq_{max}.$$</span></p>
+<p>得到 <span class="math-source">$\varphi=0.2$</span> 时 <span class="math-source">$1.07905\;m/s^2$</span>，<span class="math-source">$\varphi=0.7$</span> 时 <span class="math-source">$3.58223\;m/s^2$</span>。在本题模型中 <span class="math-source">$a_x/g$</span> 与上一问的最大坡度数值相同，但它们是不同工况，法向载荷的绝对值也不同。</p>
+<h5>5.6 用平衡式复核结果</h5>
+<div class="table-scroll"><table><thead><tr><th>附着系数</th><th>匀速高速极限的前轴附着力</th><th>最大加速极限的前轴附着力</th><th>最大爬坡极限的前轴附着力</th></tr></thead><tbody><tr><td>0.2</td><td>1930.608 N</td><td>1854.909 N</td><td>1843.788 N</td></tr><tr><td>0.7</td><td>6757.128 N</td><td>5877.553 N</td><td>5520.978 N</td></tr></tbody></table></div>
+<p>分别代回 <span class="math-source">$F_x-F_w-fF_{z2}=0$</span>、<span class="math-source">$F_x-fF_{z2}-ma_x=0$</span>、<span class="math-source">$F_x-fF_{z2}-G\sin\alpha=0$</span>，未舍入数值残差均小于 <span class="math-source">$10^{-7}\;N$</span>。三种工况要各求自己的轴荷；这也是不能拿“同一个附着力常数”计算三种性能的原因。</p>
+<h3>第三章 · 汽车的经济性（6 题）</h3>
+<h4>1. 内燃机汽车与电动车的经济性指标</h4>
+<p>燃油车常用等速或循环百公里油耗 L/100 km，也可用 km/L、mpg；运输车辆可按运输工作量归一化。电动车常用 kWh/100 km，也可用规定试验条件下的续驶里程，但续驶里程同时受电池可用容量影响，不能独立代表能量利用效率。</p>
+<p>若进行等效能耗比较，必须说明等值基准和系统边界。例如按课件汽油低热值 9.5 kWh/L，仅能量等值为 <span class="math-source">$Q_{eq}=E_{100}/9.5$</span>。它没有计入从能源生产到使用的全过程损失，也不是某燃油车的实际百公里油耗。</p>
+<h4>2. 配液力变矩器汽车的等速、减速油耗如何计算</h4>
+<p><strong>按原题回答“减速”，不改成“加速”。</strong></p>
+<h5>等速</h5>
+<p>先由车速 <span class="math-source">$u$</span>、道路负载 <span class="math-source">$F_{res}$</span> 和变矩器后级总传动比 <span class="math-source">$i_d$</span>，求涡轮需求：</p>
+<p><span class="math-source">$$n_T=\frac{u i_d}{0.377r},\qquad T_T=\frac{F_{res}r}{i_d\eta_d}.$$</span></p>
+<p>未锁止时，结合变矩器特性求满足 <span class="math-source">$i=n_T/n_P$</span>、<span class="math-source">$T_T=K(i)T_P$</span> 和泵轮吸收关系的 <span class="math-source">$n_P,T_P$</span>；发动机与泵轮直接相连时 <span class="math-source">$n_e=n_P,T_e=T_P$</span>。在发动机部分负荷万有特性上查油耗率 <span class="math-source">$b$</span>，由</p>
+<p><span class="math-source">$$P_e=\frac{T_Pn_P}{9549},\qquad \dot Q=\frac{P_eb}{1000\rho_f},\qquad Q_{100}=\frac{P_eb}{10\rho_fu}$$</span></p>
+<p>求 L/h 和 L/100 km。<span class="math-source">$P_e$</span> 用 kW，<span class="math-source">$b$</span> 用 g/(kW·h)，<span class="math-source">$\rho_f$</span> 用 kg/L。锁止后可按机械传动关系求转速，但仍需采用对应的效率和发动机工作点。</p>
+<h5>减速</h5>
+<p>本课循环油耗简化为减速期间按怠速流量计算。若以减速度幅值 <span class="math-source">$j&gt;0$</span> 从 <span class="math-source">$u_1$</span> 降至 <span class="math-source">$u_2$</span>：</p>
+<p><span class="math-source">$$\Delta t=\frac{u_1-u_2}{3.6j},\qquad \Delta s=\frac{u_1^2-u_2^2}{25.92j},\qquad Q_{dec}=q_i\Delta t.$$</span></p>
+<p><span class="math-source">$q_i$</span> 若用 mL/s，所得 <span class="math-source">$Q_{dec}$</span> 为 mL。把减速、等速、加速及怠速各段耗油相加，再以实际总里程归一化：<span class="math-source">$Q_{100}=100\sum Q_{mL}/\sum s_m$</span>。</p>
+<p>例如自拟减速段 <span class="math-source">$60\to20\;km/h$</span>，<span class="math-source">$j=1\;m/s^2$</span>，<span class="math-source">$q_i=0.25\;mL/s$</span>，则 <span class="math-source">$\Delta t=11.111\;s$</span>，<span class="math-source">$\Delta s=123.457\;m$</span>，<span class="math-source">$Q_{dec}=2.778\;mL$</span>。</p>
+<p>更真实的液力传动车辆要区分断开/怠速、带挡减速断油、锁止状态及反向功率流。正常正向传动的 <span class="math-source">$K,i,\eta$</span> 图不能不加条件地外推到所有倒拖工况；题目没给断油和倒拖模型时，按上述课堂简化，并写清假设。制动消耗车辆动能，不等于发动机必须额外输出等量能量去“抵消”车辆动能。</p>
+<h4>3. 动力性最佳与经济性最佳的换挡时机是否相同</h4>
+<p>不一定相同。动力换挡比较相邻挡在同一车速的最大可用加速度：</p>
+<p><span class="math-source">$$a_k(u)=\frac{F_{t,k}(u)-F_{res}(u)}{\delta_km}.$$</span></p>
+<p>在忽略换挡中断、以最短加速时间为目标时，选择加速度较大的挡位；相邻曲线交点是候选换挡点。若到转速上限仍未相交，则还受转速上限约束。只比最大转矩点或只比驱动力、不计不同挡的惯性换算，都可能失误。</p>
+<p>经济换挡比较相同车速和驾驶需求下可行挡位的耗油量，优先使发动机工作点接近低油耗区；课件双参数规律以车速和油门开度组织相邻挡小时耗油曲线的交点。真实策略还需避免拖挡和频繁换挡，并考虑换挡瞬态。目标函数分别是加速时间和燃料消耗，故没有必须重合的理由。</p>
+<h4>4. 内燃机车与电动车选择最小传动比有何不同</h4>
+<p>内燃机车需要让目标最高车速与发动机可用功率、经济转速区匹配，同时保留足够后备功率。最小总传动比过小，会使同速发动机转速过低、最高挡可用功率不足；过大则可能先触及转速上限、巡航转速偏高。直接挡时最小总比可能等于主减速比，超速挡时不等。</p>
+<p>电机通常可从低速提供较大转矩，且恒功率区较宽，常用固定减速比。速度上限要求</p>
+<p><span class="math-source">$$i\le\frac{0.377rn_{max}}{u_{max}},$$</span></p>
+<p>同时最高车速、爬坡、起步与加速要求给出轮端转矩/功率约束。选择 <span class="math-source">$i$</span> 后要回查实际转速处电机转矩 <span class="math-source">$T_M(n)$</span>，不能把所有工况都用峰值转矩。最后检查效率分布与持续热能力。两类车都要做动力与经济性折中，差别主要来自动力源的可用转速范围和转矩—功率特性。</p>
+<h4>5. 变速器各挡传动比如何选择</h4>
+<p>先确定最小挡比与一挡比。最小挡比满足高速能力和经济性；一挡比同时满足爬坡和最低稳定车速要求：</p>
+<p><span class="math-source">$$i_{g1}\ge\frac{G(f\cos\alpha_{max}+\sin\alpha_{max})r}{T_{max}i_0\eta_T},\qquad i_{g1}\ge\frac{0.377rn_{min}}{i_0u_{min,target}}.$$</span></p>
+<p>还需检查附着，一味加大一挡比不能无限提高加速度或爬坡度。选定挡数 <span class="math-source">$N$</span> 后可先按等比级数分配：</p>
+<p><span class="math-source">$$q=\left(\frac{i_{g1}}{i_{gN}}\right)^{1/(N-1)},\qquad i_{gk}=\frac{i_{g1}}{q^{k-1}}.$$</span></p>
+<p>例如 <span class="math-source">$i_{g1}=4$</span>，<span class="math-source">$i_{g5}=1$</span>，得 <span class="math-source">$q=\sqrt2$</span>，五挡序列为 4.000、2.828、2.000、1.414、1.000。同速升挡后发动机转速按 <span class="math-source">$1/q$</span> 下降，5000 r/min 变为约 3536 r/min。随后根据各挡使用频率、加速连续性、经济性、换挡舒适性和齿轮实现条件调整，常使高挡相邻比更密。不要把经验相邻比当作所有车型的固定规定。</p>
+<h4>6. 什么是 C 曲线，怎样用于联合选择发动机与传动参数</h4>
+<p>C 曲线把一组设计方案的动力性指标与经济性指标画在同一平面上，例如横轴百公里油耗、纵轴规定加速时间。两者均越小越好时，左下方更理想；如果横轴用 mpg，则经济性更好是向右，读图必须先看单位。</p>
+<p>工作流程：选候选发动机及完整外特性/油耗图 → 给出变速器挡数、挡比与若干主减速比 → 对每个组合算统一试验条件下的加速时间与循环油耗 → 排除不能满足最高车速、爬坡、转速与附着的方案 → 在可行方案之间比较折中。</p>
+<p>以下为说明读图而自拟的数值，<strong>不是课件实测或已完成的整车仿真</strong>：</p>
+<div class="table-scroll"><table><thead><tr><th>方案</th><th>发动机、挡位与主减速比</th><th>规定加速时间</th><th>循环油耗</th></tr></thead><tbody><tr><td>A</td><td>发动机甲、5 挡、主减速比 3.4</td><td>12.0 s</td><td>6.5 L/100 km</td></tr><tr><td>B</td><td>发动机甲、5 挡、主减速比 3.8</td><td>10.8 s</td><td>6.9 L/100 km</td></tr><tr><td>C</td><td>发动机甲、6 挡、主减速比 3.7</td><td>10.7 s</td><td>6.6 L/100 km</td></tr><tr><td>D</td><td>发动机乙、6 挡、主减速比 3.5</td><td>9.6 s</td><td>7.1 L/100 km</td></tr></tbody></table></div>
+<p>若要求加速时间不大于 11 s，A 被排除；B 与 C 相比，C 同时略快且更省油，B 无优势；C 与 D 则要根据经济性和动力性目标取舍。若油耗还必须不大于 6.8 L/100 km，则这组候选只剩 C。真正设计时，表中时间和油耗必须由相同模型、道路条件与循环计算，不能仅按主减速比增减推测。</p>
+<p><a href="配图/ch3_p45.png" target="_blank" rel="noopener"><img alt="课件中的 C 曲线与参数方案比较" src="配图/ch3_p45.png"/></a></p>
+<p>图源：第三章 p.45。该页两处主减速比趋势文字重复写为“较大”，后一条应结合曲线读作“较小”；最终以各方案实际计算值判断，不把趋势口诀当作全范围单调规律。</p>
+<h3>12 月 1 日更新</h3>
+<p><strong>制动与操纵稳定性。</strong> 练习依次覆盖附着利用、前后轮侧偏角和横摆增益、瞬态读图、刚度与轴荷转移；解法附在对应逐讲笔记。</p>
+<ul><li>2026-11-16 · <a href="回放笔记/13_2026-11-16_利用附着系数与制动效率、操纵稳定性入门.html">利用附着系数与制动效率、操纵稳定性入门</a> · 第四章 p.40–44；第五章 p.1–15</li><li>2026-11-18 · <a href="回放笔记/14_2026-11-18_二自由度方程、稳态横摆增益与三类转向.html">二自由度方程、稳态横摆增益与三类转向</a> · 第五章 p.15–31</li><li>2026-11-23 · <a href="回放笔记/15_2026-11-23_横摆瞬态响应、稳定条件与频率特性.html">横摆瞬态响应、稳定条件与频率特性</a> · 第五章 p.31–46</li><li>2026-11-30 · <a href="回放笔记/16_2026-11-30_悬架侧倾中心、侧倾角刚度与载荷转移.html">悬架侧倾中心、侧倾角刚度与载荷转移</a> · 第五章 p.46–58</li></ul>
+<h4>第四章制动性作业</h4>
+<p><a href="第4章%20汽车的制动性%20作业解答.pdf">第 4 章作业解答（含两种路面制动过程图）</a></p></main></body></html>

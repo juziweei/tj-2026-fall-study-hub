@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>第03章_汽车的经济性与参数匹配 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="第03章_汽车的经济性与参数匹配.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第三章 · 汽车的经济性与动力装置参数匹配</h3>
+<p>来源：<a href="../Canvas课件/3%20汽车的经济性及参数匹配.pdf">Canvas 原课件</a>，PDF p.1–46。先计算车辆所需功率，再由发动机或电机的效率图确定能量消耗，最后用动力性约束选择动力源与传动比。</p>
+<h3>1. 评价指标：先分清“消耗量”和“经济性”</h3>
+<p>燃油消耗量通常用 L/100 km，越小越好；燃油经济性可用 km/L 或 mpg，越大越好。设百公里油耗为 <span class="math-source">$Q_{100}$</span>，则</p>
+<p><span class="math-source">$$E_{km/L}=\frac{100}{Q_{100}},\qquad Q_{100}=\frac{235.2}{E_{mpg,US}}.$$</span></p>
+<p>后一式使用美制加仑，英制加仑不能代入同一换算系数。若 km/L 增加 20%，油耗变为原来的 <span class="math-source">$1/1.2$</span>，下降 16.7%，不能说油耗也下降 20%。运输车辆还需看单位运输工作量的燃料消耗，如 L/(100 t·km)。拖挂后单车总油耗可能增加，而单位货运周转量油耗下降。</p>
+<p>电动车使用 kWh/100 km。按课件示例汽油低热值 <span class="math-source">$34.2\,MJ/L=9.5\,kWh/L$</span>，仅作能量等值时：</p>
+<p><span class="math-source">$$Q_{eq}=\frac{E_{100}}{9.5}.$$</span></p>
+<p>例如 19 kWh/100 km 对应约 2 L/100 km 的汽油能量。它不代表某辆燃油车实际能以 2 L 完成同样行驶，也不包括发电、炼油或充电上游损失。课件 p.6 的等效单位排版不宜直接抄成乘法公式；应由能量单位逐项换算。</p>
+<h4>等速工况与循环工况（p.7–14）</h4>
+<p>等速百公里油耗反映给定挡位、车速、载荷下的稳态表现。真实使用还包含加速、减速、停车怠速等，需按规定的速度—时间循环累计耗油量，再除以行驶里程。底盘测功机通过加载模拟道路阻力和惯性。</p>
+<p>混合工况的平均值要以同一种物理量加权。若城市和公路里程比例为 <span class="math-source">$w_c,w_h$</span>，则</p>
+<p><span class="math-source">$$Q=w_cQ_c+w_hQ_h,\qquad \frac1E=\frac{w_c}{E_c}+\frac{w_h}{E_h}.$$</span></p>
+<p>因此 mpg 或 km/L 的混合值是相应的调和平均，不是直接算术平均。课件中 ECE、旧 EPA 图例、GB 19233—2003 与 2004 年限值表是历史教学材料；本笔记用其说明测试思路，不把它们列为现行法规。</p>
+<h3>2. 等速油耗计算：从道路阻力走到发动机工作点</h3>
+<p>约定 <span class="math-source">$u$</span> 为 km/h，发动机有效功率 <span class="math-source">$P_e$</span> 为 kW，燃油消耗率 <span class="math-source">$b$</span> 为 g/(kW·h)，燃油密度 <span class="math-source">$\rho_f$</span> 为 kg/L。平直道路匀速时：</p>
+<p><span class="math-source">$$P_e=\frac{1}{\eta_T}\left(\frac{Gfu}{3600}+\frac{C_DAu^3}{76140}\right),\qquad n=\frac{u i_gi_0}{0.377r}.$$</span></p>
+<p>若道路有坡度，滚阻用 <span class="math-source">$Gf\cos\alpha$</span>，另加 <span class="math-source">$G\sin\alpha$</span>；有风时由相对气流速度求风阻，不能直接沿用无风三次方关系。附件功率若题目给出，也需加上。</p>
+<p>由 <span class="math-source">$n,P_e$</span> 得到转矩 <span class="math-source">$T=9549P_e/n$</span>，在发动机万有特性图查 <span class="math-source">$b(n,T)$</span>。接着：</p>
+<p><span class="math-source">$$\dot Q_{L/h}=\frac{P_eb}{1000\rho_f},\qquad Q_{100}=\frac{P_eb}{10\rho_fu}.$$</span></p>
+<p>推导很直接：<span class="math-source">$P_eb$</span> 是 g/h，先除以 <span class="math-source">$1000\rho_f$</span> 得 L/h，再乘行驶 100 km 所需的 <span class="math-source">$100/u$</span> 小时。课件 p.15 使用燃油重度形式的系数，不能把密度 kg/L 直接代入重度 N/L 的公式。</p>
+<h4>算例：稳态工作点与油耗</h4>
+<p>设 <span class="math-source">$m=1500\,kg$</span>，<span class="math-source">$f=0.012$</span>，<span class="math-source">$C_DA=0.65\,m^2$</span>，<span class="math-source">$\eta_T=0.90$</span>，<span class="math-source">$u=80\,km/h$</span>，查图得 <span class="math-source">$b=280\,g/(kW\cdot h)$</span>，<span class="math-source">$\rho_f=0.74\,kg/L$</span>。</p>
+<ol><li>滚阻 <span class="math-source">$F_f=1500\times9.81\times0.012=176.58\,N$</span>。</li><li>风阻 <span class="math-source">$F_w=0.65\times80^2/21.15=196.69\,N$</span>。</li><li>发动机功率 <span class="math-source">$P_e=(176.58+196.69)\times80/(3600\times0.90)=9.22\,kW$</span>。</li><li>油耗 <span class="math-source">$Q_{100}=9.22\times280/(10\times0.74\times80)=4.36\,L/100\,km$</span>。</li></ol>
+<p>这是自拟演算，用于说明计算路径；<span class="math-source">$b$</span> 必须来自相应工作点，不是整台发动机在所有工况下的常数。</p>
+<h3>3. 循环油耗：分段、积分、按总里程归一化</h3>
+<p>加速时所需发动机功率为</p>
+<p><span class="math-source">$$P_e=\frac{(F_f+F_w+F_i+\delta m a_x)u}{3600\eta_T}.$$</span></p>
+<p>每个小速度区间分别确定挡位、转速、转矩与 <span class="math-source">$b$</span>。若该区间加速度近似恒定：</p>
+<p><span class="math-source">$$\Delta t=\frac{u_2-u_1}{3.6a_x},\qquad \Delta s=\frac{u_2^2-u_1^2}{25.92a_x}.$$</span></p>
+<p>这里 <span class="math-source">$\Delta t$</span> 为秒，<span class="math-source">$\Delta s$</span> 为米。若燃油流量 <span class="math-source">$q$</span> 为 mL/s，则梯形法计算</p>
+<p><span class="math-source">$$\Delta Q\approx\frac{q_1+q_2}{2}\Delta t.$$</span></p>
+<p>减速区间可用正的减速度幅值 <span class="math-source">$j$</span>：<span class="math-source">$\Delta t=(u_1-u_2)/(3.6j)$</span>，<span class="math-source">$\Delta s=(u_1^2-u_2^2)/(25.92j)$</span>。怠速油耗为 <span class="math-source">$Q_i=q_it_i$</span>。全循环：</p>
+<p><span class="math-source">$$Q_{100}=100\frac{\sum Q_{mL}}{\sum s_m}.$$</span></p>
+<p>课件 p.17 用“减速期间按怠速耗油”进行简化。若发动机有减速断油控制，或电动车有再生制动，应使用实际能量/燃料流模型，不能一律套怠速流量。再生能量还受电机、电池、附着和制动力分配限制。</p>
+<h4>液力传动的经济性（p.18–19）</h4>
+<p>液力变矩器使发动机转速不再与车速保持固定比例。需要同时满足道路负载、涡轮侧转矩转速、变矩器特性与发动机节气门特性，找到联合工作点后再查油耗。锁止前不能简单用机械挡位公式把车速直接换成发动机转速。</p>
+<h3>4. 为什么油耗呈现这些变化（p.21–30）</h3>
+<div class="table-scroll"><table><thead><tr><th>因素</th><th>机理</th><th>适用边界</th></tr></thead><tbody><tr><td>车速过低</td><td>道路需求功率小，发动机负荷率低，单位有效功的燃油消耗率可能较大</td><td>并非“发动机转得越慢越省油”</td></tr><tr><td>车速过高</td><td>风阻约随车速平方增加，风阻功率约随三次方增加</td><td>相同风况、空气密度与车身参数</td></tr><tr><td>适当提高挡位</td><td>相同车速下转速降低、转矩和负荷率提高，工作点可能更接近低油耗区</td><td>不得拖挡、超过可用转矩或低于稳定转速</td></tr><tr><td>增加载荷</td><td>滚阻和加速能量增加，但发动机负荷率也变化</td><td>总油耗与单位运输量油耗可呈不同趋势</td></tr><tr><td>减轻质量</td><td>降低滚阻、爬坡功率和加速能量</td><td>匀速风阻不直接由质量决定</td></tr><tr><td>减小 <span class="math-source">$C_DA$</span></td><td>降低高速需求功率</td><td>高速收益通常更明显</td></tr><tr><td>轮胎和保养</td><td>滚阻、轴承阻力、定位不当等改变机械损失</td><td>胎压过高并非普遍最优，需同时满足承载与安全要求</td></tr></tbody></table></div>
+<p>挡位更多使发动机更容易接近高效率区域，但实际收益还受传动效率、质量、换挡和控制策略影响。课件“挡位越多越省油”应理解为理想匹配趋势，不能当作无条件结论。</p>
+<p><a href="../配图/ch3_p27.png" target="_blank" rel="noopener"><img alt="发动机最低油耗轨迹与传动比选择" src="../配图/ch3_p27.png"/></a></p>
+<p>图源：原课件 p.27。给定需求功率 <span class="math-source">$P_e$</span>，在不同转速下比较 <span class="math-source">$b$</span>，选最低点；随功率改变得到最低燃油消耗特性线。再由</p>
+<p><span class="math-source">$$i_g^*=\frac{0.377rn_e^*}{i_0u}$$</span></p>
+<p>反求理想挡位。真实变速器必须满足传动比范围、可实现的挡位和发动机负载限制。</p>
+<h4>经济换挡与动力换挡</h4>
+<p>经济换挡在相同驾驶需求下比较相邻挡位的燃油消耗，课件 p.29 采用车速与油门开度双参数，用相邻挡位小时耗油曲线交点确定换挡点。动力换挡关注换挡前后可用驱动力/加速度，目标不同，换挡点也可能不同。不能把“最快加速时晚换挡”与“日常经济驾驶适当早升挡”混为一谈。</p>
+<h3>5. 动力源功率选择（p.31–36）</h3>
+<h4>发动机：先满足最高车速，再检验其它需求</h4>
+<p>平直无风道路达到规定最高车速所需的发动机有效功率：</p>
+<p><span class="math-source">$$P_{e,req}=\frac{1}{\eta_T}\left(\frac{Gf u_{max}}{3600}+\frac{C_DA u_{max}^3}{76140}\right).$$</span></p>
+<p>应保证该车速对应转速下可用功率满足需求，不能只比较铭牌最大功率。比功率 <span class="math-source">$1000P_e/m$</span> 的单位为 kW/t；质量较大的货车，其迎风面积与质量之比常较小，不能照搬乘用车比功率经验。</p>
+<h4>电机：最高车速、爬坡、加速三个约束</h4>
+<p>电机低速区常以恒转矩能力为主，高速区进入恒功率能力区。设基速对应车速 <span class="math-source">$u_b$</span>，峰值机械功率 <span class="math-source">$P_M$</span>：</p>
+<p><span class="math-source">$$F_t=\begin{cases}\dfrac{3600P_M\eta_T}{u_b},&amp;u\le u_b,\\[4pt]\dfrac{3600P_M\eta_T}{u},&amp;u&gt;u_b.\end{cases}$$</span></p>
+<p>分别用最高车速功率平衡、规定爬坡速度下的阻力功率、分段加速积分求三个功率下限，取能同时满足要求的值。加速积分还应受附着极限和电机转速范围约束。</p>
+<p>课件用峰值功率与过载系数估算额定功率，但额定能力仍需满足持续工况与热约束。短时峰值功率不能直接替代持续高速或长坡功率。课件中的过载系数示例 2–3 不是所有电机统一参数。</p>
+<h3>6. 最小传动比：车速范围、后备功率与效率（p.37–39）</h3>
+<p>总传动比 <span class="math-source">$i_t=i_gi_0i_c$</span>。直接挡 <span class="math-source">$i_{g,min}=1$</span> 且无副变速器时，最小总传动比等于主减速比；有超速挡时则不能这样等同。</p>
+<p>发动机车中，减小传动比使相同车速对应的发动机转速下降，功率曲线在车速坐标中向右移动；增大传动比则向左移动。最高车速取实际动力曲线与阻力功率曲线的交点，还要检查转速上限。传动比过小可能导致最高挡不能充分利用发动机功率；过大则可能先受到转速限制。最高车速最大、加速最快与最省油通常对应不同匹配点。</p>
+<p>电动车固定传动比需满足速度上限：</p>
+<p><span class="math-source">$$i\le\frac{0.377rn_{max}}{u_{max}}.$$</span></p>
+<p>在目标最高车速处，还需满足</p>
+<p><span class="math-source">$$\frac{\eta_T i T_M(n(u_{max},i))}{r}\ge F_{res}(u_{max}).$$</span></p>
+<p>课件写成 <span class="math-source">$i\ge F_{u,max}r/(\eta_TT_{u,max})$</span>，但 <span class="math-source">$T_{u,max}$</span> 对应的电机转速本身随 <span class="math-source">$i$</span> 改变，应查实际电机曲线迭代，不宜把它误当与传动比无关的固定数。</p>
+<h3>7. 最大传动比：爬坡与最低稳定车速（p.40）</h3>
+<p>低速爬坡可忽略风阻与加速阻力，由最大转矩确定一挡下限：</p>
+<p><span class="math-source">$$i_{g1}\ge\frac{G(f\cos\alpha_{max}+\sin\alpha_{max})r}{T_{max}i_0\eta_T}.$$</span></p>
+<p>最低稳定车速要求：</p>
+<p><span class="math-source">$$u_{min}=\frac{0.377rn_{min}}{i_{g1}i_0}\le u_{target},\qquad i_{g1}\ge\frac{0.377rn_{min}}{i_0u_{target}}.$$</span></p>
+<p>课件 p.40 的第二条若把左侧记作变速器一挡传动比 <span class="math-source">$i_{g1}$</span>，右侧应带 <span class="math-source">$i_0$</span>；不带 <span class="math-source">$i_0$</span> 的式子对应总传动比。选择较大的一挡传动比后，还必须检验驱动轴附着条件，动力源给得出转矩不等于地面传得出去。</p>
+<h3>8. 挡数与各挡分配（p.41–44）</h3>
+<p>等比级数分配设相邻挡比为 <span class="math-source">$q$</span>，有 <span class="math-source">$N$</span> 个挡位：</p>
+<p><span class="math-source">$$q=\left(\frac{i_{g1}}{i_{gN}}\right)^{1/(N-1)},\qquad i_{gk}=\frac{i_{g1}}{q^{k-1}}.$$</span></p>
+<p>若换挡瞬间车速近似不变，升挡后的发动机转速为</p>
+<p><span class="math-source">$$n_{after}=n_{before}\frac{i_{g,k+1}}{i_{gk}}=\frac{n_{before}}q.$$</span></p>
+<p>等比挡位使每次升挡的转速回落比例相同，有利于让发动机反复工作在相似转速范围。实际高挡使用频繁，常采用高挡更密的分配，即相邻挡比随挡位升高而减小。课件给出的相邻比值约 1.7–1.8 是传统设计经验，不能取代具体动力、经济性和换挡性能校核。</p>
+<p>例如一挡 4.0、五挡 1.0，等比分配 <span class="math-source">$q=4^{1/4}=1.414$</span>，各挡约为 4.000、2.828、2.000、1.414、1.000。5000 r/min 升挡后降至约 3536 r/min。</p>
+<h3>9. C 曲线：用两项目标比较方案（p.45–46）</h3>
+<p>固定其它条件，改变主减速比、挡位配置或发动机，分别计算加速时间与经济性，把每个方案放在同一坐标图上。横轴若为 mpg，向右经济性更好；若为 L/100 km，向左更好。纵轴为加速时间时向下动力性更好。</p>
+<p><a href="../配图/ch3_p45.png" target="_blank" rel="noopener"><img alt="动力性与经济性的方案比较" src="../配图/ch3_p45.png"/></a></p>
+<p>图源：原课件 p.45。应比较可实现且满足约束的方案，不以“功率越大、挡位越多、传动比越大”代替综合匹配。课件本页两条主减速比趋势文字重复写成“较大”，后一条应结合图读作较小主减速比所对应的趋势；实际趋势在过小或过大时也可能反转。</p>
+<h3>10. 复习自测</h3>
+<ul><li>【复习考点】为什么燃油经济性增加 20% 不等于油耗下降 20%？为什么 mpg 不能按里程占比直接算术平均？</li><li>【复习考点】给定车速和挡位，能否从道路阻力一步步找到发动机工作点、燃油消耗率和百公里油耗？</li><li>【复习考点】循环油耗怎样处理加速、减速和怠速？各公式中的 km/h、m/s、L/h、mL/s 如何转换？</li><li>【复习考点】最大传动比和最小传动比分别受哪些约束？电机峰值与持续功率为何必须区分？</li><li>【复习考点】等比挡位为何产生相同转速回落比例？经济换挡与动力换挡目标有什么区别？</li></ul>
+<p>以上为按课件归纳的复习问题；课堂明确强调的内容另见各次回放笔记和总复习中的时间定位。</p></main></body></html>

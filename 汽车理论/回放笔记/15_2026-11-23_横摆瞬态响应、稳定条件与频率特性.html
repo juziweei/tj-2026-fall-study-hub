@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>15_2026-11-23_横摆瞬态响应、稳定条件与频率特性 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="15_2026-11-23_横摆瞬态响应、稳定条件与频率特性.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 第 15 讲 · 横摆瞬态响应、稳定条件与频率特性</h3>
+<p>2026-11-23｜第五章 p.31–46｜录制 99:36。<a href="../Canvas课件/5%20汽车的操纵稳定性.pdf">第五章原课件</a></p>
+<h3>课前回顾 · 稳态方程丢掉了哪一项信息？</h3>
+<p>开场老师让大家回忆四个量：稳定性因数 <span class="math-source">$K$</span>、前后轮侧偏角绝对值之差、转弯半径与低速半径之比、静态储备系数，并追问中性转向点怎样定义。这些量描述最终转弯状态，当时令 <span class="math-source">$\dot v=\dot\omega_r=0$</span>。若要知道突然打方向后车身会怎样摆动，须把这两个导数放回来。05:50 的第五章 p.31 课堂画面保留了老师消元时使用的两行式子；消去一个状态后，便可只看横摆角速度的二阶响应。</p>
+<h3>二阶方程和特征根 · p.31–35</h3>
+<p>消去侧向状态，可将横摆运动写成</p>
+<p><span class="math-source">$$\ddot\omega_r+2\zeta\omega_0\dot\omega_r+\omega_0^2\omega_r=c_1\dot\delta+c_0\delta.$$</span></p>
+<p>阶跃输入后，响应由稳态特解与衰减的自由响应相加。由于右侧包含 <span class="math-source">$\dot\delta$</span>，不能未经处理就照抄一个无零点二阶系统的标准阶跃公式；输入跃变会影响初始导数条件。实际方向盘动作也有有限上升时间。</p>
+<p>用正刚度幅值表示，无阻尼固有角频率满足</p>
+<p><span class="math-source">$$\omega_0^2=\frac{C_fC_rL^2}{mI_zu^2}(1+Ku^2),$$</span></p>
+<p><span class="math-source">$$2\zeta\omega_0=\frac{C_f+C_r}{mu}+\frac{a^2C_f+b^2C_r}{I_zu}.$$</span></p>
+<p>欠阻尼时 <span class="math-source">$0&lt;\zeta&lt;1$</span>，衰减振荡角频率 <span class="math-source">$\omega_d=\omega_0\sqrt{1-\zeta^2}$</span>；临界阻尼 <span class="math-source">$\zeta=1$</span>；过阻尼 <span class="math-source">$\zeta&gt;1$</span>。这些阻尼类型只有在模型稳定、参数有效时才按通常意义讨论。</p>
+<p><a href="../配图/2026-11-23_1952500_00350.jpg" target="_blank" rel="noopener"><img alt="05:50 p.31–32，整理成横摆角速度的二阶方程" src="../配图/2026-11-23_1952500_00350.jpg"/></a></p>
+<h3>如何从一张实测响应图读数 · p.35–39</h3>
+<ol><li>读曲线末端的稳态横摆角速度 <span class="math-source">$\omega_{rs}$</span>，在纵轴上画对应水平线。</li><li>读曲线首次到达稳态值的时间、首个极值出现的时间。若峰值为 <span class="math-source">$\omega_{rp}$</span> 且两者同号，超调量用 <span class="math-source">$(|\omega_{rp}|-|\omega_{rs}|)/|\omega_{rs}|$</span> 表示，乘 100% 得百分数。</li><li>按题给容差画上、下限。稳定时间取此后始终留在带内的最早时刻；若后面仍越界，第一次进带不能作为答案。</li></ol>
+<p><strong>自测。</strong> 若稳态值为 0.20 rad/s、首峰为 0.24 rad/s，超调为 20%。按 ±5% 带，允许范围是 0.19–0.21 rad/s；仅给这两个幅值还不能求稳定时间，需有时轴和后续波形。</p>
+<p><a href="../配图/2026-11-23_1952500_02200.jpg" target="_blank" rel="noopener"><img alt="36:40 p.35 起，欠阻尼解、指数包络与相位" src="../配图/2026-11-23_1952500_02200.jpg"/></a></p>
+<h3>稳态增益有限，还要检查扰动是否衰减 · p.40–42</h3>
+<p>课件把有阻尼的自由响应写成特征根的指数项。根实部小于零，微小扰动才会逐步消失。对本课模型，阻尼系数为正时，再要求 <span class="math-source">$\omega_0^2&gt;0$</span>，可用 <span class="math-source">$1+Ku^2&gt;0$</span> 判断。若 <span class="math-source">$K&lt;0$</span>，提高车速会把这一项推向零；达到临界车速，不能再用原稳态增益预测有限响应。</p>
+<p><a href="../配图/2026-11-23_1952500_04200.jpg" target="_blank" rel="noopener"><img alt="70:00 p.41–42，特征根的实部与稳定性因数、临界车速" src="../配图/2026-11-23_1952500_04200.jpg"/></a></p>
+<h3>同样大小的转角，快慢不同会怎样 · p.43–46</h3>
+<p>施加正弦前轮转角，比较稳定后的横摆角速度幅值与转角幅值，并量输出相对输入的滞后。低频增益反映缓慢操舵特性；共振峰和相位滞后描述快速操作时的放大与延迟。频率 <span class="math-source">$f$</span> 的单位为 Hz，代入传递函数的角频率为 <span class="math-source">$\omega=2\pi f$</span>。末段以实际汽车的悬架、侧倾效应引出下一讲。</p>
+<p><a href="../配图/2026-11-23_1952500_05100.jpg" target="_blank" rel="noopener"><img alt="85:00 p.44，在 0.1 和 0.6 Hz 读滞后角，比较慢打和较快打方向" src="../配图/2026-11-23_1952500_05100.jpg"/></a></p>
+<h3>老师要求会读的五个量 · 84–86 分钟，第五章 p.44</h3>
+<p>把幅频图、相频图上下对齐，共用横轴频率。① 从零频处读幅值比 <span class="math-source">$A_0$</span>，它对应稳态增益。② 找幅频曲线的峰，横坐标是共振频率 <span class="math-source">$f_r$</span>。③ 峰高 <span class="math-source">$A_r$</span> 除以 <span class="math-source">$A_0$</span> 才是共振增幅比，课件希望这个比值尽量小。④ 在 0.1 Hz 向下读相位滞后，对应缓慢操舵，希望接近零。⑤ 在 0.6 Hz 做同样的投影，对应较快操舵，希望滞后较小。老师说页上展开的实部、虚部长式用来说明推导，不要求背；应会准确判断的是下面这张图。</p>
+<p>末段用三个来源解释实际车轮角度变化。轮胎的<strong>弹性侧偏</strong>随轮载与外倾改变；<strong>侧倾转向</strong>来自悬架导向杆系的几何运动，即便各杆都视为刚体也会发生；<strong>变形转向</strong>来自杆件、衬套等在载荷下的弹性变形。这三条是下一讲分析悬架时要分别追踪的作用途径。</p>
+<h3>回放时间轴</h3>
+<ul><li>00:00-05:50：p.31，回到耦合的一阶方程，准备消去侧向速度</li><li>05:50-17:30：p.31–32，整理成横摆角速度的二阶方程</li><li>17:30-24:10：p.33，阶跃特解与齐次解，识别二阶系统参数</li><li>24:10-36:40：p.34，三种阻尼状态与复平面特征根</li><li>36:40-44:08：p.35 起，欠阻尼解、指数包络与相位</li><li>44:08-49:30：课间休息，前半讲结束于阻尼振荡与车速的关系</li><li>49:30-62:30：恢复讲解，车速与固有频率、瞬态曲线的评价、响应时间和峰值</li><li>62:30-77:30：p.41–42，特征根的实部与稳定性因数、临界车速</li><li>77:30-85:00：p.43，正弦输入下横摆角速度的幅值比与相位差</li><li>85:00-86:43：p.44，在 0.1 和 0.6 Hz 读滞后角，比较慢打和较快打方向</li><li>86:43-93:39：p.45–46，引入悬架与侧倾，区分弹性侧偏、侧倾转向与变形转向</li><li>93:39-99:36：老师宣布下课，余下为录制尾段</li></ul>
+<p><a href="../原始字幕/2026-11-23_原文.txt">完整课堂转写</a> · <a href="../原始字幕/2026-11-23_字幕.srt">带时间字幕</a> · <a href="../原始字幕/2026-11-23_时间轴.txt">连续时间轴</a> · <a href="../复习目录.html">返回复习目录</a></p></main></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>03_2026-09-23_回正力矩、定位匹配与轮胎垂向刚度 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="03_2026-09-23_回正力矩、定位匹配与轮胎垂向刚度.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第 03 讲 · 2026-09-23 · 回正力矩、定位匹配与轮胎垂向刚度</h3>
+<p>吴旭东 · Look 1952506 · 录制 94:50 · 对应 第一章 p.36–52。</p>
+<p><a href="../原始字幕/2026-09-23_原文.txt">原始 TXT</a> · <a href="../原始字幕/2026-09-23_字幕.srt">逐句 SRT</a> · <a href="../复习目录.html">返回目录</a></p>
+<h3>回正力矩为什么先增大后减小</h3>
+<p>轮胎滚动并发生侧偏时，接地区侧向变形分布不均，侧偏合力相对轮心投影偏后，偏距称轮胎拖距 <span class="math-source">$e$</span>，由此形成回正力矩。看幅值可写 <span class="math-source">$|T_z|\approx |F_y e|$</span>，方向须结合坐标系判定。</p>
+<p>小侧偏时，侧偏力和有效拖距的变化使回正力矩增加；随着接地区后部逐步进入滑移，拖距缩短；再增大侧偏角时，侧偏力增长趋缓而拖距明显下降，回正力矩开始下降。不能因为侧偏力还在增大，就断言回正力矩必然持续增大。</p>
+<p>轮胎结构、胎压、垂向载荷、速度和路面都会改变曲线。课件负载曲线存在非线性：加大载荷不保证侧偏刚度始终等比例增加；较大载荷下的接地分布变化尤其不能忽略。</p>
+<h3>转弯加速和转弯制动对回正力矩的影响</h3>
+<p><a href="../配图/ch1_p41.png" target="_blank" rel="noopener"><img alt="纵向力改变轮胎回正力矩" src="../配图/ch1_p41.png"/></a></p>
+<p>侧偏后，轮胎接地中心相对轮心投影存在侧向偏距，驱动力或制动力作用在接地区，会产生额外绕垂轴的力矩。在课件给定的侧偏与前进方向下：驱动纵向力产生的附加力矩与原回正力矩同向；制动纵向力产生的附加力矩反向。</p>
+<p>【老师强调｜00:31–35】转弯加速、转弯制动时回正力矩如何变化，需要会画图分析。答案先画行进方向、侧向偏距、侧偏力作用点，再以力臂判断方向，不能只背“增强/削弱”。这一结论针对图中局部受力条件；实车同时还受载荷转移、侧偏角改变和助力控制影响。</p>
+<h3>外倾侧向力与前束匹配</h3>
+<p>外倾角是轮胎平面与路面法线的夹角。左右对称外倾在统一坐标系下符号相反，不能把两侧的力直接同向相加。外倾产生的侧向力在小角度范围可写 <span class="math-source">$F_{y\gamma}=k_\gamma\gamma$</span>，与侧偏产生的力叠加：</p>
+<p><span class="math-source">$$F_y=k_\alpha\alpha+k_\gamma\gamma.$$</span></p>
+<p>若以降低单轮初始侧向擦磨为目标，令两部分抵消：</p>
+<p><span class="math-source">$$\alpha_0=-\frac{k_\gamma}{k_\alpha}\gamma.$$</span></p>
+<p>这里 <span class="math-source">$\alpha_0$</span> 对应与前束相关的初始方向偏置。前束与侧偏角旋转方向相关，但前者是定位参数，后者是运行状态量；两者不能永远当作同一个角度。</p>
+<p>【老师强调｜00:58–01:03】外倾力与侧偏力叠加，以及前束—外倾的匹配关系，是重要知识点。该简化匹配还需和悬架变形、载荷、轮胎特性一起考虑，不是所有车都用同一个固定比例。</p>
+<h3>静刚度如何测，动刚度为何与频率有关</h3>
+<p>把垂向轮胎近似为单自由度系统：</p>
+<p><span class="math-source">$$m\ddot z+c\dot z+kz=F(t).$$</span></p>
+<p>静刚度试验采用缓慢、近似匀速加载，使惯性项与阻尼项足够小，再由力—位移斜率得到 <span class="math-source">$k$</span>。直接快速压轮胎所得的力/位移不能未经处理就称为静刚度。</p>
+<p>采用一致的 <span class="math-source">$e^{j\omega t}$</span> 复数约定，稳态谐响应满足</p>
+<p><span class="math-source">$$H(\omega)=\frac{Z}{F}=\frac1{k-m\omega^2+jc\omega},\qquad K_d(\omega)=\frac FZ=k-m\omega^2+jc\omega.$$</span></p>
+<p>动刚度是复数量，既包含幅值比也包含相位；不是只有一个随频率变化的实数弹簧刚度。课堂推导时出现正负指数切换，笔记统一上述约定，不混用虚部符号。<span class="math-source">$\omega=2\pi f$</span>，圆频率 rad/s 与频率 Hz 应区分。</p>
+<p>老师建议补习单自由度振动系统。最后比较逐频激励与转鼓凸起冲击：后者可一次激发较宽频带，原理留待下一讲。完整图与解释见<a href="../章节合并/第01章_作用在汽车上的外力.html">第一章</a>。</p>
+<h3>回放时间轴</h3>
+<p>00:00-05:00：课堂签到与上一讲回顾 05:00-12:00：回正力矩的拖距与形成机理 12:00-17:00：回正力矩随侧偏角先升后降 17:00-26:00：结构、胎压与载荷的影响 26:00-28:00：纵向力与侧向附着耦合 28:00-35:00：转弯驱动、制动的附加回正力矩 35:00-41:00：车速和路面条件 41:00-45:00：外倾角及左右符号 45:00-49:00：课间 49:00-58:00：初始外倾及外倾侧向力 58:00-65:00：侧偏与外倾叠加、前束匹配 65:00-77:00：单自由度模型和静刚度试验 77:00-91:00：复数谐响应、频响函数与动刚度 91:00-94:50：扫频与冲击激励方法</p></main></body></html>

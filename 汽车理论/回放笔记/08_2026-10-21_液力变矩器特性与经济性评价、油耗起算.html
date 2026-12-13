@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>08_2026-10-21_液力变矩器特性与经济性评价、油耗起算 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="08_2026-10-21_液力变矩器特性与经济性评价、油耗起算.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第 08 讲 · 2026-10-21 · 液力变矩器特性与经济性评价、油耗起算</h3>
+<p>吴旭东 · Look 1952508 · 录制 94:18 · 对应 第二章 p.51–56；第三章 p.1–15。</p>
+<p><a href="../原始字幕/2026-10-21_原文.txt">原始 TXT</a> · <a href="../原始字幕/2026-10-21_字幕.srt">逐句 SRT</a> · <a href="../复习目录.html">返回目录</a></p>
+<h3>无因次特性：看清横轴与三个纵向量</h3>
+<p>横轴是速比 <span class="math-source">$i=n_T/n_P$</span>；主要纵向量为转矩比 <span class="math-source">$K=T_T/T_P$</span>、效率 <span class="math-source">$\eta=Ki$</span>、泵轮转矩系数 <span class="math-source">$\lambda_P$</span>。不要把输出/输入的速比与齿轮传动比混淆。失速时 <span class="math-source">$i=0$</span>、效率为零；偶合工况 <span class="math-source">$K=1$</span> 时，只要有滑差，效率仍小于 1。</p>
+<p>【老师强调｜00:04–11】无因次特性图需要会画，不能只有文字定义。曲线体现部件自身特性；由图取得系数后，才能与发动机联合求工作点。泵轮吸收转矩关系中的系数必须和单位制配套，不能将带 rpm、重度等约定的系数直接搬到 SI 公式。</p>
+<h3>透过性：负载变化能否改变发动机工作点</h3>
+<p>非透过性：泵轮转矩系数近似不随速比变，发动机在给定节气门开度下与泵轮吸收曲线形成近似固定工作点。透过性：该系数随速比变，吸收曲线成为一组曲线，负载改变时即使节气门不变，发动机工作点也可变化。</p>
+<p>非透过性可以维持发动机某个工作点，但变矩器自身高效率区有限，负载变化可能使其进入低效率区；因此不能只看发动机能否保持最大功率点。透过性不是“效率必然更高”的定义，需结合整套匹配。课件透过度用同一泵轮转速下失速与偶合的吸收转矩/系数比比较，示例以 1.2 附近作工程分类界限。</p>
+<h3>输出特性的作图流程</h3>
+<ol><li>对每个速比，从无因次图取 <span class="math-source">$\lambda_P,K$</span>。</li><li>画相应泵轮吸收曲线，与发动机给定节气门曲线求交，得到 <span class="math-source">$n_P,T_P$</span>。</li><li>计算 <span class="math-source">$n_T=in_P$</span>、<span class="math-source">$T_T=KT_P$</span>。</li><li>以 <span class="math-source">$n_T,T_T$</span> 描点，得到输出特性，再通过机械传动换到轮端。</li></ol>
+<p>锁止离合器接合后可减少液力滑差损失；“偶合 <span class="math-source">$K=1$</span>”“导轮单向机构释放”“锁止离合器接合”是不同概念，不能当作必然同时发生的一件事。真实锁止策略由系统决定。</p>
+<h3>经济性指标与循环测试</h3>
+<p>经济性是在满足任务和一定动力性要求下少消耗能源。乘用车常用 L/100 km，运输车还需单位运量指标；km/L 或美制 mpg 是倒数式指标。课堂 00:54–55 举例：经济性提高 20%，油耗降低约 16.7%，二者百分数不能直接互换。</p>
+<p>电车用 kWh/100 km，若需与汽油作能量等值比较，先用选定热值换算；应明确是能量当量，不是实际燃油车效率。不同循环包含不同比例的匀速、加速、减速、怠速，比较车辆必须使用相同工况。</p>
+<h3>底盘测功机怎样模拟道路</h3>
+<p>转鼓负责施加相应阻力与惯性效果，车前风机主要承担与试验要求相符的冷却气流。01:09–15 老师通过“空载/半载/满载怎样设置”说明：不能只在静止车辆里增加乘员，就认为完整复现了整车加速惯性；需同步正确设置台架负载。等速油耗图上的连续曲线也不是一次加速过程，不能以其斜率代替加速油耗。</p>
+<p>课件展示旧循环和历史标准，课堂要求了解方法、知道如何寻找给定工况，不要求逐点背循环速度。资料年代在<a href="../核对记录.html">核对记录</a>中单列，不将旧标准当作现行要求。</p>
+<h3>等速油耗的工作点</h3>
+<p>先由道路阻力求所需发动机功率，再由挡位和车速求转速，在万有特性图查燃油消耗率 <span class="math-source">$b$</span>；落在等值线之间可按题目要求插值。采用 <span class="math-source">$P_e$</span>（kW）、<span class="math-source">$b$</span>（g/kWh）、<span class="math-source">$\rho_f$</span>（kg/L）、<span class="math-source">$u$</span>（km/h）：</p>
+<p><span class="math-source">$$Q_{100}=\frac{P_eb}{10\rho_fu}.$$</span></p>
+<p>【老师提醒｜01:28–33】油耗公式的系数和单位要一起检查，不能把重度公式、密度公式混用。完整推导见<a href="../章节合并/第03章_汽车的经济性与参数匹配.html">第三章</a>。</p>
+<h3>回放时间轴</h3>
+<p>00:00-04:00：液力传动的位置与作用 04:00-08:00：无因次特性及速比、转矩比、效率 08:00-12:00：泵轮转矩系数与吸收特性 12:00-19:00：非透过性及固定工作点 19:00-25:00：透过性、透过度及偶合工况 25:00-31:00：求变矩器输出特性的步骤 31:00-36:00：效率问题、偶合与锁止 36:00-41:00：对整车驱动力和起步的影响 41:00-44:00：经济性与参数匹配章节导入 44:00-49:00：课间 49:00-59:00：油耗、mpg 与电耗能量当量 59:00-65:00：等速工况与加速工况的区别 65:00-76:00：底盘测功机、加载和冷却风机 76:00-83:00：循环工况与历史试验示例 83:00-94:18：万有特性图和等速油耗工作点</p></main></body></html>

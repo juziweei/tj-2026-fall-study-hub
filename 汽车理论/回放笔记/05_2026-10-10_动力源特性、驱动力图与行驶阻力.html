@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>05_2026-10-10_动力源特性、驱动力图与行驶阻力 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="05_2026-10-10_动力源特性、驱动力图与行驶阻力.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第 05 讲 · 2026-10-10 · 动力源特性、驱动力图与行驶阻力</h3>
+<p>吴旭东 · Look 1984541 · 录制 99:33 · 对应 第二章 p.8–21。</p>
+<p><a href="../原始字幕/2026-10-10_原文.txt">原始 TXT</a> · <a href="../原始字幕/2026-10-10_字幕.srt">逐句 SRT</a> · <a href="../复习目录.html">返回目录</a></p>
+<h3>最大爬坡度与三项指标</h3>
+<p>坡度定义为 <span class="math-source">$i=\tan\alpha=h/s$</span>，其中 <span class="math-source">$s$</span> 为水平投影长度。100% 坡度对应 45°，不是 90°。最大爬坡度指满载等速爬坡能力，讨论时要同时给出对应车速；它与短时冲坡不是同一件事。货车和越野车通常更重视这一指标。</p>
+<h3>从发动机到轮端的动力传递</h3>
+<p>发动机转矩经过传动比与效率折算到轮端：</p>
+<p><span class="math-source">$$T_t=T_ei_gi_0\eta_T,\qquad F_t=\frac{T_ei_gi_0\eta_T}{r},\qquad u=\frac{0.377rn_e}{i_gi_0}.$$</span></p>
+<p>转矩与功率关系为 <span class="math-source">$T_e=9549P_e/n_e$</span>，单位分别为 N·m、kW、r/min。9549 和 0.377 都来自单位换算。低挡传动比较大，轮端力较大、同一发动机转速对应车速较低；不能把高车速时已有动能较大误当成加速能力必然较强。</p>
+<p>本课机械传动模型以确定传动比描述转速，以效率描述功率/转矩损失。不要把机械啮合中的效率损失任意改写成另一速比；若存在离合器滑差、液力滑差或弹性振动，需另建相应模型。</p>
+<h3>发动机外特性、部分特性与电机特性</h3>
+<p>节气门全开的曲线为外特性；部分开度有一组部分特性曲线；附件消耗计入后得到相应使用外特性。实验图可插值或拟合用于计算，拟合系数不是普适定律。双纵轴图中功率线和转矩线的视觉交点没有直接物理意义，同一转速下的两者才通过 <span class="math-source">$P=T\omega$</span> 联系。</p>
+<p>典型电机在基速前为恒转矩、功率随转速上升；基速后近似恒功率、转矩随转速反比下降；再高转速可能进入能力下降区。发动机与电机都应使用题目给定曲线，不能把所有源特性都画成同一个抛物线。发动机平坦转矩区可由增压与控制共同塑造，单凭曲线不能确定具体硬件构型。</p>
+<h3>驱动力图怎样画</h3>
+<p>对转速表中的每一行，按当前挡位计算一对 <span class="math-source">$(u,F_t)$</span>，逐点连线；再更换挡位重复。低挡曲线在纵轴上提高、横轴范围收窄；高挡反之。轮端形状承袭动力源特性，画电机驱动力图时必须保留恒转矩/恒功率段。</p>
+<p>【课堂作图｜01:15–27】老师让同学分别画汽油机配理想无级变速器、以及两挡电驱的驱动力图。理想无级动力性策略保持发动机在最大功率点，通过连续调节传动比适应车速，轮端满足 <span class="math-source">$F_t\approx3600P_{max}\eta_T/u$</span>。它不是连接各挡的最大转矩点；低速端受转矩、传动比和附着限制，不能让力无限大。</p>
+<h3>四类行驶阻力</h3>
+<p>滚阻与风阻前章已讲；本讲新增坡道阻力 <span class="math-source">$F_i=G\sin\alpha$</span>。坡道上滚阻应写 <span class="math-source">$F_f=Gf\cos\alpha$</span>，两者合成道路阻力系数 <span class="math-source">$\psi=f\cos\alpha+\sin\alpha$</span>。小坡度才近似 <span class="math-source">$\psi\approx f+i$</span>，求最大坡度时不可无条件套用。</p>
+<p>末段引入加速阻力：车辆不仅有平动质量，还存在发动机和传动系统、车轮的旋转惯量。下一讲用旋转质量换算系数处理。详见<a href="../章节合并/第02章_汽车的动力性.html">第二章</a>。</p>
+<h3>回放时间轴</h3>
+<p>00:00-06:00：签到、请假说明与动力性回顾 06:00-13:00：最大爬坡度定义及百分比 13:00-23:00：动力传递路径、转矩和轮端驱动力 23:00-28:00：功率—转矩—转速的单位关系 28:00-39:00：外特性、部分特性和使用外特性 39:00-45:00：曲线拟合与平坦转矩区 45:00-49:00：课间 49:00-54:00：增压示例与转矩区间 54:00-62:00：电机恒转矩、恒功率及基速 62:00-67:00：传动效率和损失 67:00-75:00：各挡驱动力图的构建 75:00-88:00：无级变速与两挡电驱作图 88:00-93:00：坡道阻力与道路阻力系数 93:00-99:33：加速阻力和转动惯量引入</p></main></body></html>

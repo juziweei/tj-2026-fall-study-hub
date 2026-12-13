@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>第01章_作用在汽车上的外力 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="第01章_作用在汽车上的外力.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第一章 作用在汽车上的外力</h3>
+<p>汽车运动的外部作用主要来自轮胎与地面的接触，以及车身与空气的相互作用。发动机或电机的转矩要通过轮胎转化为地面力；增大动力装置转矩并不一定能继续增大地面驱动力，因为轮胎还受到附着条件限制。</p>
+<h4>1. 轮胎的功能、规格与六分力</h4>
+<p>轮胎承担载荷、缓和路面冲击，传递驱动和制动力，并为车辆转向提供侧向力。它既是弹性元件，也是具有耗能和摩擦特性的接触部件。用刚性圆盘描述车轮只能处理部分问题；讨论滚动阻力、侧偏、振动时必须考虑轮胎变形。</p>
+<p>规格 <strong>245/45 R18 96V</strong> 中，245 为名义断面宽度，单位 mm；45 为断面高度与宽度之比的百分数；R 表示子午线结构；18 为轮辋名义直径，单位英寸；96 和 V 分别为载荷指数与速度级别。课件例中对应 710 kg 与 240 km/h。这些标记是轮胎规格，不等于任意车辆在任何条件下的许可车速或载重。（课件 p.5–7）</p>
+<p>轮胎六分力在约定的轮胎坐标系内表达：</p>
+<div class="table-scroll"><table><thead><tr><th>符号</th><th>物理量</th><th>作用</th></tr></thead><tbody><tr><td><span class="math-source">$F_x$</span></td><td>纵向力</td><td>驱动、制动和纵向运动</td></tr><tr><td><span class="math-source">$F_y$</span></td><td>侧向力</td><td>改变车辆运动方向</td></tr><tr><td><span class="math-source">$F_z$</span></td><td>法向力</td><td>承载，并影响可用附着力</td></tr><tr><td><span class="math-source">$T_x$</span></td><td>翻转力矩</td><td>绕轮胎纵向轴的力矩</td></tr><tr><td><span class="math-source">$T_y$</span></td><td>滚动阻力矩</td><td>绕车轮旋转轴的阻力矩</td></tr><tr><td><span class="math-source">$T_z$</span></td><td>回正力矩</td><td>绕法向轴的力矩</td></tr></tbody></table></div>
+<p>侧偏角 <span class="math-source">$\alpha$</span> 是车轮实际行进方向与车轮平面的夹角；外倾角 <span class="math-source">$\gamma$</span> 描述车轮平面相对于道路法向的倾斜。二者分别对应俯视与正视下的不同几何量。计算符号必须先依据图中的坐标轴判断，不能把两个角混用。（p.8–10）</p>
+<p><a href="../配图/ch1_p09.png" target="_blank" rel="noopener"><img alt="轮胎坐标系与角度定义" src="../配图/ch1_p09.png"/></a></p>
+<h4>2. 滚动阻力为什么存在</h4>
+<h5>2.1 从变形耗能到滚动阻力矩</h5>
+<p>静止轮胎的接地法向压力可近似关于轮心的竖直线对称，合力通过轮心下方。轮胎滚动时，前部胎体受压、后部恢复形状。橡胶具有黏弹性，加载和卸载的力—变形曲线不重合，一次变形循环消耗的能量等于迟滞回线包围的面积。</p>
+<p>由于变形恢复不完全，接地法向合力相对于轮心向前偏移距离 <span class="math-source">$a$</span>，形成阻碍滚动的力矩。在水平路面、忽略轮胎垂向加速度时，<span class="math-source">$F_z\simeq W$</span>，于是</p>
+<p><span class="math-source">$$
+T_f=F_z a\simeq Wa,
+\qquad F_f=\frac{T_f}{r}=Wf,
+\qquad f=\frac{a}{r}.
+$$</span></p>
+<p><span class="math-source">$T_f$</span> 的单位为 N·m，等效滚动阻力 <span class="math-source">$F_f$</span> 为 N，滚动阻力系数 <span class="math-source">$f$</span> 无量纲。<strong><span class="math-source">$F_f$</span> 是把耗能力矩等效到轮缘所得的量，不宜再额外当作一个独立接地点摩擦力重复加入同一受力图。</strong></p>
+<p>硬路面主要考虑胎体迟滞损失；松软路面还要考虑土壤压实、推土、车辙摩擦等损失。因此，理想弹性变形本身不等于能量损失，真正的耗能来自不可完全恢复的变形和摩擦。（p.11–20）</p>
+<p><a href="../配图/ch1_p16.png" target="_blank" rel="noopener"><img alt="滚动阻力矩与滚动阻力系数" src="../配图/ch1_p16.png"/></a></p>
+<h5>2.2 驱动轮和从动轮的地面力</h5>
+<p>以沿行驶方向为纵向正方向，并先忽略车轮角加速度：</p>
+<ul><li>从动轮靠车轴拉动，地面纵向反力向后，大小为 <span class="math-source">$T_f/r=F_f$</span>。</li><li>驱动轮接受驱动转矩 <span class="math-source">$T_t$</span>，其地面纵向力为 <span class="math-source">$F_x=T_t/r-F_f=F_t-F_f$</span>。</li></ul>
+<p>其中 <span class="math-source">$F_t=T_t/r$</span> 是按轮端驱动转矩折算的驱动力。整车行驶方程中使用 <span class="math-source">$F_t$</span> 并在阻力侧列 <span class="math-source">$F_f$</span>，与直接使用各车轮地面纵向力求和是两种相容的记账方式。保留车轮转动惯量时，转矩平衡还须增加惯性转矩。（p.17）</p>
+<h5>2.3 滚动阻力的影响因素</h5>
+<div class="table-scroll"><table><thead><tr><th>因素</th><th>变化机理与判断</th></tr></thead><tbody><tr><td>路面不平、松软或有车辙</td><td>增加轮胎激励、土壤变形与摩擦损失</td></tr><tr><td>胎体结构和材料</td><td>改变迟滞损失；课件比较中子午线胎通常低于斜交胎</td></tr><tr><td>胎压</td><td>硬路面上适当升高胎压可减小胎体变形；软路面上还需权衡沉陷，不能简单照搬硬路面结论</td></tr><tr><td>速度</td><td>较高速度下滚阻增大；过高速度可能出现驻波与严重发热</td></tr><tr><td>转向、前束</td><td>轮胎产生侧向变形及附加耗能；小前束引起的阻力在部分整车测量中并入滚阻</td></tr></tbody></table></div>
+<p>课件给出的经验式为：轿车 <span class="math-source">$f=f_0(1+u_a^2/19400)$</span>，商用车 <span class="math-source">$f=0.0076+0.000056u_a$</span>，其中 <span class="math-source">$u_a$</span> 用 km/h。它们是特定经验关系，代入前须确认题目车型、道路与速度单位，不能当成所有轮胎通用定律。（p.18–24）</p>
+<h4>3. 附着、滑动率与纵横向能力的分配</h4>
+<h5>3.1 附着力和附着率</h5>
+<p>在给定路面和轮胎状态下，地面能够提供的纵向力有上限：</p>
+<p><span class="math-source">$$
+F_{\varphi}=\varphi F_z,\qquad |F_x|\leq\varphi F_z.
+$$</span></p>
+<p>这里的 <span class="math-source">$F_z$</span> 应取<strong>相应驱动轮或驱动轴的动态法向载荷</strong>。只用整车重力代替前驱或后驱汽车的驱动轴载荷，会高估可用附着力。</p>
+<p>驱动轮附着率定义为</p>
+<p><span class="math-source">$$
+C_{\varphi}=\frac{|F_x|}{F_z}.
+$$</span></p>
+<p>它表示实现所要求地面力至少需要多大的附着系数；实际路面要满足 <span class="math-source">$C_{\varphi}\leq\varphi$</span>。附着率是车辆在指定工况下的需求，附着系数是轮胎—路面系统的能力，二者不能互换。（p.25–26）</p>
+<h5>3.2 半径与两种滑动率</h5>
+<p>自由半径 <span class="math-source">$r_f$</span> 为不承载时的半径；静力半径 <span class="math-source">$r_s$</span> 为静载下轮心至地面的距离；滚动半径由行驶距离与转数定义：<span class="math-source">$r_r=s/(2\pi n)$</span>。后一个是运动学量，不必等于几何尺寸。</p>
+<p>设轮心纵向速度为 <span class="math-source">$v_x$</span>，角速度为 <span class="math-source">$\omega$</span>，按本课课件取 <span class="math-source">$r_s$</span> 为参考半径：</p>
+<p><span class="math-source">$$
+S_a=\frac{\omega r_s-v_x}{\omega r_s}\times100\%
+\quad\text{(driving)},
+$$</span></p>
+<p><span class="math-source">$$
+S_b=\frac{v_x-\omega r_s}{v_x}\times100\%
+\quad\text{(braking)}.
+$$</span></p>
+<p>驱动时 <span class="math-source">$\omega r_s&gt;v_x$</span>，称滑转，极端为车轮原地空转；制动时 <span class="math-source">$\omega r_s&lt;v_x$</span>，称滑移，极端为车辆仍运动而车轮抱死。对应定义中，纯滚动为 0%，原地空转或抱死滑行趋于 100%。零车速与零轮速同时出现时，不能机械使用含零分母的公式，应直接说明车辆静止。（p.27–28）</p>
+<h5>3.3 为什么抱死不一定制得最短</h5>
+<p>纵向附着系数通常随滑动率先增大，在课件示意的约 15%–30% 附近达到峰值，继续增加滑动率则下降至滑动附着系数。这个峰值位置受轮胎、路面和工况影响，不能把示意区间当成固定控制目标。</p>
+<p>更关键的是：滑动率增大时，侧向附着能力明显下降。因此，抱死既可能减少纵向可用力，也会削弱转向和稳定能力。制动性能要同时看纵向减速和横向稳定。（p.29–30）</p>
+<p><a href="../配图/ch1_p29.png" target="_blank" rel="noopener"><img alt="滑动率与纵横向附着能力" src="../配图/ch1_p29.png"/></a></p>
+<p>纵向驱动/制动与横向转弯共享轮胎的接触能力。采用简化摩擦圆时，</p>
+<p><span class="math-source">$$
+F_x^2+F_y^2\leq(\varphi F_z)^2.
+$$</span></p>
+<p>若纵、横向峰值不同，可使用摩擦椭圆近似。式子的意义是<strong>同一时刻的合力受限</strong>，并非能同时取得两个方向各自的独立最大值。转弯时急加速或重制动，会挤占可用于侧向力的余量。（p.29、41）</p>
+<h4>4. 侧偏特性与回正力矩</h4>
+<h5>4.1 侧偏不等于整块轮胎侧滑</h5>
+<p>弹性轮胎承受侧向力后，接地胎体产生侧向变形，车轮实际前进方向偏离车轮平面方向，形成侧偏角。这在接地面尚未发生整体滑动时就可以出现。因此，“没有达到侧向附着极限”不能推出“没有侧偏”。刚性轮与弹性轮的差别正体现在这里。（p.31–33）</p>
+<p>小侧偏角范围内可近似线性：</p>
+<p><span class="math-source">$$
+F_y=k_{\alpha}\alpha.
+$$</span></p>
+<p><span class="math-source">$k_{\alpha}$</span> 是 <span class="math-source">$F_y$</span>–<span class="math-source">$\alpha$</span> 曲线在原点的斜率，单位为 N/rad 或 N/°，两种单位不能混代。课件的带符号约定中，正侧向力对应负侧偏角，故 <span class="math-source">$k_{\alpha}&lt;0$</span>；若改用正的侧偏刚度幅值 <span class="math-source">$C_{\alpha}$</span>，则写成 <span class="math-source">$F_y=-C_{\alpha}\alpha$</span>。二者是同一关系的两种符号记法。</p>
+<p>课件以约 4°–5° 以内说明线性区，实际适用范围还取决于载荷与附着条件。大侧偏角时曲线进入非线性，最终受到附着能力限制，不能无限使用线性式。（p.34）</p>
+<h5>4.2 回正力矩为什么先增大后减小</h5>
+<p>接地印迹内侧向变形沿滚动方向逐渐建立，使侧向合力的作用点落在接地中心之后，产生轮胎拖距 <span class="math-source">$e$</span>。按力矩大小可写</p>
+<p><span class="math-source">$$
+|T_z|\simeq|F_y|e.
+$$</span></p>
+<p>小侧偏角时，侧向力和拖距使回正力矩增大；侧偏角继续增加，接地印迹后部滑移区扩大，等效拖距减小；到更大侧偏角，<span class="math-source">$F_y$</span> 虽仍可能增加，<span class="math-source">$T_z$</span> 却会下降，甚至变号。因此，不能只根据侧向力大小判断方向盘回正感。（p.35–36）</p>
+<p><a href="../配图/ch1_p35.png" target="_blank" rel="noopener"><img alt="侧偏变形与轮胎拖距" src="../配图/ch1_p35.png"/></a></p>
+<h5>4.3 影响侧偏特性的主要因素</h5>
+<p>轮胎结构、断面形状、胎压和载荷决定接地变形及初始斜率。一般在适用载荷范围内增大垂向载荷会增大可用侧向力，但增幅并非严格按载荷成比例；载荷过大，接地压力不均匀可能使性能下降。这是分析左右车轮载荷转移时不能只把两个载荷相加的原因。</p>
+<p>纵向力增大，会压缩侧向力余量；胎压改变侧向刚度的同时也改变接地长度与拖距，所以侧向力与回正力矩不一定同向变化。湿滑路面和水膜会明显削弱最大侧向力；严重滑水时，侧向引导能力可大幅丧失。（p.37–44）</p>
+<h4>5. 外倾特性与侧偏的叠加</h4>
+<p>外倾角较小时，外倾侧向力近似为</p>
+<p><span class="math-source">$$
+F_{y\gamma}=k_{\gamma}\gamma.
+$$</span></p>
+<p>本课带符号约定中 <span class="math-source">$k_{\gamma}&lt;0$</span>；外倾刚度的绝对值通常远小于侧偏刚度。左右车轮均向车外外倾时，其外倾侧向力在整车坐标中通常方向相反，不能因两轮都称“正外倾”就判定地面力同向。</p>
+<p>在小角度线性范围内，</p>
+<p><span class="math-source">$$
+F_y=k_{\alpha}\alpha+k_{\gamma}\gamma.
+$$</span></p>
+<p>若已有外倾而总侧向力为零，轮胎仍可能有非零侧偏角：</p>
+<p><span class="math-source">$$
+\alpha=-\frac{k_{\gamma}}{k_{\alpha}}\gamma.
+$$</span></p>
+<p>外倾还可产生外倾回正力矩，其符号不能直接照搬侧偏回正力矩。大外倾角会恶化接地状态，线性叠加只适用于小角度附近。（p.45–49）</p>
+<p><a href="../配图/ch1_p48.png" target="_blank" rel="noopener"><img alt="侧偏与外倾共同作用" src="../配图/ch1_p48.png"/></a></p>
+<h4>6. 垂向静刚度、动刚度与轮胎振动</h4>
+<p>静刚度是静载下力—压缩量曲线的斜率：</p>
+<p><span class="math-source">$$
+K_{ts}=\frac{\Delta F_z}{\Delta s}.
+$$</span></p>
+<p>动态加载时，惯性和阻尼参与响应。用单自由度模型说明：</p>
+<p><span class="math-source">$$
+m\ddot z+c\dot z+kz=f(t).
+$$</span></p>
+<p>对谐波激励，位移对力的频率响应为</p>
+<p><span class="math-source">$$
+H(\omega)=\frac{Z(\omega)}{F(\omega)}
+=\frac{1}{k-m\omega^2+\mathrm{j}c\omega},
+\qquad
+K(\omega)=\frac{F(\omega)}{Z(\omega)}=k-m\omega^2+\mathrm{j}c\omega.
+$$</span></p>
+<p>因此，动态刚度随频率变化，且含相位信息，不是静刚度换一个名称。真实轮胎还存在多种结构模态，课件展示了转动、平动、弯曲与不同周向振型；高频响应不能全部压缩为一个固定弹簧常数。（p.50–53）</p>
+<h4>7. 气动力、风阻功率与车身形状</h4>
+<h5>7.1 六分力与动压</h5>
+<p>空气相对车辆流动，在车身产生阻力、侧向力、升力以及相应的侧倾、俯仰和横摆力矩。以相对空气速度 <span class="math-source">$v_r$</span> 定义动压</p>
+<p><span class="math-source">$$
+q=\frac12\rho v_r^2.
+$$</span></p>
+<p>力与力矩可分别写成 <span class="math-source">$F=CqA$</span>、<span class="math-source">$M=C_MqAL$</span>，其中 <span class="math-source">$A$</span> 是约定参考面积，<span class="math-source">$L$</span> 是约定参考长度。力系数、力矩系数均无量纲；比较不同资料的系数前应确认参考面积、参考长度和坐标方向一致。（p.55–56）</p>
+<h5>7.2 风阻公式的两种单位制</h5>
+<p><span class="math-source">$$
+F_w=\frac12\rho C_D A v_r^2.
+$$</span></p>
+<p>这里 <span class="math-source">$v_r$</span> 用 m/s。无风时，取课件空气密度 <span class="math-source">$\rho=1.2258\,\mathrm{kg/m^3}$</span>，且车速 <span class="math-source">$u_a$</span> 用 km/h，可化为</p>
+<p><span class="math-source">$$
+F_w=\frac{C_D A u_a^2}{21.15}.
+$$</span></p>
+<p>21.15 已包含密度与速度单位换算，不能再把 m/s 直接代入第二式。逆风、顺风时应使用相对空气速度计算风阻；汽车克服该力所需的轮端功率还要乘地面车速，不能不加区别地把两个速度都当作同一个量。</p>
+<p>无风、参数不变时，<span class="math-source">$F_w\propto u_a^2$</span>，克服风阻的功率 <span class="math-source">$P_w=F_wu_a/3600\propto u_a^3$</span>，其中该功率式的单位为 kW。这解释了高速段增速对功率的要求为何迅速增加。（p.57）</p>
+<h5>7.3 减阻与稳定性要同时考虑</h5>
+<p>课件将气动阻力分为压力阻力与摩擦阻力，压力阻力进一步含形状、诱导、干扰和内循环阻力。课件中的 91%/9% 等比例是示例分解，不能推广为所有车型的固定比例。</p>
+<p>光顺车身、延迟流动分离、减少突起、改善底部与冷却气流、使用合适的导流部件，都能改变风阻。气动优化同时要看升力、前后轴升力分配和横风响应。升力不通过质心会产生俯仰力矩；侧向气动力的作用位置相对质心变化会影响横摆响应；降低车身、优化横截面和风压中心位置有助于改善相关力矩。（p.58–63）</p>
+<h4>8. 复习考点与解题顺序</h4>
+<p>【复习考点】能从迟滞损失解释滚阻，区分 <span class="math-source">$T_f$</span>、<span class="math-source">$F_f$</span>、<span class="math-source">$F_x$</span>；能根据驱动或制动状态选对滑动率分母；能说明侧偏与侧滑的区别、回正力矩先增后减的原因；能在带符号刚度与正刚度幅值之间正确换写；能用动压公式核对风阻及单位。</p>
+<p>轮胎计算先画受力图并确定工况，再列转矩/力平衡，最后检查附着约束。风阻计算先辨认相对风速与地面车速，再选择单位一致的公式。涉及转弯和制动叠加时，要检查纵横向力是否共享了同一附着余量。</p></main></body></html>

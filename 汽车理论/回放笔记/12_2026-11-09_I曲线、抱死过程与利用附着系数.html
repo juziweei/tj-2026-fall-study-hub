@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>12_2026-11-09_I曲线、抱死过程与利用附着系数 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="12_2026-11-09_I曲线、抱死过程与利用附着系数.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第 12 讲 · 2026-11-09 · I 曲线、抱死过程与利用附着系数</h3>
+<p>吴旭东 · Look 1952498 · 录制 99:36 · 正课对应第四章 p.25–41；94:30 后另有第三章 p.18–19 液力变矩器油耗图解答疑。本次平台未提供快照，配图取已下载的教师原 PDF。</p>
+<p><a href="../原始字幕/2026-11-09_原文.txt">原始 TXT</a> · <a href="../原始字幕/2026-11-09_字幕.srt">逐句 SRT</a> · <a href="../Canvas课件/4%20汽车的制动性.pdf">第四章原课件</a> · <a href="../复习目录.html">返回目录</a></p>
+<h3>1. 先分清一般轴荷公式与特殊状态（00:00–02:32；p.25）</h3>
+<p>本讲目标是对固定前后制动力分配的车辆，判断其在不同附着路面上的抱死顺序。仍采用无 ABS、平直路面及准静态载荷转移的课堂模型，制动力和减速度用正幅值。</p>
+<p><span class="math-source">$$F_{z1}=\frac G L(b+zh_g),\qquad F_{z2}=\frac G L(a-zh_g).$$</span></p>
+<p>一般制动工况用 <span class="math-source">$z$</span>；两轴都达到同一附着极限时才可代入 <span class="math-source">$z=\varphi$</span>。老师在开头再次要求记住区别，后面推导 f、r 线时不能偷换条件。</p>
+<h3>2. I 曲线：解析法与图解法（02:32–17:10；p.26–28）</h3>
+<p>理想分配使前后轴同时达到极限，满足总制动力为 <span class="math-source">$\varphi G$</span>、前后制动力比等于动态轴荷比。以路面附着系数为参数：</p>
+<p><span class="math-source">$$F_{\mu1}=\frac{\varphi G}{L}(b+\varphi h_g),\qquad F_{\mu2}=\frac{\varphi G}{L}(a-\varphi h_g).$$</span></p>
+<p>横轴为前制动力，纵轴为后制动力；消去 <span class="math-source">$\varphi$</span>，得到</p>
+<p><span class="math-source">$$F_{\mu2}=\frac12\left[\frac G{h_g}\sqrt{b^2+\frac{4h_gL}{G}F_{\mu1}}-\frac{Gb}{h_g}-2F_{\mu1}\right].$$</span></p>
+<p>图解法更便于看清物理意义：固定一个 <span class="math-source">$\varphi$</span>，分别画总制动力直线 <span class="math-source">$F_1+F_2=\varphi G$</span> 和载荷比例射线 <span class="math-source">$F_2/F_1=(a-\varphi h_g)/(b+\varphi h_g)$</span>，取交点；改变 <span class="math-source">$\varphi$</span>，连接所有交点。</p>
+<p><a href="../配图/ch4_p28.png" target="_blank" rel="noopener"><img alt="第四章 p.28：I 曲线图解法" src="../配图/ch4_p28.png"/></a></p>
+<p>总制动力线的斜率为 −1，是等减速度线。必须将<strong>同一个附着系数</strong>对应的两条线相交；不同参数的交点没有所需物理意义。在 I 曲线上选一点，沿等减速度线读出 <span class="math-source">$F_1+F_2$</span>，再除以 <span class="math-source">$G$</span> 就能得到它对应的 <span class="math-source">$\varphi$</span>。</p>
+<h3>3. 课堂推理：质心和轴距怎样改变 I 曲线（17:10–29:25；p.29）</h3>
+<p>老师不是只给结论，而是让同学从比例式判断射线怎样转动。</p>
+<div class="table-scroll"><table><thead><tr><th>变化（其它给定条件不变）</th><th>物理解释</th><th>I 曲线相对原线</th></tr></thead><tbody><tr><td>质心升高</td><td>制动载荷转移增大，前轴所需比例增加</td><td>向下</td></tr><tr><td>质心后移，轴距不变</td><td><span class="math-source">$a$</span> 增大、<span class="math-source">$b$</span> 减小，后轴所需比例增加</td><td>向上</td></tr><tr><td>轴距增大且 <span class="math-source">$a/b$</span> 不变</td><td>静态分配不变，相对载荷转移减小</td><td>向上</td></tr></tbody></table></div>
+<p>第三种与第二种再作比较时，要用题设“增大后的 <span class="math-source">$a$</span> 相同”：第三种的 <span class="math-source">$b$</span> 较大，因此其曲线位于第二种与原线之间。不能只凭“轴距越长”就省略其它约束。</p>
+<p>易错点：图的斜率是后/前，即 <span class="math-source">$F_2/F_1$</span>，而课件常列出的比值是前/后；两者互为倒数，增减判断会反过来。</p>
+<h3>4. 固定 β 线和同步附着系数（29:25–41:35；p.30–31）</h3>
+<p><span class="math-source">$$\beta=\frac{F_{\mu1}}{F_{\mu1}+F_{\mu2}},\qquad F_{\mu2}=\frac{1-\beta}{\beta}F_{\mu1}.$$</span></p>
+<p><span class="math-source">$\beta$</span> 是前轴占总量的比例；前/后比值是 <span class="math-source">$\beta/(1-\beta)$</span>，β 线的斜率则是 <span class="math-source">$(1-\beta)/\beta$</span>。三个量不能混用。</p>
+<p>固定比例通常不能在所有路面上都实现理想分配。β 线与 I 曲线的非零交点对应同步附着系数：</p>
+<p><span class="math-source">$$\varphi_0=\frac{L\beta-b}{h_g}.$$</span></p>
+<p>【老师强调｜37:48–39:44】虽然名字中有“附着系数”，<span class="math-source">$\varphi_0$</span> 是由车辆结构、质心位置及制动力分配确定的属性，代表“需要遇到怎样的路面才能同步达到极限”；它不是当下路面自带的参数。空满载改变质心位置，因而同一辆车也可能有不同的同步附着系数。</p>
+<p>课件示例为空载约 0.342、满载约 0.786。它们是示例车参数，不能拿来代替任何车辆的计算值。</p>
+<h3>5. f 线与 r 线为什么一个上升、一个下降（41:35–68:00；p.32–35）</h3>
+<p>只有前轮抱死时，<span class="math-source">$F_{xb1}=\varphi F_{z1}$</span>，但此时一般仍需用 <span class="math-source">$z=(F_{xb1}+F_{xb2})/G$</span>，不能预先令 <span class="math-source">$z=\varphi$</span>。代入、整理得 f 线：</p>
+<p><span class="math-source">$$F_{xb2}=\frac{L-\varphi h_g}{\varphi h_g}F_{xb1}-\frac{Gb}{h_g}.$$</span></p>
+<p>各 f 线的延长线共过纵轴上的 <span class="math-source">$-Gb/h_g$</span>。真实制动分析只取第一象限内、尚未让后轮同时达到极限的部分。后轮继续增加制动力，会使总减速度和前轴载荷增加，因此即使前轮已经抱死，其地面制动力仍可能增加。</p>
+<p>只有后轮抱死时，<span class="math-source">$F_{xb2}=\varphi F_{z2}$</span>，同样代入一般轴荷式得 r 线：</p>
+<p><span class="math-source">$$F_{xb2}=-\frac{\varphi h_g}{L+\varphi h_g}F_{xb1}+\frac{\varphi Ga}{L+\varphi h_g}.$$</span></p>
+<p>各 r 线的延长线共过横轴上的 <span class="math-source">$Ga/h_g$</span>。前轮继续增加制动力使载荷进一步前移，后轴减载，故已抱死后轮的地面制动力下降。<strong>抱死不等于地面制动力永远保持一个固定值；轴荷仍会变。</strong></p>
+<p>取相同 <span class="math-source">$\varphi$</span> 的 f、r 线相交，就是两轴同时处于附着极限，其交点属于 I 曲线。跨过这一交点后，已不满足“仅一轴抱死”的前提，不能继续延长该状态的有效过程。坐标轴上的点可对应另一轴制动回路失效或严重迟滞；负制动力部分不属于当前的纯制动分析。</p>
+<h3>6. 固定分配车辆的完整制动过程（68:00–81:40；p.36–39）</h3>
+<p><a href="../配图/ch4_p37.png" target="_blank" rel="noopener"><img alt="第四章 p.37：路面附着小于同步附着时的过程" src="../配图/ch4_p37.png"/></a></p>
+<p>当 <span class="math-source">$\varphi&lt;\varphi_0$</span>，初期两轴均未抱死，地面制动力随制动器制动力沿 β 线上升；先与 f 线相交于 A 点，前轮先抱死；随后实际地面制动力沿 f 线变化，到达同一 <span class="math-source">$\varphi$</span> 的 r 线交点 A″，后轮也达到极限。制动器制动力仍沿 β 线增长，所以最终制动器能力点 A′ 与地面实际力点 A″不同。</p>
+<p><a href="../配图/ch4_p38.png" target="_blank" rel="noopener"><img alt="第四章 p.38：路面附着大于同步附着时的过程" src="../配图/ch4_p38.png"/></a></p>
+<p>当 <span class="math-source">$\varphi&gt;\varphi_0$</span>，沿 β 线先遇到 r 线的 B 点，后轮先抱死；之后实际力沿 r 线向右下方变化，直到与 f 线相交于 B″，前轮也达到极限。此时制动器能力点 B′ 仍位于 β 线上。</p>
+<p>当 <span class="math-source">$\varphi=\varphi_0$</span>，β 线直接经过对应 f、r 线交点，前后轴同时达到极限。</p>
+<p>课堂把抱死前后的附着作单一系数处理，便于画连续过程。真实轮胎峰值附着与滑动附着不同，不能据此把示意曲线当作精确瞬态实测曲线。抱死后的“制动器力多余量”首先说明制动器能力未转化为等量地面制动力，不应不加分析地当作车轮继续转动摩擦消耗的功率。</p>
+<h3>7. 老师要求怎样作答，以及空满载比较（75:38–87:32）</h3>
+<p>【老师强调｜75:38–76:40】要能独立描述从初始制动到首轴抱死、再到两轴达到极限的全过程；不是逐字背诵 PPT，而是会沿图上的线和箭头解释。</p>
+<p>【老师强调｜81:40–82:20、86:08–87:08】制动过程分析是反复强调的高频考点。老师提醒，两个抱死顺序结论写反会使整道分析失去依据；这属于课堂复习提示，不代表期末具体试题已经公布。</p>
+<p>可按“计算 <span class="math-source">$\varphi_0$</span> → 与路面 <span class="math-source">$\varphi$</span> 比较 → 判断先抱死轴 → 描述图上路径 → 联系方向稳定性”作答。若同一路面的 <span class="math-source">$\varphi$</span> 介于示例车空满载的两个同步系数之间，空载可能后轮先抱死、满载可能前轮先抱死。该结论取决于给定参数，不是“所有满载车都更稳定”。</p>
+<h3>8. 利用附着系数的物理意义（87:32–94:20；p.40–41）</h3>
+<p>制动时希望尽量避免持续抱死，因此考察首轴即将达到极限、但尚未抱死时的最大制动强度。固定分配不理想时，该强度通常小于路面附着系数。</p>
+<p>对给定制动强度，每轴所需的利用附着系数定义为</p>
+<p><span class="math-source">$$\varphi_i=\frac{F_{xbi}}{F_{zi}}.$$</span></p>
+<p>前后轴分别有自己的需求；保证两轴都不抱死，路面能力至少应达到二者中的较大值。只有两轴需求相等且等于 <span class="math-source">$z$</span> 时，分配最理想。不能把“某一轴的利用附着系数低”单独看成整车更高效：另一个轴可能已先成为限制。</p>
+<p>老师最后讲解 p.41 中空满载利用附着曲线与 <span class="math-source">$\varphi=z$</span> 直线的距离，至约 94:20 下课。p.42–44 的具体代入公式、最大制动强度与制动效率推导，仍保留为课件预习内容。</p>
+<h3>9. 下课答疑：第三章第 2 题的变矩器图解（94:30–98:40；第三章 p.18–19）</h3>
+<p>老师解释：不同速比 <span class="math-source">$i$</span> 对应不同的泵轮转矩系数 <span class="math-source">$\lambda_p$</span> 和转矩比 <span class="math-source">$K$</span>，所以泵轮吸收转矩是一组曲线。固定一个节气门开度时，它们与该开度下的发动机转矩曲线相交，形成相应的一组匹配点；更换节气门开度，就得到另一组。</p>
+<p>由每个匹配点的速比和转矩比可换算涡轮转速、转矩，再建立第三章 p.19 中涡轮与泵轮的图族。因此图中既有“随速比变化”的曲线，也有“按节气门开度标记”的输出特性；不能把它们误当成一个固定工作点。</p>
+<p><a href="../配图/ch3_p19.png" target="_blank" rel="noopener"><img alt="第三章 p.19：课后答疑所解释的匹配图" src="../配图/ch3_p19.png"/></a></p>
+<p>这段答疑已同时补入<a href="../第三章作业伴学.html">第三章作业伴学第 2 题</a>。</p>
+<h3>回放时间轴</h3>
+<p>00:00-02:32：一般制动轴荷与同时达到极限的特殊式 02:32-08:50：I 曲线定义与解析法 08:50-17:10：等减速度线、比例射线与图解法 17:10-24:00：质心升高与后移的影响 24:00-29:25：轴距增大时的曲线比较 29:25-34:15：制动力分配系数与 β 线斜率 34:15-41:35：同步附着系数、车辆属性与空满载 41:35-44:25：f 线推导的初始条件 44:25-49:32：课间 49:32-54:25：f 线公式与坐标截距 54:25-59:25：r 线推导及与 I 曲线的关系 59:25-68:00：f、r 线的物理区段与载荷转移解释 68:00-70:40：合并曲线、判断同步附着系数 70:40-76:40：前轮先抱死的全过程及作答要求 76:40-81:40：后轮先抱死与前后同时达到极限 81:40-87:32：重点提醒、方向稳定性与空满载比较 87:32-94:20：利用附着系数与课件曲线解释 94:20-94:30：下课过渡 94:30-98:40：第三章变矩器油耗图解答疑 98:40-99:36：录制尾段</p></main></body></html>

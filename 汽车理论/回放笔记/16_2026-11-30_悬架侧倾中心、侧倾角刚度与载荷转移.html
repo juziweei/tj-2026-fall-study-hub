@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>16_2026-11-30_悬架侧倾中心、侧倾角刚度与载荷转移 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="16_2026-11-30_悬架侧倾中心、侧倾角刚度与载荷转移.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 第 16 讲 · 悬架侧倾中心、侧倾角刚度与载荷转移</h3>
+<p>2026-11-30｜第五章 p.46–58｜录制 99:32。<a href="../Canvas课件/5%20汽车的操纵稳定性.pdf">第五章原课件</a></p>
+<h3>课前回顾 · 为什么同一副轮胎，换悬架也会改变转向？</h3>
+<p>00:00 的第五章 p.46 把实际车辆的稳态转向与前、后轴侧偏角差联系起来。此前的二自由度模型把车身放在水平面内，忽略车身侧倾，还把轮胎侧偏刚度当作常数。实际车身一侧抬高、另一侧压低时，车轮垂向载荷、外倾角和实际转角都可能改变。因此要从悬架的几何和弹性出发，最后仍回到前后轴的侧偏关系。</p>
+<h3>侧倾中心怎样作图 · p.47–48</h3>
+<p>从一个车轴的正视图入手。对有明确上下导向杆的独立悬架，延长上下杆轴线求出车轮相对车身的瞬时运动中心；把它与该侧轮胎接地点相连，与车辆纵向对称面相交处即为这一姿态下的侧倾中心。左右对称时两侧应得同一点。前、后轴各求一个中心后，连接两点才得到侧倾轴线。不同悬架的瞬心作法各异，需先认清导向机构；车身质心是质量分布的位置，不能拿来代替几何作图结果。</p>
+<p><a href="../配图/2026-11-30_1952501_01365.jpg" target="_blank" rel="noopener"><img alt="22:45 独立与非独立悬架的不同作图方法" src="../配图/2026-11-30_1952501_01365.jpg"/></a></p>
+<h3>从弹簧到整轴侧倾刚度 · p.49–55</h3>
+<p>二自由度模型忽略了车身侧倾，真实车辆中侧倾会改变左右轮垂向载荷、车轮外倾角和实际转向角；导向机构的运动及弹性变形还会进一步改变轮胎工作状态。因此实际总侧偏效应包含轮胎弹性侧偏、侧倾转向与变形转向等因素。</p>
+<p>侧倾轴线是车身相对地面侧倾的瞬时转动轴线，近似由前后侧倾中心连线确定。侧倾中心取决于悬架导向机构，可用运动瞬心与接地点的几何关系求取，不能直接把车身质心当成侧倾中心。</p>
+<p>悬架线刚度是单位垂向位移对应的弹性恢复力；侧倾角刚度是单位侧倾角对应的恢复力矩。若每侧弹簧刚度为 <span class="math-source">$k_s$</span>、位移传动比为 <span class="math-source">$\mu=\Delta s_s/\Delta s_t$</span>，则单轮等效刚度 <span class="math-source">$k_w=k_s\mu^2$</span>，一轴垂向刚度 <span class="math-source">$K_l=2k_w$</span>。由虚功 <span class="math-source">$F_w\delta s_t=F_s\delta s_s$</span> 也可推出同一结果。</p>
+<p>轮距为 <span class="math-source">$B$</span>，对称两侧等效弹簧的一轴侧倾角刚度为</p>
+<p><span class="math-source">$$K_\phi=\frac14K_lB^2=\frac12k_wB^2.$$</span></p>
+<p>实际弹簧不在轮胎中心或存在防倾杆时，须使用对应的力臂和运动比；不能把轮距与弹簧间距混用。角刚度按 rad 或按度计的数值不同，代入时必须统一。</p>
+<p>稳态侧倾角近似为 <span class="math-source">$\phi=M_\phi/\sum K_\phi$</span>。侧倾力矩含悬挂质量离心力、侧倾后重力偏置以及非悬挂质量作用等项；重力偏置项本身可依赖 <span class="math-source">$\phi$</span>，严格求解时要移到方程同侧，不能将其当独立常数。</p>
+<p><strong>从力矩检查系数。</strong> 车身小角度侧倾 <span class="math-source">$\phi$</span> 时，两侧车轮相对车身的垂向位移幅值约为 <span class="math-source">$B\phi/2$</span>。单侧弹性力为 <span class="math-source">$k_w B\phi/2$</span>，两侧方向相反、力矩同向。两力分别乘 <span class="math-source">$B/2$</span> 再相加，得 <span class="math-source">$M_\phi=k_wB^2\phi/2$</span>。若题目给的是一整轴两侧合计的垂向刚度，先换成单侧再代入，避免多算一倍。</p>
+<p><a href="../配图/2026-11-30_1952501_02535.jpg" target="_blank" rel="noopener"><img alt="42:15 p.50，侧倾角刚度，垂向刚度与左右弹性力矩" src="../配图/2026-11-30_1952501_02535.jpg"/></a></p>
+<h3>左右轮载改变怎样影响稳态转向 · p.56–58</h3>
+<p>在同一侧偏角下，分别从轮胎曲线上读取内、外侧轮的侧向力，再把二者相加。若曲线随轮载增长逐渐变平，则外轮增载多提供的侧向力小于内轮减载损失的侧向力。此时若要求整轴提供原来的力，必须增大该轴侧偏角幅值。前轴这种效应更强，车辆趋向不足转向；后轴更强则趋向过多转向。讨论“加硬某一轴防倾杆”时，要写清它改变的是前后轴分担侧倾力矩的比例，同时说明比较时保持的车速、转弯工况和轮胎条件。</p>
+<p><strong>练习。</strong> 弯中车身侧倾角变小，能否单凭这一现象断言不足转向加大？不能。前后轴一起加硬也会减小车身侧倾角，但前后分配未必改变；还要比较两轴的载荷转移及轮胎力曲线。</p>
+<p><a href="../配图/2026-11-30_1952501_04315.jpg" target="_blank" rel="noopener"><img alt="71:55 p.55，悬挂质量离心力矩、重力矩和非悬挂质量离心力矩的方向与力臂" src="../配图/2026-11-30_1952501_04315.jpg"/></a></p>
+<h3>老师强调的简答题 · 65:12 前后，第五章 p.54–55</h3>
+<p><strong>问：汽车稳态圆周行驶时，作用于车身的侧倾力矩由哪三部分组成？</strong> 老师说这三项“一定要会”，并说如果考到属于送分题。按 p.55 的受力图作答：</p>
+<ol><li><strong>悬挂质量的离心力矩</strong>。<span class="math-source">$F_{sy}=m_su^2/R$</span>，悬挂质量质心到侧倾轴线的力臂为 <span class="math-source">$h$</span>，故 <span class="math-source">$M_{\rm I}=F_{sy}h$</span>。</li><li><strong>侧倾后悬挂质量的重力矩</strong>。质心相对原中心平面横移 <span class="math-source">$e$</span>，故 <span class="math-source">$M_{\rm II}=G_se\approx G_sh\phi_r$</span>，小角度 <span class="math-source">$\phi_r$</span> 以弧度计。</li><li><strong>独立悬架中非悬挂质量的离心力矩</strong>。若侧倾中心离地高度为 <span class="math-source">$h_0$</span>、非悬挂质量质心高度为 <span class="math-source">$r$</span>，按课件正方向，<span class="math-source">$M_{\rm III}=-F_{uy}(h_0-r)$</span>，其中 <span class="math-source">$F_{uy}=m_uu^2/R$</span>。先按高度差判方向，再作代数求和。</li></ol>
+<p>侧倾角由总力矩与总侧倾角刚度共同决定。分子为这三个<strong>外力矩</strong>之和，分母为前悬架、后悬架和横向稳定杆的<strong>侧倾角刚度</strong>之和。把“前悬架、后悬架、稳定杆”写成三种外力矩，会答错题目所问的物理量。</p>
+<p><a href="../配图/2026-11-30_1952501_04995.jpg" target="_blank" rel="noopener"><img alt="83:15 p.56–57，左右垂向载荷转移与轮胎侧偏特性" src="../配图/2026-11-30_1952501_04995.jpg"/></a></p>
+<h3>回放时间轴</h3>
+<ul><li>00:00-05:10：p.46，从二自由度模型过渡到实际前后轴侧偏角</li><li>05:10-09:35：p.47，不同形式悬架与侧倾轴线</li><li>09:35-22:45：p.48，根据车轮运动瞬心与接地点作侧倾中心</li><li>22:45-28:30：独立与非独立悬架的不同作图方法</li><li>28:30-34:55：p.49，悬架线刚度、车轮和弹簧位移</li><li>34:55-44:05：p.50，侧倾角刚度，垂向刚度与左右弹性力矩</li><li>44:05-48:50：课间休息，投影保留受力分析</li><li>48:50-53:40：继续区分簧载与非簧载质量及其受力</li><li>53:40-56:55：p.51–52，比较单侧、双侧刚度与力臂</li><li>56:55-65:12：p.53–54，从力矩平衡估算车身侧倾角</li><li>65:12-68:15：p.54，老师提醒掌握总侧倾力矩的三个来源</li><li>68:15-78:20：p.55，悬挂质量离心力矩、重力矩和非悬挂质量离心力矩的方向与力臂</li><li>78:20-89:10：p.56–57，左右垂向载荷转移与轮胎侧偏特性</li><li>89:10-94:05：p.58，前后轴侧偏刚度变化与稳态转向趋势</li><li>94:05-99:32：下课后录制尾段</li></ul>
+<p><a href="../原始字幕/2026-11-30_原文.txt">完整课堂转写</a> · <a href="../原始字幕/2026-11-30_字幕.srt">带时间字幕</a> · <a href="../原始字幕/2026-11-30_时间轴.txt">连续时间轴</a> · <a href="../复习目录.html">返回复习目录</a></p></main></body></html>

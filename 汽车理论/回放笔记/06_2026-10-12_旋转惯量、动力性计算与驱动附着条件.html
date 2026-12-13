@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>06_2026-10-12_旋转惯量、动力性计算与驱动附着条件 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="06_2026-10-12_旋转惯量、动力性计算与驱动附着条件.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>第 06 讲 · 2026-10-12 · 旋转惯量、动力性计算与驱动附着条件</h3>
+<p>吴旭东 · Look 1952494 · 录制 99:37 · 对应 第二章 p.21–35。</p>
+<p><a href="../原始字幕/2026-10-12_原文.txt">原始 TXT</a> · <a href="../原始字幕/2026-10-12_字幕.srt">逐句 SRT</a> · <a href="../复习目录.html">返回目录</a></p>
+<h3>旋转质量换算系数的推导</h3>
+<p>车速增加时，车身平动与旋转部件的转速同时增加。只用 <span class="math-source">$ma_x$</span> 会漏掉旋转部分。以发动机飞轮和四轮为例，先把各惯性力矩折算到轮端，再除以半径：</p>
+<p><span class="math-source">$$F_j=\delta ma_x,\qquad\delta=1+\frac{\sum I_w}{mr^2}+\frac{I_fi_g^2i_0^2\eta_T}{mr^2}.$$</span></p>
+<p>传动比平方来自两次换算：一次将惯性力矩传到轮端，一次将发动机角加速度换成轮端角加速度。公式只包含选取的部件，若题目给出其它旋转件，需按其所在轴继续折算。</p>
+<p>【老师反复解释｜00:15–22】某些车辆一挡虽然驱动力大，但一挡的等效惯量也大，二挡可能得到更大加速度，所以起步加速定义写“一挡或二挡”。这不意味着一挡无用：匀速爬坡不需要克服加速惯性，一挡仍可发挥较大轮端转矩。</p>
+<h3>驱动力—行驶阻力平衡图</h3>
+<p><span class="math-source">$$F_t=F_f+F_w+F_i+F_j.$$</span></p>
+<p>这是把相关作用折算到纵向后的标量行驶方程，不替代整车全部力矩平衡。在驱动力图上叠加 <span class="math-source">$F_f+F_w$</span>，剩余能力可分配给爬坡或加速。</p>
+<p>最高车速：平路匀速时求 <span class="math-source">$F_t=F_f+F_w$</span> 的可达交点，并检查各挡转速范围。00:34–38 老师给出多种图形：四挡最高车速可能比五挡更大；五挡仍可用于经济巡航；没有平衡交点时，转速上限可能先限制车速。不能只在最高挡上找点。</p>
+<h3>加速时间与最佳动力换挡点</h3>
+<p><span class="math-source">$$a_x(u)=\frac{F_t-F_f-F_w}{\delta m},\qquad t=\frac1{3.6}\int_{u_1}^{u_2}\frac{du}{a_x(u)}.$$</span></p>
+<p>速度用 km/h 时必须带 <span class="math-source">$1/3.6$</span>。将加速度曲线取倒数，曲线下面积对应时间；选择可用挡位中最小的倒数曲线，使积分面积最小。</p>
+<p>【老师强调｜00:55–58】最佳动力换挡点应由加速度或加速度倒数曲线确定。不同挡位 <span class="math-source">$\delta$</span> 不同时，不能直接把驱动力图的交点当成最佳换挡点。若没有交点，要结合转速边界决定。</p>
+<p>理想积分未包括离合器接合和换挡中断时间。内燃机车不能从发动机零转速按固定传动比一路积分；通常从离合器接合后的可用最低车速开始，实际起步阶段另行建模。因此理论加速时间与实测不应混为一谈。</p>
+<h3>爬坡、动力因数与功率平衡</h3>
+<p>匀速爬坡令 <span class="math-source">$a_x=0$</span>，由 <span class="math-source">$F_t-F_w=G(f\cos\alpha+\sin\alpha)$</span> 求坡角，再转成 <span class="math-source">$i=\tan\alpha$</span>。最大坡度不宜按小角度处理，最大值还对应特定车速范围。</p>
+<p>定义 <span class="math-source">$D=(F_t-F_w)/G$</span>，则 <span class="math-source">$D=\psi+\delta a_x/g$</span>。把与质量不直接成比例的风阻移到左边后，可用无量纲动力因数讨论载荷和道路条件。功率图表示同一能量平衡，后备功率是可用功率与阻力所需功率之差；更多挡位使发动机高功率区域覆盖更宽车速范围。</p>
+<h3>驱动条件不等于附着条件</h3>
+<p>动力源必须能够克服阻力，但轮胎还要能把力传给地面。驱动轴实际地面纵向力在忽略转动加速时是 <span class="math-source">$F_x=F_t-F_{f,drive}$</span>，须满足 <span class="math-source">$F_x\le\varphi F_{z,drive}$</span>。</p>
+<p>【老师强调｜01:26–30】先在车轮力矩层面扣除滚阻，再检查地面切向力；不能把驱动轴和从动轴滚阻重复扣除。若使用简化的 <span class="math-source">$F_t\le\varphi F_z$</span>，必须说明已忽略相应滚阻。完整推导见<a href="../章节合并/第02章_汽车的动力性.html">第二章</a>。</p>
+<h3>回放时间轴</h3>
+<p>00:00-05:00：四类阻力与加速惯性 05:00-15:00：飞轮和车轮惯性折算推导 15:00-23:00：挡位影响及二挡起步的条件 23:00-27:00：行驶方程和标量平衡的含义 27:00-30:00：驱动力与阻力平衡图 30:00-39:00：最高车速及转速边界 39:00-45:00：各挡加速度曲线 45:00-51:00：课间与签到 51:00-58:00：倒数积分与最佳动力换挡点 58:00-61:00：理论加速时间的起步和换挡边界 61:00-66:00：最大爬坡度计算 66:00-72:00：动力因数及动力特性图 72:00-83:00：功率平衡和后备功率 83:00-91:00：驱动条件与附着条件 91:00-94:00：影响驱动轴法向载荷的因素 94:00-99:37：下课与个别事务，不作知识点</p></main></body></html>

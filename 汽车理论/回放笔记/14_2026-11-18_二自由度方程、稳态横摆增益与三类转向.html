@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>14_2026-11-18_二自由度方程、稳态横摆增益与三类转向 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="14_2026-11-18_二自由度方程、稳态横摆增益与三类转向.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 第 14 讲 · 二自由度方程、稳态横摆增益与三类转向</h3>
+<p>2026-11-18｜第五章 p.15–31｜录制 99:37。<a href="../Canvas课件/5%20汽车的操纵稳定性.pdf">第五章原课件</a></p>
+<h3>课前回顾 · 为什么横向加速度里还有一项？</h3>
+<p>00:00 从第五章 p.15 的线性模型接上。老师先回顾纵向速度近似不变、车体只保留侧向与横摆运动，再把 <span class="math-source">$t$</span> 与 <span class="math-source">$t+\Delta t$</span> 的速度投影到同一组轴上。即使随车坐标下的横向速度 <span class="math-source">$v$</span> 不变，车头不断转向，纵向速度矢量仍然改变方向。于是 <span class="math-source">$a_y=\dot v+u\omega_r$</span>；稳态转弯中 <span class="math-source">$\dot v=0$</span>，车仍然有向心加速度。</p>
+<h3>从几何、轮胎到整车方程 · p.15–18</h3>
+<p>模型忽略悬架侧倾和转向系统动态，仅保留车身平面内的侧向运动与绕垂直轴的横摆运动；纵向速度 <span class="math-source">$u$</span> 近似不变。前后轴分别合并成一个轮胎，轮胎侧偏力与侧偏角近似线性，忽略左右载荷转移、空气力及回正力矩变化。课件以侧向加速度约小于 <span class="math-source">$0.4g$</span> 描述线性适用范围，具体轮胎的线性边界仍取决于工况。</p>
+<p>记 <span class="math-source">$a$</span> 为质心到前轴距离，<span class="math-source">$b$</span> 为质心到后轴距离，<span class="math-source">$L=a+b$</span>；<span class="math-source">$v$</span> 为车身坐标系侧向速度，<span class="math-source">$\omega_r$</span> 为横摆角速度，<span class="math-source">$\beta=v/u$</span> 为质心侧偏角，<span class="math-source">$I_z$</span> 为绕质心垂直轴的转动惯量。这里的 <span class="math-source">$\beta$</span> 与第四章制动力分配系数同字母、不同物理量。</p>
+<p>车身坐标轴自身转动，因此侧向加速度不只是 <span class="math-source">$\dot v$</span>：</p>
+<p><span class="math-source">$$a_x=\dot u-v\omega_r,\qquad a_y=\dot v+u\omega_r.$$</span></p>
+<p>小角度下，课件的有符号轮胎侧偏角为</p>
+<p><span class="math-source">$$\alpha_1=\beta+\frac{a\omega_r}{u}-\delta,\qquad \alpha_2=\beta-\frac{b\omega_r}{u}.$$</span></p>
+<p><a href="../配图/ch5_p17.png" target="_blank" rel="noopener"><img alt="侧偏角与二自由度模型受力" src="../配图/ch5_p17.png"/></a></p>
+<p>课件采用 <span class="math-source">$F_{Y1}=k_1\alpha_1$</span>、<span class="math-source">$F_{Y2}=k_2\alpha_2$</span>，在此侧偏角正方向下 <span class="math-source">$k_1,k_2&lt;0$</span>。若采用正的侧偏刚度幅值 <span class="math-source">$C_f=-k_1&gt;0,C_r=-k_2&gt;0$</span>，力应写成 <span class="math-source">$F_Y=-C\alpha$</span>。<strong>不能把正刚度数值直接代入课件采用负刚度的公式。</strong></p>
+<p>由侧向力及横摆力矩平衡：</p>
+<p><span class="math-source">$$m(\dot v+u\omega_r)=F_{Y1}+F_{Y2},\qquad I_z\dot\omega_r=aF_{Y1}-bF_{Y2}.$$</span></p>
+<p>代入轮胎关系，可得与课件一致的模型：</p>
+<p><span class="math-source">$$\begin{cases}(k_1+k_2)\beta+\dfrac{ak_1-bk_2}{u}\omega_r-k_1\delta=m(\dot v+u\omega_r),\\(ak_1-bk_2)\beta+\dfrac{a^2k_1+b^2k_2}{u}\omega_r-ak_1\delta=I_z\dot\omega_r.\end{cases}$$</span></p>
+<p>建模链条是：几何速度关系给侧偏角，轮胎特性给侧向力，牛顿方程与力矩方程给运动响应。两条一阶方程相互耦合，消去一个状态后可得到一个二阶方程。</p>
+<p><strong>力矩符号怎么检查？</strong> 假设前、后轴各受一个向左的侧向力。绕质心看，前轴力使车头左转，后轴力使车尾左移，两者的横摆力矩方向相反；而在横向合力方程里，两项方向相同。这给出了两条方程的独立检查。</p>
+<p><a href="../配图/2026-11-18_1952510_00450.jpg" target="_blank" rel="noopener"><img alt="07:30 p.17，前后轮侧偏角、侧偏力和横摆力矩" src="../配图/2026-11-18_1952510_00450.jpg"/></a></p>
+<h3>用一条增益曲线比较三种稳态转向 · p.19–25</h3>
+<p>稳态时 <span class="math-source">$\dot v=0$</span>、<span class="math-source">$\dot\omega_r=0$</span>。解两条代数方程得到</p>
+<p><span class="math-source">$$\left(\frac{\omega_r}{\delta}\right)_s=\frac{u/L}{1+Ku^2},\qquad K=\frac{m}{L^2}\left(\frac{a}{k_2}-\frac{b}{k_1}\right).$$</span></p>
+<p>若用正刚度幅值，则</p>
+<p><span class="math-source">$$K=\frac{m}{L^2}\left(\frac{b}{C_f}-\frac{a}{C_r}\right).$$</span></p>
+<p><span class="math-source">$u$</span> 用 m/s，<span class="math-source">$K$</span> 单位为 s²/m²，增益单位为 s⁻¹。该增益也称转向灵敏度。</p>
+<div class="table-scroll"><table><thead><tr><th>类型</th><th>条件</th><th>固定转角、车速提高时</th><th>关键车速</th></tr></thead><tbody><tr><td>中性转向</td><td><span class="math-source">$K=0$</span></td><td><span class="math-source">$R=L/\delta$</span> 不变，增益为 <span class="math-source">$u/L$</span></td><td>无特征车速或有限临界车速</td></tr><tr><td>不足转向</td><td><span class="math-source">$K&gt;0$</span></td><td><span class="math-source">$R=(1+Ku^2)L/\delta$</span> 增大</td><td><span class="math-source">$u_{ch}=1/\sqrt K$</span></td></tr><tr><td>过多转向</td><td><span class="math-source">$K&lt;0$</span></td><td>在稳定范围内 <span class="math-source">$R$</span> 减小</td><td><span class="math-source">$u_{cr}=\sqrt{-1/K}$</span></td></tr></tbody></table></div>
+<p>不足转向的增益随车速先增后减，对 <span class="math-source">$u/(L(1+Ku^2))$</span> 求导，分子为 <span class="math-source">$1-Ku^2$</span>，所以在特征车速取得最大值；此时它是同车速中性转向增益的一半。过多转向在接近临界车速时线性模型增益趋于无穷，表示模型失稳边界，不表示真实汽车能产生无限横摆角速度。</p>
+<p><a href="../配图/ch5_p25.png" target="_blank" rel="noopener"><img alt="三种稳态转向特性" src="../配图/ch5_p25.png"/></a></p>
+<p><a href="../配图/2026-11-18_1952510_03545.jpg" target="_blank" rel="noopener"><img alt="59:05 p.24–25，过多转向、临界车速与三类增益曲线" src="../配图/2026-11-18_1952510_03545.jpg"/></a></p>
+<h3>同一性能的另外三种表示 · p.26–29</h3>
+<p>课件 p.26 起用前后轮侧偏角的绝对值比较来解释转向趋势。为避免与建模的有符号 <span class="math-source">$\alpha_i$</span> 混淆，这里记侧偏角幅值为 <span class="math-source">$\bar\alpha_1,\bar\alpha_2$</span>：</p>
+<p><span class="math-source">$$\delta=\frac LR+(\bar\alpha_1-\bar\alpha_2)=\frac LR+KLa_y.$$</span></p>
+<p>前轴侧偏角幅值较大，需要更多转角抵消前轴偏离，趋于不足转向；后轴幅值较大则趋于过多转向。超过线性范围后，要看侧偏角差随侧向加速度的曲线斜率，不能机械沿用常数 <span class="math-source">$K$</span>。</p>
+<p>若保持转角不变，则 <span class="math-source">$R/R_0=1+Ku^2$</span>，其中 <span class="math-source">$R_0=L/\delta$</span>。若保持半径不变，低速转角 <span class="math-source">$\delta_0=L/R$</span>，应有 <strong><span class="math-source">$\delta/\delta_0=1+Ku^2$</span></strong>。课件 p.28 方框把后一比值写成倒数，按前面的增益关系校正。</p>
+<p>中性转向点是使前后轴产生相同侧偏角的侧向力作用点。其距前轴为</p>
+<p><span class="math-source">$$a&#x27;=\frac{k_2}{k_1+k_2}L=\frac{C_r}{C_f+C_r}L.$$</span></p>
+<p>静态储备系数为 <span class="math-source">$SM=(a&#x27;-a)/L$</span>。质心在中性转向点之前，<span class="math-source">$SM&gt;0$</span>，为不足转向；重合为中性转向；质心在后方则为过多转向。该结论属于所用线性模型。</p>
+<p><strong>做题检查。</strong> 给定同样的前轮转角，若提高车速后半径变大，则 <span class="math-source">$R/R_0&gt;1$</span>，故 <span class="math-source">$K&gt;0$</span>；若改为固定半径，提高车速要加大方向输入。由增益式可直接推出这两个结论，可借此校对 p.28 的比值方向。最后投影进入 p.30–31，下一步将保留两个时间导数以研究进入稳态前的过程。</p>
+<p><a href="../配图/2026-11-18_1952510_04925.jpg" target="_blank" rel="noopener"><img alt="82:05 p.29，中性转向点、质心位置与静态储备" src="../配图/2026-11-18_1952510_04925.jpg"/></a></p>
+<h3>老师点名的考图 · 58:25 前后</h3>
+<p>第五章 p.25 那幅图，横轴是车速 <span class="math-source">$u$</span>，纵轴是稳态横摆角速度增益 <span class="math-source">$(\omega_r/\delta)_s$</span>。老师说这组曲线“考试考得也挺多”，并提醒不要和后面的图混在一起。闭卷画图可以先画中性转向直线 <span class="math-source">$u/L$</span>，再把不足转向画在直线下方，过多转向画在直线上方。三条线在低速端斜率相同。</p>
+<p>不足转向曲线在特征车速 <span class="math-source">$u_{\rm ch}=1/\sqrt K$</span> 达到峰值；此时增益是<strong>同速中性转向增益的一半</strong>。过多转向曲线在 <span class="math-source">$u_{\rm cr}=1/\sqrt{-K}$</span> 前越来越陡，临界车速是线性模型的稳定边界。换到“固定半径所需转角—车速”图时，先写 <span class="math-source">$\delta=(L/R)(1+Ku^2)$</span>；不足转向所需转角随速增大，两幅图不能照搬同一上下关系。</p>
+<p>静态储备的课堂追问（约 88–90 分钟）可以这样答：在中性转向点施加侧向力，前、后轴产生相等侧偏角，对应中性响应。若质心不与它重合，要判断等效力矩是帮助还是抵抗原来的转向。按本课的定义，质心在中性转向点前方时静态储备为正，趋于不足转向。</p>
+<h3>回放时间轴</h3>
+<ul><li>00:00-03:20：p.15，复习线性化假设，用运动前后的速度投影求加速度</li><li>03:20-07:30：p.16，随车坐标系旋转带来的速度变化项</li><li>07:30-20:30：p.17，前后轮侧偏角、侧偏力和横摆力矩</li><li>20:30-24:55：p.18，将轮胎关系代入力和力矩方程</li><li>24:55-35:40：p.19–21，对前轮转角阶跃求稳态响应和横摆角速度增益</li><li>35:40-44:18：p.22–23，稳定性因数、中性与不足转向、特征车速</li><li>44:18-49:27：老师宣布课间休息；投影仍保留稳态增益图</li><li>49:27-56:05：继续比较特征车速、横摆增益与过多转向</li><li>56:05-64:25：p.24–25，过多转向、临界车速与三类增益曲线</li><li>64:25-82:05：p.26–28，用前后侧偏角差与半径比表示同一转向趋势</li><li>82:05-90:55：p.29，中性转向点、质心位置与静态储备</li><li>90:55-94:11：p.30–31，转入瞬态响应并回看运动方程</li><li>94:11-99:37：老师宣布下课，余下为录制尾段</li></ul>
+<p><a href="../原始字幕/2026-11-18_原文.txt">完整课堂转写</a> · <a href="../原始字幕/2026-11-18_字幕.srt">带时间字幕</a> · <a href="../原始字幕/2026-11-18_时间轴.txt">连续时间轴</a> · <a href="../复习目录.html">返回复习目录</a></p></main></body></html>
