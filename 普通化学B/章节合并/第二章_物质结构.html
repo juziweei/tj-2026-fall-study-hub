@@ -1,0 +1,1141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第二章_物质结构 · 普通化学 B</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">普通化学 B</div><small>物质结构与化学反应基本规律 · 2026 秋</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../普通化学B_总复习笔记.html">总复习笔记</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">课件原文</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="第二章_物质结构.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="_1">第二章 · 物质结构</h3>
+<h3 id="21">2.1 原子结构与元素周期律</h3>
+<h4 id="1">1. 本节的推理主线</h4>
+<p>原子光谱说明能量并非连续取值；微观粒子的波粒二象性使“电子沿一条确定轨道运动”的图像失效；波函数和四个量子数描述电子状态；多电子原子中的屏蔽、钻穿与电子间作用决定轨道能级和电子排布；最外层及次外层电子排布的周期性，进一步解释半径、电离能、电子亲和能与电负性的周期变化。</p>
+<p>【复习考点】会从电子排布解释性质，比孤立背诵周期表箭头更重要。比较前先检查：对象是原子还是离子、是否等电子、是否处在同一周期或同一族、所用半径是否同一种定义。</p>
+<h4 id="2">2. 从玻尔模型到量子力学模型</h4>
+<p>（课件 2.1 上，PDF p.4–40。）</p>
+<h5 id="21_1">2.1 玻尔模型解决了什么，又为什么不够</h5>
+<p>玻尔把氢原子的允许能量离散化。氢原子的能级近似为</p>
+<p><span class="math-source">$$E_n=-\frac{2.18\times10^{-18}}{n^2}\ \mathrm{J}=-\frac{13.6}{n^2}\ \mathrm{eV},\qquad n=1,2,\ldots$$</span></p>
+<p>负号表示以自由电子与原子核无限分离为能量零点时，电子处于束缚态。<span class="math-source">$n$</span> 增大，能量升高并趋于零；<span class="math-source">$n=1$</span> 是基态。向高能级跃迁需要吸收能量，向低能级跃迁放出光子：</p>
+<p><span class="math-source">$$h\nu=|E_f-E_i|,\qquad \lambda=\frac{c}{\nu}.$$</span></p>
+<p>光子能量总为正；原子的能量变化则有正负。不能把任意跃迁都写成“光子能量等于终态减初态”而忽略发射情形。玻尔轨道及 <span class="math-source">$L=n\hbar$</span> 是模型中的假设，不能直接当作现代电子运动的实景图。该模型能解释类氢体系的部分规律，对多电子原子和精细光谱不足。</p>
+<h5 id="22">2.2 物质波与不确定关系</h5>
+<p>德布罗意关系为</p>
+<p><span class="math-source">$$\lambda=\frac{h}{p}\approx\frac{h}{mv}.$$</span></p>
+<p>后一式适用于非相对论速度。课件给出的电子例：<span class="math-source">$m=9.1\times10^{-31}\ \mathrm{kg}$</span>、<span class="math-source">$v=5.9\times10^5\ \mathrm{m\,s^{-1}}$</span>，所以</p>
+<p><span class="math-source">$$\lambda=\frac{6.626\times10^{-34}}{9.1\times10^{-31}\times5.9\times10^5}
+\approx1.23\times10^{-9}\ \mathrm m=1.23\times10^3\ \mathrm{pm}.$$</span></p>
+<p>同样计算尘粒，若 <span class="math-source">$m=10^{-8}\ \mathrm{kg}$</span>、<span class="math-source">$v=10^{-2}\ \mathrm{m\,s^{-1}}$</span>，则 <span class="math-source">$\lambda=6.626\times10^{-24}\ \mathrm m$</span>，远小于宏观尺度，因而波动性不明显。结论是波粒二象性普遍存在，但显著性取决于尺度。</p>
+<p>位置与同方向动量的不确定度满足</p>
+<p><span class="math-source">$$\Delta x\,\Delta p_x\geq\frac{\hbar}{2}=\frac{h}{4\pi}.$$</span></p>
+<p>这不是“仪器再精密一些就能完全解决”的误差，而是量子状态的限制。电子不能同时被赋予经典意义下完全确定的位置和动量，也就不宜用确定轨道描述。</p>
+<h5 id="23">2.3 波函数、轨道与电子云</h5>
+<p>定态薛定谔方程可写为</p>
+<p><span class="math-source">$$\left[-\frac{\hbar^2}{2m}\nabla^2+V\right]\psi=E\psi.$$</span></p>
+<p>本课程重点是各量的意义：<span class="math-source">$\psi$</span> 描述电子的量子状态；<span class="math-source">$|\psi|^2$</span> 是空间概率密度；小体积元中的概率为 <span class="math-source">$|\psi|^2\mathrm dV$</span>。归一化条件为 <span class="math-source">$\int|\psi|^2\mathrm dV=1$</span>。轨道是单电子空间波函数，不是电子跑过的路径；电子云是概率密度的图示，点密不表示那里同时存在许多电子。</p>
+<h4 id="3">3. 四个量子数：取值、物理意义与计数</h4>
+<p>（课件 2.1 上，PDF p.41–53。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>量子数</th>
+<th>允许取值</th>
+<th>主要意义</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主量子数 <span class="math-source">$n$</span></td>
+<td><span class="math-source">$1,2,3,\ldots$</span></td>
+<td>电子层、轨道尺度；类氢能量由它决定</td>
+<td>把 <span class="math-source">$n$</span> 写成 0</td>
+</tr>
+<tr>
+<td>角量子数 <span class="math-source">$l$</span></td>
+<td><span class="math-source">$0,1,\ldots,n-1$</span></td>
+<td>亚层及角分布形状</td>
+<td>以为 <span class="math-source">$l$</span> 可以等于 <span class="math-source">$n$</span></td>
+</tr>
+<tr>
+<td>磁量子数 <span class="math-source">$m_l$</span></td>
+<td><span class="math-source">$-l,-l+1,\ldots,+l$</span></td>
+<td>同一亚层不同空间取向</td>
+<td>漏掉 0，或越过 <span class="math-source">$\pm l$</span></td>
+</tr>
+<tr>
+<td>自旋磁量子数 <span class="math-source">$m_s$</span></td>
+<td><span class="math-source">$+\tfrac12,-\tfrac12$</span></td>
+<td>自旋在选定轴上的分量</td>
+<td>写成 <span class="math-source">$0$</span> 或 <span class="math-source">$\pm1$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>前三个量子数确定一个原子轨道；加入 <span class="math-source">$m_s$</span> 后才描述一个电子的完整单电子状态。<span class="math-source">$l=0,1,2,3$</span> 依次对应 s、p、d、f 亚层。</p>
+<p>一个亚层的轨道数与电子容量分别为 <span class="math-source">$2l+1$</span>、<span class="math-source">$2(2l+1)$</span>；一个电子层则为</p>
+<p><span class="math-source">$$N_{orb}=\sum_{l=0}^{n-1}(2l+1)=n^2,\qquad N_{e,max}=2n^2.$$</span></p>
+<p>因此 s、p、d、f 分别有 1、3、5、7 个轨道，最多容纳 2、6、10、14 个电子。第三层包含 3s、3p、3d，共 <span class="math-source">$1+3+5=9$</span> 个轨道、最多 18 个电子；“第三周期只有 8 个元素”不等于“第三层只能容纳 8 个电子”，因为实际填充存在能级交错。</p>
+<p><strong>判断例题。</strong> <span class="math-source">$(3,2,2,+\tfrac12)$</span> 合法：<span class="math-source">$l=2\leq n-1$</span>，<span class="math-source">$m_l=2\leq l$</span>。<span class="math-source">$(2,2,0,+\tfrac12)$</span> 不合法，第一步就违反 <span class="math-source">$l\leq n-1$</span>。做题按 <span class="math-source">$n\rightarrow l\rightarrow m_l\rightarrow m_s$</span> 的顺序逐项检查，不必先画轨道。</p>
+<p>Na 的 3s 价电子有 <span class="math-source">$n=3,l=0,m_l=0$</span>，自旋可取两种方向之一；未指定外场或具体排布约定时，不应说它只能是 <span class="math-source">$+\tfrac12$</span>。</p>
+<h4 id="4">4. 轨道图、电子云图与径向分布</h4>
+<p>（课件 2.1 上，PDF p.54–68。）</p>
+<p>球坐标下可分离为</p>
+<p><span class="math-source">$$\psi_{nlm}(r,\theta,\phi)=R_{nl}(r)Y_{lm}(\theta,\phi).$$</span></p>
+<p><span class="math-source">$R$</span> 体现径向变化，<span class="math-source">$Y$</span> 体现角分布。s 轨道具有球对称性；p 轨道常画成沿三条坐标轴取向的哑铃；五个 d 轨道中，<span class="math-source">$d_{z^2}$</span> 的形状有两个轴向瓣和一个环，不能把所有 d 轨道都画成相同的四叶形。</p>
+<p><a href="../配图/2.1_轨道形状.png" target="_blank" rel="noopener"><img alt="轨道角分布与相位" src="../配图/2.1_轨道形状.png" /></a></p>
+<p><em>原图：课件 2.1 上 PDF p.62。左侧角波函数的正负号表示相位；右侧为电子云角分布，不能把相位当作电荷。</em></p>
+<p>波函数图可以标正、负相位；概率密度 <span class="math-source">$|\psi|^2$</span> 非负，电子云图不应再标“正电子云、负电子云”。轨道边界图只表示选定概率范围，不是硬边界。</p>
+<h5 id="41">4.1 密度最大的位置不等于球壳概率最大的位置</h5>
+<p>若采用归一化球谐函数 <span class="math-source">$\int |Y|^2\mathrm d\Omega=1$</span>，则半径 <span class="math-source">$r$</span> 到 <span class="math-source">$r+\mathrm dr$</span> 球壳内的概率为</p>
+<p><span class="math-source">$$P(r,r+\mathrm dr)=r^2|R_{nl}(r)|^2\mathrm dr,\qquad D(r)=r^2|R_{nl}(r)|^2.$$</span></p>
+<p>对球对称的完整波函数，也可写 <span class="math-source">$D(r)=4\pi r^2|\psi(r)|^2$</span>。两种写法中的 <span class="math-source">$R$</span> 与 <span class="math-source">$\psi$</span> 不是同一个量，不能把系数混用。课件 p.66 的 <span class="math-source">$4\pi r^2R^2$</span> 必须结合其径向函数定义判断；采用上式归一化时，径向部分的球壳概率不再额外乘 <span class="math-source">$4\pi$</span>。</p>
+<p>氢原子 1s 态：</p>
+<p><span class="math-source">$$\psi_{1s}=\frac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0},\qquad D_{1s}(r)=\frac{4r^2}{a_0^3}e^{-2r/a_0}.$$</span></p>
+<p><span class="math-source">$|\psi|^2$</span> 在核处最大，但 <span class="math-source">$D(0)=0$</span>，因为核处球壳体积为零；<span class="math-source">$D(r)$</span> 在 <span class="math-source">$r=a_0$</span> 最大。这是“电子最可能距核多远”与“哪一点概率密度最高”的区别。</p>
+<p><a href="../配图/2.1_径向分布.png" target="_blank" rel="noopener"><img alt="径向概率分布" src="../配图/2.1_径向分布.png" /></a></p>
+<p><em>原图：课件 2.1 上 PDF p.67；阅读时先辨认纵轴是概率密度还是径向分布。</em></p>
+<h5 id="42">4.2 节点与峰数</h5>
+<p>对类氢轨道，径向节点数为 <span class="math-source">$n-l-1$</span>，角节点数为 <span class="math-source">$l$</span>，总节点数为 <span class="math-source">$n-1$</span>。相应径向分布通常有 <span class="math-source">$n-l$</span> 个峰。例如 3s 有 2 个径向节点、3 个径向峰；3p 有 1 个径向节点、2 个峰；3d 无径向节点、1 个峰。角节点不一定都是平面，例如某些 d 轨道涉及圆锥节点。</p>
+<h4 id="5">5. 多电子原子的能级：屏蔽与钻穿</h4>
+<p>（课件 2.1 上，PDF p.69–81。）</p>
+<p>类氢原子只有一个电子，非相对论近似下能量主要由 <span class="math-source">$n$</span> 决定，同一 <span class="math-source">$n$</span> 的不同 <span class="math-source">$l$</span> 轨道简并。多电子原子中电子互相排斥，使一个电子感受到的有效核电荷小于核电荷：</p>
+<p><span class="math-source">$$Z_{\mathrm{eff}}=Z-\sigma.$$</span></p>
+<p><strong>屏蔽效应</strong>强调其他电子削弱核吸引；<strong>钻穿效应</strong>强调某些轨道在靠近原子核的区域仍有较大概率，因而能更强地感受核吸引。同一电子层一般有</p>
+<p>钻穿能力与能量的常见对应为</p>
+<p><span class="math-source">$$ns&gt;np&gt;nd&gt;nf,\qquad E(ns)&lt;E(np)&lt;E(nd)&lt;E(nf).$$</span></p>
+<p>这里的比较应放在同一原子、相同 <span class="math-source">$n$</span> 的语境。不同 <span class="math-source">$n$</span> 的轨道可能交错；“4s 先填、失电子时却常先失 4s”并不矛盾，因为占据状态和离子化会改变轨道能级。</p>
+<h5 id="51">5.1 课件中的屏蔽常数例题</h5>
+<p>对所讨论的 ns、np 电子，课件采用简化 Slater 规则：同组其他电子通常各贡献 0.35（1s 同组为 0.30），<span class="math-source">$n-1$</span> 层各 0.85，更内层各 1.00。不要把这组数字不加区别地用于 nd、nf 电子。</p>
+<p>碳原子的一个 2p 电子，其他同层电子 3 个、1s 电子 2 个：</p>
+<p><span class="math-source">$$\sigma=3\times0.35+2\times0.85=2.75,\quad Z_{\mathrm{eff}}=6-2.75=3.25.$$</span></p>
+<p>氯原子的一个 3p 电子，同层其他电子 6 个、第二层 8 个、第一层 2 个：
+<span class="math-source">$$\sigma=6\times0.35+8\times0.85+2\times1=10.90,\quad Z_{\mathrm{eff}}=17-10.90=6.10.$$</span></p>
+<p>这类规则用于近似估计和解释趋势，不是多电子原子的精确解。</p>
+<h4 id="6">6. 基态电子排布与离子电子排布</h4>
+<p>（课件 2.1 上，PDF p.82–93。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>含义</th>
+<th>画轨道框图时怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能量最低原理</td>
+<td>基态趋于较低的总能量</td>
+<td>按适用的能级顺序填充，并记住典型例外</td>
+</tr>
+<tr>
+<td>泡利不相容原理</td>
+<td>一个原子中没有四个量子数完全相同的两个电子</td>
+<td>每轨道最多 2 个，且自旋相反</td>
+</tr>
+<tr>
+<td>洪特规则</td>
+<td>简并轨道优先单占、自旋平行</td>
+<td>先每框一支同向箭头，再配对</td>
+</tr>
+</tbody>
+</table></div>
+<p>常用填充顺序：</p>
+<p><span class="math-source">$$1s,2s,2p,3s,3p,4s,3d,4p,5s,4d,5p,6s,4f,5d,6p,\ldots$$</span></p>
+<p>它是基态排布的经验指导，不是所有原子、所有离子的固定能级表。Cr、Cu 是本节必须会写的典型例外；“半满、全满较稳定”可帮助记忆，但不能据此自行推演所有过渡元素排布。</p>
+<p>课件 p.80 还用徐光宪的 <span class="math-source">$n+0.7l$</span> 经验值辅助估计亚层顺序，数值较大通常对应较高能级。例如 4s 为 4，3d 为 4.4，帮助记忆先填 4s 再填 3d。该数值不是以 J 或 eV 为单位的真实轨道能量，也不替代已占据原子与离子的具体能级分析。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>基态排布或价电子排布</th>
+<th>解释要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Li</td>
+<td><span class="math-source">$[\mathrm{He}]2s^1$</span></td>
+<td>1 个未成对电子</td>
+</tr>
+<tr>
+<td>N</td>
+<td><span class="math-source">$[\mathrm{He}]2s^22p^3$</span></td>
+<td>3 个 p 轨道各单占</td>
+</tr>
+<tr>
+<td>S</td>
+<td><span class="math-source">$[\mathrm{Ne}]3s^23p^4$</span></td>
+<td>p 亚层有 2 个未成对电子</td>
+</tr>
+<tr>
+<td>Ti</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^24s^2$</span></td>
+<td>价电子涉及 3d 和 4s</td>
+</tr>
+<tr>
+<td>Cr</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^54s^1$</span></td>
+<td>6 个未成对电子</td>
+</tr>
+<tr>
+<td>Cu</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^{10}4s^1$</span></td>
+<td>不是 <span class="math-source">$3d^94s^2$</span></td>
+</tr>
+<tr>
+<td>Fe</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^64s^2$</span></td>
+<td>形成常见阳离子先失 4s</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Fe^{2+}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^6$</span></td>
+<td>先失 2 个 4s 电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Fe^{3+}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^5$</span></td>
+<td>再失 1 个 3d 电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Cu^+}$</span>、<span class="math-source">$\mathrm{Zn^{2+}}$</span></td>
+<td>均为 <span class="math-source">$[\mathrm{Ar}]3d^{10}$</span></td>
+<td>离子电荷不同不妨碍等电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Se^{2-}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^{10}4s^24p^6$</span></td>
+<td>总电子数 36，与 Kr 等电子</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>反推元素例题。</strong> 已知 <span class="math-source">$M^{2+}$</span> 为 <span class="math-source">$3d^5$</span>，中性原子通常为 <span class="math-source">$[\mathrm{Ar}]3d^54s^2$</span>，即 Mn；第四周期、第 7 族（旧式 VII B）、d 区。不能把离子的最高占据层直接当作中性元素的周期。</p>
+<p>重元素还会受到相对论效应等影响，课件以此解释部分重元素特性。基础复习以电子排布、屏蔽和钻穿为主，不把所有重元素反常都归为单一原因。</p>
+<h4 id="7">7. 电子排布怎样联系周期表</h4>
+<p>（课件 2.1 上，PDF p.94–102。）</p>
+<p>主族元素同族具有相似价电子排布，因而化学性质相似；同周期从左到右，核电荷与价电子数有规律地变化。s 区主要为第 1、2 族，p 区主要为第 13–18 族（He 的排布为 <span class="math-source">$1s^2$</span>，位置按化学性质安排）；d 区对应过渡元素，f 区对应内过渡元素。课件另用 ds 区表示铜族、锌族，属于其分类口径。</p>
+<p>各周期元素数依次为 2、8、8、18、18、32、32。周期长度由实际填充的亚层决定，不等于该电子层的最大容量 <span class="math-source">$2n^2$</span>。讨论族号时注意现代 1–18 族与课件旧式 A/B 族号的对应。</p>
+<h4 id="8">8. 四类周期性质：定义优先于箭头</h4>
+<p>（课件 2.1 上，PDF p.103–113；2.1 补充，PDF p.1–6。）</p>
+<h5 id="81">8.1 原子半径、离子半径</h5>
+<p>原子没有硬边界，半径是按共价键、金属晶体或范德华接触等方式定义的量。比较时须采用同类半径和相近配位条件。</p>
+<p>同周期主族从左到右，核吸引总体增强，半径大体减小；同主族向下增加电子层，半径总体增大。等电子离子序列中，核电荷越大通常半径越小，例如</p>
+<p><span class="math-source">$$r(\mathrm{O^{2-}})&gt;r(\mathrm{F^-})&gt;r(\mathrm{Na^+})&gt;r(\mathrm{Mg^{2+}})&gt;r(\mathrm{Al^{3+}}).$$</span></p>
+<p>同元素通常阳离子比原子小、阴离子比原子大。稀有气体常列范德华半径，不能与邻近元素的共价半径直接拼成严格单调曲线。镧系收缩使 Hf 与 Zr 的半径很接近，课件数据为 Hf 略小；不宜推广成各种半径定义下都必须严格小于。</p>
+<h5 id="82">8.2 电离能：气态原子或离子失去电子</h5>
+<p>第一电离能对应</p>
+<p><span class="math-source">$$\mathrm{X(g)\rightarrow X^+(g)+e^-}.$$</span></p>
+<p>逐级电离能对应继续从气态阳离子移去电子，通常逐级增大。特别大的跳跃意味着开始移去内层电子，可帮助判断价电子数。</p>
+<p>同周期总体增加、同族向下总体减小，但亚层与电子配对造成重要例外：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th>正确关系</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Be 与 B</td>
+<td><span class="math-source">$I_1(\mathrm{Be})&gt;I_1(\mathrm B)$</span></td>
+<td>B 首先移去能量较高、较易失去的 2p 电子</td>
+</tr>
+<tr>
+<td>N 与 O</td>
+<td><span class="math-source">$I_1(\mathrm N)&gt;I_1(\mathrm O)$</span></td>
+<td>N 的 <span class="math-source">$2p^3$</span> 单占；O 的 <span class="math-source">$2p^4$</span> 出现成对电子排斥</td>
+</tr>
+<tr>
+<td>Mg 与 Al</td>
+<td><span class="math-source">$I_1(\mathrm{Mg})&gt;I_1(\mathrm{Al})$</span></td>
+<td>3s 与 3p 亚层差异</td>
+</tr>
+<tr>
+<td>P 与 S</td>
+<td><span class="math-source">$I_1(\mathrm P)&gt;I_1(\mathrm S)$</span></td>
+<td><span class="math-source">$3p^3$</span> 与 <span class="math-source">$3p^4$</span> 的配对差异</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以典型排序为 <span class="math-source">$I_1(\mathrm{Na})&lt;I_1(\mathrm{Si})&lt;I_1(\mathrm S)&lt;I_1(\mathrm P)$</span>，以及 <span class="math-source">$I_1(\mathrm{Na})&lt;I_1(\mathrm{Al})&lt;I_1(\mathrm{Mg})$</span>。</p>
+<h5 id="83">8.3 电子亲和能：先确认符号约定</h5>
+<p>过程为 <span class="math-source">$\mathrm{X(g)+e^-\rightarrow X^-(g)}$</span>。课件把放出的能量记为正的电子亲和能 <span class="math-source">$A$</span>，于是该过程的焓变与它符号相反：<span class="math-source">$A=-\Delta H$</span>。有些资料直接列电子附着焓，不能不看定义就比较正负。</p>
+<p>总体上卤素易接受电子，但 F 的 2p 空间紧凑，加入电子的排斥较强，因此第一电子亲和能有 <span class="math-source">$A(\mathrm{Cl})&gt;A(\mathrm F)$</span>；同理可理解 <span class="math-source">$A(\mathrm S)&gt;A(\mathrm O)$</span>。它的周期性例外较多，不适合用一条无条件单调箭头替代。</p>
+<h5 id="84">8.4 电负性：成键时吸引共用电子的能力</h5>
+<p>电负性是相对标度，描述原子在化学键中吸引电子的倾向，不等同于孤立气态原子接收电子的能量。课件常用值：F 4.0、O 3.4、Cl 3.2、N 3.0；按此表最高的三者为 F、O、Cl。一般同周期向右增大、同族向下减小。</p>
+<p>电负性差越大，键的离子性通常越强；但离子键与共价键之间有连续性，不能把一个经验差值当作所有物质的绝对分界。</p>
+<h4 id="9">9. 本节做题顺序与自测</h4>
+<ol>
+<li>量子数题：先检查取值范围，再数轨道或电子，不把“轨道数”与“电子数”混同。</li>
+<li>排布题：先算总电子数，再写基态；形成过渡金属阳离子时先处理最外层 ns 电子。</li>
+<li>性质排序：先找共同条件，再用核电荷、层数、屏蔽、亚层与配对解释例外。</li>
+<li>图像题：先认纵轴与图的类型；<span class="math-source">$\psi$</span> 的相位、<span class="math-source">$|\psi|^2$</span> 的密度、<span class="math-source">$D(r)$</span> 的球壳概率不可混用。</li>
+</ol>
+<p>应能独立回答：为什么 3d 有 5 个轨道？为什么 N 的第一电离能高于 O？为什么 1s 的密度峰在核处而径向概率峰不在核处？为什么 Cr 有 6 个未成对电子？课件末尾 14 道练习的逐题解析见<a href="../习题详解.html">习题详解</a>。</p>
+<p>【老师强调】量子数合法性、轨道/电子计数（9 月 16 日 137:55–139:17）；类氢原子能量只由 <span class="math-source">$n$</span> 决定的适用条件（9 月 23 日 10:51–11:42）；屏蔽、钻穿和排布反推元素（9 月 30 日 09:24–10:41）；Cl/F、S/O 电子亲和能例外的解释链（9 月 30 日 13:26–16:06）。</p>
+<h3 id="22_1">2.2 化学键与分子结构</h3>
+<h4 id="1_1">1. 本节的联系与解题入口</h4>
+<p>原子通过重新分配价电子形成化学键；键的类型、方向和数目影响分子构型；配合物还需要考虑中心离子、配体、配位数和 d 电子排布。结构题可按“数电子 → 判断相互作用 → 确定空间构型 → 解释性质”的顺序处理。</p>
+<p>本节页码均指 <strong>2.2 完整版 PDF</strong>。</p>
+<h4 id="2_1">2. 离子键、离子半径与晶格能</h4>
+<p>（PDF p.3–20。）</p>
+<h5 id="21_2">2.1 离子键的本质与特点</h5>
+<p>离子键是正、负离子之间的静电作用。晶体中不仅存在最近邻正负离子吸引，也有同号离子排斥；最终结构由整体能量与空间排布决定。NaCl 晶体中的化学式表示离子数目比为 <span class="math-source">$1:1$</span>，不意味着晶体由一对对独立 NaCl 小分子堆成。</p>
+<p>离子键通常说“没有方向性、没有饱和性”：静电作用不像一个定向共价轨道那样只能沿特定方向形成，单个离子也不受“已有几根共价键就不能再结合”的限制。但实际配位数仍有限，受离子半径比、斥力、几何堆积和晶体结构限制。</p>
+<h5 id="22_2">2.2 晶格能的定义与比较</h5>
+<p>本课采用<strong>正值的晶格能</strong>：使 <span class="math-source">$1\ \mathrm{mol}$</span> 离子晶体分散为相距无限远的气态离子所需能量。例如</p>
+<p><span class="math-source">$$\mathrm{NaCl(s)\rightarrow Na^+(g)+Cl^-(g)},\qquad U&gt;0.$$</span></p>
+<p>反向的晶格形成焓为负，引用其他资料时需先检查符号。Born–Landé 型表达式可写作</p>
+<p><span class="math-source">$$U=\frac{N_A M|z_+z_-|e^2}{4\pi\varepsilon_0r_0}\left(1-\frac1n\right).$$</span></p>
+<p><span class="math-source">$M$</span> 是与晶体结构有关的马德隆常数，<span class="math-source">$r_0$</span> 是最近邻正负离子间距，<span class="math-source">$n$</span> 表征短程排斥。基础排序抓住 <span class="math-source">$|z_+z_-|$</span> 增大、<span class="math-source">$r_0$</span> 减小，通常使 <span class="math-source">$U$</span> 增大；只有结构等条件相近时，才能直接用这一规律比较。</p>
+<p>同类 NaX 晶体由 F 到 I，阴离子增大、间距增大，晶格能通常减小；同族二价金属氧化物也可用类似方法比较。MgO 中离子电荷数乘积为 4，而 NaCl 为 1，因此电荷是强影响因素。晶格能大的晶体往往熔点较高，但不能只凭晶格能判断溶解度，因为溶解还涉及溶剂化和熵变。</p>
+<h5 id="23_1">2.3 离子的电子构型</h5>
+<p>常见外层构型可按 2 电子、8 电子、9–17 电子、18 电子和 <span class="math-source">$18+2$</span> 电子等分类。例：<span class="math-source">$\mathrm{Na^+}$</span> 为 8 电子外层，<span class="math-source">$\mathrm{Cu^+}$</span> 为 <span class="math-source">$3d^{10}$</span> 的 18 电子外层。二者同为 +1 价，却并非必有相同极化能力；离子半径、电荷和电子构型共同影响性质。该问题在 2.4 的离子极化部分继续解释。</p>
+<h4 id="3_1">3. 共价键的价键理论</h4>
+<p>（PDF p.21–38。）</p>
+<h5 id="31-lewis">3.1 Lewis 结构与八隅体的边界</h5>
+<p>Lewis 表示法用价电子和共用电子对描述成键。主族常见分子趋于满足八隅体，H 通常满足 2 电子，但八隅体不是绝对规则：BeF₂、BF₃ 是缺电子体系；NO 等具有奇数电子；PCl₅、SF₆ 在传统 Lewis 表示中属于扩展八隅体。</p>
+<p>画结构时先总计价电子数，阴离子加电子、阳离子减电子，再安排骨架和孤电子对。结构式既要满足总电子数，也要检查形式电荷；不能只为凑“每个原子八电子”而改变分子的电子总数。</p>
+<h5 id="32">3.2 成键条件、饱和性与方向性</h5>
+<p>简单价键理论把共价键描述为原子轨道有效重叠、形成自旋相反的成键电子对。有效重叠要求能量相近、对称性合适，并尽量达到较大重叠。相位相同的部分重叠可增强成键作用；图中的 <span class="math-source">$+$</span>、<span class="math-source">$-$</span> 仍是波函数相位，不是正负电荷。</p>
+<p>饱和性表示特定原子可提供的成键轨道与电子有限；方向性来自轨道空间分布。s 轨道本身球对称，但它与有方向的轨道相互作用时，成键几何仍有意义。</p>
+<h5 id="33">3.3 σ 键与 π 键</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th><span class="math-source">$\sigma$</span> 键</th>
+<th><span class="math-source">$\pi$</span> 键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重叠方式</td>
+<td>沿两核连线“头碰头”</td>
+<td>在核间轴两侧“肩并肩”</td>
+</tr>
+<tr>
+<td>电子密度特征</td>
+<td>关于核间轴呈轴对称</td>
+<td>包含核间轴的节面，两侧分布</td>
+</tr>
+<tr>
+<td>常见轨道</td>
+<td>s–s、s–p、轴向 p–p、适当 d 轨道及杂化轨道</td>
+<td>平行且侧向重叠的 p 轨道等</td>
+</tr>
+<tr>
+<td>旋转影响</td>
+<td>仅就 σ 重叠而言，绕轴旋转不直接破坏轴向重叠</td>
+<td>相对旋转会削弱侧向重叠</td>
+</tr>
+<tr>
+<td>在普通多重键中</td>
+<td>每对成键原子先有 1 个</td>
+<td>双键再加 1 个；三键再加 2 个</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/2.2_sigma_pi.png" target="_blank" rel="noopener"><img alt="π 键的侧向重叠" src="../配图/2.2_sigma_pi.png" /></a></p>
+<p><em>原图：课件 2.2 完整版 PDF p.35，展示 π 型侧向重叠。判断 σ/π 前必须先确定两核连线方向。</em></p>
+<p>常规计数：单键为 <span class="math-source">$1\sigma$</span>，双键为 <span class="math-source">$1\sigma+1\pi$</span>，三键为 <span class="math-source">$1\sigma+2\pi$</span>。乙烯 C₂H₄ 全分子共有 <span class="math-source">$5\sigma+1\pi$</span>；乙炔 C₂H₂ 共有 <span class="math-source">$3\sigma+2\pi$</span>。不能把“一个三键”误写成“一个 σ 加一个 π”，也不能漏掉 C–H 的 σ 键。</p>
+<p><strong>s 与 d 是否能形成共价键？</strong> 可以，关键是轨道方向和对称性。例如 s 与沿键轴取向合适的 <span class="math-source">$d_{z^2}$</span> 可形成 σ 重叠。课件 p.33 的图示也给出 s–d 情形；末尾将“s–d 一概不能成键”作为答案的题目表述不严谨，详见核对记录与习题解析。</p>
+<h4 id="4_1">4. 杂化轨道与分子构型</h4>
+<p>（PDF p.39–66。）</p>
+<h5 id="41_1">4.1 为什么需要杂化模型</h5>
+<p>碳基态 <span class="math-source">$2s^22p^2$</span> 直接按未成对电子数和未杂化 p 轨道方向理解，难以解释 CH₄ 的四根等价 C–H 键及正四面体构型。杂化是同一原子上适当原子轨道的线性组合，以便描述成键方向。</p>
+<p>参与几个原子轨道，得到几个杂化轨道；轨道数守恒。它是成键环境下的描述方法，不能机械理解为孤立原子先自发消耗能量“激发、杂化”，再像装配零件一样形成分子。讨论稳定性应看整个成键过程的总能量。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>杂化类型</th>
+<th>参加的轨道数</th>
+<th>杂化轨道数</th>
+<th>理想方向或电子对构型</th>
+<th>常见例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sp</td>
+<td>1 个 s + 1 个 p</td>
+<td>2</td>
+<td>直线，180°</td>
+<td>BeCl₂（气态单体）、CO₂ 中的 C、乙炔中的 C</td>
+</tr>
+<tr>
+<td>sp²</td>
+<td>1 个 s + 2 个 p</td>
+<td>3</td>
+<td>平面三角，120°</td>
+<td>BF₃、乙烯中的 C</td>
+</tr>
+<tr>
+<td>sp³</td>
+<td>1 个 s + 3 个 p</td>
+<td>4</td>
+<td>四面体，约 109°28′</td>
+<td>CH₄、NH₃、H₂O 的常用近似描述</td>
+</tr>
+<tr>
+<td>dsp²</td>
+<td>1 个 d + 1 个 s + 2 个 p</td>
+<td>4</td>
+<td>平面正方形</td>
+<td><span class="math-source">$[\mathrm{Ni(CN)_4}]^{2-}$</span></td>
+</tr>
+<tr>
+<td>sp³d</td>
+<td>1 个 s + 3 个 p + 1 个 d</td>
+<td>5</td>
+<td>三角双锥</td>
+<td>PCl₅ 的传统杂化标记</td>
+</tr>
+<tr>
+<td>sp³d² 或 d²sp³</td>
+<td>6 个轨道</td>
+<td>6</td>
+<td>八面体</td>
+<td>部分六配位配合物；SF₆ 的传统标记为 sp³d²</td>
+</tr>
+</tbody>
+</table></div>
+<p>PCl₅、SF₆ 的含 d 杂化记号是课程采用的传统模型标签，不能由此断言真实成键必有显著 d 轨道参与。分子构型和电子结构模型应分开理解。</p>
+<h5 id="42_1">4.2 电子对构型不等于分子构型</h5>
+<p>sp³ 的四个方向若都用于与其他原子成键，可形成 CH₄ 的正四面体；若有一个方向由孤电子对占据，观察原子位置得到 NH₃ 的三角锥；若有两个孤电子对，则得到 H₂O 的 V 形。课件给出的键角约为</p>
+<p><span class="math-source">$$\mathrm{CH_4}:109^\circ28',\quad \mathrm{NH_3}:107^\circ18',\quad \mathrm{H_2O}:104^\circ30'.$$</span></p>
+<p>孤电子对占据的空间及其排斥通常使键角压缩。相同“sp³”标签不保证所有键相同、所有键角等于理想值；CH₃Cl 中不同取代基也使键不完全等价。</p>
+<p><a href="../配图/2.2_孤电子对与构型.png" target="_blank" rel="noopener"><img alt="甲烷、氨和水的构型比较" src="../配图/2.2_孤电子对与构型.png" /></a></p>
+<p><em>原图：课件 2.2 完整版 PDF p.59。数电子对时包含孤对；命名分子形状时只看原子的位置。</em></p>
+<p>H₂S、PH₃ 的键角接近 90°，体现简单“完全理想杂化”图像的局限。基础题可记 H₂S 为弯曲、PH₃ 为三角锥，不宜把所有同族氢化物都当成与水、氨完全相同的强杂化情形。</p>
+<h5 id="43">4.3 乙烯、乙炔与离域 π 键</h5>
+<p>乙烯的每个 C 用三个 sp² 轨道形成平面 σ 骨架，剩余一个垂直于平面的 p 轨道与另一 C 的 p 轨道形成 π 键。π 重叠要求两 p 轨道近似平行，所以双键限制自由旋转。</p>
+<p>乙炔的每个 C 用两个 sp 轨道形成直线 σ 骨架，各剩两个互相垂直的 p 轨道；两组侧向重叠形成两个 π 键。乙炔 C≡C 为 <span class="math-source">$1\sigma+2\pi$</span>，全分子还需加上两个 C–H σ 键。</p>
+<p><a href="../配图/2.2_乙炔.png" target="_blank" rel="noopener"><img alt="乙炔的两组 π 重叠" src="../配图/2.2_乙炔.png" /></a></p>
+<p><em>原图：课件 2.2 完整版 PDF p.63；它与 p.47 的“一个 π 键”文字冲突，应以三键结构和本图为准。</em></p>
+<p>多个相邻平行 p 轨道可形成跨多个原子的离域 π 体系，例如苯的六电子离域体系。石墨的离域 π 电子位于<strong>同一层内</strong>；层与层之间主要为较弱的相互作用，不能说“大 π 键位于石墨层间”。</p>
+<h5 id="44">4.4 两种辅助理论的课程位置</h5>
+<p>课件 p.21 将价层电子对互斥理论和分子轨道理论标为了解内容。电子域计数可辅助预测形状，多重键通常算一个电子域；O₂ 的顺磁性可用分子轨道中存在两个未成对电子解释。不要为了完成基础结构题，把大量分子轨道能级推导当成当前课件的核心要求。</p>
+<h4 id="5_1">5. 配合物的组成、命名与配位键</h4>
+<p>（PDF p.69–88。）</p>
+<h5 id="51_1">5.1 组成要素与三个不同的“数”</h5>
+<p>配合物由中心原子或离子与配体通过配位作用结合而成。配位键的成键电子对形式上由一方提供：配体提供孤电子对，中心接受。形成后它属于共价相互作用，不应理解为电子对永久只属于配体。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>识别方法</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心离子</td>
+<td>配位实体中心的金属等</td>
+<td><span class="math-source">$[\mathrm{Co(NH_3)_6}]^{3+}$</span> 中为 Co(III)</td>
+</tr>
+<tr>
+<td>配体</td>
+<td>与中心结合的分子或离子</td>
+<td>NH₃、H₂O、CN⁻、en、EDTA 等</td>
+</tr>
+<tr>
+<td>配位原子</td>
+<td>配体中直接与中心成键的原子</td>
+<td>NH₃ 为 N，H₂O 为 O，CO 常通过 C</td>
+</tr>
+<tr>
+<td>配位数</td>
+<td>直接与中心相连的配位原子数</td>
+<td><span class="math-source">$[\mathrm{Co(en)_3}]^{3+}$</span> 有 3 个配体、6 个配位原子</td>
+</tr>
+<tr>
+<td>内界</td>
+<td>方括号内的配位实体</td>
+<td>中心加配体</td>
+</tr>
+<tr>
+<td>外界</td>
+<td>用于平衡电荷的离子</td>
+<td><span class="math-source">$[\mathrm{Co(NH_3)_6}]\mathrm{Cl_3}$</span> 的三个 Cl⁻</td>
+</tr>
+</tbody>
+</table></div>
+<p>en 是乙二胺，通常为双齿配体；草酸根常为双齿；EDTA 常以六齿方式配位。<strong>配体数、配位数、中心氧化数是三个不同量。</strong></p>
+<p>中心氧化数通过电荷守恒计算。例如 <span class="math-source">$[\mathrm{Fe(CN)_6}]^{3-}$</span> 中，设 Fe 为 <span class="math-source">$x$</span> 价：</p>
+<p><span class="math-source">$$x+6(-1)=-3\Rightarrow x=+3.$$</span></p>
+<p>在 <span class="math-source">$[\mathrm{Co(en)_3}]_2(\mathrm{SO_4})_3$</span> 中，三个硫酸根总电荷 −6，所以两个配阳离子各为 +3；en 中性，故 Co 为 +3，配位数为 6。</p>
+<h5 id="52">5.2 常见配体的电荷与齿数</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配体</th>
+<th style="text-align: right;">通常电荷</th>
+<th>常见配位原子</th>
+<th style="text-align: right;">常见齿数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NH₃</td>
+<td style="text-align: right;">0</td>
+<td>N</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>H₂O</td>
+<td style="text-align: right;">0</td>
+<td>O</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CO</td>
+<td style="text-align: right;">0</td>
+<td>C</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CN⁻</td>
+<td style="text-align: right;">−1</td>
+<td>通常 C</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Cl⁻、F⁻</td>
+<td style="text-align: right;">−1</td>
+<td>卤素原子</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>en</td>
+<td style="text-align: right;">0</td>
+<td>两个 N</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{C_2O_4^{2-}}$</span></td>
+<td style="text-align: right;">−2</td>
+<td>两个 O</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>EDTA 的常见去质子化配体</td>
+<td style="text-align: right;">−4</td>
+<td>两个 N、四个 O</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>有些配体可以不同原子或不同齿数配位，具体题目应以结构和题设为准，不能把“常见”当成所有情况。</p>
+<h5 id="53">5.3 命名的解题顺序</h5>
+<p>写名称前先分内界外界，再确定中心氧化数；内界按配体数目、配体名称、中心及氧化数组织名称，配阴离子通常使用“……合……酸”的形式。课件示例：<span class="math-source">$[\mathrm{Ag(NH_3)_2}]\mathrm{OH}$</span> 为氢氧化二氨合银(I)，<span class="math-source">$\mathrm{K_3[Fe(CN)_6]}$</span> 为六氰合铁(III)酸钾。复习时优先确保式子、电荷、配位数正确，具体配体排列遵循课堂采用的命名规则。</p>
+<p>课件命名的主要排序为无机配体在有机配体前、阴离子配体在中性配体前；水与氨并存时本课把水写在氨前。同类多种配体的进一步排序按课件给定规范处理，不能用化学式中出现的先后代替命名规则。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>课件 p.85–86 例子</th>
+<th>名称或反推结果</th>
+<th>核算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K₃[Ag(S₂O₃)₂]</td>
+<td>二(硫代硫酸根)合银(I)酸钾</td>
+<td>两配体共 −4，Ag +1，配阴离子 −3</td>
+</tr>
+<tr>
+<td>[Cu(NH₃)₄]SO₄</td>
+<td>硫酸四氨合铜(II)</td>
+<td>NH₃ 中性，Cu +2</td>
+</tr>
+<tr>
+<td>[Co(NH₃)₅H₂O]Cl₃</td>
+<td>氯化一水五氨合钴(III)</td>
+<td>六个单齿配体，Co +3、配位数 6</td>
+</tr>
+<tr>
+<td>[Pt(NH₃)₄(NO₂)Cl]CO₃</td>
+<td>碳酸一氯一硝基四氨合铂(IV)</td>
+<td>配阳离子 +2，两个阴离子配体共 −2，Pt +4</td>
+</tr>
+<tr>
+<td>硫酸三(乙二胺)合钴(III)</td>
+<td>[Co(en)₃]₂(SO₄)₃</td>
+<td>三个 en、六个 N 配位；不是配位数 3</td>
+</tr>
+<tr>
+<td>六氟合硅(IV)酸钠</td>
+<td>Na₂[SiF₆]</td>
+<td>Si +4，配阴离子 −2，配位数 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>H[Al(OH)₄] 在课件中用于“由名称写式”的形式练习，内界 [Al(OH)₄]⁻ 中 Al 为 +3、四个 O 配位；不要由这一形式命名直接断言相应酸可作为普通稳定试剂分离。</p>
+<h4 id="6-d">6. 配合物结构与磁性：从 d 电子开始</h4>
+<p>（PDF p.89–103、p.111–112。）</p>
+<h5 id="61">6.1 一套可重复使用的解题步骤</h5>
+<ol>
+<li>根据配体电荷求中心氧化数，写出该中心的 d 电子数。</li>
+<li>根据配位数和题目给出的构型、配体性质或磁性，安排电子。</li>
+<li>确定参与配位的轨道，给出课件使用的杂化类型及几何构型。</li>
+<li>数未成对电子 <span class="math-source">$u$</span>，据此判断顺磁或抗磁，并与已知磁矩核对。</li>
+</ol>
+<p>配位数为 4 时可能是四面体，也可能是平面正方形，不能只靠“4”确定。配位数为 6 的基础例子通常为八面体；其内轨或外轨描述与是否使用 <span class="math-source">$(n-1)d$</span> 轨道有关。</p>
+<h5 id="62">6.2 典型结构表</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配位实体</th>
+<th>中心与 d 数</th>
+<th>课程价键模型</th>
+<th>构型</th>
+<th>未成对电子数与磁性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$[\mathrm{Ag(NH_3)_2}]^+$</span></td>
+<td>Ag(I)，<span class="math-source">$d^{10}$</span></td>
+<td>sp</td>
+<td>直线</td>
+<td>0，抗磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{Zn(NH_3)_4}]^{2+}$</span></td>
+<td>Zn(II)，<span class="math-source">$d^{10}$</span></td>
+<td>sp³</td>
+<td>四面体</td>
+<td>0，抗磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{Ni(CN)_4}]^{2-}$</span></td>
+<td>Ni(II)，<span class="math-source">$d^8$</span></td>
+<td>dsp²</td>
+<td>平面正方形</td>
+<td>0，抗磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{FeF_6}]^{3-}$</span></td>
+<td>Fe(III)，<span class="math-source">$d^5$</span></td>
+<td>sp³d²，外轨型</td>
+<td>八面体</td>
+<td>5，顺磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{Fe(CN)_6}]^{3-}$</span></td>
+<td>Fe(III)，<span class="math-source">$d^5$</span></td>
+<td>d²sp³，内轨型</td>
+<td>八面体</td>
+<td>1，顺磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{Mn(H_2O)_6}]^{2+}$</span></td>
+<td>Mn(II)，<span class="math-source">$d^5$</span></td>
+<td>sp³d²，外轨型</td>
+<td>八面体</td>
+<td>5，顺磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$[\mathrm{Co(NO_2)_6}]^{3-}$</span></td>
+<td>Co(III)，<span class="math-source">$d^6$</span></td>
+<td>d²sp³，内轨型</td>
+<td>八面体</td>
+<td>0，抗磁</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Ni(CO)_4}$</span></td>
+<td>Ni(0)，有效 <span class="math-source">$d^{10}$</span> 成键描述</td>
+<td>sp³</td>
+<td>四面体</td>
+<td>0，抗磁</td>
+</tr>
+</tbody>
+</table></div>
+<p>配合物的磁性还受配体场、氧化态与构型影响，不能将“某种金属”固定等同于某个未成对电子数。CN⁻ 与 F⁻ 的对比是本课理解高自旋、低自旋差异的主要例子。</p>
+<p><a href="../配图/2.2_内外轨.png" target="_blank" rel="noopener"><img alt="常见配体与场强比较" src="../配图/2.2_内外轨.png" /></a></p>
+<p><em>原图：课件 2.2 完整版 PDF p.98。它列出常见配体场强，并提醒中心金属和配位原子会改变判断；NH₃ 等不能在所有体系中固定归为同一结果。</em></p>
+<h5 id="63">6.3 自旋磁矩与实验值的使用</h5>
+<p>自旋贡献的近似磁矩为</p>
+<p><span class="math-source">$$\mu\approx\sqrt{u(u+2)}\,\mu_B.$$</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><span class="math-source">$u$</span></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\mu/\mu_B$</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">2.83</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">4.90</td>
+<td style="text-align: right;">5.92</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math-source">$u=0$</span> 通常为抗磁，<span class="math-source">$u&gt;0$</span> 通常为顺磁。实测值可能受轨道贡献等影响，反求 <span class="math-source">$u$</span> 时应选择与 d 电子数、奇偶性及构型相容的整数，不能对反算结果机械向下取整。</p>
+<p>例如课件 <span class="math-source">$[\mathrm{Mn(CN)_6}]^{4-}$</span>：Mn 为 +2，<span class="math-source">$d^5$</span>；<span class="math-source">$\mu\approx1.8\mu_B$</span> 对应 <span class="math-source">$u=1$</span>，说明电子较多配对，用内轨八面体模型解释。<span class="math-source">$[\mathrm{Mn(SCN)_6}]^{4-}$</span> 的实测值约 <span class="math-source">$6.1\mu_B$</span>，对应 <span class="math-source">$u=5$</span>，用外轨八面体解释。两者中心相同而配体不同，所以磁性不同。</p>
+<p>“内轨型就一定比游离离子少几个未成对电子”不成立：例如 d³ 中心可保留三个未成对电子并利用两个空 d 轨道；“内轨型一定抗磁”也不成立，前述铁氰配离子就仍有一个未成对电子。</p>
+<h4 id="7_1">7. 本节易错点与复习顺序</h4>
+<p>【复习考点】会解释 <span class="math-source">$\mathrm{CO_2}$</span> 为什么直线、<span class="math-source">$\mathrm{H_2O}$</span> 为什么弯曲；会给乙烯和乙炔同时数 σ、π 键；会从配合物总电荷推出中心氧化数；会区分配位数与配体数；会用 d 电子数和磁矩验证结构答案。</p>
+<p>先掌握 sp、sp²、sp³ 的几何，再比较孤电子对导致的形状变化；配合物先算电荷再谈杂化。课件末尾判断题、选择题和五个磁矩实例的逐题分析见<a href="../习题详解.html">习题详解</a>。</p>
+<p>【老师强调】孤电子对如何压缩键角（10 月 10 日 22:04–22:32）；多齿配体中配位数不能只数下标（59:29–60:56）；磁矩反推电子排布与构型的完整链（118:41–119:56）；零磁矩不自动代表内轨，Ni(CO)₄ 要先算 Ni(0)（10 月 14 日 11:56–12:22、16:48–19:36）。</p>
+<h3 id="23_2">2.3 分子的极性、分子间作用力和氢键</h3>
+<h4 id="1_2">1. 从分子内成键转到分子之间的作用</h4>
+<p>化学键决定分子内部的连接和构型；分子间作用影响分子聚集时的性质，如沸点、熔点、挥发性和溶解行为。水蒸发时主要克服水分子间作用，水分解为氢气与氧气则要重组化学键，这两类变化不能混同。</p>
+<p>本节的判断顺序是：<strong>画结构 → 判断整个分子的极性 → 列出相互作用 → 在可比条件下解释物性</strong>。只有化学式而没有构型时，不能把“含极性键”直接等同于“极性分子”。</p>
+<h4 id="2_2">2. 键的极性与分子的极性</h4>
+<p>（课件 2.3，PDF p.5–11。）</p>
+<h5 id="21_3">2.1 永久偶极矩</h5>
+<p>正、负电荷中心不重合的分子具有永久偶极矩。简化为相距 <span class="math-source">$d$</span> 的等量异号电荷时，偶极矩大小为</p>
+<p><span class="math-source">$$\mu=qd.$$</span></p>
+<p>SI 单位为 <span class="math-source">$\mathrm{C\,m}$</span>；常见单位 Debye 满足 <span class="math-source">$1\ \mathrm D\approx3.336\times10^{-30}\ \mathrm{C\,m}$</span>。偶极矩是矢量，因此不同键偶极要考虑方向再相加。物理电偶极矩矢量与化学中带十字尾的键极性箭头使用的方向约定不同；画图时采用同一约定即可，不能混用箭头。</p>
+<p>双原子同核分子如 H₂、N₂、Cl₂ 没有永久偶极；异核双原子分子通常有永久偶极。多原子分子还要看空间结构：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分子</th>
+<th>构型</th>
+<th>整个分子极性</th>
+<th>判断理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO₂</td>
+<td>直线</td>
+<td>非极性</td>
+<td>两个相同 C–O 键偶极反向抵消</td>
+</tr>
+<tr>
+<td>BF₃</td>
+<td>平面正三角</td>
+<td>非极性</td>
+<td>三个相同 B–F 键的矢量和为零</td>
+</tr>
+<tr>
+<td>CH₄、CCl₄</td>
+<td>正四面体</td>
+<td>非极性</td>
+<td>对称分布的键偶极抵消</td>
+</tr>
+<tr>
+<td>H₂O</td>
+<td>V 形</td>
+<td>极性</td>
+<td>两个 O–H 键偶极不在一直线上相消</td>
+</tr>
+<tr>
+<td>NH₃</td>
+<td>三角锥</td>
+<td>极性</td>
+<td>空间分布不使偶极完全抵消</td>
+</tr>
+<tr>
+<td>CH₃Cl</td>
+<td>近似四面体</td>
+<td>极性</td>
+<td>取代基不同，键偶极不能完全抵消</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/2.3_分子极性.png" target="_blank" rel="noopener"><img alt="键偶极与极性箭头" src="../配图/2.3_分子极性.png" /></a></p>
+<p><em>原图：课件 2.3 PDF p.9，展示单根键的偶极与化学极性箭头。判断整个多原子分子还需结合上表的几何进行矢量合成。</em></p>
+<p>同元素组成的分子也未必非极性，例如 O₃ 有不对称的电子分布与弯曲构型，课件给出其偶极矩约 <span class="math-source">$0.53\ \mathrm D$</span>。因此“相同元素组成 → 非极性分子”只适用于某些常见例子，不能推广为定理。</p>
+<h5 id="22_3">2.2 如何由偶极矩辅助判断结构</h5>
+<p>若两个候选结构分别预言偶极为零与不为零，实验偶极矩可以排除其中一个。但不同构型也可能产生相同或相近的净偶极矩，所以“只用偶极矩一定能唯一确定分子形状”不成立。</p>
+<h4 id="3_2">3. 范德华作用：取向、诱导和色散</h4>
+<p>（PDF p.12–20。）</p>
+<h5 id="31">3.1 三种作用的来源</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>微观来源</th>
+<th>出现条件</th>
+<th>主要影响因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取向作用</td>
+<td>永久偶极之间倾向于有利取向</td>
+<td>极性分子之间</td>
+<td>永久偶极大小、距离、温度等</td>
+</tr>
+<tr>
+<td>诱导作用</td>
+<td>永久偶极使邻近电子云形变，产生诱导偶极</td>
+<td>至少一方有永久偶极，另一方可被极化</td>
+<td>永久偶极和极化率</td>
+</tr>
+<tr>
+<td>色散作用</td>
+<td>电子瞬时涨落产生瞬时偶极，并诱导邻近粒子涨落相关</td>
+<td>所有原子、分子都存在</td>
+<td>极化率、电子数、接触几何等</td>
+</tr>
+</tbody>
+</table></div>
+<p>色散作用不只存在于非极性分子间。非极性分子间没有永久偶极取向作用，但仍有色散；极性分子间通常三种作用都存在。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>粒子组合</th>
+<th>常规分子间作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非极性 + 非极性</td>
+<td>色散</td>
+</tr>
+<tr>
+<td>极性 + 非极性</td>
+<td>诱导 + 色散</td>
+</tr>
+<tr>
+<td>极性 + 极性</td>
+<td>取向 + 诱导 + 色散</td>
+</tr>
+</tbody>
+</table></div>
+<p>离子与分子之间还需单独考虑离子–偶极、离子诱导偶极等作用，不要把所有静电作用一概塞进这张中性分子的分类表。</p>
+<h5 id="32_1">3.2 距离依赖中的“能量”与“力”</h5>
+<p>常见远程近似中，三类分子间吸引势能可写为 <span class="math-source">$U(r)\sim-C_6/r^6$</span>；其中永久偶极取向项指适当热平均后的结果，不能与固定相对取向的偶极势混同。力由 <span class="math-source">$F_r=-\mathrm dU/\mathrm dr$</span> 得到，吸引力大小相应约按 <span class="math-source">$r^{-7}$</span> 变化。因此课件将“作用力与 <span class="math-source">$r^{-6}$</span> 成正比”的表述用于严格物理量时，需要区分它实际上指势能还是力。</p>
+<p>本课做定性比较主要掌握：距离增加，作用快速减弱；永久偶极大，有利于取向和诱导；电子云越易变形，色散通常越显著。不能忽略距离、温度、分子形状等条件，只用一个偶极矩数值比较所有分子间作用。</p>
+<h5 id="33-hclhbrhi">3.3 为什么 HCl、HBr、HI 的沸点依次升高</h5>
+<p>它们的永久偶极一般由 HCl 到 HI 减小，取向作用并不增强；但电子数增多、电子云更易极化，使色散作用增大并主导这一系列的沸点趋势。所以“沸点升高 → 取向力增强”的推理在这里错误。</p>
+<p>同样，F₂、Cl₂、Br₂、I₂ 是非极性双原子分子，其聚集态与沸点变化主要用色散增强解释。稀有气体由较轻到较重的物性趋势也常与极化率增大有关。</p>
+<p><strong>形状也重要。</strong> 即使相对分子质量接近，分子接触面积与堆积方式不同也可能改变物性；“分子量越大，沸点必越高”不是跨类别比较的充分条件。</p>
+<h4 id="4-h">4. 氢键：谁提供 H，谁接受</h4>
+<p>（PDF p.21–31。）</p>
+<h5 id="41_2">4.1 课程范围内的识别条件</h5>
+<p>常用结构式为 <span class="math-source">$\mathrm{X-H\cdots Y}$</span>。本课重点是 X、Y 为 N、O、F 等电负性大、原子较小的原子：X–H 提供带部分正电的 H，Y 提供可参与相互作用的孤电子对。虚线部分表示氢键，不应把整条 X–H 共价键也叫成氢键。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>物质或组合</th>
+<th>能否形成本课常见氢键</th>
+<th>关键原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯水、HF、NH₃</td>
+<td>能</td>
+<td>同时具备供氢和受氢条件</td>
+</tr>
+<tr>
+<td>纯甲醇、乙醇</td>
+<td>能</td>
+<td>O–H 可供氢，O 可受氢</td>
+</tr>
+<tr>
+<td>纯乙醚</td>
+<td>不能形成常规自身分子间氢键</td>
+<td>O 有孤对，但没有 O–H/N–H/F–H 供体</td>
+</tr>
+<tr>
+<td>乙醚 + 水</td>
+<td>能</td>
+<td>水供 H，醚 O 接受</td>
+</tr>
+<tr>
+<td>CH₃F 自身</td>
+<td>不能仅因含 F 就判能形成此类氢键</td>
+<td>H 连在 C 上，不是 F–H</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里采用课程常见的 N/O/F 强氢键识别口径；现代氢键定义更广。不能把这个入门规则外推为“其他元素在任何情况下绝不可能参与氢键”。</p>
+<h5 id="42_2">4.2 方向、强度与聚集</h5>
+<p>氢键通常有方向偏好，X–H···Y 趋近合适的直线几何时较有利；通常弱于典型强共价键，却可以显著改变大量分子聚集的性质。“饱和性”是常用定性特点，但复杂体系可能存在分叉氢键等情形，不把它理解成任何情况下每个原子都只能形成唯一一条氢键。</p>
+<p>氢键并不限于液体和固体，气相分子缔合体也可以存在氢键；“气体分子间没有氢键”不是普遍正确的命题。相关定义及更严格的限制见<a href="../核对记录.html">核对记录</a>。</p>
+<h5 id="43_1">4.3 分子间氢键与分子内氢键</h5>
+<p>分子间氢键把不同分子连接起来，往往增加汽化时需克服的作用，使同类物质沸点升高。分子内氢键由同一分子中空间位置适合的基团形成，可能占用本可与别的分子成键的位点，削弱分子间缔合。</p>
+<p>邻硝基苯酚易形成分子内氢键，对硝基苯酚更容易形成分子间氢键；在课程比较中，对硝基苯酚沸点较高，邻硝基苯酚在苯等非极性溶剂中的溶解倾向较大。解释链应完整写成“几何位置 → 内/间氢键 → 分子间缔合或与溶剂的作用 → 物性”，不能只写“有氢键”三个字。</p>
+<p><a href="../配图/2.3_内外氢键.png" target="_blank" rel="noopener"><img alt="邻羟基羧酸的分子内氢键示意" src="../配图/2.3_内外氢键.png" /></a></p>
+<p><em>原图：课件 2.3 PDF p.28，以邻位基团示意分子内氢键；图并非邻硝基苯酚。熔点还强烈受晶体堆积影响，不能仅凭是否形成内氢键就保证任意异构体的熔点顺序。</em></p>
+<h5 id="44_1">4.4 水和冰</h5>
+<p>水分子可提供两个 O–H 氢键供体，并通过氧的孤电子对接受氢键。普通冰中形成较开放的、近似四面体的氢键网络，使其密度低于相应液态水；融化时部分开放结构坍缩。液态水中的网络不断变化，不应把每个水分子都画成永久恰好连四个邻居的刚性晶格。</p>
+<p><a href="../配图/2.3_冰结构.png" target="_blank" rel="noopener"><img alt="冰中的氢键网络" src="../配图/2.3_冰结构.png" /></a></p>
+<p><em>原图：课件 2.3 PDF p.30。冰融化主要重排分子间网络，不使水分子分解成 H₂ 和 O₂。</em></p>
+<h4 id="5_2">5. 用作用力解释溶解与物性</h4>
+<p>（PDF p.19–20、p.27–31、p.34–36。）</p>
+<p>“相似相溶”是定性经验：新形成的溶质–溶剂作用，需要与原有溶质–溶质、溶剂–溶剂作用的破坏及混合熵一起考虑。非极性 I₂ 易溶于 CCl₄ 可从色散和相容性理解；甲醇与水之间既有普通分子间作用，又能形成氢键。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>题目中的组合</th>
+<th>应写的作用类型</th>
+<th>不要漏掉什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>苯与 CCl₄</td>
+<td>色散</td>
+<td>两者均无永久偶极</td>
+</tr>
+<tr>
+<td>甲醇与水</td>
+<td>取向、诱导、色散，以及氢键</td>
+<td>氢键不替代其他作用的存在</td>
+</tr>
+<tr>
+<td>He 与水</td>
+<td>诱导、色散</td>
+<td>He 可被水的永久偶极极化</td>
+</tr>
+<tr>
+<td>H₂S 与水</td>
+<td>取向、诱导、色散</td>
+<td>本课 N/O/F 常规规则下不把 H₂S 当作强氢键供体</td>
+</tr>
+</tbody>
+</table></div>
+<p>HF 的沸点异常可以用氢键缔合解释，但“HF 为弱酸完全因为氢键缔合”过于简化。酸性是水中的解离平衡，涉及 H–F 键、水合和多种平衡因素；不能把一个沸点解释直接挪作酸性充分原因。</p>
+<h4 id="6-o3">6. O₃ 例题：把前后两节联系起来</h4>
+<p>（PDF p.36。）</p>
+<p>课件给出 O₃ 的偶极矩非零，故其为极性分子。中心 O 周围有两个成键方向及一个主要孤电子对区域，常用 sp² 描述其平面内 σ 骨架，分子形状是弯曲形。三个 O 的平行 p 轨道形成三中心四电子的离域 π 体系，可记为 <span class="math-source">$\Pi_3^4$</span>。</p>
+<p>需要区分两个空间方向：用于离域 π 的 p 轨道垂直于分子平面；中心原子的局域孤电子对在相应的平面内杂化轨道中。不能把局域孤对与参与 π 离域的垂直 p 轨道混为一谈。</p>
+<h4 id="7_2">7. 自测与答题模板</h4>
+<p>【复习考点】为什么 CO₂ 含极性键却非极性？为什么 HI 比 HCl 沸点高而不是取向作用更强？为什么纯醚不能自身形成常规氢键，却能和水形成氢键？冰融化和水分解分别主要改变什么作用？</p>
+<p>解释题建议写三步：说明分子结构或电子云特征；指出起主导作用的相互作用；给出物性变化，并限定比较对象。末尾判断与选择题的答案及争议题处理见<a href="../习题详解.html">习题详解</a>。</p>
+<p>【老师强调】O₃ 是“同元素分子不一定非极性”的反例（10 月 14 日 38:08–38:52）；本课氢键题主要使用 N/O/F 常规模型（71:23–72:10）；指定 H₂S—H₂O 分子对的作用，不能与整份水溶液中所有作用混同（118:57–119:25）。</p>
+<h3 id="24">2.4 晶体结构</h3>
+<h4 id="1_3">1. 从微观排列理解宏观性质</h4>
+<p>晶体的硬度、熔点、导电性和形变能力，不仅取决于“是什么元素”，还取决于构成粒子、结合方式、排列结构及缺陷。比较性质前，应先判定晶体属于分子、离子、共价网络、金属，还是具有多种结合特点的结构。</p>
+<h4 id="2_3">2. 晶体、晶格、晶胞与衍射</h4>
+<p>（课件 2.4，PDF p.4–10。）</p>
+<h5 id="21_4">2.1 晶体与非晶体</h5>
+<p>普通晶体具有长程周期有序结构；非晶体通常只有短程有序、没有长程平移周期。准晶具有长程有序但不具有普通晶体的平移周期，因此“所有有序固体都必须是周期晶体”需要限定语境。</p>
+<p>单晶在不同方向可能有不同性质，即各向异性；由大量取向随机晶粒组成的多晶体，在宏观上可能近似各向同性。晶体的明确熔点也要限定纯物质、给定压力、无先分解等条件，不能把实际含杂质材料都套入理想结论。</p>
+<h5 id="22_4">2.2 晶格不是简单的“全部原子位置”</h5>
+<p>晶格描述平移等价点的周期排列；在每个格点附着相同的基元，构成实际晶体结构。基元可以含不止一个原子或离子。晶胞是通过平移可以铺满晶体的空间单元，晶格点不一定恰好等于图中每个原子的位置。</p>
+<p>晶胞由边长 <span class="math-source">$a,b,c$</span> 和夹角 <span class="math-source">$\alpha,\beta,\gamma$</span> 描述。常见七晶系关系如下，属于识图与概念框架：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>晶系</th>
+<th>边长与角度的基本关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立方</td>
+<td><span class="math-source">$a=b=c$</span>，<span class="math-source">$\alpha=\beta=\gamma=90^\circ$</span></td>
+</tr>
+<tr>
+<td>四方</td>
+<td><span class="math-source">$a=b\ne c$</span>，三角均为 <span class="math-source">$90^\circ$</span></td>
+</tr>
+<tr>
+<td>正交</td>
+<td><span class="math-source">$a,b,c$</span> 一般不等，三角均为 <span class="math-source">$90^\circ$</span></td>
+</tr>
+<tr>
+<td>单斜</td>
+<td>边长一般不等，两个角 <span class="math-source">$90^\circ$</span>，另一个一般不为 <span class="math-source">$90^\circ$</span></td>
+</tr>
+<tr>
+<td>三斜</td>
+<td>边长、角度一般均不等，角度一般不为 <span class="math-source">$90^\circ$</span></td>
+</tr>
+<tr>
+<td>六方</td>
+<td><span class="math-source">$a=b\ne c$</span>，<span class="math-source">$\alpha=\beta=90^\circ,\gamma=120^\circ$</span></td>
+</tr>
+<tr>
+<td>三方的菱方表示</td>
+<td><span class="math-source">$a=b=c$</span>，<span class="math-source">$\alpha=\beta=\gamma$</span>，一般不为 <span class="math-source">$90^\circ$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>七晶系与十四种布拉维格子是不同层次的分类，不能把“7”与“14”互相替代。</p>
+<h5 id="23-bragg">2.3 Bragg 条件</h5>
+<p>相邻晶面反射的光程差满足</p>
+<p><span class="math-source">$$2d\sin\theta=n\lambda.$$</span></p>
+<p><span class="math-source">$d$</span> 为晶面间距，<span class="math-source">$\theta$</span> 为射线与晶面的夹角，<span class="math-source">$n$</span> 为衍射级次。仪器图常给 <span class="math-source">$2\theta$</span>，代入时要先除以 2；波长与晶面间距单位必须一致。这一关系说明 X 射线衍射为何能用来研究晶体排列。</p>
+<h4 id="3_3">3. 四类晶体的比较</h4>
+<p>（PDF p.11–29。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>基本粒子与主要结合</th>
+<th>常见性质</th>
+<th>典型例子与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分子晶体</td>
+<td>分子；分子间作用、可能含氢键</td>
+<td>常较软、熔点较低，多不导电</td>
+<td>冰、干冰、I₂；熔化不等于分子内共价键全部断裂</td>
+</tr>
+<tr>
+<td>离子晶体</td>
+<td>正负离子；静电作用</td>
+<td>通常硬而脆；固体一般不导电，熔融时可导电</td>
+<td>NaCl、MgO；水中溶解性并不相同</td>
+</tr>
+<tr>
+<td>共价网络晶体（原子晶体）</td>
+<td>原子；延伸的共价网络</td>
+<td>通常硬、熔点高</td>
+<td>金刚石、Si、SiO₂；Si、Ge 为半导体，不能概括为全都绝缘</td>
+</tr>
+<tr>
+<td>金属晶体</td>
+<td>金属原子实/离子实与离域电子</td>
+<td>通常导电导热，有延展性</td>
+<td>性质范围很广，金属熔点并非一律很高</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的性质是主要趋势，不能把所有类别排成一个无例外的熔点序列。例如 MgO 已说明“离子晶体熔点都只在 300–1000℃”不成立；网络晶体表中的 SiO₂ 也不能误抄成 Si 的 1414℃。</p>
+<h5 id="31_1">3.1 离子晶体为什么脆</h5>
+<p>当晶体受到剪切而发生层间错移时，某些原来异号离子相邻的位置可能变成同号相邻，斥力增大，易沿适当晶面断裂。固态时离子不能像熔体中那样整体迁移，所以普通离子晶体固体导电差，而熔融后可由离子迁移导电。</p>
+<h5 id="32_2">3.2 金属为什么可延展</h5>
+<p>金属的离域电子可在许多原子实之间分布，结合对特定方向的依赖通常较弱。发生一定滑移后，结合仍可保持，有利于延展；实际强度与塑性还受晶体结构、位错、合金化、晶粒等影响，不能只用“有自由电子”解释所有力学差异。</p>
+<h5 id="33_1">3.3 石墨为什么又硬又软、还能导电</h5>
+<p>这里的“又硬又软”应理解为不同方向和不同变形方式表现不同。石墨每层 C 采用 sp² 型 σ 骨架，构成六角网络；垂直于层面的 p 轨道在<strong>层内</strong>形成离域 π 体系，有利于沿层导电。层间主要为较弱作用，层间容易滑移，因此可作润滑材料。</p>
+<p><a href="../配图/2.4_石墨.png" target="_blank" rel="noopener"><img alt="石墨的层状结构" src="../配图/2.4_石墨.png" /></a></p>
+<p><em>原图：课件 2.4 PDF p.29。层内强结合与层间弱结合共同解释各向异性；原图底部高温数值不作为常压正常熔点使用，也不能把它仅归因于多了一种层间作用。</em></p>
+<p>金刚石每个 C 与四个近邻构成三维 sp³ 共价网络，缺少石墨式易滑移层面，因此硬度高；也没有相同的层内离域 π 电子体系。</p>
+<h4 id="4_2">4. 常见金属堆积与晶胞计数</h4>
+<p>（PDF p.20–24；晶胞计数关系为配套推导。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结构</th>
+<th>层堆积或几何特点</th>
+<th style="text-align: right;">最近邻配位数</th>
+<th style="text-align: right;">常用晶胞原子数</th>
+<th style="text-align: right;">硬球堆积率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面心立方 fcc</td>
+<td>密排层 ABCABC</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">立方常规胞 4</td>
+<td style="text-align: right;">约 74%</td>
+</tr>
+<tr>
+<td>六方密堆积 hcp</td>
+<td>密排层 ABAB</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">常画的六棱柱常规胞 6</td>
+<td style="text-align: right;">约 74%</td>
+</tr>
+<tr>
+<td>体心立方 bcc</td>
+<td>立方体角点与体心</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">立方常规胞 2</td>
+<td style="text-align: right;">约 68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>bcc 是常见金属结构，但不是与 fcc、hcp 同意义的最密堆积。hcp 若选最小原胞，含 2 个原子；表中的 6 对应常见六棱柱常规胞，不能跨晶胞选择混用数字。</p>
+<p><a href="../配图/2.4_密堆积.png" target="_blank" rel="noopener"><img alt="密排层的堆垛顺序" src="../配图/2.4_密堆积.png" /></a></p>
+<p><em>原图：课件 2.4 PDF p.23，图示 hcp 的 ABAB 堆垛；对照 fcc 时区分第三层回到 A，还是落到新的 C 位置。</em></p>
+<h5 id="41_3">4.1 晶胞中原子数的分摊</h5>
+<p>立方胞角点由 8 个胞共享，计 <span class="math-source">$1/8$</span>；面心由 2 个胞共享，计 <span class="math-source">$1/2$</span>；体心完全属于本胞，计 1。</p>
+<p><span class="math-source">$$Z_{\mathrm{fcc}}=8\times\frac18+6\times\frac12=4,$$</span>
+<span class="math-source">$$Z_{\mathrm{bcc}}=8\times\frac18+1=2.$$</span></p>
+<p>硬球相切方向不同，得到</p>
+<p><span class="math-source">$$\mathrm{fcc}:4r=\sqrt2a,\qquad \mathrm{bcc}:4r=\sqrt3a.$$</span></p>
+<p>已知晶胞体积与每胞化学式单元数，可计算密度：</p>
+<p><span class="math-source">$$\rho=\frac{ZM}{N_AV_{\mathrm{cell}}}.$$</span></p>
+<p>这里 <span class="math-source">$Z$</span> 必须对应所用的 <span class="math-source">$M$</span>：若 <span class="math-source">$M$</span> 是化学式单元的摩尔质量，<span class="math-source">$Z$</span> 就是每胞的化学式单元数；不要把原子总数和化学式单元数混用。</p>
+<h4 id="5_3">5. 液晶</h4>
+<p>（PDF p.30–31。）</p>
+<p>液晶具有一定流动性，同时在取向等方面保持有序，可能表现各向异性。热致液晶随温度改变相态，溶致液晶与溶剂、浓度等条件有关。它处于“有序程度与运动自由度相结合”的状态，不能简单称为普通晶体融化后的一切液体。</p>
+<h4 id="6_1">6. 离子极化：离子键与共价性之间的联系</h4>
+<p>（PDF p.32–45。）</p>
+<h5 id="61_1">6.1 极化能力与变形性不是一回事</h5>
+<p>离子的电场使邻近离子的电子云偏离原有分布，称为极化。正离子通常作为主要的极化者，负离子通常更易被极化，但双方都可能变形。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>要比较的量</th>
+<th>在其他条件相近时的常见规律</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正离子的极化能力</td>
+<td>电荷越高、半径越小，电场越强；电子构型也有影响</td>
+</tr>
+<tr>
+<td>负离子的变形性</td>
+<td>半径较大、电子云较松散，通常更易变形</td>
+</tr>
+<tr>
+<td>相互极化</td>
+<td>双方同时变形，可进一步增加共价性</td>
+</tr>
+</tbody>
+</table></div>
+<p>阴离子电子云向正离子偏移，电子密度更集中于两核之间，离子键成分减弱、共价性增强。Fajans 型规律是定性判断，不是所有性质的单变量计算公式。</p>
+<h5 id="62_1">6.2 从极化到熔点、溶解性、颜色</h5>
+<p>解释物性要多走一步：极化增强会改变键的性质和晶体结构；如果从高熔点离子晶体转向由独立分子组成的结构，熔点可能明显下降。但若形成强共价网络，则不能套用“共价性增大 → 熔点必降低”。</p>
+<p>AgF、AgCl、AgBr、AgI 的比较中，卤离子由 F⁻ 到 I⁻ 更易变形，相互作用的共价性增强；课程用这一点解释其溶解性和颜色差异。真实溶解度还涉及水合与自由能，不能声称只由极化控制。</p>
+<p>AgCl 通常白色，AgBr 淡黄色，AgI 黄色；颜色来自吸收与电子结构，不能把“极化越强颜色一定越深”外推至任意化合物。</p>
+<h5 id="63_1">6.3 氯化物与碘化物的解释题</h5>
+<p>FeCl₃ 比 FeCl₂ 的熔点低，课程解释从 Fe³⁺ 更强的极化能力出发，强调结合和结构变化；不能只说“价态高，静电吸引强，所以熔点一定高”。ZnI₂、CdI₂、HgI₂ 的趋势同样涉及相互极化与不同结构，尤其不能把所有中间成员都武断画成完全孤立的小分子。</p>
+<p>NaF、NaCl、NaBr、NaI 属于同类离子晶体，熔点总体由前向后降低，主要从间距和晶格结合解释。SiF₄、SiCl₄、SiBr₄、SiI₄ 为分子物质，熔点总体反向变化，主要联系色散和分子聚集；两个系列使用的物理模型不同。</p>
+<h4 id="7_3">7. 反极化与碳酸盐热稳定性</h4>
+<p>（PDF p.46–48。）</p>
+<p>金属正离子不仅影响多原子阴离子的整体分布，也可使其中 O 的电子密度偏移，削弱阴离子内部部分键合。课件称相关过程为反极化，并用它解释碱土金属碳酸盐分解：</p>
+<p><span class="math-source">$$\mathrm{MCO_3(s)\rightarrow MO(s)+CO_2(g)}.$$</span></p>
+<p>同族从 Mg²⁺ 到 Ba²⁺，半径增大、极化能力减弱，对碳酸根的扰动减小，热稳定性总体增强，分解所需温度总体升高：</p>
+<p><span class="math-source">$$\mathrm{MgCO_3&lt;CaCO_3&lt;SrCO_3&lt;BaCO_3}.$$</span></p>
+<p>分解温度依赖 CO₂ 分压等条件，表中数值应按题设使用，不作为无条件的材料常数。原表的 <span class="math-source">$Z/r$</span> 栏存在数值与标注不相符的疑点，复习重点保留可验证的相对趋势。</p>
+<h4 id="8_1">8. 晶体缺陷与半导体掺杂</h4>
+<p>（PDF p.49–50。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>缺陷维度</th>
+<th>常见类型</th>
+<th>与性质的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点缺陷</td>
+<td>空位、间隙原子、置换原子</td>
+<td>扩散、导电、掺杂</td>
+</tr>
+<tr>
+<td>线缺陷</td>
+<td>位错</td>
+<td>塑性变形与强化</td>
+</tr>
+<tr>
+<td>面缺陷</td>
+<td>晶界、层错等</td>
+<td>晶粒与界面性质</td>
+</tr>
+<tr>
+<td>体缺陷</td>
+<td>孔洞、夹杂等</td>
+<td>强度、致密性等</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺陷不是总有害：适量受控掺杂能赋予材料所需功能。Si 中掺 As 等五价元素可提供施主电子，形成 n 型；掺 Ga 等三价元素可形成受主和空穴，得到 p 型。“n 型”不代表整块材料带负电，“p 型”也不代表整块材料带正电，整体通常仍近似电中性。</p>
+<p>红宝石中主要是 Cr³⁺ 替代 Al₂O₃ 晶体中的部分 Al³⁺ 位点产生相关光学性质；课件写“CrO₃”的地方不宜作为准确掺杂物种记忆。</p>
+<h4 id="9_1">9. 结构解释题的作答框架</h4>
+<p>【复习考点】先写粒子和结合类型，再写结构或电子云变化，最后解释可观测性质。石墨的导电和润滑要分别联系层内与层间；NaX 和 SiX₄ 的熔点趋势要分别使用离子晶体与分子物质模型；碳酸盐热稳定性要写出极化如何影响阴离子。</p>
+<p>本节六道课后题的解析见<a href="../习题详解.html">习题详解</a>。</p>
+<p>【老师强调】石墨适合综合考查结构与作用力（10 月 21 日 16:03–16:50）；离子极化是重点（19:45–20:05）；FeCl₃/FeCl₂ 简答要把电荷、半径、极化与结构/熔点逐项连起来，不能只有结论（83:54–84:58）。</p><footer>资料范围：9 次已整理回放、8 份原课件。原资料疑点见核对记录。</footer></main></body></html>

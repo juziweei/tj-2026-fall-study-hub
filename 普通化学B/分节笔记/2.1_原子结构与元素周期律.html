@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2.1_原子结构与元素周期律 · 普通化学 B</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script></head><body><header><div class="brand">普通化学 B</div><small>物质结构与化学反应基本规律 · 2026 秋</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../普通化学B_总复习笔记.html">总复习笔记</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">课件原文</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="2.1_原子结构与元素周期律.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="21">2.1 原子结构与元素周期律</h3><p><a href="../期中复习/2.1_考试重难点.html">完整2.1考试复习 · 原PPT图、老师提醒、往年题对应与公式结论</a></p>
+<h4 id="1">1. 本节的推理主线</h4>
+<p>原子光谱说明能量并非连续取值；微观粒子的波粒二象性使“电子沿一条确定轨道运动”的图像失效；波函数和四个量子数描述电子状态；多电子原子中的屏蔽、钻穿与电子间作用决定轨道能级和电子排布；最外层及次外层电子排布的周期性，进一步解释半径、电离能、电子亲和能与电负性的周期变化。</p>
+<p>【复习考点】会从电子排布解释性质，比孤立背诵周期表箭头更重要。比较前先检查：对象是原子还是离子、是否等电子、是否处在同一周期或同一族、所用半径是否同一种定义。</p>
+<h4 id="2">2. 从玻尔模型到量子力学模型</h4>
+<p>（课件 2.1 上，PDF p.4–40。）</p>
+<h5 id="21_1">2.1 玻尔模型解决了什么，又为什么不够</h5>
+<p>玻尔把氢原子的允许能量离散化。氢原子的能级近似为</p>
+<p><span class="math-source">$$E_n=-\frac{2.18\times10^{-18}}{n^2}\ \mathrm{J}=-\frac{13.6}{n^2}\ \mathrm{eV},\qquad n=1,2,\ldots$$</span></p>
+<p>负号表示以自由电子与原子核无限分离为能量零点时，电子处于束缚态。<span class="math-source">$n$</span> 增大，能量升高并趋于零；<span class="math-source">$n=1$</span> 是基态。向高能级跃迁需要吸收能量，向低能级跃迁放出光子：</p>
+<p><span class="math-source">$$h\nu=|E_f-E_i|,\qquad \lambda=\frac{c}{\nu}.$$</span></p>
+<p>光子能量总为正；原子的能量变化则有正负。不能把任意跃迁都写成“光子能量等于终态减初态”而忽略发射情形。玻尔轨道及 <span class="math-source">$L=n\hbar$</span> 是模型中的假设，不能直接当作现代电子运动的实景图。该模型能解释类氢体系的部分规律，对多电子原子和精细光谱不足。</p>
+<h5 id="22">2.2 物质波与不确定关系</h5>
+<p>德布罗意关系为</p>
+<p><span class="math-source">$$\lambda=\frac{h}{p}\approx\frac{h}{mv}.$$</span></p>
+<p>后一式适用于非相对论速度。课件给出的电子例：<span class="math-source">$m=9.1\times10^{-31}\ \mathrm{kg}$</span>、<span class="math-source">$v=5.9\times10^5\ \mathrm{m\,s^{-1}}$</span>，所以</p>
+<p><span class="math-source">$$\lambda=\frac{6.626\times10^{-34}}{9.1\times10^{-31}\times5.9\times10^5}
+\approx1.23\times10^{-9}\ \mathrm m=1.23\times10^3\ \mathrm{pm}.$$</span></p>
+<p>同样计算尘粒，若 <span class="math-source">$m=10^{-8}\ \mathrm{kg}$</span>、<span class="math-source">$v=10^{-2}\ \mathrm{m\,s^{-1}}$</span>，则 <span class="math-source">$\lambda=6.626\times10^{-24}\ \mathrm m$</span>，远小于宏观尺度，因而波动性不明显。结论是波粒二象性普遍存在，但显著性取决于尺度。</p>
+<p>位置与同方向动量的不确定度满足</p>
+<p><span class="math-source">$$\Delta x\,\Delta p_x\geq\frac{\hbar}{2}=\frac{h}{4\pi}.$$</span></p>
+<p>这不是“仪器再精密一些就能完全解决”的误差，而是量子状态的限制。电子不能同时被赋予经典意义下完全确定的位置和动量，也就不宜用确定轨道描述。</p>
+<h5 id="23">2.3 波函数、轨道与电子云</h5>
+<p>定态薛定谔方程可写为</p>
+<p><span class="math-source">$$\left[-\frac{\hbar^2}{2m}\nabla^2+V\right]\psi=E\psi.$$</span></p>
+<p>本课程重点是各量的意义：<span class="math-source">$\psi$</span> 描述电子的量子状态；<span class="math-source">$|\psi|^2$</span> 是空间概率密度；小体积元中的概率为 <span class="math-source">$|\psi|^2\mathrm dV$</span>。归一化条件为 <span class="math-source">$\int|\psi|^2\mathrm dV=1$</span>。轨道是单电子空间波函数，不是电子跑过的路径；电子云是概率密度的图示，点密不表示那里同时存在许多电子。</p>
+<h4 id="3">3. 四个量子数：取值、物理意义与计数</h4>
+<p>（课件 2.1 上，PDF p.41–53。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>量子数</th>
+<th>允许取值</th>
+<th>主要意义</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主量子数 <span class="math-source">$n$</span></td>
+<td><span class="math-source">$1,2,3,\ldots$</span></td>
+<td>电子层、轨道尺度；类氢能量由它决定</td>
+<td>把 <span class="math-source">$n$</span> 写成 0</td>
+</tr>
+<tr>
+<td>角量子数 <span class="math-source">$l$</span></td>
+<td><span class="math-source">$0,1,\ldots,n-1$</span></td>
+<td>亚层及角分布形状</td>
+<td>以为 <span class="math-source">$l$</span> 可以等于 <span class="math-source">$n$</span></td>
+</tr>
+<tr>
+<td>磁量子数 <span class="math-source">$m_l$</span></td>
+<td><span class="math-source">$-l,-l+1,\ldots,+l$</span></td>
+<td>同一亚层不同空间取向</td>
+<td>漏掉 0，或越过 <span class="math-source">$\pm l$</span></td>
+</tr>
+<tr>
+<td>自旋磁量子数 <span class="math-source">$m_s$</span></td>
+<td><span class="math-source">$+\tfrac12,-\tfrac12$</span></td>
+<td>自旋在选定轴上的分量</td>
+<td>写成 <span class="math-source">$0$</span> 或 <span class="math-source">$\pm1$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>前三个量子数确定一个原子轨道；加入 <span class="math-source">$m_s$</span> 后才描述一个电子的完整单电子状态。<span class="math-source">$l=0,1,2,3$</span> 依次对应 s、p、d、f 亚层。</p>
+<p>一个亚层的轨道数与电子容量分别为 <span class="math-source">$2l+1$</span>、<span class="math-source">$2(2l+1)$</span>；一个电子层则为</p>
+<p><span class="math-source">$$N_{orb}=\sum_{l=0}^{n-1}(2l+1)=n^2,\qquad N_{e,max}=2n^2.$$</span></p>
+<p>因此 s、p、d、f 分别有 1、3、5、7 个轨道，最多容纳 2、6、10、14 个电子。第三层包含 3s、3p、3d，共 <span class="math-source">$1+3+5=9$</span> 个轨道、最多 18 个电子；“第三周期只有 8 个元素”不等于“第三层只能容纳 8 个电子”，因为实际填充存在能级交错。</p>
+<p><strong>判断例题。</strong> <span class="math-source">$(3,2,2,+\tfrac12)$</span> 合法：<span class="math-source">$l=2\leq n-1$</span>，<span class="math-source">$m_l=2\leq l$</span>。<span class="math-source">$(2,2,0,+\tfrac12)$</span> 不合法，第一步就违反 <span class="math-source">$l\leq n-1$</span>。做题按 <span class="math-source">$n\rightarrow l\rightarrow m_l\rightarrow m_s$</span> 的顺序逐项检查，不必先画轨道。</p>
+<p>Na 的 3s 价电子有 <span class="math-source">$n=3,l=0,m_l=0$</span>，自旋可取两种方向之一；未指定外场或具体排布约定时，不应说它只能是 <span class="math-source">$+\tfrac12$</span>。</p>
+<h4 id="4">4. 轨道图、电子云图与径向分布</h4>
+<p>（课件 2.1 上，PDF p.54–68。）</p>
+<p>球坐标下可分离为</p>
+<p><span class="math-source">$$\psi_{nlm}(r,\theta,\phi)=R_{nl}(r)Y_{lm}(\theta,\phi).$$</span></p>
+<p><span class="math-source">$R$</span> 体现径向变化，<span class="math-source">$Y$</span> 体现角分布。s 轨道具有球对称性；p 轨道常画成沿三条坐标轴取向的哑铃；五个 d 轨道中，<span class="math-source">$d_{z^2}$</span> 的形状有两个轴向瓣和一个环，不能把所有 d 轨道都画成相同的四叶形。</p>
+<p><a href="../配图/2.1_轨道形状.png" rel="noopener" target="_blank"><img alt="轨道角分布与相位" src="../配图/2.1_轨道形状.png"/></a></p>
+<p><em>原图：课件 2.1 上 PDF p.62。左侧角波函数的正负号表示相位；右侧为电子云角分布，不能把相位当作电荷。</em></p>
+<p>波函数图可以标正、负相位；概率密度 <span class="math-source">$|\psi|^2$</span> 非负，电子云图不应再标“正电子云、负电子云”。轨道边界图只表示选定概率范围，不是硬边界。</p>
+<h5 id="41">4.1 密度最大的位置不等于球壳概率最大的位置</h5>
+<p>若采用归一化球谐函数 <span class="math-source">$\int |Y|^2\mathrm d\Omega=1$</span>，则半径 <span class="math-source">$r$</span> 到 <span class="math-source">$r+\mathrm dr$</span> 球壳内的概率为</p>
+<p><span class="math-source">$$P(r,r+\mathrm dr)=r^2|R_{nl}(r)|^2\mathrm dr,\qquad D(r)=r^2|R_{nl}(r)|^2.$$</span></p>
+<p>对球对称的完整波函数，也可写 <span class="math-source">$D(r)=4\pi r^2|\psi(r)|^2$</span>。两种写法中的 <span class="math-source">$R$</span> 与 <span class="math-source">$\psi$</span> 不是同一个量，不能把系数混用。课件 p.66 的 <span class="math-source">$4\pi r^2R^2$</span> 必须结合其径向函数定义判断；采用上式归一化时，径向部分的球壳概率不再额外乘 <span class="math-source">$4\pi$</span>。</p>
+<p>氢原子 1s 态：</p>
+<p><span class="math-source">$$\psi_{1s}=\frac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0},\qquad D_{1s}(r)=\frac{4r^2}{a_0^3}e^{-2r/a_0}.$$</span></p>
+<p><span class="math-source">$|\psi|^2$</span> 在核处最大，但 <span class="math-source">$D(0)=0$</span>，因为核处球壳体积为零；<span class="math-source">$D(r)$</span> 在 <span class="math-source">$r=a_0$</span> 最大。这是“电子最可能距核多远”与“哪一点概率密度最高”的区别。</p>
+<p><a href="../配图/2.1_径向分布.png" rel="noopener" target="_blank"><img alt="径向概率分布" src="../配图/2.1_径向分布.png"/></a></p>
+<p><em>原图：课件 2.1 上 PDF p.67；阅读时先辨认纵轴是概率密度还是径向分布。</em></p>
+<h5 id="42">4.2 节点与峰数</h5>
+<p>对类氢轨道，径向节点数为 <span class="math-source">$n-l-1$</span>，角节点数为 <span class="math-source">$l$</span>，总节点数为 <span class="math-source">$n-1$</span>。相应径向分布通常有 <span class="math-source">$n-l$</span> 个峰。例如 3s 有 2 个径向节点、3 个径向峰；3p 有 1 个径向节点、2 个峰；3d 无径向节点、1 个峰。角节点不一定都是平面，例如某些 d 轨道涉及圆锥节点。</p>
+<h4 id="5">5. 多电子原子的能级：屏蔽与钻穿</h4>
+<p>（课件 2.1 上，PDF p.69–81。）</p>
+<p>类氢原子只有一个电子，非相对论近似下能量主要由 <span class="math-source">$n$</span> 决定，同一 <span class="math-source">$n$</span> 的不同 <span class="math-source">$l$</span> 轨道简并。多电子原子中电子互相排斥，使一个电子感受到的有效核电荷小于核电荷：</p>
+<p><span class="math-source">$$Z_{\mathrm{eff}}=Z-\sigma.$$</span></p>
+<p><strong>屏蔽效应</strong>强调其他电子削弱核吸引；<strong>钻穿效应</strong>强调某些轨道在靠近原子核的区域仍有较大概率，因而能更强地感受核吸引。同一电子层一般有</p>
+<p>钻穿能力与能量的常见对应为</p>
+<p><span class="math-source">$$ns&gt;np&gt;nd&gt;nf,\qquad E(ns)&lt;E(np)&lt;E(nd)&lt;E(nf).$$</span></p>
+<p>这里的比较应放在同一原子、相同 <span class="math-source">$n$</span> 的语境。不同 <span class="math-source">$n$</span> 的轨道可能交错；“4s 先填、失电子时却常先失 4s”并不矛盾，因为占据状态和离子化会改变轨道能级。</p>
+<h5 id="51">5.1 课件中的屏蔽常数例题</h5>
+<p>对所讨论的 ns、np 电子，课件采用简化 Slater 规则：同组其他电子通常各贡献 0.35（1s 同组为 0.30），<span class="math-source">$n-1$</span> 层各 0.85，更内层各 1.00。不要把这组数字不加区别地用于 nd、nf 电子。</p>
+<p>碳原子的一个 2p 电子，其他同层电子 3 个、1s 电子 2 个：</p>
+<p><span class="math-source">$$\sigma=3\times0.35+2\times0.85=2.75,\quad Z_{\mathrm{eff}}=6-2.75=3.25.$$</span></p>
+<p>氯原子的一个 3p 电子，同层其他电子 6 个、第二层 8 个、第一层 2 个：
+<span class="math-source">$$\sigma=6\times0.35+8\times0.85+2\times1=10.90,\quad Z_{\mathrm{eff}}=17-10.90=6.10.$$</span></p>
+<p>这类规则用于近似估计和解释趋势，不是多电子原子的精确解。</p>
+<h4 id="6">6. 基态电子排布与离子电子排布</h4>
+<p>（课件 2.1 上，PDF p.82–93。）</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>含义</th>
+<th>画轨道框图时怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能量最低原理</td>
+<td>基态趋于较低的总能量</td>
+<td>按适用的能级顺序填充，并记住典型例外</td>
+</tr>
+<tr>
+<td>泡利不相容原理</td>
+<td>一个原子中没有四个量子数完全相同的两个电子</td>
+<td>每轨道最多 2 个，且自旋相反</td>
+</tr>
+<tr>
+<td>洪特规则</td>
+<td>简并轨道优先单占、自旋平行</td>
+<td>先每框一支同向箭头，再配对</td>
+</tr>
+</tbody>
+</table></div>
+<p>常用填充顺序：</p>
+<p><span class="math-source">$$1s,2s,2p,3s,3p,4s,3d,4p,5s,4d,5p,6s,4f,5d,6p,\ldots$$</span></p>
+<p>它是基态排布的经验指导，不是所有原子、所有离子的固定能级表。Cr、Cu 是本节必须会写的典型例外；“半满、全满较稳定”可帮助记忆，但不能据此自行推演所有过渡元素排布。</p>
+<p>课件 p.80 还用徐光宪的 <span class="math-source">$n+0.7l$</span> 经验值辅助估计亚层顺序，数值较大通常对应较高能级。例如 4s 为 4，3d 为 4.4，帮助记忆先填 4s 再填 3d。该数值不是以 J 或 eV 为单位的真实轨道能量，也不替代已占据原子与离子的具体能级分析。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>基态排布或价电子排布</th>
+<th>解释要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Li</td>
+<td><span class="math-source">$[\mathrm{He}]2s^1$</span></td>
+<td>1 个未成对电子</td>
+</tr>
+<tr>
+<td>N</td>
+<td><span class="math-source">$[\mathrm{He}]2s^22p^3$</span></td>
+<td>3 个 p 轨道各单占</td>
+</tr>
+<tr>
+<td>S</td>
+<td><span class="math-source">$[\mathrm{Ne}]3s^23p^4$</span></td>
+<td>p 亚层有 2 个未成对电子</td>
+</tr>
+<tr>
+<td>Ti</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^24s^2$</span></td>
+<td>价电子涉及 3d 和 4s</td>
+</tr>
+<tr>
+<td>Cr</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^54s^1$</span></td>
+<td>6 个未成对电子</td>
+</tr>
+<tr>
+<td>Cu</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^{10}4s^1$</span></td>
+<td>不是 <span class="math-source">$3d^94s^2$</span></td>
+</tr>
+<tr>
+<td>Fe</td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^64s^2$</span></td>
+<td>形成常见阳离子先失 4s</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Fe^{2+}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^6$</span></td>
+<td>先失 2 个 4s 电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Fe^{3+}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^5$</span></td>
+<td>再失 1 个 3d 电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Cu^+}$</span>、<span class="math-source">$\mathrm{Zn^{2+}}$</span></td>
+<td>均为 <span class="math-source">$[\mathrm{Ar}]3d^{10}$</span></td>
+<td>离子电荷不同不妨碍等电子</td>
+</tr>
+<tr>
+<td><span class="math-source">$\mathrm{Se^{2-}}$</span></td>
+<td><span class="math-source">$[\mathrm{Ar}]3d^{10}4s^24p^6$</span></td>
+<td>总电子数 36，与 Kr 等电子</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>反推元素例题。</strong> 已知 <span class="math-source">$M^{2+}$</span> 为 <span class="math-source">$3d^5$</span>，中性原子通常为 <span class="math-source">$[\mathrm{Ar}]3d^54s^2$</span>，即 Mn；第四周期、第 7 族（旧式 VII B）、d 区。不能把离子的最高占据层直接当作中性元素的周期。</p>
+<p>重元素还会受到相对论效应等影响，课件以此解释部分重元素特性。基础复习以电子排布、屏蔽和钻穿为主，不把所有重元素反常都归为单一原因。</p>
+<h4 id="7">7. 电子排布怎样联系周期表</h4>
+<p>（课件 2.1 上，PDF p.94–102。）</p>
+<p>主族元素同族具有相似价电子排布，因而化学性质相似；同周期从左到右，核电荷与价电子数有规律地变化。s 区主要为第 1、2 族，p 区主要为第 13–18 族（He 的排布为 <span class="math-source">$1s^2$</span>，位置按化学性质安排）；d 区对应过渡元素，f 区对应内过渡元素。课件另用 ds 区表示铜族、锌族，属于其分类口径。</p>
+<p>各周期元素数依次为 2、8、8、18、18、32、32。周期长度由实际填充的亚层决定，不等于该电子层的最大容量 <span class="math-source">$2n^2$</span>。讨论族号时注意现代 1–18 族与课件旧式 A/B 族号的对应。</p>
+<h4 id="8">8. 四类周期性质：定义优先于箭头</h4>
+<p>（课件 2.1 上，PDF p.103–113；2.1 补充，PDF p.1–6。）</p>
+<h5 id="81">8.1 原子半径、离子半径</h5>
+<p>原子没有硬边界，半径是按共价键、金属晶体或范德华接触等方式定义的量。比较时须采用同类半径和相近配位条件。</p>
+<p>同周期主族从左到右，核吸引总体增强，半径大体减小；同主族向下增加电子层，半径总体增大。等电子离子序列中，核电荷越大通常半径越小，例如</p>
+<p><span class="math-source">$$r(\mathrm{O^{2-}})&gt;r(\mathrm{F^-})&gt;r(\mathrm{Na^+})&gt;r(\mathrm{Mg^{2+}})&gt;r(\mathrm{Al^{3+}}).$$</span></p>
+<p>同元素通常阳离子比原子小、阴离子比原子大。稀有气体常列范德华半径，不能与邻近元素的共价半径直接拼成严格单调曲线。镧系收缩使 Hf 与 Zr 的半径很接近，课件数据为 Hf 略小；不宜推广成各种半径定义下都必须严格小于。</p>
+<h5 id="82">8.2 电离能：气态原子或离子失去电子</h5>
+<p>第一电离能对应</p>
+<p><span class="math-source">$$\mathrm{X(g)\rightarrow X^+(g)+e^-}.$$</span></p>
+<p>逐级电离能对应继续从气态阳离子移去电子，通常逐级增大。特别大的跳跃意味着开始移去内层电子，可帮助判断价电子数。</p>
+<p>同周期总体增加、同族向下总体减小，但亚层与电子配对造成重要例外：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th>正确关系</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Be 与 B</td>
+<td><span class="math-source">$I_1(\mathrm{Be})&gt;I_1(\mathrm B)$</span></td>
+<td>B 首先移去能量较高、较易失去的 2p 电子</td>
+</tr>
+<tr>
+<td>N 与 O</td>
+<td><span class="math-source">$I_1(\mathrm N)&gt;I_1(\mathrm O)$</span></td>
+<td>N 的 <span class="math-source">$2p^3$</span> 单占；O 的 <span class="math-source">$2p^4$</span> 出现成对电子排斥</td>
+</tr>
+<tr>
+<td>Mg 与 Al</td>
+<td><span class="math-source">$I_1(\mathrm{Mg})&gt;I_1(\mathrm{Al})$</span></td>
+<td>3s 与 3p 亚层差异</td>
+</tr>
+<tr>
+<td>P 与 S</td>
+<td><span class="math-source">$I_1(\mathrm P)&gt;I_1(\mathrm S)$</span></td>
+<td><span class="math-source">$3p^3$</span> 与 <span class="math-source">$3p^4$</span> 的配对差异</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以典型排序为 <span class="math-source">$I_1(\mathrm{Na})&lt;I_1(\mathrm{Si})&lt;I_1(\mathrm S)&lt;I_1(\mathrm P)$</span>，以及 <span class="math-source">$I_1(\mathrm{Na})&lt;I_1(\mathrm{Al})&lt;I_1(\mathrm{Mg})$</span>。</p>
+<h5 id="83">8.3 电子亲和能：先确认符号约定</h5>
+<p>过程为 <span class="math-source">$\mathrm{X(g)+e^-\rightarrow X^-(g)}$</span>。课件把放出的能量记为正的电子亲和能 <span class="math-source">$A$</span>，于是该过程的焓变与它符号相反：<span class="math-source">$A=-\Delta H$</span>。有些资料直接列电子附着焓，不能不看定义就比较正负。</p>
+<p>总体上卤素易接受电子，但 F 的 2p 空间紧凑，加入电子的排斥较强，因此第一电子亲和能有 <span class="math-source">$A(\mathrm{Cl})&gt;A(\mathrm F)$</span>；同理可理解 <span class="math-source">$A(\mathrm S)&gt;A(\mathrm O)$</span>。它的周期性例外较多，不适合用一条无条件单调箭头替代。</p>
+<h5 id="84">8.4 电负性：成键时吸引共用电子的能力</h5>
+<p>电负性是相对标度，描述原子在化学键中吸引电子的倾向，不等同于孤立气态原子接收电子的能量。课件常用值：F 4.0、O 3.4、Cl 3.2、N 3.0；按此表最高的三者为 F、O、Cl。一般同周期向右增大、同族向下减小。</p>
+<p>电负性差越大，键的离子性通常越强；但离子键与共价键之间有连续性，不能把一个经验差值当作所有物质的绝对分界。</p>
+<h4 id="9">9. 本节做题顺序与自测</h4>
+<ol>
+<li>量子数题：先检查取值范围，再数轨道或电子，不把“轨道数”与“电子数”混同。</li>
+<li>排布题：先算总电子数，再写基态；形成过渡金属阳离子时先处理最外层 ns 电子。</li>
+<li>性质排序：先找共同条件，再用核电荷、层数、屏蔽、亚层与配对解释例外。</li>
+<li>图像题：先认纵轴与图的类型；<span class="math-source">$\psi$</span> 的相位、<span class="math-source">$|\psi|^2$</span> 的密度、<span class="math-source">$D(r)$</span> 的球壳概率不可混用。</li>
+</ol>
+<p>应能独立回答：为什么 3d 有 5 个轨道？为什么 N 的第一电离能高于 O？为什么 1s 的密度峰在核处而径向概率峰不在核处？为什么 Cr 有 6 个未成对电子？课件末尾 14 道练习的逐题解析见<a href="../习题详解.html">习题详解</a>。</p>
+<p>【老师强调】量子数合法性、轨道/电子计数（9 月 16 日 137:55–139:17）；类氢原子能量只由 <span class="math-source">$n$</span> 决定的适用条件（9 月 23 日 10:51–11:42）；屏蔽、钻穿和排布反推元素（9 月 30 日 09:24–10:41）；Cl/F、S/O 电子亲和能例外的解释链（9 月 30 日 13:26–16:06）。</p><footer>资料范围：9 次已整理回放、8 份原课件。原资料疑点见核对记录。</footer></main></body></html>

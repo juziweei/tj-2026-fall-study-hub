@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普通化学 B · PPT 逐页人话伴读复习版（全学期 698 页原课件）</title>
+  <link rel="stylesheet" href="../阅读资源/katex/katex.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="app-root">
+    <!-- Left Deck Navigation Sidebar (Collapsible) -->
+    <aside class="deck-sidebar" id="deck-sidebar">
+      <div class="brand">
+        <span class="brand-pill">同济大学 · 普通化学 B · 伏露露</span>
+        <h1>PPT 逐页人话<br />伴读复习版</h1>
+        <p>全学期 12 份原课件 · 698 页原图一页不落 · 边翻 PPT 边看人话详解与老师原话</p>
+      </div>
+
+      <div class="overall-progress">
+        <div class="prog-row">
+          <span>全学期阅读进度</span>
+          <span id="overall-prog-text">0 / 698 页</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="overall-prog-fill"></div></div>
+        <div class="prog-sub" id="deck-prog-sub">加载中…</div>
+      </div>
+
+      <div class="deck-list" id="deck-list"></div>
+
+      <div class="sidebar-footer">
+        <a class="cross-link" href="../人话版90分通关复习/index.html" target="_blank" rel="noopener">
+          📝 打开 74 题真题自测库 & 公式总表 ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggle-sidebar-btn" title="展开/收起课件目录">☰ 课件目录</button>
+          <div class="current-deck-title" id="current-deck-title">加载中…</div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="seg-group" role="tablist" aria-label="浏览模式">
+            <button class="seg-btn active" data-view="reader" title="左原PPT右详解，键盘←→翻页">🎞️ 逐页伴读</button>
+            <button class="seg-btn" data-view="scroll" title="整份PPT从头到尾连续浏览">📜 连续全览</button>
+          </div>
+
+          <div class="filter-group" id="filter-group">
+            <button class="flt-btn active" data-filter="all">全部页</button>
+            <button class="flt-btn" data-filter="content">去过渡页</button>
+            <button class="flt-btn" data-filter="must">🔴 必考页</button>
+            <button class="flt-btn" data-filter="practice">📝 例题/习题</button>
+            <button class="flt-btn" data-filter="trap">💣 坑/勘误</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <input type="text" id="global-search" placeholder="全 698 页秒搜（如：能斯特、极化、盐桥…）" autocomplete="off" />
+            <button class="search-clear" id="search-clear" title="清空">×</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Stage -->
+      <main class="stage" id="stage"></main>
+    </div>
+  </div>
+
+  <!-- Lightbox Zoom for Slide -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" title="关闭 (ESC)">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" title="上一页 (←)">‹</button>
+    <img id="lightbox-img" src="" alt="" />
+    <button class="lightbox-nav next" id="lightbox-next" title="下一页 (→)">›</button>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="../阅读资源/katex/katex.min.js"></script>
+  <script src="../阅读资源/katex/contrib/auto-render.min.js"></script>
+  <script src="data/init.js"></script>
+  <script src="data/deck_d21a.js"></script>
+  <script src="data/deck_d21b.js"></script>
+  <script src="data/deck_d22.js"></script>
+  <script src="data/deck_d23.js"></script>
+  <script src="data/deck_d24.js"></script>
+  <script src="data/deck_d31.js"></script>
+  <script src="data/deck_d32a.js"></script>
+  <script src="data/deck_d32b.js"></script>
+  <script src="data/deck_d33.js"></script>
+  <script src="data/deck_d34.js"></script>
+  <script src="data/deck_d41.js"></script>
+  <script src="data/deck_d44.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

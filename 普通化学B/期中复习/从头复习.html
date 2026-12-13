@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从头串联 · 电子状态与量子数 · 普通化学 B</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="期中.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">普通化学 B</div><small>第二、三章 · 期中复习</small></header><main><nav><a href="导读.html">章节与起步题</a><a href="从头复习.html">从头串联</a><a href="2.1_考试重难点.html">2.1 考试重难点</a><a href="熔点比较_完整做题流程.html">熔点比较全流程</a><a href="配位构型与轨道变化.html">配位构型与轨道</a><a href="课堂与课件.html">老师讲解与 PPT</a><a href="卷1.html">2025–26</a><a href="卷2.html">2023–24</a><a href="卷3.html">2022–23 A</a><a href="卷4.html">2022–23 未标卷别</a><a href="卷5.html">2021–22</a><a href="化学期中题目n套.pdf">原试卷 PDF</a><a href="../复习目录.html">课程目录</a><a href="第三章_概念公式考点与往年题详解.html">第三章详细复习与真题</a></nav><h1>普通化学从头串联 · 先把电子状态讲清楚</h1>
+<p>这一轮从第二章2.1开始，按“原PPT→老师讲解→知识因果关系→往年考法→自己作答”推进。完整2.1的113页主课件、9页末尾补充及全节考点仍见<a href="2.1_考试重难点.html">2.1完整考试笔记</a>。本页已接上第一段电子状态与量子数、第二段轨道图与径向分布；后续接屏蔽、钻穿和能级。</p>
+<div class="jump"><a href="#route">全章路线</a><a href="#micro">微观特征</a><a href="#orbital">波函数与原子轨道</a><a href="#cloud">概率密度与电子云</a><a href="#numbers">四量子数</a><a href="#capacity">轨道与电子容量</a><a href="#practice">第一段检查</a><a href="#images">第二段轨道图</a><a href="#d-shapes">五个d轨道</a><a href="#radial-next">径向分布</a><a href="#picture-question">往年辨图题</a></div>
+<p>材料　<a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=1">2.1主课件</a> · <a href="../回放笔记/01_2026-09-16_绪论与原子结构入门.html">9月16日课堂笔记与时间轴</a> · <a href="../回放笔记/02_2026-09-23_轨道图像电子排布与周期性.html">9月23日课堂笔记</a> · <a href="化学期中题目n套.pdf#page=10">上传的原试卷</a></p>
+<p><a id="route"></a></p>
+<h2>先知道这一节怎样接起来</h2>
+<p>$$\text{微观运动特征}\to\text{波函数}\to\text{原子轨道、电子云}\to\text{量子数}\to\text{轨道图与能级}\to\text{排布}\to\text{周期表和性质}.$$</p>
+<p>第1—12页用原子模型发展的故事引入问题：原子内部有怎样的结构、电子运动怎样描述。第13—33页用光谱、波粒二象性与统计规律说明为什么需要新的描述。第35—53页开始建立本段直接解题的概念。下面按这个原因和结果串讲。</p>
+<p><a id="micro"></a></p>
+<h2>1. 能量量子化：为什么光谱是一条条线</h2>
+<p>原PPT第14—23页。束缚电子具有一组允许的离散能级，电子在允许能级之间跃迁，吸收或发射相应能量的光子，因此出现线状光谱。</p>
+<p>$$E_{\mathrm{photon}}=h\nu=\frac{hc}{\lambda}=|E_f-E_i|.$$</p>
+<p>电子向高能级跃迁吸收能量，向低能级跃迁释放能量。$\nu$为频率，$\lambda$为波长。能级间隔越大，对应光子频率越高、波长越短。</p>
+<p>对同一个类氢粒子，在本课近似下</p>
+<p>$$E_n=-2.18\times10^{-18}\frac{Z^2}{n^2}\ \mathrm J.$$</p>
+<p>电子与原子核无限分离时取能量为0，所以束缚态为负；$n$增大时，能量升高、趋近0。基态是最低能量状态，更高的允许状态为激发态。</p>
+<p><strong>老师讲解</strong>　9月16日64:22—84:12，通过核式模型、氢光谱与玻尔模型建立能级概念；比较负能量时看代数值。</p>
+<details><summary>展开原PPT第14页：线状光谱</summary><div class="inside"><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=14"><img alt="2.1原PPT第14页，原子线状光谱" loading="lazy" src="2.1原图/主014.jpg"/></a><figcaption>原PPT第14页</figcaption></figure></div></details>
+<h2>2. 波粒二象性与统计性：电子用概率描述</h2>
+<p>第27—33页。电子既有粒子性，又有波动性。德布罗意关系为</p>
+<p>$$\boxed{\lambda=\frac hp},\qquad \text{非相对论近似下 }p=mv.$$</p>
+<p>同质量下，速度较大、动量较大，波长较短。电子衍射体现波动性；大量测量得到位置的统计分布，体现统计性。</p>
+<p>$$\Delta x\,\Delta p_x\geq\frac h{4\pi}.$$</p>
+<p>这个关系限定同一量子状态中的位置与动量分布。课程由此转向空间状态和概率分布的描述。</p>
+<p><strong>必须熟悉的三个特征</strong>　量子化、波粒二象性、统计性。第二套选择8直接考这三类概念，见<a href="卷2.html#q11">题集第11页</a>。</p>
+<p><strong>老师讲解</strong>　9月16日84:12—105:08，先讲物质波与波长计算，再用电子衍射和测不准关系引出统计描述；89:04—89:36提醒计算时练习单位、数量级与计算器。</p>
+<details><summary>展开原PPT第28、33页：物质波与测不准关系</summary><div class="inside"><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=28"><img alt="原PPT第28页，德布罗意关系" loading="lazy" src="2.1原图/主028.jpg"/></a><figcaption>原PPT第28页</figcaption></figure><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=33"><img alt="原PPT第33页，测不准关系" loading="lazy" src="2.1原图/主033.jpg"/></a><figcaption>原PPT第33页</figcaption></figure></div></details>
+<p><a id="orbital"></a></p>
+<h2>3. 波函数与原子轨道：你刚才记起的定义</h2>
+<p><strong>原子轨道是描述原子中单电子空间运动状态的波函数。</strong> 本课在定态讨论中写作</p>
+<p>$$\boxed{\psi_{n,l,m}(x,y,z)}.$$</p>
+<p>第35—37页先引入薛定谔方程及合理定态解，得到波函数与相应能量；第38页把这种电子空间状态的波函数称为原子轨道。</p>
+<p>$$\boxed{\text{合理的单电子空间波函数}\longleftrightarrow\text{原子轨道}}.$$</p>
+<p>例如1s对应一组允许的空间状态，2p又对应另一类空间状态。后面所画的球形、双瓣和四瓣，是呈现这些状态的空间特征；轨道的定义首先是波函数。</p>
+<p>在定态模型里，每个这样的状态有相应的轨道能量。一个原子有许多允许轨道，电子排布再说明哪些被占据、各放几个电子；空轨道也可以作为允许状态存在。这也接上刚才配位题里的空4s、4p、4d。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=38"><img alt="原PPT第38页，波函数与原子轨道的定义" loading="lazy" src="2.1原图/主038.jpg"/></a><figcaption>原PPT第38页 · 用户回忆的定义就在这一页</figcaption></figure>
+<p><strong>老师讲解</strong>　9月16日105:08—119:38讲这一组概念；108:33—108:44强调考试掌握波函数、轨道和概率密度的含义，薛定谔方程按概念理解；113:25—114:22区分量子轨道与玻尔模型的确定圆形路径。</p>
+<p><strong>往年考法</strong>　2023—24选择1考原子轨道的含义。判断时把“波函数”“概率密度”“含自旋的完整状态”分开，见<a href="卷2.html#q10">题集第10页</a>。</p>
+<p><a id="cloud"></a></p>
+<h2>4. ψ、概率密度与电子云分别是什么</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>表达式或表示方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原子轨道、空间状态</td>
+<td>$\psi$</td>
+<td>描述电子空间状态的波函数。</td>
+</tr>
+<tr>
+<td>概率密度</td>
+<td>$|\psi|^2$</td>
+<td>单位体积内出现的概率密度。</td>
+</tr>
+<tr>
+<td>小体积内出现的概率</td>
+<td>$|\psi|^2\mathrm dV$</td>
+<td>概率密度乘小体积。</td>
+</tr>
+<tr>
+<td>某个空间区域内的概率</td>
+<td>$\int_{\text{该区域}}|\psi|^2\mathrm dV$</td>
+<td>将区域内的概率密度积分。</td>
+</tr>
+<tr>
+<td>电子云</td>
+<td>点的疏密、颜色深浅等图示</td>
+<td>把空间概率密度呈现为图像。</td>
+</tr>
+</tbody>
+</table></div>
+<p>课件常写 $\psi^2$，本页用适用于一般波函数的 $|\psi|^2$；取实波函数时二者相同。</p>
+<p>电子云某处点密，表示在同样小体积中找到电子的概率较大。电子云用大量同样条件下的位置测量来呈现分布，一个电子的状态同样可以画电子云。</p>
+<p>归一化表达“在整个空间找到这个电子的总概率为1”：</p>
+<p>$$\int_{\text{全空间}}|\psi|^2\mathrm dV=1.$$</p>
+<p>实波函数可以有正负相位，$|\psi|^2$取值非负。后面辨图时，原子轨道角度图的正负表示相位，电子云角度图呈现概率密度。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=39"><img alt="原PPT第39页，波函数平方、概率密度和电子云" loading="lazy" src="2.1原图/主039.jpg"/></a><figcaption>原PPT第39页 · 这一页把三个概念直接分开</figcaption></figure>
+<h2>5. 量子数怎样给轨道编号</h2>
+<p>你刚才的定义描述的是空间状态。给定合理的 $n,l,m_l$，就确定一个空间轨道；若再指定电子自旋投影 $m_s$，才确定包含自旋的单电子状态。</p>
+<p>$$\boxed{n,l,m_l\to\text{一个空间轨道}}$$</p>
+<p>$$\boxed{n,l,m_l,m_s\to\text{含自旋的单电子状态}}$$</p>
+<p>一个空间轨道最多容纳两个自旋相反的电子。因此“一个轨道”与“一个电子”分别计数。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=41"><img alt="原PPT第41页，前三量子数确定轨道与四量子数确定电子状态" loading="lazy" src="2.1原图/主041.jpg"/></a><figcaption>原PPT第41页 · 往年选择1的核心区别</figcaption></figure>
+<p><a id="numbers"></a></p>
+<h2>6. 四量子数的范围按顺序检查</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>量子数</th>
+<th>取值</th>
+<th>本课重点含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主量子数 $n$</td>
+<td>1、2、3……</td>
+<td>电子层，影响径向尺度和能量。</td>
+</tr>
+<tr>
+<td>角量子数 $l$</td>
+<td>0、1……$n-1$</td>
+<td>亚层，$0,1,2,3\leftrightarrow s,p,d,f$。</td>
+</tr>
+<tr>
+<td>磁量子数 $m_l$</td>
+<td>$-l,-l+1,\ldots,0,\ldots,l$</td>
+<td>该亚层共有 $2l+1$ 个空间轨道。</td>
+</tr>
+<tr>
+<td>自旋磁量子数 $m_s$</td>
+<td>$+1/2$或$-1/2$</td>
+<td>电子自旋投影。</td>
+</tr>
+</tbody>
+</table></div>
+<p>允许范围逐层受前一个数限制。做组合题按 $n\to l\to m_l\to m_s$ 检查。</p>
+<p>第1层有s，第2层有s、p，第3层有s、p、d，第4层有s、p、d、f；轨道名称里的前缀数字就是 $n$。所以1p、2d这样的组合超出相应层的 $l$ 取值范围。</p>
+<p><strong>能量条件也要一起记。</strong> 同一类氢粒子中，本课近似的轨道能量只由 $n$ 决定；多电子原子的轨道能量还与 $l$ 和电子构型有关。老师9月16日121:34—122:31、9月23日10:48—11:42与49:57—51:05反复用这条条件讲判断、选择考法。</p>
+<p><a id="capacity"></a></p>
+<h2>7. 轨道数、电子容量怎样得到</h2>
+<p>一个亚层的磁量子数有 $2l+1$ 种取值，所以</p>
+<p>$$\boxed{\text{亚层轨道数}=2l+1,\qquad\text{电子容量}=2(2l+1)}.$$</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>亚层</th>
+<th style="text-align: right;">s</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">d</th>
+<th style="text-align: right;">f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$l$</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>轨道数</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>电子容量</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 $n$ 层把所有亚层加起来，得到</p>
+<p>$$\boxed{\text{电子层轨道数}=n^2,\qquad\text{电子层容量}=2n^2}.$$</p>
+<p>第三层含3s、3p、3d，共 $1+3+5=9$ 个轨道，最多容纳18个电子。周期表第三周期的长度为8，涉及实际能级填充顺序；电子层容量与周期长度分别讨论。</p>
+<details><summary>展开原PPT第51页：量子数、亚层与容量表</summary><div class="inside"><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=51"><img alt="原PPT第51页，量子数与轨道电子数的对应" loading="lazy" src="2.1原图/主051.jpg"/></a><figcaption>原PPT第51页</figcaption></figure></div></details>
+<p><strong>老师强调</strong>　9月16日137:44—139:21，说明量子数组合、轨道数量和电子容量的问法；这些基础还会继续用于电子排布和由结构反推元素。</p>
+<p><a id="practice"></a></p>
+<h2>8. 用往年题检查这一段</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>往年位置</th>
+<th>这段提供的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023—24选择1，题集第10页</td>
+<td>原子轨道是空间波函数，由前三个量子数标记；概率密度用模平方；含自旋的完整状态再加第四个。</td>
+</tr>
+<tr>
+<td>同卷选择2，第10页</td>
+<td>四量子数按层层范围检查。</td>
+</tr>
+<tr>
+<td>同卷选择8，第11页</td>
+<td>量子化、波粒二象性、统计性。</td>
+</tr>
+<tr>
+<td>同卷选择7，第11页的部分表述</td>
+<td>用概率分布理解电子状态；径向与角向部分接下一段的图像。</td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂检查，先自己用一句话回答：<strong>原子轨道对应 $\psi$ 还是 $|\psi|^2$？确定一个空间轨道用几个量子数？</strong></p>
+<p>用户回答“前者，三个”，本次概念检查正确：原子轨道对应 $\psi$，三个空间量子数确定轨道。下面接第54—68页，串联图像与空间分布。</p>
+<p><a id="images"></a></p>
+<h2>9. 第二段先分清：方向与离核距离</h2>
+<p>原PPT第54页把波函数分成两部分：</p>
+<p>$$\boxed{\psi_{nlm_l}(r,\theta,\varphi)=R_{nl}(r)Y_{lm_l}(\theta,\varphi)}.$$</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>关心什么</th>
+<th>量子数标记</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_{nl}(r)$，径向部分</td>
+<td>电子离核多远，分布怎样随距离改变。</td>
+<td>$n,l$</td>
+</tr>
+<tr>
+<td>$Y_{lm_l}(\theta,\varphi)$，角度部分</td>
+<td>朝哪个方向，分布怎样随方向改变。</td>
+<td>$l,m_l$</td>
+</tr>
+</tbody>
+</table></div>
+<p>同方向的2p与3p具有相同的角度分布类型，径向分布不同。1s与2s的角度部分都是球对称，径向分布也不同。这是选择7中“径向函数由哪些量子数标记”的知识基础。</p>
+<p><strong>老师讲解</strong>　9月23日25:12—30:04从变量分离讲径向与角度；30:04—38:29接轨道相位与电子云。</p>
+<details><summary>展开原PPT第54页：径向部分与角度部分</summary><div class="inside"><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=54"><img alt="原PPT第54页，波函数分成径向部分与角度部分" loading="lazy" src="2.1原图/主054.jpg"/></a><figcaption>原PPT第54页</figcaption></figure></div></details>
+<h2>10. 原子轨道角度图与电子云角度图</h2>
+<p><strong>轨道角度分布图画 $Y$；电子云角度分布图画 $|Y|^2$。</strong> 这是上一段 $\psi$ 与 $|\psi|^2$ 的区别，在角度部分中的应用。</p>
+<p>实角函数$Y$的图中可以标正负相位；$|Y|^2$取值非负。本课把两者并排画时，电子云角度轮廓更瘦，伸展方向与相应轨道角度图一致。</p>
+<p>正负标记描述波函数相位。电子电荷始终为负。后面化学键中的同相、反相重叠会用到相对相位。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=62"><img alt="原PPT第62页，p轨道角度图与电子云角度图对照" loading="lazy" src="2.1原图/主062.jpg"/></a><figcaption>原PPT第62页 · 左右先看所画的量，再看方向</figcaption></figure>
+<p>读图先看名称和坐标，确认题目要原子轨道角度图还是电子云角度图，再看相位和轮廓。一个方向的p轨道有两瓣，仍然是一个空间轨道、最多容纳两个电子；整个p亚层有三个轨道、最多六个电子。</p>
+<p><strong>老师讲解</strong>　9月23日30:04—37:14，比较角度波函数与其平方后的图像。第二套选择3将这一区别与d轨道方向放在一起考。</p>
+<p><a id="d-shapes"></a></p>
+<h2>11. s、p与五个d轨道怎样认</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>轨道</th>
+<th>形状与方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s</td>
+<td>球对称，角度函数为常数。</td>
+</tr>
+<tr>
+<td>$p_x$</td>
+<td>两瓣沿x轴。</td>
+</tr>
+<tr>
+<td>$p_y$</td>
+<td>两瓣沿y轴。</td>
+</tr>
+<tr>
+<td>$p_z$</td>
+<td>两瓣沿z轴。</td>
+</tr>
+<tr>
+<td>$d_{xy}$</td>
+<td>四瓣在xy平面，朝向x、y轴之间。</td>
+</tr>
+<tr>
+<td>$d_{xz}$</td>
+<td>四瓣在xz平面，朝向x、z轴之间。</td>
+</tr>
+<tr>
+<td>$d_{yz}$</td>
+<td>四瓣在yz平面，朝向y、z轴之间。</td>
+</tr>
+<tr>
+<td>$d_{x^2-y^2}$</td>
+<td>四瓣直接沿x、y轴。</td>
+</tr>
+<tr>
+<td>$d_{z^2}$</td>
+<td>两瓣沿z轴，中间有环状部分。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最关键的对照是 $d_{xy}$ 朝轴间，$d_{x^2-y^2}$ 沿轴。</strong> 读图以标出的坐标轴为准，整幅图旋转后仍用同样方法。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=63"><img alt="原PPT第63页，五种d轨道角度图和电子云角度图" loading="lazy" src="2.1原图/主063.jpg"/></a><figcaption>原PPT第63页 · 上排为轨道角度示意，下排为电子云角度示意</figcaption></figure>
+<p>这五个d轨道属于五种不同空间状态。单个d轨道最多两个电子，整个d亚层最多十个电子。球形、双瓣、四瓣、带环等形状均需与轨道数分别计数。</p>
+<p><strong>老师点名的考法</strong>　9月23日13:36—14:55，说可能直接给图认d轨道；随后还要利用轨道取向判断化学键的有效重叠。</p>
+<h2>12. 电子云点图、界面图和角度图怎样区分</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>图</th>
+<th>所画内容</th>
+<th>读图抓手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电子云点图</td>
+<td>空间概率密度$|\psi|^2$。</td>
+<td>点越密，相同小体积中的出现概率越大。</td>
+</tr>
+<tr>
+<td>电子云界面图</td>
+<td>选定等密度面包围的主要概率区域。</td>
+<td>整体形状与方向，课件以包含较高比例概率的区域示意。</td>
+</tr>
+<tr>
+<td>原子轨道角度图</td>
+<td>$Y$。</td>
+<td>方向、轮廓、相位。</td>
+</tr>
+<tr>
+<td>电子云角度图</td>
+<td>$|Y|^2$。</td>
+<td>概率密度的角向轮廓。</td>
+</tr>
+<tr>
+<td>径向分布图</td>
+<td>球壳概率随离核距离的分布。</td>
+<td>横纵轴、峰的位置、峰数。</td>
+</tr>
+</tbody>
+</table></div>
+<p>界面图按选定概率范围呈现主要分布，例如原PPT第65页取很高的界内总概率。波函数仍有延伸到界面之外的部分，界面是绘图所选的空间表示。</p>
+<details><summary>展开原PPT第65页：电子云界面图</summary><div class="inside"><figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=65"><img alt="原PPT第65页，电子云界面图" loading="lazy" src="2.1原图/主065.jpg"/></a><figcaption>原PPT第65页</figcaption></figure></div></details>
+<p><a id="radial-next"></a></p>
+<h2>13. 径向分布：把同一距离的整个球壳加起来</h2>
+<p>原PPT第66—68页。<strong>空间概率密度问某处有多密；径向分布问某个离核距离附近，整个球壳中的概率怎样分布。</strong></p>
+<p>横轴为离核距离$r$，第67页画成$r/a_0$，横坐标1表示$r=a_0$。纵轴$D(r)$为径向概率分布密度，$D(r)\mathrm dr$表示半径$r$、厚度$\mathrm dr$的球壳内出现的概率。</p>
+<p>采用标准归一化的$\psi=RY$记号时，</p>
+<p>$$D(r)=r^2|R(r)|^2.$$</p>
+<p>对于球对称s态，直接用完整空间波函数表示则为</p>
+<p>$$D(r)=4\pi r^2|\psi(r)|^2.$$</p>
+<p>第66页带$4\pi$的公式按完整球对称振幅的写法理解；本页将$R$统一为前文分离变量的标准归一化径向函数，采用上面两条相互对应的写法。</p>
+<p><strong>氢原子1s的关键区别。</strong> 空间概率密度$|\psi|^2$在核处最大；径向分布中，原点的球壳几何因素$r^2$为0，所以$D(0)=0$，峰在$r=a_0\approx52.9\ \mathrm{pm}$。后者是最概然的离核距离。</p>
+<figure class="atomic-slide"><a href="../课件/2.1%20%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E7%89%A9%E8%B4%A8%E7%BB%93%E6%9E%84%20%E5%8E%9F%E5%AD%90%E7%BB%93%E6%9E%84%E4%B8%8E%E5%85%83%E7%B4%A0%E5%91%A8%E6%9C%9F%E7%8E%87.pdf#page=67"><img alt="原PPT第67页，各轨道的径向分布曲线" loading="lazy" src="2.1原图/主067.jpg"/></a><figcaption>原PPT第67页 · 先看坐标，再数峰、看峰位置</figcaption></figure>
+<h2>14. 峰数怎样接到钻穿效应</h2>
+<p>课件所用类氢径向图满足</p>
+<p>$$\boxed{\text{径向峰数}=n-l,\qquad\text{径向节点数}=n-l-1}.$$</p>
+<p>这里径向节点指$r&gt;0$处的径向零点。常用对应为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>轨道</th>
+<th style="text-align: right;">$n$</th>
+<th style="text-align: right;">$l$</th>
+<th style="text-align: right;">峰数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1s</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2s</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2p</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>3s</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>3p</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>3d</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一$l$增加$n$，主峰总体向核外移动。同一$n$比较s、p、d、f，近核区域的分布不同。<strong>钻穿就是电子进入内层、靠近原子核区域的能力</strong>，本课给出同一$n$下</p>
+<p>$$ns&gt;np&gt;nd&gt;nf.$$</p>
+<p>下一段把“近核分布较多”接到“受到屏蔽较弱、有效核吸引较强、能级较低”，再写能级顺序与电子排布。</p>
+<p><strong>老师讲解</strong>　9月23日38:29—44:19，讲径向峰数、主峰位置和近核分布；后面66:42—74:50继续用钻穿解释能级。</p>
+<p><a id="picture-question"></a></p>
+<h2>15. 用第二套选择3检查辨图</h2>
+<p>本题只给原题，先自己选。依据有两步：认$d_{xy}$的空间方向，再认“电子云角度分布”所画的量。</p>
+<figure class="atomic-slide"><a href="卷2.html#q10"><img alt="第二套选择3原题，判断dxy电子云角度分布图" loading="lazy" src="2.1原图/第二套_选择3_原题.jpg"/></a><figcaption>2023—24卷选择3 · 从题集第10页裁取</figcaption></figure>
+<p>这道原题保留供辨图复习时使用。第54—68页的轨道图与径向分布讲解已备齐。当前按你的要求回到<a href="2.1_考试重难点.html#focus-zinc-radius">原有2.1完整笔记：Zn同族与半径收缩重点</a>，先结合原PPT回顾、划重点。</p></main></body></html>

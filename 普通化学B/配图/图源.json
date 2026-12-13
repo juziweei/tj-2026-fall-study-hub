@@ -1,0 +1,230 @@
+[
+  {
+    "file": "2.1_轨道形状.png",
+    "pdf": "2.1 第二章 物质结构 原子结构与元素周期率.pdf",
+    "page": 62
+  },
+  {
+    "file": "2.1_径向分布.png",
+    "pdf": "2.1 第二章 物质结构 原子结构与元素周期率.pdf",
+    "page": 67
+  },
+  {
+    "file": "2.1_量子数.png",
+    "pdf": "2.1 第二章 物质结构 原子结构与元素周期率.pdf",
+    "page": 53
+  },
+  {
+    "file": "2.1_能级.png",
+    "pdf": "2.1 第二章 物质结构 原子结构与元素周期率.pdf",
+    "page": 80
+  },
+  {
+    "file": "2.2_sigma_pi.png",
+    "pdf": "2.2 第二章 物质结构 化学键和分子结构-全.pdf",
+    "page": 35
+  },
+  {
+    "file": "2.2_孤电子对与构型.png",
+    "pdf": "2.2 第二章 物质结构 化学键和分子结构-全.pdf",
+    "page": 59
+  },
+  {
+    "file": "2.2_乙炔.png",
+    "pdf": "2.2 第二章 物质结构 化学键和分子结构-全.pdf",
+    "page": 63
+  },
+  {
+    "file": "2.2_内外轨.png",
+    "pdf": "2.2 第二章 物质结构 化学键和分子结构-全.pdf",
+    "page": 98
+  },
+  {
+    "file": "2.2_磁矩原题.png",
+    "pdf": "2.2 第二章 物质结构 化学键和分子结构-全.pdf",
+    "page": 111
+  },
+  {
+    "file": "2.3_分子极性.png",
+    "pdf": "2.3 第二章 物质结构 分子的极性、分子间作用力和氢键.pdf",
+    "page": 9
+  },
+  {
+    "file": "2.3_内外氢键.png",
+    "pdf": "2.3 第二章 物质结构 分子的极性、分子间作用力和氢键.pdf",
+    "page": 28
+  },
+  {
+    "file": "2.3_冰结构.png",
+    "pdf": "2.3 第二章 物质结构 分子的极性、分子间作用力和氢键.pdf",
+    "page": 30
+  },
+  {
+    "file": "2.4_石墨.png",
+    "pdf": "2.4 第二章 物质结构 晶体结构.pdf",
+    "page": 29
+  },
+  {
+    "file": "2.4_密堆积.png",
+    "pdf": "2.4 第二章 物质结构 晶体结构.pdf",
+    "page": 23
+  },
+  {
+    "file": "2.4_极化与变形.png",
+    "pdf": "2.4 第二章 物质结构 晶体结构.pdf",
+    "page": 34
+  },
+  {
+    "file": "3.1_体积功.png",
+    "pdf": "3.1 第三章 化学反应的基本规律 基本概念和质量守恒、能量守恒.pdf",
+    "page": 40
+  },
+  {
+    "file": "3.1_Hess定律.png",
+    "pdf": "3.1 第三章 化学反应的基本规律 基本概念和质量守恒、能量守恒.pdf",
+    "page": 63
+  },
+  {
+    "file": "3.1_反应进度.png",
+    "pdf": "3.1 第三章 化学反应的基本规律 基本概念和质量守恒、能量守恒.pdf",
+    "page": 33
+  },
+  {
+    "file": "3.1_恒压反应热.png",
+    "pdf": "3.1 第三章 化学反应的基本规律 基本概念和质量守恒、能量守恒.pdf",
+    "page": 51
+  },
+  {
+    "pdf": "3.2 第三章 化学反应的基本规律 熵增加与吉布斯自由能减少.pdf",
+    "pages": [
+      1,
+      58
+    ],
+    "file_pattern": "逐页复习/3.2_第{page:03d}页.png",
+    "notes": "逐页复习/3.2_第001-058页.md"
+  },
+  {
+    "file": "Look_1104_028_熵的特性.jpg",
+    "look_date": "2026-11-04",
+    "timestamp": "28:00",
+    "source_file": "028.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1104_072_方向与温度.jpg",
+    "look_date": "2026-11-04",
+    "timestamp": "72:00",
+    "source_file": "072.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1104_138_方向课末练习.jpg",
+    "look_date": "2026-11-04",
+    "timestamp": "138:00",
+    "source_file": "138.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_032_方向补充题2至4.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "32:00",
+    "source_file": "032.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_03852_方向补充题5至6.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "38:52",
+    "source_file": "sec2332.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_044_平衡与反应进度.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "44:00",
+    "source_file": "044.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_064_平衡常数与方程.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "64:00",
+    "source_file": "064.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_086_平衡组成算例.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "86:00",
+    "source_file": "086.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_102_平衡移动判据.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "102:00",
+    "source_file": "102.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_108_加压后的分解率.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "108:00",
+    "source_file": "108.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_118_温度改变平衡常数.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "118:00",
+    "source_file": "118.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_124_碳与二氧化碳平衡.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "124:00",
+    "source_file": "124.jpg",
+    "source": "回放画面"
+  },
+  {
+    "file": "Look_1111_138_有效碰撞.jpg",
+    "look_date": "2026-11-11",
+    "timestamp": "138:00",
+    "source_file": "138.jpg",
+    "source": "回放画面"
+  },
+  {
+    "pdf": "3.1 第三章 化学反应的基本规律 基本概念和质量守恒、能量守恒.pdf",
+    "pages": [
+      1,
+      5
+    ],
+    "file_pattern": "逐页复习/3.1_第{page:03d}页.png",
+    "notes": "逐页复习/3.1_第001-005页.md"
+  },
+  {
+    "file": "Look_评分规则.jpg",
+    "look_date": "2026-09-16",
+    "timestamp": "00:05",
+    "source_file": "0002_t00-00-05_s000005.jpg"
+  },
+  {
+    "file": "Look_晶体新增习题.jpg",
+    "look_date": "2026-10-21",
+    "timestamp": "72:40",
+    "source_file": "0026_t01-12-40_s004360.jpg"
+  },
+  {
+    "file": "Look_熔点综合解释.jpg",
+    "look_date": "2026-10-21",
+    "timestamp": "78:05",
+    "source_file": "0028_t01-18-05_s004685.jpg"
+  },
+  {
+    "file": "Look_第二定律.jpg",
+    "look_date": "2026-10-28",
+    "timestamp": "137:25",
+    "source_file": "0059_t02-17-25_s008245.jpg"
+  }
+]
