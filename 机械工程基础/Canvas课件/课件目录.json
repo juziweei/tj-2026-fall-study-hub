@@ -1,0 +1,195 @@
+{
+  "course": "机械工程基础",
+  "checked_at": "2026-11-30",
+  "files": [
+    {
+      "id": 6507050,
+      "name": "1st class-机械零件的失效分析.pdf",
+      "bytes": 5611571,
+      "updated_at": "2026-09-27T15:42:50Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6507050",
+      "local_path": "Canvas课件/1st class-机械零件的失效分析.pdf"
+    },
+    {
+      "id": 6507053,
+      "name": "2nd class-碳钢.pdf",
+      "bytes": 8614740,
+      "updated_at": "2026-09-27T15:42:59Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6507053",
+      "local_path": "Canvas课件/2nd class-碳钢.pdf"
+    },
+    {
+      "id": 6507054,
+      "name": "3rd class-钢的热处理.pdf",
+      "bytes": 4258788,
+      "updated_at": "2026-09-27T15:43:04Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6507054",
+      "local_path": "Canvas课件/3rd class-钢的热处理.pdf"
+    },
+    {
+      "id": 6728657,
+      "name": "材料1-机械零件的失效分析.pdf",
+      "bytes": 5377342,
+      "updated_at": "2026-11-06T14:11:27Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728657",
+      "local_path": "Canvas课件/材料1-机械零件的失效分析.pdf",
+      "verified_at": "2026-11-30",
+      "pages": 66
+    },
+    {
+      "id": 6729214,
+      "name": "材料2-碳钢.pdf",
+      "bytes": 8507111,
+      "updated_at": "2026-11-06T15:33:51Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729214",
+      "local_path": "Canvas课件/材料2-碳钢.pdf",
+      "verified_at": "2026-11-30",
+      "pages": 54
+    },
+    {
+      "id": 6729454,
+      "name": "材料3-钢的热处理.pdf",
+      "bytes": 4432262,
+      "updated_at": "2026-11-06T16:35:27Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729454",
+      "local_path": "Canvas课件/材料3-钢的热处理.pdf",
+      "verified_at": "2026-11-30",
+      "pages": 32
+    },
+    {
+      "id": 6728660,
+      "name": "材料4-合金钢.pdf",
+      "bytes": 5318552,
+      "updated_at": "2026-11-06T14:11:56Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728660",
+      "local_path": "Canvas课件/材料4-合金钢.pdf",
+      "verified_at": "2026-11-30",
+      "pages": 64
+    },
+    {
+      "id": 6728662,
+      "name": "材料5-铸铁.pdf",
+      "bytes": 1472565,
+      "updated_at": "2026-11-06T14:11:59Z",
+      "course_id": 115946,
+      "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728662",
+      "local_path": "Canvas课件/材料5-铸铁.pdf",
+      "verified_at": "2026-11-30",
+      "pages": 11
+    }
+  ],
+  "canvas_file_listing_2026_11_16": {
+    "course_id": 115946,
+    "checked_at": "2026-11-16",
+    "files": [
+      {
+        "id": 6728657,
+        "name": "材料1-机械零件的失效分析.pdf",
+        "bytes": 5377342,
+        "updated_at": "2026-11-06T14:11:27Z",
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728657",
+        "local_path": "Canvas课件/材料1-机械零件的失效分析.pdf"
+      },
+      {
+        "id": 6729214,
+        "name": "材料2-碳钢.pdf",
+        "bytes": 8507111,
+        "updated_at": "2026-11-06T15:33:51Z",
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729214",
+        "local_path": null
+      },
+      {
+        "id": 6729454,
+        "name": "材料3-钢的热处理.pdf",
+        "bytes": 4432262,
+        "updated_at": "2026-11-06T16:35:27Z",
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729454",
+        "local_path": null
+      },
+      {
+        "id": 6728660,
+        "name": "材料4-合金钢.pdf",
+        "bytes": 5318552,
+        "updated_at": "2026-11-06T14:11:56Z",
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728660",
+        "local_path": null
+      },
+      {
+        "id": 6728662,
+        "name": "材料5-铸铁.pdf",
+        "bytes": 1472565,
+        "updated_at": "2026-11-06T14:11:59Z",
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728662",
+        "local_path": null
+      }
+    ]
+  },
+  "canvas_file_listing_2026_11_30": {
+    "course_id": 115946,
+    "checked_at": "2026-11-30",
+    "files": [
+      {
+        "id": 6728657,
+        "name": "材料1-机械零件的失效分析.pdf",
+        "bytes": 5377342,
+        "updated_at": "2026-11-06T14:11:27Z",
+        "course_id": 115946,
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728657",
+        "local_path": "Canvas课件/材料1-机械零件的失效分析.pdf",
+        "verified_at": "2026-11-30",
+        "pages": 66
+      },
+      {
+        "id": 6729214,
+        "name": "材料2-碳钢.pdf",
+        "bytes": 8507111,
+        "updated_at": "2026-11-06T15:33:51Z",
+        "course_id": 115946,
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729214",
+        "local_path": "Canvas课件/材料2-碳钢.pdf",
+        "verified_at": "2026-11-30",
+        "pages": 54
+      },
+      {
+        "id": 6729454,
+        "name": "材料3-钢的热处理.pdf",
+        "bytes": 4432262,
+        "updated_at": "2026-11-06T16:35:27Z",
+        "course_id": 115946,
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6729454",
+        "local_path": "Canvas课件/材料3-钢的热处理.pdf",
+        "verified_at": "2026-11-30",
+        "pages": 32
+      },
+      {
+        "id": 6728660,
+        "name": "材料4-合金钢.pdf",
+        "bytes": 5318552,
+        "updated_at": "2026-11-06T14:11:56Z",
+        "course_id": 115946,
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728660",
+        "local_path": "Canvas课件/材料4-合金钢.pdf",
+        "verified_at": "2026-11-30",
+        "pages": 64
+      },
+      {
+        "id": 6728662,
+        "name": "材料5-铸铁.pdf",
+        "bytes": 1472565,
+        "updated_at": "2026-11-06T14:11:59Z",
+        "course_id": 115946,
+        "source": "https://canvas.tongji.edu.cn/courses/115946/files/6728662",
+        "local_path": "Canvas课件/材料5-铸铁.pdf",
+        "verified_at": "2026-11-30",
+        "pages": 11
+      }
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-05_第07讲_切削运动刀具几何与切屑形成 · 机械工程基础</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">机械工程基础</div></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../机械工程基础_总复习笔记.html">总复习</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-05_第07讲_切削运动刀具几何与切屑形成.md" download>本篇 Markdown</a></div><h3 id="07">第07讲 · 切削运动、刀具几何与切屑形成</h3>
+<p>2026年11月5日，第5—6节。机械加工板块。Look 讲次1924458。<a href="../原始字幕/2026-11-05_字幕.srt">字幕</a> · <a href="../原始字幕/2026-11-05_时间轴.txt">时间轴</a></p>
+<h3 id="_1">课前回顾 · 从加工方法转到金属切削</h3>
+<p><strong>00:00—08:55</strong>　先续讲超声加工，随后补高压水射流和磁流变抛光。超声加工中，工具端面振动带动磨粒反复冲击工件，可加工玻璃、陶瓷等硬脆且不导电的材料。水射流依靠细束高速流体去除材料，适合控制切缝及热影响。磁流变抛光用磁场改变抛光液的流变性质，磨粒在受控区域去除光学表面的微小余量。</p>
+<p><strong>约09:00—18:25</strong>　老师用成形时质量变化回顾三类原理。<strong>10:36—10:55 明确指出重点是把减材、基本等材、增材分别与加工方法配对</strong>。接着用主运动和进给运动区别车、铣、刨、钻、镗，比较齿面的成形法与展成法。多工序一次装夹可减少重新装夹误差；磨削通常用于精加工，尤其要考虑发热。最后对照电火花的放电蚀除、电解的阳极溶解和激光的热作用。<a href="2026-10-29_第06讲_零件成形传统切削与特种加工.html">第06讲</a></p>
+<h3 id="1">1. 主运动、进给运动与三个表面</h3>
+<p><strong>18:26—23:04</strong>　主运动使切屑切下，通常速度最高、消耗功率最大，一个切削过程有一个主运动。进给运动使新的材料不断进入切削区，使加工覆盖完整目标表面，可有一个或几个。外圆车削的主运动是工件旋转，进给是车刀纵向或横向移动。铣削的主运动是铣刀旋转。刀刃相对工件的瞬时合成速度是主运动速度与进给速度的矢量和。</p>
+<p>把视线放在刀尖附近：切削前等候切去的是<strong>待加工表面</strong>，刀刃正在切削的位置形成<strong>过渡表面</strong>，刀刃经过后留下的是<strong>已加工表面</strong>。前刀面接触流出的切屑，主后刀面朝向过渡表面，副后刀面朝向已加工表面。</p>
+<h3 id="2">2. 切削用量与切削层几何</h3>
+<p><strong>23:04—29:22</strong>　切削用量三要素为切削速度 <span class="math-source">$v_c$</span>、进给量 <span class="math-source">$f$</span>、背吃刀量 <span class="math-source">$a_p$</span>。先按运动方向区分三个量，再查题给单位。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>要求</th>
+<th>常用计算关系</th>
+<th>何时使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旋转主运动的切削速度</td>
+<td><span class="math-source">$v_c=\pi Dn/1000$</span>，单位 m/min；若求 m/s，再除60。</td>
+<td><span class="math-source">$D$</span> 用mm，<span class="math-source">$n$</span> 用r/min。车削取相应工件直径，铣削取铣刀直径。</td>
+</tr>
+<tr>
+<td>直线进给速度</td>
+<td>车削 <span class="math-source">$v_f=fn$</span>；铣削 <span class="math-source">$v_f=f_z z n$</span>。</td>
+<td><span class="math-source">$f$</span> 为mm/r，<span class="math-source">$f_z$</span> 为每齿进给量，<span class="math-source">$z$</span> 为齿数，<span class="math-source">$n$</span> 用r/min时结果为mm/min。</td>
+</tr>
+<tr>
+<td>外圆车削背吃刀量</td>
+<td><span class="math-source">$a_p=(D_0-D_1)/2$</span>。</td>
+<td><span class="math-source">$D_0$</span>、<span class="math-source">$D_1$</span> 为切削前后直径。刀沿半径吃进，故直径差要除以2。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>切削层的截面积。</strong> 对外圆纵车、理想直线主切削刃，主偏角记为 <span class="math-source">$\kappa_r$</span>，未变形切削厚度 <span class="math-source">$h_D=f\sin\kappa_r$</span>，切削宽度 <span class="math-source">$b_D=a_p/\sin\kappa_r$</span>，截面积 <span class="math-source">$A_D=b_Dh_D=a_pf$</span>。在 <span class="math-source">$f,a_p$</span> 不变时改变主偏角，会改变切屑的宽厚比例；面积关系可用来检查是否漏乘或多除一个正弦。约28:55老师提醒按平行四边形理解切削层。</p>
+<p><strong>自检（自拟）。</strong> 若毛坯从直径50 mm车到46 mm，每转进给0.20 mm，则 <span class="math-source">$a_p=2$</span> mm，<span class="math-source">$A_D=0.40\,\mathrm{mm^2}$</span>。把直径差4 mm直接代入会使两个答案都加倍。老师用先粗切、后减小吃刀量的例子说明兼顾效率和表面质量。</p>
+<h3 id="3">3. 看懂车刀图 · 三面、两刃、一尖及参考平面</h3>
+<p><strong>29:22—34:10</strong>　三面是前刀面、主后刀面、副后刀面。前刀面与两个后刀面分别交出主切削刃、副切削刃，两刃交会处为刀尖。角度要在同一刃上选定点按规定平面测量。静态参考系中，基面 <span class="math-source">$P_r$</span> 通过选定点并垂直于假定主运动方向，切削平面 <span class="math-source">$P_s$</span> 在该点与主切削刃相切并垂直于基面，正交平面 <span class="math-source">$P_o$</span> 同时垂直于前两面。</p>
+<p>前角关系到切削刃锋利程度与抗弯强度，后角关系到后刀面摩擦及刀楔强度。主、副偏角影响切削刃在基面内的方向，刃倾角影响切屑流向。读图时先认参考面，再判断角的两条边。只看投影形状容易把刃倾角与前角混淆。</p>
+<h3 id="4">4. 选刀先看加工表面，再看材料与工况</h3>
+<p><strong>34:10—44:53、49:42—53:10</strong>　按用途可分车刀、孔加工刀具、铣刀、拉刀、螺纹刀具、齿轮刀具等。整体刀具切削部分与刀体相连；机夹可转位刀具可换刃或换片。下面是课堂列举的选刀顺序。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工件状况或目标</th>
+<th>选择与理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实体上制孔</td>
+<td>中心钻先提供导向，麻花钻形成初孔。深孔尤其要考虑断屑、排屑和冷却。</td>
+</tr>
+<tr>
+<td>已有孔，需进一步加工</td>
+<td>扩孔可扩大孔并为后工序准备；铰刀少量去除余量以改善孔的尺寸与表面；镗刀可修正孔轴线与位置。</td>
+</tr>
+<tr>
+<td>平面、沟槽或成形面</td>
+<td>铣刀多刃回转，可按表面形状选端铣、槽铣或成形铣刀。</td>
+</tr>
+<tr>
+<td>批量加工内键槽等表面</td>
+<td>拉刀各齿依次去除余量，单程生产率高；专用刀具成本须由批量分摊。</td>
+</tr>
+<tr>
+<td>内、外螺纹</td>
+<td>丝锥攻内螺纹，板牙加工外螺纹；适当条件下也可车削或滚压。</td>
+</tr>
+<tr>
+<td>齿面</td>
+<td>成形法靠刀具廓形和分度；展成法靠刀具、工件的相对啮合运动形成齿廓。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>53:10—71:13</strong>　刀具需要高硬度、耐磨性、足够的强度和韧性、热硬性，还要兼顾导热、耐热冲击和可制造性。提高硬度时往往要付出韧性的代价。选择时要问工件是什么、切削是连续还是断续、刃口预计有多热。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>课堂比较及选用理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>碳素／合金工具钢</td>
+<td>成本低，适于低速和部分手用刀具。碳素工具钢升温后硬度下降明显。</td>
+</tr>
+<tr>
+<td>高速钢</td>
+<td>兼具较好韧性、工艺性与热硬性，适合麻花钻、铣刀、拉刀等复杂刀具。<strong>约58:36讲到在约600 ℃仍可工作</strong>，可回查材料作业第四套第5题。合金化与粉末冶金是老师区分的两条改进路线。</td>
+</tr>
+<tr>
+<td>硬质合金</td>
+<td>硬质颗粒与金属黏结相配合，适于较高切削速度；刃口抗冲击能力仍要考虑。</td>
+</tr>
+<tr>
+<td>陶瓷</td>
+<td>耐热、硬度高，但韧性较低，适于稳定条件下的精加工。</td>
+</tr>
+<tr>
+<td>金刚石、立方氮化硼</td>
+<td>金刚石刀刃锋利、摩擦小，适于有色金属等精密加工；与铁的高温化学作用限制其用于钢铁。立方氮化硼对铁系材料有较好化学稳定性，适合部分高硬度铁系工件。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../作业/第四次作业详解.html">材料作业第四套</a> · <a href="../Canvas课件/材料4-合金钢.pdf#page=27">材料4，刀具性能与高速钢</a></p>
+<h3 id="5">5. 切屑怎样形成？为什么会有积屑瘤？</h3>
+<p><strong>71:13—86:19</strong>　刀楔挤压塑性材料，材料首先在剪切区滑移，随后沿前刀面流出并发生摩擦；已加工表层还受到后刀面摩擦和挤压。切屑靠近前刀面的一侧相对光滑，自由表面常较粗糙。材料性质和切削条件共同决定切屑形态。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>切屑</th>
+<th>形成特点与加工表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带状</td>
+<td>塑性材料在较大前角、较高切速和较小切削厚度等条件下易连续流出。力波动较小，长屑可能缠绕。</td>
+</tr>
+<tr>
+<td>挤裂状</td>
+<td>塑性变形更不均匀，自由表面呈锯齿；相对低速、较厚切削层有利于形成。</td>
+</tr>
+<tr>
+<td>单元状</td>
+<td>剪切滑移贯通，材料以独立单元脱离；相对于带状切屑，力波动更大。</td>
+</tr>
+<tr>
+<td>崩碎状</td>
+<td>脆性材料易在较小塑性变形下断裂成不规则碎块，加工表面可能出现凹坑。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>积屑瘤</strong>常见于能形成连续切屑的塑性材料及一定切速区间。切屑底层与刀具黏结并加工硬化，在实际切削刃前堆起，改变有效前角。它可能暂时保护刀面，但反复长大和脱落会使尺寸及表面质量波动，精加工尤其要控制。老师把“切屑是否妨碍加工、能否顺利排走”与表面质量分开讨论。</p>
+<h3 id="6">6. 切削力的三个分量与功率</h3>
+<p><strong>86:19—94:23</strong>　切削力主要用于克服材料的弹塑性变形、切屑与前刀面的摩擦、后刀面与过渡或已加工表面的摩擦。对外圆纵车，切向主切削力 <span class="math-source">$F_z$</span> 决定主要切削功率，轴向进给力 <span class="math-source">$F_x$</span> 用来估算进给系统负荷，径向力 <span class="math-source">$F_y$</span> 会使工艺系统产生弹性变形并影响振动。三者正交，合力大小 <span class="math-source">$F=\sqrt{F_x^2+F_y^2+F_z^2}$</span>。</p>
+<p>功率按各方向的力乘该方向速度求和。如果 <span class="math-source">$v_c,v_f$</span> 均用m/s、力用N，则 <span class="math-source">$P_m=(F_zv_c+F_xv_f)/1000$</span> kW；稳定纵车时径向没有进给位移。忽略很小的进给功率可得 <span class="math-source">$P_m\approx F_zv_c/1000$</span> kW。已知传动效率 <span class="math-source">$\eta$</span>，电机功率需满足 <span class="math-source">$P_E\ge P_m/\eta$</span>。下讲用课堂画面继续辨认三方向及其计算单位。</p>
+<p>本讲无平台自动课件图，所取录屏抽帧在课堂时段反复显示签到界面。以上时段依据完整字幕；切削力分解和功率原图可在同一教师11月12日开场复习处回查。</p></main></body></html>

@@ -1,0 +1,460 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-24_第02讲_晶体结构铁碳相图与杠杆定律 · 机械工程基础</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">机械工程基础</div></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../机械工程基础_总复习笔记.html">总复习</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-24_第02讲_晶体结构铁碳相图与杠杆定律.md" download>本篇 Markdown</a></div><h3 id="02">第02讲：晶体结构、铁碳相图与杠杆定律</h3>
+<p>2026年9月24日，第5—6节。课件：<a href="../Canvas课件/2nd%20class-碳钢.pdf">《碳钢》</a>，本讲对应第3—39页；典型合金缓冷、碳钢分类及牌号接第03讲。</p>
+<h3 id="_1">课前回顾与本讲衔接</h3>
+<p>00:02—00:35，老师交代平时作业在 Canvas 发布和提交。01:13—02:31 回顾上节的失效类型，提到磨损、高温变形和疲劳，说这一部分考试主要理解概念，接着转入碳钢。可先用失效现象区分循环载荷下的疲劳和高温长期载荷下的蠕变，再思考材料组织如何影响抗力。<a href="../Canvas课件/材料1-机械零件的失效分析.pdf#page=6">失效类型，材料1第6页</a>。</p>
+<h3 id="_2">课程提醒</h3>
+<p><strong>作业通过Canvas发布和提交，课程群中会通知。</strong> 本次开场未给出具体截止日期。回放00:00—00:35。</p>
+<p><strong>【老师强调】碳钢是后续材料知识的基础，要及时复习；杠杆定律一般会考，要求理解原理。</strong> 回放约69:53—70:01。相图是本部分最重要的图，课后需结合点、线、区反复读图，见71:04及89:42附近。</p>
+<h3 id="1">1. 金属结晶：过冷、形核与长大</h3>
+<p>课件定位：第3—6页。</p>
+<h4 id="11">1.1 过冷是结晶的必要条件</h4>
+<p>设理论结晶温度为<span class="math-source">$T_0$</span>，实际开始结晶温度为<span class="math-source">$T_n$</span>，则过冷度为</p>
+<p><span class="math-source">$$
+\Delta T=T_0-T_n.
+$$</span></p>
+<p>在理论结晶温度，液、固两相处于平衡；温度降低到其下方，固相自由能更低，液固自由能差为结晶提供驱动力。因此实际结晶需要一定过冷度，即<span class="math-source">$\Delta T&gt;0$</span>。</p>
+<p>读纯铁冷却曲线时按以下过程理解：先随散热降温；达到实际结晶温度后开始形核；结晶放出潜热，使温度略有回升；放热与散热近于平衡时出现平台；结晶结束后不再放出结晶潜热，温度继续下降。过冷度受金属性质、纯度和冷却速度影响。</p>
+<h4 id="12">1.2 晶核、晶粒和晶界</h4>
+<p>结晶由晶核形成和晶核长大组成。晶核是能继续生长的微小晶体；一个晶核长成一个晶粒；相邻晶粒相遇形成晶界。晶粒内部原子排列有规律，不同晶粒的取向通常不同。</p>
+<p><strong>细晶强化</strong>是通过细化晶粒改善力学性能。对本课讨论的常温工程金属，细晶可提高强度、硬度，并改善塑性和韧性。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>细化方法</th>
+<th>作用链条</th>
+<th>课件例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提高冷却速度</td>
+<td>过冷度增大 → 形核数量增多 → 晶粒变细</td>
+<td>砂型铸模改为金属铸模</td>
+</tr>
+<tr>
+<td>加入形核剂</td>
+<td>提供人工晶核 → 增加晶核数量</td>
+<td>液态金属中加入适量固态形核物质</td>
+</tr>
+<tr>
+<td>搅拌、振动</td>
+<td>改变形核和晶体生长条件</td>
+<td>凝固过程中的搅拌、振动</td>
+</tr>
+</tbody>
+</table></div>
+<p>晶粒度级别越高，晶粒越细。细晶强化的常温优势与高温蠕变中晶界的影响，需要按各自工况理解。</p>
+<h3 id="2">2. 晶体结构、晶体缺陷与强化</h3>
+<p>课件定位：第7—13页。</p>
+<h4 id="21">2.1 晶体、晶格和晶胞</h4>
+<p>晶体是原子、分子或离子等结构单元在三维空间有序周期排列的物质；晶格是描述这种排列的空间网格；晶胞是反映晶格特征的基本重复几何单元。</p>
+<p>晶胞用三个棱长<span class="math-source">$a,b,c$</span>和三个夹角<span class="math-source">$\alpha,\beta,\gamma$</span>描述。<strong>晶胞是原子排列的几何单元，晶粒则包含大量晶胞。</strong></p>
+<p><a href="../配图/Canvas_碳钢_p009.png" target="_blank" rel="noopener"><img alt="三种典型金属晶体结构，Canvas《碳钢》第9页" src="../配图/Canvas_碳钢_p009.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结构</th>
+<th>晶胞参数与原子位置</th>
+<th>材料例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>体心立方bcc</td>
+<td><span class="math-source">$a=b=c$</span>，三夹角90°；顶点与体心有原子位置</td>
+<td><span class="math-source">$\alpha$</span>-Fe、<span class="math-source">$\delta$</span>-Fe、W、Cr、Mo、V</td>
+</tr>
+<tr>
+<td>面心立方fcc</td>
+<td><span class="math-source">$a=b=c$</span>，三夹角90°；顶点与面心有原子位置</td>
+<td><span class="math-source">$\gamma$</span>-Fe、Al、Cu、Ag、Au、Ni</td>
+</tr>
+<tr>
+<td>密排六方hcp</td>
+<td><span class="math-source">$a=b\ne c$</span>，<span class="math-source">$\alpha=\beta=90^\circ,\gamma=120^\circ$</span></td>
+<td>Ti、Zr、Mg、Zn</td>
+</tr>
+</tbody>
+</table></div>
+<p>晶体结构影响变形方式与塑性。课堂以容易加工成薄箔的金、银、铝说明面心立方金属的塑性特点。</p>
+<h4 id="22">2.2 点、线、面缺陷</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>空间特征</th>
+<th>主要形式</th>
+<th>对性能的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点缺陷</td>
+<td>三个方向尺度均很小</td>
+<td>空位、间隙原子、置换原子</td>
+<td>引起局部晶格畸变，与扩散和强化有关</td>
+</tr>
+<tr>
+<td>线缺陷</td>
+<td>主要沿一个方向延伸</td>
+<td>刃型位错、螺型位错</td>
+<td>位错运动是塑性变形的重要机制</td>
+</tr>
+<tr>
+<td>面缺陷</td>
+<td>主要沿两个方向展开</td>
+<td>晶界、亚晶界、相界</td>
+<td>阻碍位错，也影响扩散、腐蚀和高温行为</td>
+</tr>
+</tbody>
+</table></div>
+<p>空位是原应有原子的位置空缺；间隙原子占据晶格间隙；置换原子以异类原子替代基体原子。晶界处不同晶粒取向差较大，亚晶界分隔同一晶粒中取向略有差异的区域，相界则分隔不同相。</p>
+<h4 id="23">2.3 为什么缺陷可以强化</h4>
+<p>溶质原子和某些界面造成晶格畸变、阻碍位错运动，塑性变形需要更高应力，因此提高强度。工程常见范围内，塑性变形使位错密度提高，位错相互阻碍，形成加工硬化。</p>
+<p>单晶体沿不同晶向的原子排列不同，性能具有各向异性；大量取向近于随机的晶粒组成多晶体，宏观性能可近似各向同性。晶界多有利于常温细晶强化，但晶界反应和扩散也使其成为高温或腐蚀环境下需考虑的位置。</p>
+<h3 id="3">3. 纯铁的同素异构转变与性能</h3>
+<p>课件定位：第14—16页。</p>
+<p>同一元素在固态下随温度改变晶体结构，称为<strong>同素异构转变</strong>。纯铁冷却的状态顺序为</p>
+<p><span class="math-source">$$
+L\xrightarrow{1538\,{}^\circ\mathrm C}\delta\text{-Fe}
+\xrightarrow{1394\,{}^\circ\mathrm C}\gamma\text{-Fe}
+\xrightarrow{912\,{}^\circ\mathrm C}\alpha\text{-Fe}.
+$$</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>温度区间</th>
+<th>状态或相</th>
+<th>晶格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1538℃以上</td>
+<td>液态</td>
+<td>液体</td>
+</tr>
+<tr>
+<td>1394—1538℃</td>
+<td><span class="math-source">$\delta$</span>-Fe</td>
+<td>bcc</td>
+</tr>
+<tr>
+<td>912—1394℃</td>
+<td><span class="math-source">$\gamma$</span>-Fe</td>
+<td>fcc</td>
+</tr>
+<tr>
+<td>912℃以下</td>
+<td><span class="math-source">$\alpha$</span>-Fe</td>
+<td>bcc</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math-source">$\alpha$</span>和<span class="math-source">$\delta$</span>虽然名称、稳定温区不同，晶格都为bcc；<span class="math-source">$\gamma$</span>为fcc。钢热处理中奥氏体的形成和分解，就是在这一结构基础上结合碳的溶解和扩散进行的。</p>
+<p>工业纯铁含少量杂质，课件第15页用总杂质约0.1%—0.2%说明其工业状态。室温下以多晶<span class="math-source">$\alpha$</span>-Fe为主，强度和硬度低，塑性、韧性高，并有铁磁性，可作电工材料。材料过软时也可能黏刀，切削加工性要结合硬度和塑性共同考虑。</p>
+<h3 id="4">4. 铁碳合金中的相与固溶强化</h3>
+<p>课件定位：第18—21页。</p>
+<h4 id="41">4.1 相、固溶体与化合物</h4>
+<p><strong>相是成分、结构、性能相同，并与其他部分有界面隔开的均匀部分。</strong> 相的区别不只在成分，例如水和冰的化学组成相同，状态和结构不同，仍是两相。</p>
+<p>固溶体中，基础金属为溶剂，加入元素为溶质，基本保留溶剂晶格。尺寸较小的溶质可进入晶格间隙；尺寸相近的溶质可替代基体原子，分别形成间隙、置换固溶体。</p>
+<p><a href="../配图/Canvas_碳钢_p018.png" target="_blank" rel="noopener"><img alt="置换与间隙固溶体，Canvas《碳钢》第18页" src="../配图/Canvas_碳钢_p018.png" /></a></p>
+<h4 id="42">4.2 铁素体、奥氏体与渗碳体</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>相</th>
+<th>定义与结构</th>
+<th>本课关键成分</th>
+<th>主要性能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铁素体<span class="math-source">$F$</span>或<span class="math-source">$\alpha$</span></td>
+<td>C在<span class="math-source">$\alpha$</span>-Fe中的间隙固溶体，bcc</td>
+<td>727℃最大溶碳量0.0218%；室温约0.0008%</td>
+<td>软，塑性、韧性较好</td>
+</tr>
+<tr>
+<td>奥氏体<span class="math-source">$A$</span>或<span class="math-source">$\gamma$</span></td>
+<td>C在<span class="math-source">$\gamma$</span>-Fe中的间隙固溶体，fcc</td>
+<td>1148℃最大溶碳量2.11%</td>
+<td>塑性较好，高温加工及热处理中的重要相</td>
+</tr>
+<tr>
+<td>渗碳体<span class="math-source">$\mathrm{Fe}_3\mathrm C$</span></td>
+<td>铁与碳的化合物，正交晶体结构</td>
+<td>C约6.69%</td>
+<td>硬而脆，塑性近于零；提高耐磨性，降低塑韧性</td>
+</tr>
+</tbody>
+</table></div>
+<p>渗碳体的高硬度不能等同于高强韧性；课件第21页同时列出其强度低、塑性低的特点。</p>
+<p><strong>【老师强调】铁素体和奥氏体的定义要掌握，后续反复使用。</strong> 回放约42:37。渗碳体晶体结构图用于理解，不要求背记原子排列，见51:12。</p>
+<h4 id="43">4.3 固溶强化与第二相强化</h4>
+<p>碳进入铁晶格后产生畸变，增加位错运动阻力，使强度、硬度提高。与纯铁比较，含碳固溶体有更高的强度和硬度；与渗碳体比较，仍保持较好的塑性和韧性。</p>
+<p>在纯金属或固溶体中分布硬脆第二相，也可提高强度、硬度，称为第二相强化。第二相的数量、尺寸、形状和连续程度都会影响效果；连续网状渗碳体容易使材料脆化。</p>
+<h3 id="5">5. 相图与杠杆定律：从守恒式到解题步骤</h3>
+<p>课件定位：第23—25页。</p>
+<h4 id="51">5.1 相图表示什么</h4>
+<p>相图表示合金在缓慢冷却、接近平衡时，相或组织与温度、成分的关系。可以用热分析、金相分析等实验方法建立，也可计算得到。热分析利用相变吸放热使冷却曲线出现拐点或平台来确定相变温度。</p>
+<p>铁碳相图的横轴为碳质量分数，纵轴为温度。合金整体成分固定，因此冷却路径为竖直线；在两相区，水平连线与两侧相界的交点给出该温度下的两相成分。</p>
+<h4 id="52">5.2 两条质量守恒式</h4>
+<p>设<span class="math-source">$C_\alpha&lt;C_0&lt;C_\beta$</span>，合金总质量取1，两相质量分数为<span class="math-source">$f_\alpha,f_\beta$</span>，则</p>
+<p><span class="math-source">$$
+f_\alpha+f_\beta=1,\qquad
+f_\alpha C_\alpha+f_\beta C_\beta=C_0.
+$$</span></p>
+<p>联立得</p>
+<p><span class="math-source">$$
+f_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha},\qquad
+f_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}.
+$$</span></p>
+<p><strong>某相质量分数等于对侧线段长度除以整条连线长度。</strong> 总质量为<span class="math-source">$M$</span>时，该相实际质量为<span class="math-source">$Mf$</span>；若输出百分数，再乘100%。成分统一使用质量分数或质量百分数，不能混用。</p>
+<p><a href="../配图/Canvas_碳钢_p025.png" target="_blank" rel="noopener"><img alt="铜镍两相区中的杠杆定律与守恒式，Canvas《碳钢》第25页" src="../配图/Canvas_碳钢_p025.png" /></a></p>
+<h4 id="53">5.3 解题时先确定两相端点</h4>
+<ol>
+<li>定位整体成分与所求温度，确认位于哪个两相区。</li>
+<li>作水平连线，读出两相各自的成分。</li>
+<li>用对侧线段求质量分数，标明对应相名。</li>
+<li>检查两者之和为1，且加权成分回到<span class="math-source">$C_0$</span>。</li>
+</ol>
+<p><strong>【老师明确考试要求】杠杆定律一般会考。</strong> 回放约69:53。该定律在这里用于两相区，不能只因知道合金含碳量就任意选择两个端点。</p>
+<h3 id="6-fefe3c">6. Fe—Fe3C相图：点、线、区与三相转变</h3>
+<p>课件定位：第26—38页。</p>
+<p><a href="../配图/Canvas_碳钢_p026.png" target="_blank" rel="noopener"><img alt="完整Fe—Fe3C相图，Canvas《碳钢》第26页" src="../配图/Canvas_碳钢_p026.png" /></a></p>
+<p>本节研究铁—渗碳体体系。后续铸铁的石墨化要另行考虑石墨相；不能把本图中室温的两相结论直接用于所有铸铁。</p>
+<h4 id="61">6.1 关键特征点</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>点</th>
+<th style="text-align: right;">C质量分数</th>
+<th style="text-align: right;">温度</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1538℃</td>
+<td>纯铁熔点</td>
+</tr>
+<tr>
+<td>N</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1394℃</td>
+<td><span class="math-source">$\delta$</span>-Fe与<span class="math-source">$\gamma$</span>-Fe转变</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">912℃</td>
+<td><span class="math-source">$\gamma$</span>-Fe与<span class="math-source">$\alpha$</span>-Fe转变</td>
+</tr>
+<tr>
+<td>H</td>
+<td style="text-align: right;">0.09%</td>
+<td style="text-align: right;">1495℃</td>
+<td>C在<span class="math-source">$\delta$</span>相中的最大溶解度</td>
+</tr>
+<tr>
+<td>J</td>
+<td style="text-align: right;">0.17%</td>
+<td style="text-align: right;">1495℃</td>
+<td>包晶点</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align: right;">2.11%</td>
+<td style="text-align: right;">1148℃</td>
+<td>C在奥氏体中的最大溶解度</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">4.3%</td>
+<td style="text-align: right;">1148℃</td>
+<td>共晶点</td>
+</tr>
+<tr>
+<td>P</td>
+<td style="text-align: right;">0.0218%</td>
+<td style="text-align: right;">727℃</td>
+<td>C在铁素体中的最大溶解度</td>
+</tr>
+<tr>
+<td>S</td>
+<td style="text-align: right;">0.77%</td>
+<td style="text-align: right;">727℃</td>
+<td>共析点</td>
+</tr>
+<tr>
+<td>Q</td>
+<td style="text-align: right;">约0.0008%</td>
+<td style="text-align: right;">室温</td>
+<td>铁素体室温溶碳量</td>
+</tr>
+</tbody>
+</table></div>
+<p>记忆可分成三组：A、N、G沿纯铁侧；H、E、P为最大溶解度点；J、C、S对应包晶、共晶、共析。</p>
+<h4 id="62">6.2 三种三相转变及产物</h4>
+<p><a href="../配图/Canvas_碳钢_p030.png" target="_blank" rel="noopener"><img alt="J、C、S三个特征点，Canvas《碳钢》第30页" src="../配图/Canvas_碳钢_p030.png" /></a></p>
+<p>冷却时的相变关系为</p>
+<p><span class="math-source">$$
+\begin{aligned}
+1495\,{}^\circ\mathrm C:\quad&amp;L_{0.53}+\delta_{0.09}\rightarrow\gamma_{0.17},\\
+1148\,{}^\circ\mathrm C:\quad&amp;L_{4.3}\rightarrow\gamma_{2.11}+\mathrm{Fe}_3\mathrm C_{6.69},\\
+727\,{}^\circ\mathrm C:\quad&amp;\gamma_{0.77}\rightarrow\alpha_{0.0218}+\mathrm{Fe}_3\mathrm C_{6.69}.
+\end{aligned}
+$$</span></p>
+<p>下标是相变时各相的碳质量百分数，以上箭头表示相变关系。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>转变</th>
+<th>参与和生成的相</th>
+<th>识别关键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>包晶</td>
+<td>液相＋一种固相→另一固相</td>
+<td>液、固相互作用</td>
+</tr>
+<tr>
+<td>共晶</td>
+<td>一种液相→两种固相</td>
+<td>从液相同时形成两相</td>
+</tr>
+<tr>
+<td>共析</td>
+<td>一种固相→两种新固相</td>
+<td>完全发生于固态</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>珠光体<span class="math-source">$P$</span></strong>是共析形成的铁素体与渗碳体片层混合组织，具有较好的综合性能。<strong>莱氏体<span class="math-source">$L_d$</span></strong>是共晶形成的奥氏体与渗碳体混合组织，因渗碳体较多而硬脆。二者都是组织组成物，不能当作一个基本相。</p>
+<p>J、C、S表示特定母相成分的转变点；周围一定成分范围的合金经过相应水平线，也会有部分母相发生该转变。因此“发生共晶反应”与“整体就是共晶成分”应区分。</p>
+<h4 id="63">6.3 主要相界线</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>线</th>
+<th>名称或作用</th>
+<th>读图时的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABCD</td>
+<td>液相线</td>
+<td>冷却时开始结晶；其上为液相</td>
+</tr>
+<tr>
+<td>AHJECF</td>
+<td>固相线</td>
+<td>结晶完成边界；其下无液相</td>
+</tr>
+<tr>
+<td>HJB</td>
+<td>包晶转变线</td>
+<td>联系1495℃的包晶转变</td>
+</tr>
+<tr>
+<td>ECF</td>
+<td>共晶转变线</td>
+<td>联系1148℃的共晶转变</td>
+</tr>
+<tr>
+<td>PSK</td>
+<td>共析转变线，<span class="math-source">$A_1$</span></td>
+<td>联系727℃的共析转变</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>奥氏体固溶度线，<span class="math-source">$A_{\mathrm{cm}}$</span></td>
+<td>冷却时奥氏体溶碳量降低，析出二次渗碳体</td>
+</tr>
+<tr>
+<td>PQ</td>
+<td>铁素体固溶度线</td>
+<td>冷却时铁素体溶碳量降低，析出三次渗碳体</td>
+</tr>
+<tr>
+<td>GS、GP</td>
+<td><span class="math-source">$\gamma$</span>与<span class="math-source">$\alpha$</span>之间的转变边界</td>
+<td>确定奥氏体、铁素体及两相区；GS也称<span class="math-source">$A_3$</span>线</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="64">6.4 相区怎样判断</h4>
+<p>在单相区，相的成分等于合金整体成分。在两相区，两相成分随温度沿相界变化，但整体成分仍固定；相对数量用杠杆定律计算。两个单相区之间的双相区，由相邻的两种相组成。</p>
+<p>相图上的<span class="math-source">$F+\mathrm{Fe}_3\mathrm C$</span>只告诉基本相；要回答组织形态，还需追踪是先共析铁素体、片层珠光体，还是不同来源的渗碳体。</p>
+<h3 id="7">7. 按相图划分铁碳合金</h3>
+<p>课件定位：第39页。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>合金类型</th>
+<th>C质量分数范围</th>
+<th>分类基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工业纯铁</td>
+<td>约低于0.0218%</td>
+<td>铁素体最大溶碳量附近</td>
+</tr>
+<tr>
+<td>钢</td>
+<td>约0.0218%—2.11%</td>
+<td>以奥氏体最大溶碳量区分钢与白口铸铁</td>
+</tr>
+<tr>
+<td>亚共析钢</td>
+<td>0.0218%—0.77%</td>
+<td>共析成分左侧</td>
+</tr>
+<tr>
+<td>共析钢</td>
+<td>约0.77%</td>
+<td>共析成分</td>
+</tr>
+<tr>
+<td>过共析钢</td>
+<td>0.77%—2.11%</td>
+<td>共析成分右侧</td>
+</tr>
+<tr>
+<td>亚共晶白口铸铁</td>
+<td>2.11%—4.3%</td>
+<td>共晶成分左侧</td>
+</tr>
+<tr>
+<td>共晶白口铸铁</td>
+<td>约4.3%</td>
+<td>共晶成分</td>
+</tr>
+<tr>
+<td>过共晶白口铸铁</td>
+<td>4.3%—6.69%</td>
+<td>共晶成分右侧</td>
+</tr>
+</tbody>
+</table></div>
+<p>0.77%区分钢的共析类型，4.3%区分白口铸铁的共晶类型。这里的“亚共析”与按工程用途所说的“低碳钢”，划分依据不同。</p>
+<h3 id="8">8. 本讲复习检查</h3>
+<ol>
+<li>从冷却曲线解释过冷、结晶潜热、形核和长大，说明三种细晶方法。</li>
+<li>区分晶胞、晶粒、晶界，识别bcc、fcc、hcp及三类缺陷。</li>
+<li>写出纯铁的结构转变温度，说明<span class="math-source">$\alpha$</span>、<span class="math-source">$\gamma$</span>、<span class="math-source">$\delta$</span>的晶格。</li>
+<li>准确解释F、A、Fe3C的定义、溶碳量和性能，以及两种强化机制。</li>
+<li>从总质量和碳质量守恒推导杠杆定律，并正确选用水平连线端点。</li>
+<li>在相图上找出关键点、三条水平转变线、GS、ES和PQ线。</li>
+<li>区分相与组织组成物，说明珠光体、莱氏体的来源和组成。</li>
+</ol>
+<p><strong>对应材料作业</strong>　<a href="../作业/第二次作业详解.html">第二次材料作业详解</a></p></main></body></html>

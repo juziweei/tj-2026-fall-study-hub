@@ -1,0 +1,447 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-17_第01讲_课程安排与机械零件失效分析 · 机械工程基础</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">机械工程基础</div></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../机械工程基础_总复习笔记.html">总复习</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-17_第01讲_课程安排与机械零件失效分析.md" download>本篇 Markdown</a></div><h3 id="01">第01讲：课程安排与机械零件失效分析</h3>
+<p>2026年9月17日，第5—6节。课件：<a href="../Canvas课件/1st%20class-机械零件的失效分析.pdf">《机械零件的失效分析》</a>，共70页，以下未另注版本的原图、页码均出自该版。新版66页可按<a href="../课件索引.html">两版页码对照</a>定位。回放讲至磨损失效；高温蠕变、腐蚀及相应指标按课件补充。</p>
+<h3 id="_1">课前回顾与本讲衔接</h3>
+<p>00:00—03:35，老师从培养方案的变化讲起，把机械工程材料、机械制造工艺、互换性与测量技术放在同一件产品上理解。复习时可用齿轮串起三个问题：齿面和心部需要什么性能，齿形怎样加工，尺寸和啮合怎样检验。<a href="../Canvas课件/材料1-机械零件的失效分析.pdf#page=2">课程内容，材料1第2页</a>。</p>
+<h3 id="_2">课程提醒</h3>
+<p><strong>平时成绩50%（出勤10%＋平时作业40%），期末闭卷考试50%。</strong> 10月归档的70页版第3页与首讲说明一致。11月更新的66页版第3页列明评分比例和“讲课内容”，未列考试形式。考试安排在第17—18教学周，主要以讲课内容和课件为复习依据，具体日期见后续通知。<a href="../课程关键事项.html">课程关键事项</a>。</p>
+<p><strong>【老师说明】先掌握失效的基本概念、主要原因和防治思路，用公式理解各因素的影响。</strong> 首讲当时尚未确定具体考试重点。回放34:40—36:00。</p>
+<h3 id="1">1. 从功能要求理解课程内容</h3>
+<p>机械产品的质量包括功能、寿命、重量或容量、经济性、安全性和外观，其中功能是判断产品能否完成任务的首要依据。功能可以是保持规定的形状尺寸、实现规定运动，或传递力和能量。</p>
+<p>机械工程基础的三个板块相互衔接：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>板块</th>
+<th>核心问题</th>
+<th>学习主线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机械工程材料</td>
+<td>用什么材料，怎样获得所需性能</td>
+<td>成分与工艺 → 组织 → 性能 → 用途</td>
+</tr>
+<tr>
+<td>机械制造工艺</td>
+<td>怎样获得所需形状、尺寸和表面</td>
+<td>成形方法、切削、机床刀具、定位装夹</td>
+</tr>
+<tr>
+<td>互换性与测量技术</td>
+<td>允许多大误差，怎样判断合格</td>
+<td>公差配合、尺寸链、几何公差、粗糙度和测量</td>
+</tr>
+</tbody>
+</table></div>
+<p>以齿轮为例：齿面要耐磨，心部要承载和抗冲击；材料和热处理决定性能，加工决定齿形和尺寸，公差与测量保证啮合。材料部分先研究失效，就是从使用要求反推选材、结构和工艺。</p>
+<h3 id="2">2. 失效的定义与六种形式</h3>
+<p><strong>失效是零件丧失设计所要求的功能。</strong> 包括完全丧失功能、功能衰退，以及可靠性和安全性不足。零件仍能运动，也可能已经因精度降低、噪声过大或承载不足而失效。</p>
+<p><a href="../配图/Canvas_失效分析_p006.png" target="_blank" rel="noopener"><img alt="六种常见失效形式，Canvas《失效分析》第6页" src="../配图/Canvas_失效分析_p006.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>形式</th>
+<th>主导工况与表现</th>
+<th>分析时先抓住的量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过量变形</td>
+<td>弹性变形或塑性变形超过允许值</td>
+<td>变形限值、刚度、工作应力、屈服强度</td>
+</tr>
+<tr>
+<td>静载或冲击断裂</td>
+<td>应力作用下分为两个以上部分</td>
+<td>加载速度、裂纹、韧性、应力集中</td>
+</tr>
+<tr>
+<td>疲劳断裂</td>
+<td>交变载荷下经反复循环后断裂</td>
+<td>应力幅、平均应力、循环次数、裂纹源</td>
+</tr>
+<tr>
+<td>磨损失效</td>
+<td>接触运动使表层耗损，尺寸形状不合要求</td>
+<td>接触压力、摩擦副、硬度、润滑、磨粒</td>
+</tr>
+<tr>
+<td>高温蠕变</td>
+<td>长期载荷下随时间积累塑性变形或断裂</td>
+<td>温度、应力、时间、蠕变极限和持久强度</td>
+</tr>
+<tr>
+<td>腐蚀失效</td>
+<td>介质作用使表面损伤、减薄或开裂</td>
+<td>化学或电化学反应、介质、保护膜和拉应力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【复习考点】失效分析的顺序是：使用功能与工况 → 失效表现 → 主导机制 → 材料、结构和工艺原因 → 防治措施。</strong> 同一零件可能同时受到磨损、腐蚀和疲劳作用。</p>
+<h3 id="3">3. 静拉伸曲线与材料性能指标</h3>
+<p>课件定位：第8—18页。</p>
+<h4 id="31">3.1 弹性变形、塑性变形与加工硬化</h4>
+<p>卸载后能够恢复的是弹性变形；卸载后保留下来的是塑性变形。塑性描述材料断裂前发生塑性变形的能力。</p>
+<p><a href="../配图/Canvas_失效分析_p010.png" target="_blank" rel="noopener"><img alt="退火低碳钢的拉伸曲线与各阶段，Canvas《失效分析》第10页" src="../配图/Canvas_失效分析_p010.png" /></a></p>
+<p>退火低碳钢的拉伸过程可依次理解为：</p>
+<ol>
+<li><strong>弹性阶段</strong>：比例极限以内，应力与应变成正比；弹性极限以内卸载能恢复。</li>
+<li><strong>屈服阶段</strong>：载荷不增加或稍有下降，仍发生明显塑性变形。</li>
+<li><strong>均匀塑性变形阶段</strong>：塑性变形使材料强化，继续变形需要提高应力，称为加工硬化。</li>
+<li><strong>颈缩阶段</strong>：达到最大工程应力后，局部截面缩小；加工硬化已不足以补偿承载截面的减小，变形集中到颈缩处。</li>
+<li><strong>断裂</strong>：颈缩处继续减薄，最终断开。</li>
+</ol>
+<p>曲线峰值对应最大载荷除以原始面积，下降段不能简单解释成“整个试样不再变形”。不同材料可能没有明显屈服平台，也可能只有很小的塑性变形。</p>
+<h4 id="32">3.2 刚度与强度</h4>
+<p><strong>刚度是零件抵抗弹性变形的能力。</strong> 在均匀杆、单向拉压、线弹性条件下：</p>
+<p><span class="math-source">$$
+\sigma=\frac{P}{A}=E\varepsilon,\qquad
+\frac{P}{\varepsilon}=EA,\qquad
+\Delta L=\frac{PL}{EA}.
+$$</span></p>
+<p><span class="math-source">$P$</span>是轴向力，<span class="math-source">$A$</span>是截面积，<span class="math-source">$L$</span>是杆长，<span class="math-source">$E$</span>是弹性模量。课件在长度和载荷一定的条件下，用<span class="math-source">$EA$</span>说明抗拉压刚度：增大<span class="math-source">$E$</span>或<span class="math-source">$A$</span>，都可减小伸长。纯剪切时相应有</p>
+<p><span class="math-source">$$
+\tau=G\gamma,\qquad \frac{P_\tau}{\gamma}=GA.
+$$</span></p>
+<p>弯曲和扭转还要考虑相应的截面形状参数，不能把所有零件的刚度都只归结为截面积。</p>
+<p><strong>强度是材料抵抗变形和断裂的能力。</strong> 课件采用以下指标：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>指标</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\sigma_p$</span></td>
+<td>比例极限</td>
+<td>应力与应变保持正比的上限</td>
+</tr>
+<tr>
+<td><span class="math-source">$\sigma_e$</span></td>
+<td>弹性极限</td>
+<td>保持可恢复变形的应力界限</td>
+</tr>
+<tr>
+<td><span class="math-source">$\sigma_s$</span></td>
+<td>屈服强度</td>
+<td>显著塑性变形对应的应力指标</td>
+</tr>
+<tr>
+<td><span class="math-source">$\sigma_b$</span></td>
+<td>抗拉强度</td>
+<td>最大工程应力</td>
+</tr>
+<tr>
+<td><span class="math-source">$\sigma_k$</span></td>
+<td>断裂强度</td>
+<td>课堂曲线上断裂点的应力</td>
+</tr>
+</tbody>
+</table></div>
+<p>刚度问题问“变形是否过大”；强度问题问“是否发生不允许的塑性变形或破坏”。</p>
+<h4 id="33">3.3 弹性模量与弹性能</h4>
+<p>在线弹性范围，<span class="math-source">$E=\sigma/\varepsilon$</span>、<span class="math-source">$G=\tau/\gamma$</span>。对各向同性线弹性材料，</p>
+<p><span class="math-source">$$
+G=\frac{E}{2(1+\nu)},
+$$</span></p>
+<p><span class="math-source">$\nu$</span>为泊松比。单位体积内储存的弹性能等于应力—应变曲线下的面积；按线性关系积分，到弹性极限时为</p>
+<p><span class="math-source">$$
+u=\int_0^{\varepsilon_e}\sigma\,\mathrm d\varepsilon
+=\frac12\sigma_e\varepsilon_e
+=\frac{\sigma_e^2}{2E}.
+$$</span></p>
+<p>当应力用Pa表示时，<span class="math-source">$u$</span>的单位为<span class="math-source">$\mathrm{J/m^3}$</span>。<span class="math-source">$E$</span>大表示同一应力下弹性应变小；可储存的最大弹性能还与弹性极限有关。课件定位：第12—13页。</p>
+<h4 id="34">3.4 塑性与硬度</h4>
+<p>塑性常用断后伸长率和断面收缩率表示：</p>
+<p><span class="math-source">$$
+\delta=\frac{L_k-L_0}{L_0}\times100\%,\qquad
+\psi=\frac{A_0-A_k}{A_0}\times100\%.
+$$</span></p>
+<p><span class="math-source">$L_0,A_0$</span>为原始标距和面积，<span class="math-source">$L_k$</span>为断后标距，<span class="math-source">$A_k$</span>为颈缩处最小截面积。前者衡量拉长程度，后者衡量局部缩细程度。</p>
+<p><strong>硬度是抵抗局部压入或刻划的能力。</strong> 工业中广泛采用压入法。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>压头与主要测量量</th>
+<th>使用特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>布氏HBW</td>
+<td>硬质合金球；压痕表面积</td>
+<td>压痕较大，有一定平均作用</td>
+</tr>
+<tr>
+<td>洛氏HR</td>
+<td>按标尺采用金刚石圆锥或球形压头；压入深度</td>
+<td>操作快、压痕较小；HRC采用金刚石圆锥</td>
+</tr>
+<tr>
+<td>维氏HV</td>
+<td>相对面夹角136°的金刚石正四棱锥；压痕面积</td>
+<td>适用硬度范围较宽</td>
+</tr>
+</tbody>
+</table></div>
+<p>莫氏硬度属于划痕法，肖氏硬度属于弹性回跳法。比较硬度时要同时保留测试方法或标尺，HBW、HV、HRC的数字不能直接混比。</p>
+<h3 id="4">4. 过量弹性变形与过量塑性变形</h3>
+<p>课件定位：第19—25页。</p>
+<h4 id="41">4.1 过量弹性变形：刚度不足</h4>
+<p>零件虽处于弹性范围，但变形超过功能允许值，仍会失效。镗杆弯曲会影响孔径精度；齿轮轴弯曲会恶化啮合，增加磨损和噪声。</p>
+<p>设计校核应满足</p>
+<p><span class="math-source">$$
+\Delta L\leq[\Delta L],\qquad \theta\leq[\theta].
+$$</span></p>
+<p>方括号为允许值，<span class="math-source">$\theta$</span>为扭转角。超过相应限值即进入过量变形。防治从提高相应刚度入手：选择较高弹性模量的材料，增大或合理改变截面，并改善结构和受力条件。</p>
+<h4 id="42">4.2 过量塑性变形：强度不足或过载</h4>
+<p>原本不允许塑性变形的零件产生永久变形，或塑性变形超过限值，都属于这种失效。例如弹簧发生永久变形后，不能恢复所需形状和工作行程。</p>
+<p>其原因是偶然过载，或材料抵抗塑性变形的能力不足。措施包括控制工作应力、选择合适强度的材料，以及通过适当工艺提高强度。抗力指标主要是比例极限、弹性极限和屈服强度。</p>
+<p><strong>【复习考点】先判断卸载后能否恢复，再选择刚度指标或抗塑性变形指标。</strong> 提高硬度、提高屈服强度与提高弹性模量不是同一个措施。</p>
+<h3 id="5">5. 静载和冲击下的断裂</h3>
+<p>课件定位：第27—37页。</p>
+<h4 id="51">5.1 韧性断裂、脆性断裂与裂纹扩展</h4>
+<p>断裂是材料在应力作用下分成两个或更多部分。静载与冲击主要区别在加载速度：课件中静载应变速率约为<span class="math-source">$10^{-5}\sim10^{-3}\,\mathrm{s^{-1}}$</span>，冲击约为<span class="math-source">$10^2\sim10^4\,\mathrm{s^{-1}}$</span>或更高。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>断裂前变形</th>
+<th>典型断口与危害</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>韧性断裂</td>
+<td>有明显宏观塑性变形，可伴颈缩</td>
+<td>低碳钢拉伸常见暗灰色杯锥状断口，吸收能量较多</td>
+</tr>
+<tr>
+<td>脆性断裂</td>
+<td>缺少明显宏观塑性变形</td>
+<td>断口较平齐，局部发亮，破坏突然</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师强调】判断依据是明显的宏观塑性变形。</strong> 回放约72:00。</p>
+<p>以韧性断裂为例，过程为裂纹形成 → 亚稳扩展 → 达到临界尺寸后的快速失稳扩展。材料原有孔洞、夹杂或微裂纹可成为裂纹起点。断裂韧性描述含裂纹材料抵抗裂纹扩展和断裂的能力，因此有裂纹零件的承载问题还要考虑裂纹尺寸。</p>
+<h4 id="52">5.2 冲击吸收功与冲击韧度</h4>
+<p><strong>韧性是材料在塑性变形和断裂过程中吸收能量的能力。</strong> 摆锤冲击试验常用带V形或U形缺口的试样。摆锤冲断试样所消耗的能量为</p>
+<p><span class="math-source">$$
+A_K=mg(h_1-h_2),\qquad a_K=\frac{A_K}{F_K}.
+$$</span></p>
+<p><span class="math-source">$m$</span>为摆锤质量，<span class="math-source">$h_1,h_2$</span>为冲击前后高度，<span class="math-source">$F_K$</span>为缺口处剩余截面积。<span class="math-source">$A_K$</span>单位为J；若<span class="math-source">$F_K$</span>用<span class="math-source">$\mathrm{cm^2}$</span>，<span class="math-source">$a_K$</span>单位为<span class="math-source">$\mathrm{J/cm^2}$</span>。冲击吸收功与单位面积冲击韧度分别报告。</p>
+<p><a href="../配图/Canvas_失效分析_p031.png" target="_blank" rel="noopener"><img alt="摆锤冲击试验及两个指标，Canvas《失效分析》第31页" src="../配图/Canvas_失效分析_p031.png" /></a></p>
+<p>计算示例（自拟）：<span class="math-source">$A_K=80\,\mathrm J$</span>、<span class="math-source">$F_K=0.8\,\mathrm{cm^2}$</span>，则<span class="math-source">$a_K=100\,\mathrm{J/cm^2}$</span>。若题目给的是<span class="math-source">$\mathrm{mm^2}$</span>，须先统一面积单位。</p>
+<h4 id="53">5.3 韧脆转变与脆断倾向</h4>
+<p><a href="../配图/Canvas_失效分析_p037.png" target="_blank" rel="noopener"><img alt="温度、尺寸与脆断倾向，Canvas《失效分析》第37页" src="../配图/Canvas_失效分析_p037.png" /></a></p>
+<p>部分钢的冲击韧度随温度降低而明显下降，存在韧脆转变温度<span class="math-source">$T_K$</span>。课件比较了不同类型钢的曲线，材料之间的转变特征并不相同。</p>
+<p>影响脆断的因素包括：材料本性和加载方式；温度降低、加载速度提高使塑性变形更困难；缺口和裂纹尖端产生应力集中；大截面内部的三向拉应力约束也会增加脆断倾向。防治要把材料韧性、服役温度、结构过渡和缺陷控制共同考虑。</p>
+<h3 id="6">6. 交变载荷下的疲劳断裂</h3>
+<p>课件定位：第39—44页。</p>
+<h4 id="61">6.1 应力循环的五个量</h4>
+<p>设最大、最小应力为<span class="math-source">$\sigma_{\max},\sigma_{\min}$</span>：</p>
+<p><span class="math-source">$$
+\sigma_a=\frac{\sigma_{\max}-\sigma_{\min}}2,\qquad
+\sigma_m=\frac{\sigma_{\max}+\sigma_{\min}}2,\qquad
+r=\frac{\sigma_{\min}}{\sigma_{\max}}.
+$$</span></p>
+<p><span class="math-source">$\sigma_a$</span>为应力幅，<span class="math-source">$\sigma_m$</span>为平均应力，<span class="math-source">$r$</span>为应力比。对称循环有<span class="math-source">$\sigma_m=0,r=-1$</span>；由零到最大拉应力的脉动循环有<span class="math-source">$\sigma_m=\sigma_a=\sigma_{\max}/2,r=0$</span>。先确定拉压符号，再代入公式。</p>
+<p><a href="../配图/Canvas_失效分析_p039.png" target="_blank" rel="noopener"><img alt="典型零件的应力循环，Canvas《失效分析》第39页" src="../配图/Canvas_失效分析_p039.png" /></a></p>
+<h4 id="62">6.2 疲劳的特征与断口</h4>
+<p>疲劳断裂是在交变载荷下经历反复循环后发生的断裂。其名义应力可低于静载屈服强度，断裂常突然发生，宏观塑性变形不明显。过程为裂纹萌生 → 裂纹扩展 → 剩余截面不足而最终断裂。</p>
+<p><a href="../配图/Canvas_失效分析_p041.png" target="_blank" rel="noopener"><img alt="疲劳断口的三个区域，Canvas《失效分析》第41页" src="../配图/Canvas_失效分析_p041.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>识别线索</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>裂纹源区</td>
+<td>多位于表面或次表面缺陷、刀痕、微裂纹、截面突变处</td>
+</tr>
+<tr>
+<td>裂纹扩展区</td>
+<td>具有条带或贝纹、海滩状扩展特征</td>
+</tr>
+<tr>
+<td>最后断裂区</td>
+<td>剩余截面快速断裂，可见放射状线</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="63-sn">6.3 S—N曲线与疲劳抗力</h4>
+<p>S—N曲线表示循环应力与断裂循环次数的关系。对于有水平渐近段的材料，疲劳极限表示长期循环而不发生疲劳断裂的最大应力水平；课件以对称循环的<span class="math-source">$\sigma_{-1}$</span>表示。</p>
+<p>没有明显疲劳极限时，应说明规定循环基数<span class="math-source">$N_0$</span>下的<strong>条件疲劳极限</strong>。高于疲劳极限时，在规定周次发生断裂所对应的应力，课件称为过负荷持久值。</p>
+<p><a href="../配图/Canvas_失效分析_p042.png" target="_blank" rel="noopener"><img alt="疲劳极限、条件疲劳极限与循环次数，Canvas《失效分析》第42页" src="../配图/Canvas_失效分析_p042.png" /></a></p>
+<h4 id="64">6.4 疲劳缺口敏感度</h4>
+<p>台阶、拐角和槽口提高局部应力，也使疲劳极限下降。课件用有效应力集中系数<span class="math-source">$K_f$</span>、理论应力集中系数<span class="math-source">$K_t$</span>和缺口敏感度<span class="math-source">$q$</span>描述：</p>
+<p><span class="math-source">$$
+K_f=\frac{\sigma_{-1}}{\sigma_{-1N}},\qquad
+K_t=\frac{\sigma_{\max,\mathrm{local}}}{\sigma_{\mathrm{nom}}},\qquad
+q=\frac{K_f-1}{K_t-1}.
+$$</span></p>
+<p><span class="math-source">$\sigma_{-1}$</span>为光滑试样疲劳极限，<span class="math-source">$\sigma_{-1N}$</span>为缺口试样疲劳极限。这里用<span class="math-source">$\sigma_{\mathrm{nom}}$</span>表示名义应力，避免与应力循环的平均应力<span class="math-source">$\sigma_m$</span>混淆。<span class="math-source">$K_t$</span>主要由缺口几何决定，<span class="math-source">$K_f$</span>还体现材料影响；在课件讨论的<span class="math-source">$0&lt;q&lt;1$</span>范围内，<span class="math-source">$q$</span>越小，材料对缺口越不敏感。</p>
+<p><a href="../配图/Canvas_失效分析_p043.png" target="_blank" rel="noopener"><img alt="缺口敏感度及相关系数，Canvas《失效分析》第43页" src="../配图/Canvas_失效分析_p043.png" /></a></p>
+<p>计算示例（自拟）：光滑试样疲劳极限300 MPa，缺口试样200 MPa，<span class="math-source">$K_t=2$</span>，则<span class="math-source">$K_f=1.5$</span>、<span class="math-source">$q=0.5$</span>。反求时可用<span class="math-source">$K_f=1+q(K_t-1)$</span>，再求缺口疲劳极限。</p>
+<h4 id="65">6.5 提高疲劳抗力</h4>
+<p>材料本性、组织、纯净度、载荷形式、表面状态、温度和腐蚀介质都会影响疲劳。课件第44页以<span class="math-source">$\sigma_{-1}$</span>为参照，列出拉压疲劳的经验比值：钢约0.85、铸铁约0.65；扭转疲劳的比值：钢及轻合金约0.55、铸铁约0.8。使用这些比较时要保留原加载方式和材料类别。</p>
+<p>防治措施与裂纹起点相对应：合理圆角和截面过渡以减小应力集中；改善表面质量；喷丸、滚压等引入表面残余压应力；适当热处理或渗碳、渗氮提高表层性能；减少内部缺陷并避免腐蚀损伤。</p>
+<h3 id="7">7. 磨损失效：由机理选择措施</h3>
+<p>课件定位：第46—55页。</p>
+<p>摩擦是接触表面对相对运动的阻碍；磨损是摩擦过程中表面材料耗损和尺寸变化。磨损使配合、精度或承载能力不能满足设计要求时，就构成失效。摩擦系数为<span class="math-source">$\mu=F/N$</span>，其中<span class="math-source">$F$</span>是摩擦力、<span class="math-source">$N$</span>是法向载荷。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>形成过程与工况</th>
+<th>主要防治措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黏着磨损</td>
+<td>滑动表面局部黏着，随后撕裂、材料转移或擦伤，严重时咬合</td>
+<td>正确配对摩擦副；减小接触压力和局部塑性变形；改善润滑及表面状态</td>
+</tr>
+<tr>
+<td>磨粒磨损</td>
+<td>硬质颗粒或凸起嵌入较软表面，发生犁削、切割</td>
+<td>减少磨粒数量；减小接触压力和滑动距离；采用耐磨材料及表面强化</td>
+</tr>
+<tr>
+<td>氧化磨损</td>
+<td>氧化膜反复形成，在摩擦中破裂脱落</td>
+<td>提高表面硬度，使氧化膜致密并与基体结合良好</td>
+</tr>
+<tr>
+<td>微动磨损</td>
+<td>振动或交变载荷引起配合面微小滑动，产生粉末状产物</td>
+<td>提高配合处硬度，采用合适衬垫，增大接触面积、改善设计</td>
+</tr>
+<tr>
+<td>接触疲劳</td>
+<td>滚动或滚滑接触的交变接触压应力使表层裂纹扩展、剥落</td>
+<td>提高纯净度、表面硬度与光洁度；保证心部强度；改善润滑</td>
+</tr>
+</tbody>
+</table></div>
+<p>课件将氧化磨损和微动磨损归入腐蚀磨损；微动的典型相对位移约为<span class="math-source">$2\sim20\,\mu\mathrm m$</span>，常发生于键、销、轴与轴套等连接配合处。</p>
+<p><a href="../配图/Canvas_失效分析_p055.png" target="_blank" rel="noopener"><img alt="接触疲劳的裂纹形成、扩展与剥落，Canvas《失效分析》第55页" src="../配图/Canvas_失效分析_p055.png" /></a></p>
+<p>接触疲劳又称麻点磨损或疲劳磨损，常见于齿面和滚动轴承。它与硬质磨粒直接切削表面的磨粒磨损机制不同。<strong>【复习考点】回答防治题时，先指出主导磨损类型，再说明措施怎样阻断其形成过程。</strong></p>
+<h3 id="8">8. 高温蠕变与长期强度（课件补充）</h3>
+<p>课件定位：第57—62页。</p>
+<h4 id="81">8.1 为什么要考虑时间</h4>
+<p>蠕变是材料在长期恒应力作用下缓慢产生塑性变形的现象；因蠕变变形而发生的断裂称为蠕变断裂。高温促进扩散和位错运动，使原本受阻的变形机制能够持续进行。</p>
+<p>短时强度不能替代长期承载能力。课件以20钢说明：室温短时拉伸强度约330 MPa，而300℃下230 MPa作用300 h或120 MPa作用10000 h，都可能发生断裂。</p>
+<p>金属在约<span class="math-source">$T&gt;(0.3\sim0.4)T_m$</span>时蠕变开始明显；这里<span class="math-source">$T,T_m$</span>都使用K。课件列出的碳钢明显蠕变温区约为300—350℃，合金钢约为350—400℃。</p>
+<h4 id="82">8.2 蠕变曲线的三个阶段</h4>
+<p><a href="../配图/Canvas_失效分析_p059.png" target="_blank" rel="noopener"><img alt="三阶段蠕变曲线及应力、温度的影响，Canvas《失效分析》第59页" src="../配图/Canvas_失效分析_p059.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>蠕变速率</th>
+<th>组织与变形上的理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>减速阶段</td>
+<td>随时间降低</td>
+<td>加工硬化作用逐渐增强</td>
+</tr>
+<tr>
+<td>稳态阶段</td>
+<td>近似恒定</td>
+<td>加工硬化与回复软化趋于平衡</td>
+</tr>
+<tr>
+<td>加速阶段</td>
+<td>随时间增大</td>
+<td>损伤和有效截面变化等使变形加快，直至断裂</td>
+</tr>
+</tbody>
+</table></div>
+<p>温度一定时，应力越大，蠕变越快；应力一定时，温度越高，蠕变越快。</p>
+<h4 id="83">8.3 蠕变极限与持久强度</h4>
+<p><strong>蠕变极限控制变形量或变形速率。</strong> 课件使用<span class="math-source">$\sigma_{\dot\varepsilon}^{T}$</span>表示给定温度下使试样产生规定蠕变速率的应力；用<span class="math-source">$\sigma_{\delta/t}^{T}$</span>表示在温度<span class="math-source">$T$</span>、时间<span class="math-source">$t$</span>内产生规定蠕变变形量<span class="math-source">$\delta$</span>的应力。</p>
+<p><span class="math-source">$$
+\sigma_{1/10^5}^{600}=100\,\mathrm{MPa}
+$$</span></p>
+<p>表示在600℃、<span class="math-source">$10^5$</span> h内总应变量达到1%所对应的应力为100 MPa。下标中的1按课件表示1%，温度上标使用℃。</p>
+<p><a href="../配图/Canvas_失效分析_p060.png" target="_blank" rel="noopener"><img alt="蠕变极限的两种表示，Canvas《失效分析》第60页" src="../配图/Canvas_失效分析_p060.png" /></a></p>
+<p><strong>持久强度控制断裂。</strong> <span class="math-source">$\sigma_t^T$</span>是在规定温度和时间内发生蠕变断裂所对应的应力。例如</p>
+<p><span class="math-source">$$
+\sigma_{1\times10^3}^{700}=100\,\mathrm{MPa}
+$$</span></p>
+<p>表示700℃下经过1000 h发生断裂的持久强度为100 MPa。</p>
+<p><a href="../配图/Canvas_失效分析_p061.png" target="_blank" rel="noopener"><img alt="持久强度的含义，Canvas《失效分析》第61页" src="../配图/Canvas_失效分析_p061.png" /></a></p>
+<p>两类指标必须同时带出温度、时间和判据。防治上选择高熔点、组织稳定、适合高温承载的材料；表面镀层或热喷涂还可改善伴随的氧化、腐蚀和磨损。</p>
+<h3 id="9">9. 腐蚀失效（课件补充）</h3>
+<p>课件定位：第64—70页。</p>
+<h4 id="91">9.1 化学腐蚀与高温氧化</h4>
+<p>腐蚀是材料表面与周围介质发生化学或电化学反应造成的表面损伤。化学腐蚀不形成腐蚀电流，例如高温氧化；电化学腐蚀形成腐蚀电流，常见于潮湿环境和电解质溶液。</p>
+<p>高温下金属失去电子，氧接受电子，形成氧化物。温度升高通常使氧化加快。氧化膜能否保护基体，关键在于它是否致密、连续并牢固附着。防治包括采用耐热抗氧化材料，以及热喷涂铝、陶瓷等表面保护层。</p>
+<h4 id="92">9.2 电化学腐蚀中的阳极和阴极</h4>
+<p>形成腐蚀电池需要电极电位差、电子导通及连通的电解质介质。不同金属可以形成电偶；同一金属因成分或表面状态不均也可形成微电池。</p>
+<p><a href="../配图/Canvas_失效分析_p067.png" target="_blank" rel="noopener"><img alt="Fe—Cu腐蚀微电池及电极反应，Canvas《失效分析》第67页" src="../配图/Canvas_失效分析_p067.png" /></a></p>
+<p>在课件的Fe—Cu例子中，铁为阳极，发生溶解：</p>
+<p><span class="math-source">$$
+\mathrm{Fe}\longrightarrow\mathrm{Fe}^{2+}+2e^-.
+$$</span></p>
+<p>阴极接受电子，根据介质发生析氢或吸氧反应：</p>
+<p><span class="math-source">$$
+2\mathrm H^++2e^-\longrightarrow\mathrm H_2,
+$$</span></p>
+<p><span class="math-source">$$
+\mathrm O_2+2\mathrm H_2\mathrm O+4e^-
+\longrightarrow4\mathrm{OH}^-.
+$$</span></p>
+<p>分析题要指出被腐蚀的是阳极金属，并说明电位差与介质如何共同构成电池。常见局部形式包括电偶腐蚀、小孔腐蚀、缝隙腐蚀和晶间腐蚀。</p>
+<h4 id="93">9.3 应力腐蚀与防治</h4>
+<p>应力腐蚀是<strong>拉应力与特定腐蚀介质共同作用</strong>引起的低应力脆断。保护膜在局部破坏，腐蚀坑形成并萌生裂纹，裂纹扩展后导致断裂。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>腐蚀类型</th>
+<th>防治的主要着力点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高温氧化</td>
+<td>抗氧化材料、致密涂层，改善高温介质作用</td>
+</tr>
+<tr>
+<td>电化学腐蚀</td>
+<td>耐蚀材料、表面镀层、电化学保护或缓蚀剂</td>
+</tr>
+<tr>
+<td>应力腐蚀</td>
+<td>减小拉应力或残余拉应力，如去应力退火；改善介质</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【复习考点】应力腐蚀不等同于交变载荷疲劳；其关键条件是拉应力与特定介质共同存在。</strong></p>
+<h3 id="10">10. 本讲复习检查</h3>
+<ol>
+<li>用功能要求判断失效，区分六种主要失效形式。</li>
+<li>读低碳钢拉伸曲线，解释屈服、加工硬化、颈缩，并对应五种强度指标。</li>
+<li>区分刚度、弹性模量、弹性能、塑性和硬度；能说明公式的条件和单位。</li>
+<li>计算冲击吸收功、冲击韧度，解释温度、速度、尺寸和缺口的影响。</li>
+<li>计算应力幅、平均应力、应力比、<span class="math-source">$K_f,K_t,q$</span>，并解释S—N曲线。</li>
+<li>从黏着、磨粒、微动和接触疲劳的机理推导相应措施。</li>
+<li>读懂蠕变曲线、蠕变极限和持久强度的温度、时间与判据。</li>
+<li>用阳极、阴极和介质分析电化学腐蚀，区分氧化腐蚀与应力腐蚀。</li>
+</ol>
+<p><strong>对应材料作业</strong>　<a href="../作业/第一次作业详解.html">第一次材料作业详解</a></p></main></body></html>

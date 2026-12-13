@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>机械工程基础 · 全753页原版PPT逐页精讲伴学系统</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --slate-soft: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--ink); display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Top bar */
+  .topbar {
+    flex-shrink: 0; background: #0f172a; color: #fff;
+    padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    border-bottom: 1px solid #1e293b; z-index: 40;
+  }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .brand-sub { font-size: 11px; font-weight: 600; background: #1e3a8a; color: #bfdbfe; padding: 2px 8px; border-radius: 999px; }
+  .search-wrap { position: relative; flex: 1; min-width: 190px; max-width: 340px; }
+  .search-wrap input {
+    width: 100%; padding: 6px 12px 6px 32px; border-radius: 999px;
+    border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; outline: none;
+  }
+  .search-wrap input:focus { border-color: #60a5fa; background: #0f172a; }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .7; }
+  .search-dropdown {
+    display: none; position: absolute; left: 0; right: 0; top: 38px;
+    background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(15,23,42,.25); max-height: 440px; overflow-y: auto; z-index: 100;
+  }
+  .search-dropdown.open { display: block; }
+  .sr-item {
+    padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px;
+  }
+  .sr-item:hover { background: var(--blue-soft); }
+  .sr-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 2px; }
+  .sr-title { font-weight: 700; color: var(--ink); }
+  .sr-snip { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+    padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s; white-space: nowrap;
+  }
+  .tbtn:hover { background: #334155; color: #fff; }
+  .tbtn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .tbtn.warn.active { background: #dc2626; border-color: #ef4444; }
+  .prog-chip {
+    font-size: 12px; font-weight: 700; background: #064e3b; color: #a7f3d0;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Main layout */
+  .shell { flex: 1; min-height: 0; display: flex; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 268px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; overflow-y: auto; padding: 12px 10px 24px;
+  }
+  .sidebar.collapsed { display: none; }
+  .mod-header {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .3px; color: var(--muted);
+    padding: 10px 8px 5px; text-transform: uppercase;
+  }
+  .ch-btn {
+    width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+    padding: 8px 10px; border-radius: 9px; cursor: pointer; margin-bottom: 3px;
+    transition: all .12s; display: flex; flex-direction: column; gap: 3px;
+  }
+  .ch-btn:hover { background: var(--slate-soft); }
+  .ch-btn.active { background: var(--blue-soft); border-color: #bfdbfe; }
+  .ch-name { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ch-btn.active .ch-name { color: var(--blue); }
+  .ch-stats { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+  .ch-bar { height: 4px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 2px; }
+  .ch-bar > span { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width .2s; }
+
+  /* Workspace */
+  .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Chapter subbar + slide strip */
+  .subbar {
+    flex-shrink: 0; background: var(--surface); border-bottom: 1px solid var(--line);
+    padding: 8px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .subbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ch-heading { font-size: 15px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fpill {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .fpill:hover { border-color: var(--blue); color: var(--blue); }
+  .fpill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .fpill.f-must.active { background: var(--red); border-color: var(--red); }
+
+  .page-strip {
+    display: flex; gap: 4px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin;
+  }
+  .ppill {
+    flex-shrink: 0; min-width: 30px; height: 26px; padding: 0 6px;
+    border-radius: 6px; border: 1px solid var(--line); background: #fff;
+    font-size: 11.5px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px; position: relative;
+  }
+  .ppill:hover { border-color: var(--blue); }
+  .ppill.imp-must_master { border-bottom: 3px solid var(--red); }
+  .ppill.imp-important { border-bottom: 3px solid var(--amber); }
+  .ppill.imp-normal { border-bottom: 3px solid #60a5fa; }
+  .ppill.imp-skip { border-bottom: 3px solid #cbd5e1; color: #94a3b8; }
+  .ppill.done { background: var(--green-soft); color: var(--green); border-color: #6ee7b7; }
+  .ppill.current { background: var(--blue); color: #fff !important; border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(29,78,216,.3); }
+
+  /* Single Slide Study Mode */
+  .stage {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+    gap: 16px; padding: 14px 16px; overflow: hidden;
+  }
+  .slide-pane {
+    display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto;
+  }
+  .slide-frame {
+    background: #0f172a; border-radius: 14px; overflow: hidden; border: 1px solid #cbd5e1;
+    box-shadow: 0 6px 22px rgba(15,23,42,.1); position: relative; cursor: zoom-in;
+    display: flex; align-items: center; justify-content: center; min-height: 260px;
+  }
+  .slide-frame img { width: 100%; height: auto; max-height: calc(100vh - 250px); object-fit: contain; display: block; background: #fff; }
+  .zoom-pill {
+    position: absolute; right: 10px; bottom: 10px; background: rgba(15,23,42,.78); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; pointer-events: none;
+  }
+  .slide-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px;
+  }
+  .nav-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+  .nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .bb-btn {
+    border: 1px solid #7c3aed; background: #f5f3ff; color: #6d28d9;
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .bb-btn.active { background: #6d28d9; color: #fff; }
+  .done-btn {
+    border: 1px solid var(--green); background: #fff; color: var(--green);
+    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .done-btn.is-done { background: var(--green); color: #fff; }
+
+  .teach-pane {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px 26px; overflow-y: auto; box-shadow: 0 4px 16px rgba(15,23,42,.05);
+    line-height: 1.75;
+  }
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .imp-badge {
+    font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  }
+  .imp-badge.must_master { background: var(--red); color: #fff; }
+  .imp-badge.important { background: var(--amber); color: #fff; }
+  .imp-badge.normal { background: #2563eb; color: #fff; }
+  .imp-badge.skip { background: #94a3b8; color: #fff; }
+  .tag-chip {
+    font-size: 11.5px; font-weight: 600; background: var(--slate-soft); color: var(--ink-2);
+    padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line);
+  }
+  .sec-crumb { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .slide-title { margin: 0 0 12px; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .one-liner {
+    background: var(--blue-soft); border-left: 4px solid var(--blue);
+    padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 14px; font-weight: 600;
+    color: #1e3a8a; margin-bottom: 14px;
+  }
+  .block-h {
+    font-size: 13px; font-weight: 800; color: var(--muted); margin: 14px 0 6px;
+    display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .3px;
+  }
+  .teach-body { font-size: 14.8px; color: var(--ink); white-space: pre-line; }
+  .teach-body p { margin: 0 0 10px; }
+  .kp-list { margin: 6px 0 12px; padding-left: 20px; }
+  .kp-list li { margin: 6px 0; font-size: 14.2px; color: var(--ink-2); }
+  .exam-box {
+    margin-top: 14px; background: var(--amber-soft); border: 1px solid #fcd34d;
+    border-left: 4px solid var(--amber); border-radius: 10px; padding: 12px 14px;
+    font-size: 14px; color: #78350f; white-space: pre-line;
+  }
+  .exam-box.has-errata { background: var(--red-soft); border-color: #fca5a5; border-left-color: var(--red); color: #7f1d1d; }
+
+  /* Waterfall Mode */
+  .waterfall { flex: 1; overflow-y: auto; padding: 16px 20px 60px; display: none; }
+  .waterfall.active { display: block; }
+  .stage.hidden { display: none; }
+  .wf-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin-bottom: 16px; display: grid;
+    grid-template-columns: minmax(280px, 44%) 1fr; gap: 18px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .wf-card.imp-must_master { border-left: 5px solid var(--red); }
+  .wf-card.imp-important { border-left: 5px solid var(--amber); }
+  .wf-card.imp-normal { border-left: 5px solid #3b82f6; }
+  .wf-card.imp-skip { opacity: .82; border-left: 5px solid #cbd5e1; }
+  .wf-img-wrap { cursor: zoom-in; }
+  .wf-img-wrap img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .wf-img-cap { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* Math & code */
+  code { background: #f1f5f9; color: #be123c; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: .9em; }
+  .math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.04em; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .86em; margin: 0 2px; line-height: 1.12; }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 3px; }
+  .frac .den { padding: 0 3px; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999; background: rgba(15,23,42,.92);
+    align-items: center; justify-content: center; flex-direction: column; padding: 18px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .lightbox-cap { color: #f8fafc; margin-top: 10px; font-size: 14px; font-weight: 600; }
+
+  @media (max-width: 980px) {
+    body { overflow: auto; }
+    .shell { overflow: visible; }
+    .sidebar { position: fixed; left: 0; top: 52px; bottom: 0; z-index: 60; box-shadow: 8px 0 30px rgba(0,0,0,.2); }
+    .stage { grid-template-columns: 1fr; overflow: visible; }
+    .wf-card { grid-template-columns: 1fr; }
+    .slide-frame img { max-height: 55vh; }
+  }
+  @media print {
+    body { overflow: visible; height: auto; }
+    .topbar, .sidebar, .subbar, .lightbox { display: none !important; }
+    .stage { display: none !important; }
+    .waterfall { display: block !important; overflow: visible; padding: 0; }
+    .wf-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="ctrl-group">
+    <button class="tbtn" onclick="toggleSidebar()" title="展开/收起左侧章节目录">☰ 目录</button>
+    <div class="brand">
+      🎓 机械工程基础 · 全753页逐页伴学
+      <span class="brand-sub">11份原版PPT零删减</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="searchInput" type="text" placeholder="全文搜任意知识点/公式/牌号/题号..." autocomplete="off"/>
+    <div class="search-dropdown" id="searchDropdown"></div>
+  </div>
+  <div class="ctrl-group">
+    <button class="tbtn active" id="btnSingle" onclick="setView('single')">📖 单页精讲</button>
+    <button class="tbtn" id="btnWaterfall" onclick="setView('waterfall')">📜 整章瀑布流</button>
+    <a class="tbtn" href="../机械工程基础_超密显微镜版_双面A4_CheatPaper.html" style="text-decoration:none;background:#dc2626;border-color:#ef4444;color:#fff;">🔬 超密双面A4 CheatPaper</a>
+    <a class="tbtn" href="../机械工程基础_终极双面A4_CheatPaper_全三板块.html" style="text-decoration:none;background:#475569;border-color:#64748b;color:#fff;">📄 标准版A4</a>
+    <button class="tbtn" onclick="window.print()">🖨️ 打印本章</button>
+    <span class="prog-chip" id="globalProg">已掌握 0 / 753</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="workspace">
+    <div class="subbar">
+      <div class="subbar-row">
+        <div class="ch-heading" id="chHeading">加载中...</div>
+        <div class="filter-pills">
+          <button class="fpill active" data-f="all" onclick="setFilter('all', this)">全部页</button>
+          <button class="fpill" data-f="core" onclick="setFilter('core', this)">🔥 仅核心+重点</button>
+          <button class="fpill f-must" data-f="must_master" onclick="setFilter('must_master', this)">🎯 只看必考/必画/必算</button>
+          <button class="fpill" data-f="todo" onclick="setFilter('todo', this)">📝 只看未学会</button>
+        </div>
+      </div>
+      <div class="page-strip" id="pageStrip"></div>
+    </div>
+
+    <div class="stage" id="singleStage">
+      <div class="slide-pane">
+        <div class="slide-frame" id="slideFrame" onclick="zoomCurrent()">
+          <img id="slideImg" src="" alt=""/>
+          <span class="zoom-pill">🔍 点击高清放大（键盘 ← / → 翻页）</span>
+        </div>
+        <div class="slide-controls">
+          <div class="ctrl-group">
+            <button class="nav-btn" id="prevBtn" onclick="stepSlide(-1)">← 上一页</button>
+            <span id="posLabel" style="font-size:13px;font-weight:700;color:#334155;padding:0 6px;"></span>
+            <button class="nav-btn" id="nextBtn" onclick="stepSlide(1)">下一页 →</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="bb-btn" id="bbToggleBtn" style="display:none;" onclick="toggleBlackboard()">🧑‍🏫 查看12-10课堂黑板实拍</button>
+            <button class="done-btn" id="doneBtn" onclick="toggleDoneCurrent()">✅ 标记本页已学会</button>
+          </div>
+        </div>
+      </div>
+      <article class="teach-pane" id="teachPane"></article>
+    </div>
+
+    <div class="waterfall" id="waterfallStage"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt=""/>
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+const IMP_LABEL = {
+  must_master: '🔥 核心必考 · 精讲学透',
+  important: '⭐ 重点掌握 · 详细讲解',
+  normal: '📘 常规理解 · 脉络衔接',
+  skip: '⏭️ 过渡/目录页 · 可快速略过'
+};
+
+const STORE_KEY = 'mech_eng_753_learned_v1';
+let learned = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+let state = {
+  cid: 'c01',
+  page: 1,
+  filter: 'all',
+  view: 'single',
+  showingBB: false
+};
+
+function saveLearned() {
+  localStorage.setItem(STORE_KEY, JSON.stringify([...learned]));
+}
+
+function slideKey(cid, page) { return `${cid}_p${page}`; }
+
+function getChapter(cid) {
+  return window.COURSE_DATA.chapters.find(c => c.id === cid);
+}
+
+function getFilteredSlides(cid) {
+  const arr = window.COURSE_DATA.slides[cid] || [];
+  return arr.filter(s => {
+    if (state.filter === 'all') return true;
+    if (state.filter === 'core') return s.importance === 'must_master' || s.importance === 'important';
+    if (state.filter === 'must_master') return s.importance === 'must_master';
+    if (state.filter === 'todo') return !learned.has(slideKey(cid, s.page));
+    return true;
+  });
+}
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  const mods = window.COURSE_DATA.modules;
+  let totalDone = 0, totalAll = 0;
+  let html = '';
+  for (const m of mods) {
+    html += `<div class="mod-header">${m.title}</div>`;
+    for (const ch of window.COURSE_DATA.chapters.filter(c => c.module === m.id)) {
+      const list = window.COURSE_DATA.slides[ch.id] || [];
+      const doneCnt = list.filter(s => learned.has(slideKey(ch.id, s.page))).length;
+      const mustCnt = list.filter(s => s.importance === 'must_master').length;
+      totalDone += doneCnt;
+      totalAll += list.length;
+      const pct = list.length ? Math.round(doneCnt * 100 / list.length) : 0;
+      html += `
+        <button class="ch-btn ${ch.id === state.cid ? 'active' : ''}" onclick="selectChapter('${ch.id}')">
+          <div class="ch-name">${ch.name}</div>
+          <div class="ch-stats">
+            <span>共 ${list.length} 页 · 🔥${mustCnt}核心</span>
+            <span>${doneCnt}/${list.length}</span>
+          </div>
+          <div class="ch-bar"><span style="width:${pct}%"></span></div>
+        </button>`;
+    }
+  }
+  sb.innerHTML = html;
+  document.getElementById('globalProg').textContent = `已掌握 ${totalDone} / ${totalAll}`;
+}
+
+function renderPageStrip() {
+  const ch = getChapter(state.cid);
+  const filtered = getFilteredSlides(state.cid);
+  const all = window.COURSE_DATA.slides[state.cid] || [];
+  document.getElementById('chHeading').innerHTML =
+    `${ch.name} <span style="font-size:12px;font-weight:600;color:#64748b;">（显示 ${filtered.length} / ${all.length} 页）</span>`;
+
+  const strip = document.getElementById('pageStrip');
+  strip.innerHTML = filtered.map(s => {
+    const isCur = s.page === state.page;
+    const isDone = learned.has(slideKey(state.cid, s.page));
+    return `<button class="ppill imp-${s.importance} ${isDone ? 'done' : ''} ${isCur ? 'current' : ''}"
+      title="第${s.page}页：${s.title}" onclick="goToPage(${s.page})">${s.page}</button>`;
+  }).join('');
+
+  const curBtn = strip.querySelector('.ppill.current');
+  if (curBtn) curBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderTeachCardHtml(s) {
+  const tagsHtml = (s.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join('');
+  const kpHtml = (s.key_points && s.key_points.length)
+    ? `<div class="block-h">📌 核心要点与公式/步骤拆解</div><ul class="kp-list">${s.key_points.map(k => `<li>${k}</li>`).join('')}</ul>`
+    : '';
+  const hasErr = s.example_or_exam && (s.example_or_exam.includes('勘误') || s.example_or_exam.includes('误印') || s.example_or_exam.includes('笔误'));
+  const examHtml = s.example_or_exam
+    ? `<div class="exam-box ${hasErr ? 'has-errata' : ''}"><strong>🎯 考法 / 例题 / 作业与避坑提示：</strong><br/>${s.example_or_exam}</div>`
+    : '';
+  return `
+    <div class="sec-crumb">${s.section || ''} · 第 ${s.page} 页</div>
+    <h2 class="slide-title">${s.title}</h2>
+    <div class="meta-row">
+      <span class="imp-badge ${s.importance}">${IMP_LABEL[s.importance] || s.importance}</span>
+      ${tagsHtml}
+    </div>
+    <div class="one-liner">💡 ${s.one_liner}</div>
+    <div class="block-h">📖 老师带你学透这一页</div>
+    <div class="teach-body">${s.teach}</div>
+    ${kpHtml}
+    ${examHtml}
+  `;
+}
+
+function renderSingle() {
+  const filtered = getFilteredSlides(state.cid);
+  const pane = document.getElementById('teachPane');
+  const img = document.getElementById('slideImg');
+  if (!filtered.length) {
+    img.src = '';
+    pane.innerHTML = `<div style="padding:40px 10px;text-align:center;color:#64748b;">当前筛选条件下本章没有页面，点上方「全部页」即可查看全部幻灯片。</div>`;
+    document.getElementById('posLabel').textContent = '0 / 0';
+    document.getElementById('prevBtn').disabled = true;
+    document.getElementById('nextBtn').disabled = true;
+    document.getElementById('bbToggleBtn').style.display = 'none';
+    return;
+  }
+  let idx = filtered.findIndex(s => s.page === state.page);
+  if (idx === -1) { idx = 0; state.page = filtered[0].page; }
+  const s = filtered[idx];
+  const ch = getChapter(state.cid);
+
+  const bbBtn = document.getElementById('bbToggleBtn');
+  if (s.blackboard) {
+    bbBtn.style.display = 'inline-block';
+    bbBtn.classList.toggle('active', state.showingBB);
+    bbBtn.textContent = state.showingBB ? '📑 切回原版 PPT 幻灯片' : '🧑‍🏫 切换查看12-10课堂黑板实拍';
+  } else {
+    state.showingBB = false;
+    bbBtn.style.display = 'none';
+  }
+
+  const src = state.showingBB && s.blackboard ? `./slides/${s.blackboard}` : `./slides/${s.img}`;
+  img.src = src;
+  img.alt = `${ch.name} 第${s.page}页：${s.title}`;
+
+  document.getElementById('posLabel').textContent = `原课件第 ${s.page} / ${ch.pages} 页（筛选第 ${idx + 1}/${filtered.length}）`;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === filtered.length - 1;
+
+  const isDone = learned.has(slideKey(state.cid, s.page));
+  const doneBtn = document.getElementById('doneBtn');
+  doneBtn.classList.toggle('is-done', isDone);
+  doneBtn.textContent = isDone ? '✅ 已学会（点击取消）' : '⬜ 标记本页已学会';
+
+  pane.innerHTML = renderTeachCardHtml(s);
+  pane.scrollTop = 0;
+}
+
+function renderWaterfall() {
+  const wf = document.getElementById('waterfallStage');
+  const filtered = getFilteredSlides(state.cid);
+  const ch = getChapter(state.cid);
+  if (!filtered.length) {
+    wf.innerHTML = `<div style="padding:40px;text-align:center;color:#64748b;">当前筛选条件下本章没有页面。</div>`;
+    return;
+  }
+  wf.innerHTML = filtered.map(s => {
+    const isDone = learned.has(slideKey(state.cid, s.page));
+    const bbExtra = s.blackboard
+      ? `<div style="margin-top:8px;"><img src="./slides/${s.blackboard}" loading="lazy" onclick="openLightbox('./slides/${s.blackboard}', '12-10 课堂黑板实拍（对应第${s.page}页）')" style="cursor:zoom-in;"/><div class="wf-img-cap"><span>🧑‍🏫 12-10 课堂黑板实拍</span><span>点击放大</span></div></div>`
+      : '';
+    return `
+      <div class="wf-card imp-${s.importance}">
+        <div class="wf-img-wrap">
+          <img src="./slides/${s.img}" loading="lazy" onclick="openLightbox('./slides/${s.img}', '${ch.name} 第${s.page}页：${s.title.replace(/'/g, '')}')"/>
+          <div class="wf-img-cap">
+            <span>第 ${s.page} / ${ch.pages} 页</span>
+            <button class="done-btn ${isDone ? 'is-done' : ''}" style="padding:2px 9px;font-size:11.5px;" onclick="toggleDoneSpecific('${state.cid}', ${s.page})">${isDone ? '✅ 已学会' : '⬜ 标已学会'}</button>
+          </div>
+          ${bbExtra}
+        </div>
+        <div>${renderTeachCardHtml(s)}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderAll() {
+  renderSidebar();
+  renderPageStrip();
+  if (state.view === 'single') {
+    document.getElementById('singleStage').classList.remove('hidden');
+    document.getElementById('waterfallStage').classList.remove('active');
+    renderSingle();
+  } else {
+    document.getElementById('singleStage').classList.add('hidden');
+    document.getElementById('waterfallStage').classList.add('active');
+    renderWaterfall();
+  }
+}
+
+function selectChapter(cid) {
+  state.cid = cid;
+  state.page = 1;
+  state.showingBB = false;
+  renderAll();
+}
+
+function goToPage(page) {
+  state.page = page;
+  state.showingBB = false;
+  if (state.view === 'waterfall') {
+    setView('single');
+  } else {
+    renderPageStrip();
+    renderSingle();
+  }
+}
+
+function stepSlide(delta) {
+  const filtered = getFilteredSlides(state.cid);
+  const idx = filtered.findIndex(s => s.page === state.page);
+  const next = idx + delta;
+  if (next >= 0 && next < filtered.length) {
+    state.page = filtered[next].page;
+    state.showingBB = false;
+    renderPageStrip();
+    renderSingle();
+  }
+}
+
+function setFilter(f, btn) {
+  state.filter = f;
+  document.querySelectorAll('.fpill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAll();
+}
+
+function setView(v) {
+  state.view = v;
+  document.getElementById('btnSingle').classList.toggle('active', v === 'single');
+  document.getElementById('btnWaterfall').classList.toggle('active', v === 'waterfall');
+  renderAll();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('collapsed');
+}
+
+function toggleBlackboard() {
+  state.showingBB = !state.showingBB;
+  renderSingle();
+}
+
+function toggleDoneCurrent() {
+  toggleDoneSpecific(state.cid, state.page);
+}
+
+function toggleDoneSpecific(cid, page) {
+  const k = slideKey(cid, page);
+  if (learned.has(k)) learned.delete(k); else learned.add(k);
+  saveLearned();
+  renderAll();
+}
+
+function zoomCurrent() {
+  const img = document.getElementById('slideImg');
+  if (img.src) openLightbox(img.src, img.alt);
+}
+
+function openLightbox(src, cap) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbCap').textContent = cap + '（点击任意处或按 Esc 关闭）';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+  if (document.activeElement.tagName === 'INPUT') return;
+  if (e.key === 'Escape') closeLightbox();
+  if (state.view === 'single') {
+    if (e.key === 'ArrowRight') stepSlide(1);
+    if (e.key === 'ArrowLeft') stepSlide(-1);
+  }
+});
+
+// Global search across all 753 slides
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('searchDropdown');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) { searchDropdown.classList.remove('open'); return; }
+  const hits = [];
+  for (const ch of window.COURSE_DATA.chapters) {
+    for (const s of (window.COURSE_DATA.slides[ch.id] || [])) {
+      const hay = (s._search || `${s.title} ${s.one_liner} ${s.teach}`).toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({ ch, s });
+        if (hits.length >= 40) break;
+      }
+    }
+    if (hits.length >= 40) break;
+  }
+  if (!hits.length) {
+    searchDropdown.innerHTML = `<div class="sr-item" style="color:#64748b;">未找到包含 “${q}” 的页面</div>`;
+  } else {
+    searchDropdown.innerHTML = hits.map(({ ch, s }) => `
+      <div class="sr-item" onclick="jumpSearch('${ch.id}', ${s.page})">
+        <div class="sr-meta"><span>${ch.name} · 第 ${s.page} 页</span><span>${IMP_LABEL[s.importance] || ''}</span></div>
+        <div class="sr-title">${s.title}</div>
+        <div class="sr-snip">${s.one_liner}</div>
+      </div>`).join('');
+  }
+  searchDropdown.classList.add('open');
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) searchDropdown.classList.remove('open');
+});
+
+function jumpSearch(cid, page) {
+  searchDropdown.classList.remove('open');
+  state.filter = 'all';
+  document.querySelectorAll('.fpill').forEach(b => b.classList.toggle('active', b.dataset.f === 'all'));
+  state.cid = cid;
+  state.page = page;
+  state.view = 'single';
+  state.showingBB = false;
+  document.getElementById('btnSingle').classList.add('active');
+  document.getElementById('btnWaterfall').classList.remove('active');
+  renderAll();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.COURSE_DATA) renderAll();
+});
+</script>
+</body>
+</html>

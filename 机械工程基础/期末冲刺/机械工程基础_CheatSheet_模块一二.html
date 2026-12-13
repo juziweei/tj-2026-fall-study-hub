@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>机械工程基础 期末开卷 Cheat Sheet（模块一·材料 ＋ 模块二·机械制造工艺）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif;
+    background: #d9dee3;
+    color: #111827;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .toolbar button {
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .toolbar button:hover { background: #0369a1; }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    padding: 4.5mm;
+    margin: 10px auto;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet:last-of-type {
+    page-break-after: auto;
+  }
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 2.5px 6px 3px;
+    margin-bottom: 3px;
+    border-radius: 3px;
+    color: #fff;
+  }
+  .sheet-header.m1 { background: #1e3a5f; }
+  .sheet-header.m2 { background: #115e59; }
+  .sheet-header h1 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .sheet-header span {
+    font-size: 6.2pt;
+    opacity: 0.92;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.1mm;
+    flex: 1;
+    min-height: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.7mm;
+    min-width: 0;
+  }
+  .box {
+    border: 0.6pt solid #cbd5e1;
+    border-radius: 2.5px;
+    padding: 2.2px 4px 3px;
+    font-size: 6.2pt;
+    line-height: 1.31;
+  }
+  .box h2 {
+    font-size: 7.0pt;
+    font-weight: 700;
+    color: #fff;
+    padding: 1.3px 4px;
+    margin: -2.2px -4px 2.2px -4px;
+    border-radius: 2px 2px 0 0;
+    letter-spacing: 0.2px;
+  }
+  .m1-h { background: #1d4ed8; }
+  .m1-h2 { background: #2563eb; }
+  .m1-h3 { background: #0f4c81; }
+  .m2-h { background: #0f766e; }
+  .m2-h2 { background: #0d9488; }
+  .m2-h3 { background: #115e59; }
+  .hot-h { background: #b91c1c; }
+
+  .box h3 {
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 2px;
+    margin-bottom: 0.6px;
+    border-bottom: 0.4pt dashed #cbd5e1;
+  }
+  .box p { margin: 0.8px 0; }
+  .box ul {
+    padding-left: 9px;
+    margin: 0.8px 0;
+  }
+  .box li { margin: 0.55px 0; }
+  .b { font-weight: 700; color: #0f172a; }
+  .red { color: #b91c1c; font-weight: 700; }
+  .blue { color: #1d4ed8; font-weight: 700; }
+  .teal { color: #0f766e; font-weight: 700; }
+  .hl {
+    background: #fef3c7;
+    border-left: 2pt solid #d97706;
+    padding: 1.5px 3.5px;
+    margin: 1.5px 0;
+  }
+  .formula {
+    background: #fef2f2;
+    border: 0.5pt solid #fca5a5;
+    border-radius: 2px;
+    padding: 2px 3.5px;
+    margin: 1.5px 0;
+    font-size: 6.1pt;
+    line-height: 1.42;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-weight: 600;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 1px;
+    font-size: 5.5pt;
+    line-height: 1.05;
+  }
+  .frac .num {
+    border-bottom: 0.5pt solid #111;
+    padding: 0 1.5px 0.5px;
+  }
+  .frac .den {
+    padding: 0.5px 1.5px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5px 0;
+    font-size: 5.75pt;
+    line-height: 1.23;
+  }
+  th, td {
+    border: 0.45pt solid #94a3b8;
+    padding: 1.2px 2.2px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .svg-wrap {
+    width: 100%;
+    text-align: center;
+    margin: 1px 0;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      width: 200mm;
+      height: 287mm;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div><b>机械工程基础 · 期末开卷 Cheat Sheet</b>（正面 P1 模块一·工程材料｜反面 P2 模块二·机械制造工艺；待同步模块三后可合入双面终版）</div>
+  <button onclick="window.print()">打印 / 另存为 A4 PDF</button>
+</div>
+
+<!-- ==================== PAGE 1: MODULE 1 (MATERIALS) ==================== -->
+<section class="sheet" id="page1">
+  <div class="sheet-header m1">
+    <h1>机械工程基础 Cheat Sheet · P1 模块一：机械工程材料（失效 / 碳钢相图 / 热处理 / 合金钢 / 铸铁）</h1>
+    <span>核对源：Canvas 5 份原 PDF ＋ 1–5 讲原音 ＋ 材料 4 次作业</span>
+  </div>
+  <div class="grid-3">
+    <!-- COLUMN 1 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="m1-h">1. 机械零件的失效分析（材料1｜作业1）</h2>
+        <p><span class="b">失效三大类</span>：过量变形（弹性/塑性/蠕变）、断裂（韧/脆/疲劳/蠕变/应力腐蚀）、表面损伤（磨损/腐蚀）。</p>
+        <h3>① 静拉伸四阶段 &amp; 力学指标</h3>
+        <p><span class="b">低碳钢拉伸四阶段</span>：<span class="red">弹性阶段</span>（&lt;σ<sub>e</sub>，&lt;σ<sub>p</sub>成正比）→ <span class="red">屈服阶段</span>（σ<sub>s</sub>，力不增而变形）→ <span class="red">强化阶段</span>（均匀塑变+加工硬化，至σ<sub>b</sub>）→ <span class="red">缩颈阶段</span>（非均匀集中塑变→k点断裂）。</p>
+        <p><span class="b">刚度</span>：抗弹性变形能力 <span class="math">E·A</span>；过量弹性变形根因=<span class="red">零件刚度不足</span>（选高E材料、增大截面A）。<span class="b">过量塑性变形</span>根因=强度不足（指标σ<sub>p</sub>, σ<sub>e</sub>, σ<sub>s</sub>）。</p>
+        <p><span class="b">强度常用衡量指标</span>：<span class="red">屈服强度 σ<sub>s</sub></span> 与 <span class="red">抗拉强度 σ<sub>b</sub></span>。</p>
+        <p><span class="b">弹性</span>：去载能完全恢复变形的能力；<span class="math">G = E / [2(1+ν)]</span>；弹性能 <span class="math">u = ½σ<sub>e</sub>ε<sub>e</sub> = σ<sub>e</sub>²/(2E)</span>。</p>
+        <p><span class="b">塑性</span>：断裂前永久变形能力；伸长率 <span class="math">δ=(L−L<sub>0</sub>)/L<sub>0</sub>×100%</span>，断面收缩率 <span class="math">ψ=(A<sub>0</sub>−A)/A<sub>0</sub>×100%</span>。</p>
+        <p><span class="b">硬度</span>：压入法（HB布氏-大压痕较软料；HR洛氏-测压深；HV维氏）、回跳法（肖氏）、划痕法（莫氏）。</p>
+        <h3>② 断裂、疲劳、蠕变、磨损、腐蚀</h3>
+        <ul>
+          <li><span class="b">韧断 vs 脆断</span>：区别=<span class="red">断裂前有无明显宏观塑性变形</span>。韧断：杯锥状暗灰纤维，经亚稳扩展；脆断：平齐发亮结晶，无预警危害大。促脆因素：温度↓（韧脆转变温度T<sub>k</sub>）、加载速度↑、应力集中、截面尺寸↑（中心三向拉应力）。</li>
+          <li><span class="b">冲击韧度</span>：<span class="math">a<sub>K</sub> = A<sub>K</sub>/F<sub>K</sub></span>（J/cm²），<span class="math">A<sub>K</sub>=mg(h<sub>1</sub>−h<sub>2</sub>)</span>，与强度和塑性均有关。</li>
+          <li><span class="b">疲劳断裂</span>：<span class="red">交变载荷</span>下长时间工作断裂（工作应力 &lt; σ<sub>s</sub>，突发性）。典型断口三区：<span class="red">疲劳源区</span>（表面/缺陷）→ <span class="red">疲劳裂纹扩展区</span>（贝纹/海滩纹）→ <span class="red">瞬时(最后)断裂区</span>。疲劳极限 σ<sub>−1</sub>：无限次循环不断的最大应力。防疲劳：减应力集中、提光洁度、表面强化引<span class="red">残余压应力</span>（喷丸/渗碳/渗氮/表面淬火）。</li>
+          <li><span class="b">高温蠕变</span>：恒应力长期缓慢塑变（金属 T &gt; 0.3–0.4 T<sub>m</sub>，碳钢300–350℃，合金钢350–400℃）。三阶段：<span class="red">减速蠕变</span>（硬化占优）→ <span class="red">恒速(稳态)蠕变</span>（硬化=软化）→ <span class="red">加速蠕变</span>→断裂。指标：蠕变极限（抗变形）、持久强度（抗断裂）。</li>
+          <li><span class="b">磨损四类</span>：<span class="red">粘着磨损</span>（咬合，速大破坏重，如蜗轮蜗杆）、<span class="red">磨粒磨损</span>（硬质磨粒微切削，如缸套活塞环）、<span class="red">疲劳磨损/接触疲劳</span>（滚滑交变接触应力→麻点/齿轮点蚀）、<span class="red">腐蚀磨损</span>（氧化磨损+微动磨损2–20μm）。</li>
+          <li><span class="b">腐蚀</span>：化学腐蚀（无电流，高温氧化；铁与铝中<span class="red">铝</span>更易氧化，但氧化膜致密故<span class="red">铝</span>抗大气腐蚀更强）；电化学腐蚀（存在<span class="red">电位差</span>+<span class="red">电解质</span>成微电池，电位低的<span class="red">阳极</span>被腐蚀；含电偶/小孔/缝隙/晶界腐蚀）；<span class="red">应力腐蚀</span>=拉应力+特定介质→低应力脆断（去应力退火防）。</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2 class="m1-h2">2. 金属结晶、缺陷与碳钢基础（材料2｜作业2）</h2>
+        <ul>
+          <li><span class="b">过冷度</span>：<span class="math">ΔT = T<sub>0</sub> − T<sub>n</sub></span>（理论与实际开始结晶温度之差），与<span class="red">冷却速度</span>有关，<span class="red">冷速越大过冷度越大</span>（结晶驱动力 ΔT &gt; 0）。细晶方法：大冷速、加形核剂（变质）、搅拌振动。</li>
+          <li><span class="b">晶体缺陷</span>：引起晶格畸变→阻碍位错运动→<span class="red">提高强度和硬度</span>。点缺陷=<span class="b">空位、间隙原子</span>（合金含置换原子）；线缺陷=<span class="b">位错</span>（刃型/螺型）；面缺陷=<span class="b">晶界、亚晶界</span>（相界）。</li>
+          <li><span class="b">金属四大强化</span>：<span class="red">固溶强化、细晶强化、形变强化(加工硬化)、第二相强化(弥散/沉淀强化)</span>。</li>
+          <li><span class="b">纯铁同素异构转变</span>：L ─1538℃→ δ-Fe(bcc) ─1394℃→ γ-Fe(fcc) ─912℃→ α-Fe(bcc)。</li>
+          <li><span class="b">铁碳合金三大基本相</span>：<b>铁素体 F(α)</b>（C在α-Fe间隙固溶体，bcc，727℃最大0.0218%，室温0.0008%，软韧）；<b>奥氏体 A(γ)</b>（C在γ-Fe间隙固溶体，fcc，1148℃最大2.11%，塑韧好）；<b>渗碳体 Fe<sub>3</sub>C</b>（化合物，6.69%C，正交，熔点1227℃，HV800硬脆塑性≈0）。</li>
+          <li><span class="b">五种基本组织</span>：<span class="red">铁素体 F、奥氏体 A、渗碳体 Fe<sub>3</sub>C、珠光体 P(α+Fe<sub>3</sub>C)、莱氏体 Ld(γ+Fe<sub>3</sub>C，室温 Ld'=P+Fe<sub>3</sub>C)</span>。</li>
+          <li><span class="b">碳钢分类与牌号</span>：按质量（<span class="red">S、P 有害杂质含量</span>）分普通/优质/高级优质。含碳量：低碳≤0.25%、中碳0.3–0.6%、高碳&gt;0.6%。
+            <br>• 普碳结构钢 <b>Q235-A·F</b>：σ<sub>s</sub>=235MPa，A级沸腾钢（b半镇静，无标镇静；A→D质量递增）。
+            <br>• 优碳结构钢 <b>20、45</b>：万分数（0.20%、0.45%C），保证成分和性能，可热处理。
+            <br>• 碳素工具钢 <b>T8、T10、T12A</b>：T+千分数（0.8%、1.0%C），A=高级优质。
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="hot-h">3. Fe–Fe₃C 相图精图与杠杆定律【必考计算！】</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 310 176" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="310" height="176" fill="#ffffff"/>
+            <line x1="28" y1="156" x2="296" y2="156" stroke="#111" stroke-width="1.2"/>
+            <line x1="28" y1="156" x2="28" y2="8" stroke="#111" stroke-width="1.2"/>
+            <line x1="285" y1="156" x2="285" y2="14" stroke="#111" stroke-width="1"/>
+            <path d="M 28,18 Q 56,21 76,27 Q 150,42 216,66" fill="none" stroke="#111" stroke-width="1.3"/>
+            <line x1="216" y1="66" x2="285" y2="48" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="28" y1="18" x2="43" y2="27" stroke="#111" stroke-width="1.1"/>
+            <line x1="43" y1="27" x2="76" y2="27" stroke="#111" stroke-width="1.2"/>
+            <line x1="28" y1="38" x2="43" y2="27" stroke="#111" stroke-width="1.1"/>
+            <line x1="28" y1="38" x2="55" y2="27" stroke="#111" stroke-width="1.1"/>
+            <path d="M 55,27 Q 105,43 148,66" fill="none" stroke="#111" stroke-width="1.3"/>
+            <line x1="148" y1="66" x2="285" y2="66" stroke="#111" stroke-width="1.3"/>
+            <path d="M 28,90 Q 62,102 96,112" fill="none" stroke="#111" stroke-width="1.2"/>
+            <line x1="28" y1="90" x2="42" y2="112" stroke="#111" stroke-width="1.1"/>
+            <path d="M 148,66 Q 124,90 96,112" fill="none" stroke="#111" stroke-width="1.2"/>
+            <line x1="42" y1="112" x2="285" y2="112" stroke="#111" stroke-width="1.3"/>
+            <line x1="42" y1="112" x2="32" y2="156" stroke="#111" stroke-width="1.1"/>
+            <g stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="2,2">
+              <line x1="96" y1="112" x2="96" y2="156"/>
+              <line x1="148" y1="66" x2="148" y2="156"/>
+              <line x1="216" y1="66" x2="216" y2="156"/>
+              <line x1="28" y1="66" x2="148" y2="66"/>
+              <line x1="28" y1="112" x2="42" y2="112"/>
+            </g>
+            <g fill="#b91c1c">
+              <circle cx="28" cy="18" r="2"/><circle cx="28" cy="38" r="2"/><circle cx="28" cy="90" r="2"/>
+              <circle cx="43" cy="27" r="1.8"/><circle cx="55" cy="27" r="1.8"/><circle cx="76" cy="27" r="1.8"/>
+              <circle cx="148" cy="66" r="2.1"/><circle cx="216" cy="66" r="2.1"/><circle cx="285" cy="48" r="2"/>
+              <circle cx="285" cy="66" r="2"/><circle cx="42" cy="112" r="2"/><circle cx="96" cy="112" r="2.1"/>
+              <circle cx="285" cy="112" r="2"/><circle cx="32" cy="156" r="2"/>
+            </g>
+            <g font-size="7" font-family="Microsoft YaHei, sans-serif">
+              <text x="1" y="20" fill="#111">1538</text>
+              <text x="1" y="30" fill="#b91c1c">1495</text>
+              <text x="1" y="41" fill="#111">1394</text>
+              <text x="1" y="68" fill="#b91c1c">1148</text>
+              <text x="4" y="92" fill="#111">912</text>
+              <text x="4" y="114" fill="#b91c1c">727</text>
+              <text x="2" y="10" fill="#111" font-weight="bold">T/℃</text>
+              <text x="25" y="166" fill="#111">0</text>
+              <text x="86" y="166" fill="#b91c1c" font-weight="bold">0.77</text>
+              <text x="139" y="166" fill="#b91c1c" font-weight="bold">2.11</text>
+              <text x="208" y="166" fill="#b91c1c" font-weight="bold">4.30</text>
+              <text x="266" y="166" fill="#111" font-weight="bold">6.69 Fe₃C</text>
+              <text x="148" y="174" fill="#111" font-size="6.5">wC (%)</text>
+              <text x="31" y="16" fill="#b91c1c" font-weight="bold">A</text>
+              <text x="30" y="45" fill="#b91c1c" font-weight="bold">N</text>
+              <text x="30" y="88" fill="#b91c1c" font-weight="bold">G</text>
+              <text x="40" y="24" fill="#b91c1c" font-weight="bold">H</text>
+              <text x="53" y="24" fill="#b91c1c" font-weight="bold">J</text>
+              <text x="77" y="25" fill="#b91c1c" font-weight="bold">B</text>
+              <text x="145" y="63" fill="#b91c1c" font-weight="bold">E(2.11)</text>
+              <text x="207" y="63" fill="#b91c1c" font-weight="bold">C(4.3)</text>
+              <text x="255" y="46" fill="#b91c1c" font-weight="bold">D(1227)</text>
+              <text x="287" y="68" fill="#b91c1c" font-weight="bold">F</text>
+              <text x="38" y="121" fill="#b91c1c" font-weight="bold">P</text>
+              <text x="97" y="109" fill="#b91c1c" font-weight="bold">S(0.77)</text>
+              <text x="287" y="114" fill="#b91c1c" font-weight="bold">K</text>
+              <text x="34" y="153" fill="#b91c1c" font-weight="bold">Q</text>
+              <text x="150" y="26" fill="#1d4ed8" font-weight="bold" font-size="9">L</text>
+              <text x="128" y="50" fill="#1d4ed8" font-weight="bold">L+A(γ)</text>
+              <text x="234" y="61" fill="#1d4ed8" font-weight="bold">L+Fe₃CⅠ</text>
+              <text x="68" y="74" fill="#1d4ed8" font-weight="bold" font-size="8.5">A(γ)</text>
+              <text x="155" y="92" fill="#1d4ed8" font-weight="bold">A+Fe₃CⅡ+Ld</text>
+              <text x="228" y="92" fill="#1d4ed8" font-weight="bold">Ld+Fe₃CⅠ</text>
+              <text x="48" y="108" fill="#1d4ed8" font-size="6.5">α+γ</text>
+              <text x="30" y="138" fill="#1d4ed8" font-size="6">F</text>
+              <text x="54" y="136" fill="#1d4ed8" font-weight="bold">F+P</text>
+              <text x="102" y="136" fill="#1d4ed8" font-weight="bold">P+Fe₃CⅡ</text>
+              <text x="156" y="136" fill="#1d4ed8" font-weight="bold">P+Fe₃CⅡ+Ld'</text>
+              <text x="230" y="136" fill="#1d4ed8" font-weight="bold">Ld'+Fe₃CⅠ</text>
+            </g>
+          </svg>
+        </div>
+        <table>
+          <tr><th>三相共存点与恒温线</th><th>温度</th><th>恒温反应式 &amp; 关键成分</th></tr>
+          <tr><td><b>J 点</b> 包晶线 HJB</td><td>1495℃</td><td>L<sub>0.53</sub> + δ<sub>0.09</sub> ⇌ γ<sub>0.17</sub></td></tr>
+          <tr><td><b>C 点</b> 共晶线 ECF</td><td>1148℃</td><td>L<sub>4.3</sub> ⇌ γ<sub>2.11</sub> + Fe<sub>3</sub>C<sub>6.69</sub> (高温莱氏体 Ld)</td></tr>
+          <tr><td><b>S 点</b> 共析线 PSK</td><td>727℃</td><td>γ<sub>0.77</sub> ⇌ α<sub>0.0218</sub> + Fe<sub>3</sub>C<sub>6.69</sub> (珠光体 P)</td></tr>
+        </table>
+        <p><span class="b">重要特征线</span>：液相线 ABCD；固相线 AHJECF；固溶度线 ES(A<sub>cm</sub>, C在γ中)、PQ(C在α中)；同素异构线 GS(A<sub>3</sub>)、GP、NH、NJ。</p>
+        <div class="formula">
+          <b>杠杆定律（仅两相区）</b>：<span class="math">w<sub>1</sub> = <span class="frac"><span class="num">x<sub>2</sub> − x<sub>0</sub></span><span class="den">x<sub>2</sub> − x<sub>1</sub></span></span></span>，<span class="math">w<sub>2</sub> = <span class="frac"><span class="num">x<sub>0</sub> − x<sub>1</sub></span><span class="den">x<sub>2</sub> − x<sub>1</sub></span></span></span><br>
+          <b>室温相</b>（所有钢/白口铁都是 α + Fe<sub>3</sub>C）：端点 0.0008%(≈0) 与 6.69%<br>
+          <b>室温组织</b>：亚共析(F+P)端点 0.0218%与0.77%；过共析(P+Fe<sub>3</sub>C<sub>II</sub>)端点 0.77%与6.69%<br>
+          <b>反算碳含量例</b>（40%P+60%F）：<span class="math">w<sub>C</sub> = 0.4×0.77% + 0.6×0.0218% ≈ <span class="red">0.32%</span></span>
+        </div>
+        <div class="hl"><span class="b">w<sub>C</sub> 对平衡态性能规律</span>：w<sub>C</sub>↑ → 硬度单调↑，塑/韧性↓，<b>抗拉强度先升后降(0.9%C达峰)</b>，工业碳钢一般 &lt;1.3%。<br><b>作业陷阱</b>：平衡态 0.5%C 钢(F+P) 比 0%C 纯铁(全F) 硬！</div>
+      </div>
+
+      <div class="box">
+        <h2 class="m1-h3">4. 钢的热处理（材料3｜作业3）</h2>
+        <p><span class="b">实质</span>：加热奥氏体化（形核→长大→残余碳化物溶→均匀化）+ 冷却分解。<span class="b">三阶段</span>：加热、保温、冷却。加热目的：奥氏体化获得均匀细小 A。</p>
+        <h3>① 共析钢过冷 A 等温转变（C 曲线，鼻尖 560℃）</h3>
+        <table>
+          <tr><th>温区</th><th>转变产物</th><th>组织形态与性能特点</th></tr>
+          <tr><td>A<sub>1</sub>–560℃</td><td><b>P / S / T</b></td><td>A<sub>1</sub>–650℃粗片P；650–600℃细片S；600–550℃极细片T。温↓→片距↓→强硬↑、塑韧↑</td></tr>
+          <tr><td>560–230℃</td><td><b>B<sub>上</sub> / B<sub>下</sub></b></td><td>550–350℃ B<sub>上</sub>(羽毛状，硬脆差)；350–230℃ B<sub>下</sub>(针叶状，强硬韧俱佳)</td></tr>
+          <tr><td>&lt;230℃(M<sub>s</sub>)</td><td><b>马氏体 M</b></td><td>无扩散切变，C在α-Fe过饱和固溶体。低碳(&lt;0.2%)板条强韧；高碳(&gt;1%)片/针状硬脆</td></tr>
+        </table>
+        <p><span class="b">连续冷却 CCT vs 等温 TTT</span>：CCT 多一条<span class="red">转变中止线</span>，且<span class="red">无贝氏体区</span>（冷速快，C来不及扩散）。</p>
+        <h3>② 普通热处理（四把火）＋ 表面热处理</h3>
+        <table>
+          <tr><th>工艺</th><th>加热温度 / 冷速</th><th>组织</th><th>主要目的 / 适用</th></tr>
+          <tr><td><b>完全退火</b></td><td>Ac<sub>3</sub>+30~50℃，炉冷至&lt;500℃空冷</td><td>F+P</td><td>中碳钢降硬利切削、细化组织</td></tr>
+          <tr><td><b>球化退火</b></td><td>Ac<sub>1</sub>+30~50℃上下波动，炉冷</td><td>P<sub>球</sub></td><td>高碳钢降硬利切削（先正火消网）</td></tr>
+          <tr><td><b>正火</b></td><td>Ac<sub>3</sub>/Ac<sub>1</sub>/Ac<sub>cm</sub>+30~50℃，空冷</td><td>F+S / S</td><td>低碳调硬；中碳常代退火(快/省)；过共析消网</td></tr>
+          <tr><td><b>淬火</b></td><td>亚Ac<sub>3</sub>/过Ac<sub>1</sub>+30~50℃，&gt;v<sub>k</sub>快冷</td><td>M(+A<sub>残</sub>)</td><td>单液/双液/分级(盐浴2–5m)/等温(30m+得B<sub>下</sub>)</td></tr>
+          <tr><td><b>低温回火</b></td><td>150–250℃空冷（高碳钢）</td><td>M<sub>回</sub>+A<sub>残</sub></td><td>HRC58–64高硬耐磨：工模具、轴承</td></tr>
+          <tr><td><b>中温回火</b></td><td>350–500℃空冷（0.5–0.7%C）</td><td>T<sub>回</sub></td><td>HRC35–45高弹性极限+韧性：弹簧</td></tr>
+          <tr><td><b>高温回火</b></td><td>500–650℃空冷（0.3–0.5%C）</td><td>S<sub>回</sub></td><td>HRC25–35综合力学性能好；<span class="red">淬+高回=调质</span></td></tr>
+        </table>
+        <p><span class="red">C曲线右移</span> → 临界冷速 v<sub>k</sub> <span class="red">降低</span> → <span class="red">淬透性提高</span>（硬化层深）→ <span class="red">淬硬性不变</span>（取决于含碳量）。冷/热加工界限：再结晶温度。</p>
+        <p><span class="b">表面热处理（表硬心韧）</span>：① <b>表面淬火</b>（感应-批量好/火焰-单件/激光）：中碳钢 0.4–0.5%，不改成分；② <b>气体渗碳</b>：低碳钢/低碳合金钢，900–950℃表层达0.8–1.0%C，渗后必淬+低回；③ <b>渗氮</b>：低温薄层高硬耐磨耐蚀。</p>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="m1-h">5. 合金钢：元素作用、牌号与路线（材料4｜作业4）</h2>
+        <h3>① 合金元素改善热处理的 4 大作用（作业4第1题）</h3>
+        <p>① <span class="b">细化 A 晶粒</span>（Ti,V,Nb,Zr,Al，Mn除外）；② <span class="b">提高淬透性</span>（除Co外均使C曲线右移，除Co/Al外降M<sub>s</sub>,M<sub>f</sub>）；③ <span class="b">提高回火抗力、产生二次硬化</span>（W,Cr,V,Mo）；④ <span class="b">防止第二类回火脆性</span>（第一类~300℃避开；第二类~600℃快冷或加W,Mo）。</p>
+        <h3>② 牌号读法速查（万分数 vs 千分数！）</h3>
+        <ul>
+          <li><b>合金结构钢</b>：前两位=<span class="red">碳含量的万分数</span>（40Cr=0.4%C；60Si2Mn=0.6%C, ~2%Si, &lt;1.5%Mn；轴承钢 <b>GCr15</b>：G滚，Cr约1.5%，高碳~1%不标）。</li>
+          <li><b>合金工具钢 &amp; 不锈钢</b>：第一位=<span class="red">碳含量的千分数</span>（9SiCr=0.9%C；5CrMnMo=0.5%C；4Cr13=0.4%C, 13%Cr；1Cr18Ni9Ti=0.1%C；w<sub>C</sub>≥1%不标如 Cr12MoV；高速钢 W18Cr4V 含碳0.7–0.9%不标）。</li>
+        </ul>
+        <h3>③ 全课程核心钢种速查表（选材＋牌号＋热处理一网打尽）</h3>
+        <table>
+          <tr><th>类别</th><th>典型牌号</th><th>热处理 / 组织</th><th>典型零件 / 考点</th></tr>
+          <tr><td>低合金高强</td><td>Q345(16Mn)</td><td>供应态 / 焊后正火</td><td>桥梁、船舶、压力容器</td></tr>
+          <tr><td>合金渗碳钢</td><td><b>20CrMnTi</b></td><td>正火→渗碳+淬+低回</td><td>汽车变速箱齿轮(表硬心韧)</td></tr>
+          <tr><td>合金调质钢</td><td><b>40Cr</b>, 35CrMo</td><td>调质(S<sub>回</sub>)；轴颈+感应淬</td><td>连杆螺栓、主轴、曲轴</td></tr>
+          <tr><td>合金弹簧钢</td><td><b>60Si2Mn</b></td><td>淬+中回(T<sub>回</sub>)；冷卷去应力</td><td>火车/汽车减震弹簧</td></tr>
+          <tr><td>滚动轴承钢</td><td><b>GCr15</b></td><td>球退→淬(+冷处理)+低回</td><td>滚动轴承套圈/滚珠</td></tr>
+          <tr><td>低合金刃具</td><td><b>9SiCr</b></td><td>球退→淬+低回</td><td>低速刃具(丝锥/板牙)</td></tr>
+          <tr><td>高速工具钢</td><td><b>W18Cr4V</b></td><td>三镦三拔→球退→1280℃淬+3次560℃回</td><td>高速切削刀具；红硬性<span class="red">600℃</span></td></tr>
+          <tr><td>冷作模具钢</td><td><b>Cr12MoV</b></td><td>反复锻→球退→淬+低回</td><td>冷冲/切边模</td></tr>
+          <tr><td>热作模具钢</td><td><b>5CrMnMo</b></td><td>反复锻→淬+2–3次高回</td><td>热锻模（防热疲劳龟裂）</td></tr>
+          <tr><td>马氏体不锈</td><td>1Cr13~<b>4Cr13</b></td><td>1/2Cr13调质；3/4Cr13淬+低回</td><td>叶片(1/2)；<span class="b">水果刀/手术刀(4Cr13)</span></td></tr>
+          <tr><td>铁素体不锈</td><td>1Cr17, 1Cr28</td><td>退火/正火(单相F)</td><td>硝酸/磷酸容器</td></tr>
+          <tr><td>奥氏体不锈</td><td><b>1Cr18Ni9Ti</b></td><td>1100℃固溶快冷(单相A)</td><td>Ni扩稳A区；<b>Ti成TiC防晶间腐蚀</b></td></tr>
+          <tr><td>双相不锈钢</td><td>1Cr21Ni5Ti</td><td>1000–1100℃快冷(60F+40A)</td><td>海水抗点蚀/应力腐蚀</td></tr>
+          <tr><td>耐热钢</td><td>4Cr9Si2/1Cr18Ni12Ti</td><td>M调质 / A固溶</td><td>发动机排气阀、过热器</td></tr>
+          <tr><td>高锰耐磨钢</td><td><b>ZGMn13</b></td><td>1060–1100℃水韧处理(单相A)</td><td><span class="b">破碎机锤头</span>/履带板(强加工硬化)</td></tr>
+          <tr><td>低温钢</td><td>0Cr18Ni9/09MnNiDR</td><td>fcc好于bcc；Ni/Mn降T<sub>k</sub></td><td>液氢/液氧容器；高温回火态最好</td></tr>
+        </table>
+        <div class="hl"><b>防电化学腐蚀 4 招</b>：单相化(Cr→F, Ni→A)；表面致密氧化膜(Cr,Si,Al)；加Ti/Nb稳碳化物防贫铬晶间腐蚀；Cr&gt;12.5%提F电位减电位差。不锈钢 5 类：M、F、A、A-F双相、沉淀硬化。</div>
+      </div>
+
+      <div class="box">
+        <h2 class="m1-h2">6. 铸铁：石墨化与四类灰口铸铁（材料5｜作业4）</h2>
+        <p><span class="b">除 Fe、C 外主要元素</span>：<span class="red">Si</span>（促石墨化，1–3%）。<span class="b">影响石墨化两主因</span>：<span class="red">化学成分</span>（C、Si）与<span class="red">冷却速度</span>（冷速慢有利）。</p>
+        <h3>① 石墨化三阶段（Fe-G 稳定系：共晶1154℃，共析738℃）</h3>
+        <ul>
+          <li><b>第一阶段（≥1154℃）</b>：过共晶析初生G；1154℃共晶转变 L<sub>4.26</sub> → A<sub>2.08</sub> + G。</li>
+          <li><b>第二阶段（1154–738℃）</b>：A溶碳量降，析出二次石墨 A → G<sub>II</sub>（附着已有石墨）。</li>
+          <li><b>第三阶段（738℃）</b>：极慢冷→F+G；慢冷→F+P+G；较快冷→P+G。</li>
+        </ul>
+        <h3>② 四类灰口铸铁对比（综合力学性能由低到高！）</h3>
+        <div class="formula" style="text-align:center;"><b>灰铸铁(片状) ＜ 蠕墨铸铁(蠕虫状) ＜ 可锻铸铁(团絮状) ＜ 球墨铸铁(球状)</b></div>
+        <table>
+          <tr><th>名称/牌号</th><th>石墨/工艺</th><th>特点与典型应用</th></tr>
+          <tr><td><b>灰铸铁</b> HT150/200</td><td>片状；加孕育/墨化剂</td><td>抗压/消振/减摩/铸造好、廉价；床身、箱体、轴承座</td></tr>
+          <tr><td><b>蠕墨铸铁</b> RuT340</td><td>蠕虫状；加蠕化剂</td><td>抗热疲劳好；缸盖、排气管、制动盘、钢锭模</td></tr>
+          <tr><td><b>可锻铸铁</b> KTH300-06</td><td>团絮状；白口+石墨化退火</td><td>韧性较好但<span class="red">不可锻造</span>；薄壁件(轮毂、壳体)</td></tr>
+          <tr><td><b>球墨铸铁</b> QT400-18</td><td>球状；加球化剂</td><td>强韧近钢(可代钢)；曲轴、轧辊、齿轮</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: MODULE 2 (MANUFACTURING) ==================== -->
+<section class="sheet" id="page2">
+  <div class="sheet-header m2">
+    <h1>机械工程基础 Cheat Sheet · P2 模块二：机械制造工艺（加工方法 / 切削与刀具 / 机床 / 夹具与定位）</h1>
+    <span>核对源：6–10 讲原音＋实拍投影图＋机加工 4 份 Word 作业（模块三待补充）</span>
+  </div>
+  <div class="grid-3">
+    <!-- COLUMN 1 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="m2-h">1. 机械加工方法与特种加工（第06讲｜作业一）</h2>
+        <p><span class="b">三大成形原理（按质量变化Δm）</span>：<span class="red">材料去除</span>（Δm&lt;0，减材：车铣刨钻磨/特种）、<span class="red">材料变形</span>（Δm=0，等材：锻/冲压/铸造/注塑）、<span class="red">材料累加</span>（Δm&gt;0，增材：3D打印/RP）。减材靠<span class="b">刀具与工件</span>相对运动和力的作用。</p>
+        <h3>① 传统切削加工对比速查</h3>
+        <table>
+          <tr><th>方法</th><th>主运动 / 进给</th><th>典型表面与关键考点</th></tr>
+          <tr><td><b>车削</b></td><td>工件旋转 / 刀直线或曲线</td><td>主加工<span class="b">回转面</span>、端面、螺纹；刀沿斜线→圆锥面</td></tr>
+          <tr><td><b>铣削</b></td><td>铣刀旋转(多刃) / 工件移动</td><td>效率高但断续冲击、齿数/切厚变→易振、表面质量难提</td></tr>
+          <tr><td><b>刨/插</b></td><td>刀直线往复(刨)/立式往复(插)</td><td>换向惯性大、有空行程→切速低效率低；插床加工键槽/花键孔/方孔</td></tr>
+          <tr><td><b>钻/扩/铰</b></td><td>钻头旋转 / 轴向进给</td><td>排屑冷却差(深孔 L/D≥5用深孔钻)；<span class="red">扩/铰沿原孔导向，不能纠位置度/直线度</span></td></tr>
+          <tr><td><b>镗削</b></td><td>镗杆或工件旋转 / 轴向进给</td><td>单刃刚性镗杆不靠原孔壁导向→<span class="red">可校正原孔轴线位置精度与直线度</span></td></tr>
+          <tr><td><b>磨削</b></td><td>砂轮旋转 / 工件或砂轮进给</td><td><span class="b">切削+刻划+滑擦</span>三作用；<span class="b">自锐性</span>(钝粒脱落露新刃)；常作终加工，发热大须强冷却</td></tr>
+        </table>
+        <p><span class="b">顺铣 vs 逆铣</span>：顺铣（接触处刀齿主速与进给<span class="b">同向</span>，切厚<span class="b">厚→薄</span>）：丝杠间隙易拉窜打刀、正面撞硬皮；逆铣（<span class="b">反向</span>，<span class="b">薄→厚</span>）：初切挤压滑擦硬化、上抬工件。<b>铸锻件硬皮毛坯选逆铣！</b></p>
+        <p><span class="b">齿面加工</span>：① <b>成形法</b>（盘/指状铣刀，靠刀廓复制，单槽分度 <span class="math">Δφ = 360°/z</span>，效率精度低，单件小批）；② <b>展成法(范成法)</b>（滚齿/插齿/磨齿，靠啮合包络，效率精度高，成批生产）。滚斜齿轮需<span class="red">展成运动＋差动运动</span>两个复合成形运动。</p>
+        <p><span class="b">五轴联动</span>：一次装夹完成多面，减少重复定位误差，保相对位置精度。</p>
+        <h3>② 五种特种加工对比（作业一压轴大题！）</h3>
+        <table>
+          <tr><th>方法</th><th>能量形式</th><th>工具要求</th><th>适用材料与特点</th></tr>
+          <tr><td><b>电火花</b></td><td>脉冲火花放电热能(熔蚀)</td><td>导电电极/金属丝(有损耗)</td><td><span class="red">仅导电</span>；不限硬度、无宏观力；淬硬模具型腔(50HRC)</td></tr>
+          <tr><td><b>电解</b></td><td>电化学阳极溶解</td><td>带流道导电阴极(几乎无损)</td><td><span class="red">仅导电金属</span>；无力无热无毛刺，薄壁/叶片；精度约0.1mm</td></tr>
+          <tr><td><b>激光</b></td><td>聚焦光能→高密度热能</td><td>无实体刀，光学聚焦</td><td>金属/非金属不限导电；切缝窄热影响小，微孔精密</td></tr>
+          <tr><td><b>超声波</b></td><td>高频振动→悬浮磨粒冲击</td><td>变幅杆工具(较软即可)</td><td><span class="red">硬脆非导电</span>(玻璃/陶瓷/宝石)小孔异形孔，无热裂</td></tr>
+          <tr><td><b>水射流</b></td><td>液压→超高速水/磨料动能</td><td>高压泵(达<span class="red">400MPa</span>)+耐磨喷嘴</td><td>几乎全材料；无热影响区；纯水软料，磨料硬料</td></tr>
+        </table>
+      </div>
+
+      <div class="box">
+        <h2 class="m2-h2">2. 金属切削原理与刀具（第07–08讲｜作业二）</h2>
+        <p><span class="b">切削运动</span>：主运动（速最高、耗功最大、仅1个）+ 进给运动（1或多个）。<span class="b">三表面</span>：待加工表面、过渡表面、已加工表面。<span class="b">三参考平面</span>：基面 P<sub>r</sub>（过刃点⊥主速）、切削平面 P<sub>s</sub>、正交平面 P<sub>o</sub>。<span class="b">五标注角度</span>：前角 γ<sub>o</sub>、后角 α<sub>o</sub>、主偏角 κ<sub>r</sub>、副偏角 κ<sub>r</sub>'、刃倾角 λ<sub>s</sub>。</p>
+        <div class="formula">
+          <b>三要素</b>：<span class="math">v<sub>c</sub> = <span class="frac"><span class="num">π d<sub>w</sub> n</span><span class="den">1000</span></span></span> (m/min)；<span class="math">f</span> (mm/r)；<span class="math">a<sub>p</sub> = <span class="frac"><span class="num">d<sub>w</sub> − d<sub>m</sub></span><span class="den">2</span></span></span> (mm)<br>
+          <b>合力</b>：<span class="math">F<sub>r</sub> = √(F<sub>x</sub>² + F<sub>y</sub>² + F<sub>z</sub>²)</span>；<b>电机</b>：<span class="math">P<sub>E</sub> ≥ P<sub>m</sub> / η</span><br>
+          <b>功率</b>：<span class="math">P<sub>m</sub> = (F<sub>z</sub>v<sub>c</sub> + <span class="frac"><span class="num">F<sub>x</sub> n<sub>w</sub> f</span><span class="den">1000</span></span>)×10<sup>−3</sup></span> kW ≈ <span class="math">F<sub>z</sub>v<sub>c</sub>×10<sup>−3</sup></span>（v<sub>c</sub> m/s, n<sub>w</sub> r/s, f mm/r；<span class="red">F<sub>y</sub> 不做功</span>）<br>
+          <b>刀具寿命</b>：<span class="math">v·T<sup>m</sup> = C</span>（v m/min, T min；耐热越低 m 越小，对切速越敏感）
+        </div>
+        <ul>
+          <li><span class="b">刀具材料演进</span>：碳素工具钢(<span class="red">200℃</span>失硬) → 高速钢(<span class="red">600℃</span>, v=30–50m/min) → 硬质合金(<span class="red">800–1000℃</span>, v为高速钢<span class="red">4–6倍</span>；脆/难成形/贵→只做刀片不做复杂整体刀) → 陶瓷(脆，精切小a<sub>p</sub>) → 人造金刚石(脆且高温与铁反应) → CBN(立方氮化硼)。</li>
+          <li><span class="b">三变形区</span>：<b>第一变形区</b>（剪切滑移，<span class="red">变形量最大</span>）；<b>第二变形区</b>（切屑与前刀面摩擦→积屑瘤）；<b>第三变形区</b>（已加工面与后刀面摩擦→冷硬/残余应力）。</li>
+          <li><span class="b">四类切屑</span>：<b>带状</b>（塑性，最平稳力波动最小）、<b>挤裂</b>、<b>单元</b>（<span class="red">力波动最大</span>）、<b>崩碎</b>（脆性材料）。</li>
+          <li><span class="b">积屑瘤</span>：中低速切塑性金属时前刀面黏结硬楔。粗加工有利（护刀、增实前角减力）；精加工有害（周期脱落降尺寸精度、划伤表面、引振）。抑制：避中低速(用高速或极低速)、大前角光洁面、小进给、润滑液、正火/调质降塑性。</li>
+          <li><span class="b">三分力作用</span>：<b>F<sub>z</sub></b>主切削力(算刀强度/主轴/功率)；<b>F<sub>x</sub></b>进给力(进给机构)；<b>F<sub>y</sub></b>切深抗力/背向力(工件挠度与<span class="red">振动</span>)。</li>
+          <li><span class="b">切削热传出</span>：车削(切屑50–86%/刀40–10%/工件3–9%/气1%)；钻削(切屑28%/刀14.5%/<span class="red">工件52.5%</span>/气5%)。温度影响：v<sub>c</sub>&gt;f&gt;a<sub>p</sub>；工件强硬↑温↑、导热↑温↓；γ<sub>o</sub>↑温↓(过大散热差回升)；κ<sub>r</sub>↓温↓。</li>
+          <li><span class="b">磨损</span>：三阶段=初期→正常→急剧磨损；限度=<b>磨钝标准</b>(后刀面VB)；形态=前刀面月牙洼(高速厚切塑性)、后刀面(脆料/低速薄切)、前后同时(中速)。</li>
+          <li><span class="b">用量选择顺序</span>：因寿命影响 <span class="red">v<sub>c</sub> &gt; f &gt; a<sub>p</sub></span>，故选择顺序=<span class="red">①先大 a<sub>p</sub> → ②次大 f → ③合理 v<sub>c</sub></span>。</li>
+          <li><span class="b">相对加工性 K<sub>r</sub></span>：以<span class="b">正火45钢</span>为基准，<span class="math">K<sub>r</sub> = v<sub>60</sub>/(v<sub>60</sub>)<sub>基准</sub></span>（&gt;1易切）。</li>
+          <li><span class="b">高速切削 4 特点</span>：效率高；切力小精度高(适合薄壁)；工件温升低热变形小(超临界速后绝大部分热被屑带走)；表面质量好无积屑瘤。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="m2-h3">3. 金属切削机床（第08–09讲｜作业三）</h2>
+        <p><span class="b">基本组成</span>：动力源、传动系统、支承件(大件/<span class="b">基础件</span>)、工作部件、控制系统、冷却、润滑、其他。<span class="b">表面形成运动</span>=主运动(1个)+进给运动(1或多个)。</p>
+        <h3>① 机床型号解读（11-12 实拍例题）</h3>
+        <ul>
+          <li><b>CA6140</b>：C(车床)-A(结构特性)-6(落地及卧式组)-1(卧式系)-40(最大车削直径400mm)。</li>
+          <li><b>MG1432A</b>：M(磨床)-G(高精度)-1(外圆磨组)-4(万能外圆系)-32(最大磨径320mm)-A(第1次重大改进)。</li>
+        </ul>
+        <h3>② 机床六项精度</h3>
+        <ul>
+          <li><b>几何精度</b>：空载静止/低速下几何形状与位置精度（<span class="red">评价机床质量基本指标</span>）。</li>
+          <li><b>运动精度</b>：空载工作速度下执行件几何位置精度。<b>传动精度</b>：传动链两端相对运动符合度。</li>
+          <li><b>定位/重复定位精度</b>：实际到达与指令偏差(系统误差) / 多次趋近同一点的分散度(随机误差)。</li>
+          <li><b>工作精度</b>：正常切削试件实际精度(综合指标)。<b>精度保持性</b>：长期磨损下保持精度能力。</li>
+        </ul>
+        <h3>③ 伺服进给系统对比（必考简答！）</h3>
+        <table>
+          <tr><th>类型</th><th>检测元件与位置</th><th>特点、精度与适用</th></tr>
+          <tr><td><b>开环</b></td><td>无检测反馈(步进电机)</td><td>简单稳定廉价；失步/间隙不可纠，精度低(±0.01~0.02mm)；经济型数控</td></tr>
+          <tr><td><b>闭环</b></td><td>工作台直装光栅尺等</td><td>可消传动链全部误差，精度最高；调试难稳态要求高昂贵；精密坐标镗/磨</td></tr>
+          <tr><td><b>半闭环</b></td><td>电机/丝杠端装编码器</td><td>稳态好调试便、性价比高；测点后丝杠误差不能消；中/高档数控最常用</td></tr>
+        </table>
+        <h3>④ 主轴、支承件、导轨、刀库、平面磨床</h3>
+        <ul>
+          <li><span class="b">主轴 5 要求</span>：<span class="red">旋转精度高</span>(空载低速跳动小)、<span class="red">刚度高</span>、<span class="red">抗振性好</span>、温升热变形小、耐磨性好。<b>电主轴</b>=电机转子直装主轴取消中间传动，链短高速低振。</li>
+          <li><span class="b">支承件材料</span>：铸铁(铸造/消振好，须时效消应力)、钢板焊接结构、预应力钢筋混凝土(注意防锈)、<span class="red">天然花岗岩</span>(阻尼比钢大<span class="red">15倍</span>、热稳好、脆性大)。截面尽量封闭抗扭。</li>
+          <li><span class="b">四种导轨截面</span>：
+            <br>• <b>矩形</b>：承载大刚度高易修，须镶条调侧隙，导向差（重载低导向）；凸易清屑不存油，凹反。
+            <br>• <b>三角形</b>：<span class="red">磨损自动下沉补偿无间隙</span>，导向/保持性好，难加工；顶角90°–120°（小角精密轻载，大角重型）。
+            <br>• <b>燕尾形</b>：抗大倾覆力矩、高度小紧凑、单镶条调两向，刚度低摩擦大（车床刀架滑板）。
+            <br>• <b>圆柱形</b>：工艺好廉价，难调隙刚度差（轴向载荷为主，钻床套筒）。
+            <br>• <i>静压导轨</i>：压力油/气膜托起无接触，启停无磨损精度保持好，结构复杂。
+          </li>
+          <li><span class="b">加工中心刀库</span>：鼓轮式（容量一般<span class="red">≤32把</span>）、链式、格子箱式、直线式。加工中心=带刀库+自动换刀装置，一次装夹多工序。数控5特点：柔性高、精度高、一致性好、效率高、改善劳动条件。</li>
+          <li><span class="b">四种平面磨床（砂轮面×工作台）</span>：
+            <br>• <b>卧轴矩台</b>(周磨)：接触小散热好、精度最高、效率低（单件精密平面/沟槽）。
+            <br>• <b>立轴矩台</b>(端磨)：接触大效率高、发热大精度低（大/长件高效粗/半精磨）。
+            <br>• <b>卧轴圆台</b>(周磨)：无换向冲击、精度好效率高于矩台（成批盘/环/薄片精密磨）。
+            <br>• <b>立轴圆台</b>(端磨)：可连续装卸、效率最高、发热大（大批量高效粗/半精磨）。
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="col">
+      <div class="box">
+        <h2 class="hot-h">4. 机床夹具原理与定位（第09–10讲｜作业四）</h2>
+        <p><span class="b">装夹方法</span>：找正装夹法（耗力低效精度低，适单件小批）vs 夹具装夹法（成批/大量）。</p>
+        <p><span class="b">夹具组成</span>：定位元件、夹紧装置、对刀元件、导引元件、其他装置、连接元件/表面、夹具体。</p>
+        <p><span class="b">基准分类</span>：设计基准 + 工艺基准（<b>定位基准、测量基准、装配基准、调刀基准</b>）。注意：基准点/线/面<span class="red">不一定实体存在</span>（如孔中心轴线）。</p>
+        <h3>① 六点定位原理与 5 条注意（必考！）</h3>
+        <p>用合理布置的 6 个支承点限制刚体 6 自由度（X/Y/Z 移动 + 绕 X/Y/Z 转动），实现完全定位（大平面3点限1移2转、侧面2点限1移1转、端面1点限1移）。</p>
+        <ul>
+          <li><span class="b">5条注意</span>：① 实质是限制自由度；② 必须始终紧贴接触；③ 总数原则不超6个；④ <span class="red">只看空间几何约束，不考虑力与变形</span>（抗力由夹紧负责）；⑤ 支承点是几何抽象，结合元件换算。</li>
+          <li><span class="b">四种定位状态</span>：完全定位（限6）；不完全定位（按工序需限&lt;6，允许）；<span class="red">欠定位（绝对不允许！）</span>；<b>过定位</b>（重复限制，不是绝对不允许，视精度/刚度定）。</li>
+          <li><span class="b">平面定位支承</span>：基本支承（<b>固定支承、可调支承、自位支承</b>）＋ <span class="red">辅助支承（不起定位作用，只提刚度与稳定性！）</span>。</li>
+          <li><span class="b">一面两销（高频压轴！）</span>：大面(3点)+两圆销(各2点) → 重复限制<span class="red">沿两孔连线方向的移动自由度</span>（过定位）。
+            <br><b>消除过定位两途径</b>：① 改结构减支承点（如<b>销2改削边销</b>或减小销2直径、用自位/浮动元件）；② 提高工件与定位元件的制造位置精度。</li>
+        </ul>
+        <h3>② 定位误差分析（作业二/四重复考！）</h3>
+        <div class="formula">
+          <b>定义</b>：一批工件定位后，工序设计基准相对调刀基准在加工尺寸方向的最大位置变动量。<br>
+          <b>两来源</b>：<span class="math">Δ<sub>dw</sub> = Δ<sub>jb</sub> ± Δ<sub>jw</sub></span><br>
+          ① <b>基准不重合误差 Δ<sub>jb</sub></b>：定位基准 ≠ 工序设计基准<br>
+          ② <b>基准位移误差 Δ<sub>jw</sub></b>：定位副制造不准确 ＋ 配合间隙<br>
+          <b>三算法</b>：合成法(代数法)、极限位置法(几何法)、微分法。
+        </div>
+        <h3>③ 夹紧装置与夹紧力三要素</h3>
+        <p><span class="b">三组成</span>：力源装置（手动/气动/液压响应快不可压高油压/气液组合）+ 中间传力机构（增力/换向/自锁）+ 夹紧元件（压板等）。偏心夹紧快但力小自锁差。</p>
+        <ul>
+          <li><span class="b">方向 3 原则</span>：① <span class="red">垂直指向主要定位基准面</span>；② 使所需夹紧力最小（尽量与切削力、重力同向）；③ 使工件变形最小（沿刚度最大方向）。</li>
+          <li><span class="b">作用点 3 原则</span>：① <span class="red">正对支承元件或落在支承区域内</span>（防倾覆）；② 作用在刚性好部位（壁厚/加强筋）；③ 尽量靠近被加工表面（减振）。</li>
+          <li><span class="b">大小</span>：理论平衡值 × 安全系数 K（通常 <span class="red">2～3</span>）。</li>
+        </ul>
+        <h3>④ 各类夹具、钻套与设计步骤</h3>
+        <ul>
+          <li><span class="b">钻模板与钻套</span>：钻模板固定支承钻套；钻套定刀具位置并导向。优点：提刀具刚度、防钻头引偏、提孔形位精度、省划线提效率。四类钻套：<b>固定、可换、快换、特殊钻套</b>。</li>
+          <li><span class="b">车/铣夹具要点</span>：车夹具随主轴转→轮廓紧凑、重心近轴线、配平衡块防振；铣夹具切力大振动大→高刚度大夹紧力、配对刀装置与定位键。</li>
+          <li><span class="b">组合夹具 8 类元件</span>：基础件、支承件、定位件、导向件、压紧件、紧固件、其他件、合件（标准化拼装复用，适单件小批/新产品试制）。</li>
+          <li><span class="b">夹具设计 5 步骤</span>：① 研资料明任务 → ② 拟定位/夹紧/导向方案并择优 → ③ 绘装配总图 → ④ 标尺寸公差技术要求并校核 → ⑤ 绘非标零件图。</li>
+        </ul>
+      </div>
+
+      <div class="box" style="background:#f8fafc; border-style:dashed;">
+        <h2 style="background:#475569;">5. 模块三占位：互换性与测量技术（高乐天）</h2>
+        <p>待校园网恢复拉取 12-03/12-10 回放与 Canvas 课件后，将压缩 P1+P2 至正面并把模块三排入反面，包含：① 孔轴极限偏差/公差带图/基孔基轴制配合选型；② 尺寸链极值法计算（增环/减环/封闭环）；③ 几何公差符号与标注读图；④ 表面粗糙度与量具。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
