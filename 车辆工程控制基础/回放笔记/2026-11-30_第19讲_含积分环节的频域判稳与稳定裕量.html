@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2026-11-30_第19讲_含积分环节的频域判稳与稳定裕量 · 车辆工程控制基础</title>
+<link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="2026-11-30_第19讲_含积分环节的频域判稳与稳定裕量.md">下载本篇 Markdown</a></div><h3 id="19">车辆工程控制基础 · 第 19 讲 · 含积分环节的频域判稳与稳定裕量</h3>
+<p>2026-11-30｜第五章讲义 PDF p.48–56（每页两张投影片）｜录制 94:54。<a href="../原始课件/第五章讲义.pdf">第五章原讲义</a></p>
+<h3 id="_1">课堂安排 · 实验分组与报告</h3>
+<p>00:06 起老师说明每组最多 5 人，可以少于 5 人；每组交一份报告，写全同组成员姓名。指导书共有三部分，本学期做第一部分仿真和第三部分实物 PID 控制，第二部分校正实验取消。课堂安排在第 13、15 周做两次实验，第 14 周间隔一周。</p>
+<h3 id="_2">课前回顾 · 开环有积分环节，为什么要补一段圆弧？</h3>
+<p>实验安排之后，老师先让大家回忆用开环传递函数的右半平面极点数以及开环轨迹判断闭环稳定的方法。轨迹复杂时，可以沿 <span class="math-source">$-1+j0$</span> 左边的负实轴数有符号穿越。在 Nyquist 平面，向下穿越课件所画的射线为正穿越；对应到相位图却是相角从小于 <span class="math-source">$-180^\circ$</span> 变为大于 <span class="math-source">$-180^\circ$</span>，两幅图的纵轴意义不同。</p>
+<p>第五章讲义 p.48 的特殊情况是开环含积分环节。Nyquist 围线不能直接穿过开环极点。遇到原点积分极点时，在 <span class="math-source">$s$</span> 平面绕开原点，再看这段小圆弧经开环传递函数映射之后的轨迹。采用本课绕开原点的约定，原点极点没有计入开环右半平面极点数 <span class="math-source">$P$</span>；但其映射必须计入完整曲线。只看从某一有限频率开始的实测曲线，容易漏掉辅助段。</p>
+<p><a href="../配图/2026-11-30_1951801_00855.jpg" rel="noopener" target="_blank"><img alt="14:15 p.48，单位反馈例题，原点处的极点与右半平面极点数" src="../配图/2026-11-30_1951801_00855.jpg"/></a></p>
+<h3 id="nyquist-bode-pdf-p4850">从 Nyquist 图换成 Bode 图 · PDF p.48–50</h3>
+<p>设开环频率响应为 <span class="math-source">$L(j\omega)=G(j\omega)H(j\omega)$</span>。Nyquist 图上到原点的距离是 <span class="math-source">$|L|$</span>，故单位圆外对应 Bode 幅频图上的 <span class="math-source">$20\log_{10}|L|&gt;0$</span>。落在负实轴上对应相位 <span class="math-source">$-180^\circ$</span>（或相差整周的等价角）。<strong>要数的是临界点左侧的负实轴穿越</strong>，因此在相频图上数穿越前，先用幅值条件筛掉单位圆内的频率。积分环节的辅助线也按同一约定补上。</p>
+<p>课堂例 <span class="math-source">$L(s)=K/[s(Ts+1)]$</span>，取 <span class="math-source">$K,T&gt;0$</span>，有一个原点极点、一个左半平面极点，故 <span class="math-source">$P=0$</span>。作完整 Nyquist 曲线后检查对 <span class="math-source">$-1+j0$</span> 的净环绕。可用初等方法核对：单位负反馈下闭环特征多项式是 <span class="math-source">$Ts^2+s+K$</span>，三项系数均正，闭环稳定。这个验证有助于发现把原点误计作右半平面极点的错误。</p>
+<p><a href="../配图/2026-11-30_1951801_02095.jpg" rel="noopener" target="_blank"><img alt="34:55 p.50，限定在幅值大于 0 dB 的区间，按相位穿越方向计数" src="../配图/2026-11-30_1951801_02095.jpg"/></a></p>
+<h3 id="p5052">两个课堂对照例 · p.50–52</h3>
+<p>按课件在正频率范围采用的记号，随频率增大，相频曲线由 <span class="math-source">$-180^\circ$</span> 下方向上穿过为正穿越，反向为负；端点按课件的半次处理。只统计开环对数幅值大于零的部分。闭环稳定所需的有符号净穿越数为 <span class="math-source">$P/2$</span>；若轨迹恰过临界点，应单独检查临界情况。</p>
+<ul>
+<li>例图一的开环右半平面极点数 <span class="math-source">$P=2$</span>，净穿越数为 <span class="math-source">$+1$</span>，满足 <span class="math-source">$P/2$</span>。</li>
+<li>例图二的 <span class="math-source">$P=0$</span>，有效区间内没有净穿越，也满足要求。由此可见，相频线经过 <span class="math-source">$-180^\circ$</span> 的次数不能脱离开环极点和相应频率的幅值独立判稳。</li>
+</ul>
+<p><a href="../配图/2026-11-30_1951801_04590.jpg" rel="noopener" target="_blank"><img alt="76:30 p.54–55，增益交界频率和相位交界频率" src="../配图/2026-11-30_1951801_04590.jpg"/></a></p>
+<h3 id="p5256">稳定系统还能容许多少变化 · p.52–56</h3>
+<p>闭环极点在左半平面说明扰动会衰减；极点靠近虚轴时，参数误差就可能使系统接近失稳。在开环频率图上，关心曲线接近临界点 <span class="math-source">$-1+j0$</span> 的程度。用两个交界频率分别衡量相位和增益的余量。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>先找哪条线</th>
+<th>查另一张图的什么量</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幅值过 0 dB，得到增益交界频率 <span class="math-source">$\omega_c$</span></td>
+<td>同频率相角 <span class="math-source">$\varphi(\omega_c)$</span></td>
+<td>相位裕量 <span class="math-source">$\gamma=180^\circ+\varphi(\omega_c)$</span></td>
+</tr>
+<tr>
+<td>相位过 <span class="math-source">$-180^\circ$</span>，得到相位交界频率 <span class="math-source">$\omega_g$</span></td>
+<td>同频率幅值 <span class="math-source">$\lvert L(j\omega_g)\rvert$</span></td>
+<td>增益裕量 <span class="math-source">$K_g=1/\lvert L(j\omega_g)\rvert$</span>，其分贝值为 <span class="math-source">$-20\log_{10}\lvert L(j\omega_g)\rvert$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读图练习。</strong> 若幅频线在 <span class="math-source">$\omega_c$</span> 过 0 dB，同时相角为 <span class="math-source">$-145^\circ$</span>，则还可增加 <span class="math-source">$35^\circ$</span> 相位滞后才到该处的临界方向。在另一频率 <span class="math-source">$\omega_g$</span> 若幅值为 <span class="math-source">$-8$</span> dB，则增益裕量为 <span class="math-source">$+8$</span> dB，折成倍数为 <span class="math-source">$10^{8/20}\approx2.51$</span>。角度、分贝和倍数要分别标单位。判断有开环右极点或多次交越的系统时，先用完整 Nyquist 判据确定稳定性，再解释相应裕量。</p>
+<p><a href="../配图/2026-11-30_1951801_05390.jpg" rel="noopener" target="_blank"><img alt="89:50 p.56，幅值裕量及分贝换算，结合两种裕量读图" src="../配图/2026-11-30_1951801_05390.jpg"/></a></p>
+<h3 id="2458">老师明确说会考的作图 · 24:58 前后</h3>
+<p>老师把“会画 Nyquist 图”明确列为必考，并点出系统型别与起始相角、零极点数量与终止相角的关系。以不含右半平面零极点、静态增益为正的典型最小相位有理开环系统为例：先写原点积分环节个数 <span class="math-source">$\nu$</span>，低频起始相角为 <span class="math-source">$-\nu\,90^\circ$</span>；再数总极点数 <span class="math-source">$n$</span> 和总零点数 <span class="math-source">$m$</span>，高频相角趋向 <span class="math-source">$(m-n)90^\circ$</span>。随后标出增频方向、实际轴交点及所需辅助圆弧，最后对 <span class="math-source">$-1+j0$</span> 计数。有时延或非最小相位环节时，须重新算各因子的相角贡献。</p>
+<p><strong>课堂追问（约 36–42 分钟）</strong>：只把开环正增益乘以 <span class="math-source">$k$</span>，Bode 图怎么变？相频图不动，幅频图整体平移 <span class="math-source">$20\log_{10}k$</span> dB。固定参数条件下，增益加大可提高低频精度，但当幅频线在相位 <span class="math-source">$-180^\circ$</span> 处恰好抬到 0 dB，开环曲线就经过临界点。用这一变化过程可以解释“增益还能放大多少”，而不必另背一套作图规则。</p>
+<p>课间后老师又从 p.52 的例图解释怎样兼顾各频段。低频增益较大有利于提高跟踪精度；增加积分环节也会带来相位滞后，要检查穿越区的相位变化。中频穿过 0 dB 附近常希望有一段约 <span class="math-source">$-20$</span> dB/dec 的斜率，以保留相位裕量。高频幅值下降有利于衰减高频干扰。作图时先标转折频率，把每个一阶零点的 <span class="math-source">$+20$</span>、每个一阶极点的 <span class="math-source">$-20$</span> dB/dec 顺次累加，再与相频线对照；这三条设计倾向不能代替判稳计算。</p>
+<p><strong>56:45 前后</strong>，老师把这张图和考试中的校正题联系起来：设计出校正环节后，应回看新的开环频率特性，中频穿越附近的斜率尤其值得检查。<strong>81:32 前后</strong>，老师说明可用渐近幅频线的几何关系估算 <span class="math-source">$\omega_c$</span>，再代入相角表达式求相位裕量。折线近似会使答案与精确频率方程略有差异，作业中这种做法可以接受。课件给出的常用相位裕量范围为 <span class="math-source">$30^\circ$</span> 至 <span class="math-source">$60^\circ$</span>，这是设计取值，不能当作所有系统的稳定充要条件。</p>
+<p><strong>课末 94:03 起</strong>，老师补充幅值裕量一般取大于 6 dB，即约可再放大两倍，并提醒“下周一大家记得把作业带过来”。按照本讲日期 11 月 30 日（周一）换算，下周一是 <strong>12 月 7 日</strong>。这句提醒没有点明作业题号。</p>
+<h3 id="_3">回放时间轴</h3>
+<ul>
+<li>00:00-01:40：实验安排：分组、报告、仿真与实物 PID 两部分以及上课周次</li>
+<li>01:40-05:35：回顾闭环稳定、右半平面极点数和负实轴穿越法</li>
+<li>05:35-14:15：p.48，开环积分环节、Nyquist 路径起点与辅助圆弧</li>
+<li>14:15-25:25：p.48，单位反馈例题，原点处的极点与右半平面极点数</li>
+<li>25:25-33:15：p.49，Nyquist 图与 Bode 图对应，单位圆、负实轴和起点</li>
+<li>33:15-35:30：p.50，限定在幅值大于 0 dB 的区间，按相位穿越方向计数</li>
+<li>35:30-44:16：p.51–52，比较开环有两个右极点与开环无右极点的例子</li>
+<li>44:16-49:20：老师宣布课间休息</li>
+<li>49:20-52:00：继续按转折频率画渐近幅频线、结合相频线判稳</li>
+<li>52:00-60:05：用例图解释低频增益、穿越区斜率与高频干扰衰减</li>
+<li>60:05-67:55：p.52–53，转入 5.6，相对稳定性及模型参数变化</li>
+<li>67:55-76:30：p.54，闭环极点到虚轴、开环曲线到临界点</li>
+<li>76:30-81:10：p.54–55，增益交界频率和相位交界频率</li>
+<li>81:10-89:50：p.55，相位裕量的图解与单位</li>
+<li>89:50-94:03：p.56，幅值裕量及分贝换算，结合两种裕量读图</li>
+<li>94:03-94:54：幅值裕量一般大于 6 dB；老师提醒下周一带作业，下课</li>
+</ul>
+<p><a href="../原始字幕/2026-11-30_原文.txt">完整课堂转写</a> · <a href="../原始字幕/2026-11-30_字幕.srt">带时间字幕</a> · <a href="../原始字幕/2026-11-30_时间轴.txt">连续时间轴</a> · <a href="../复习目录.html">返回复习目录</a></p></main></body></html>

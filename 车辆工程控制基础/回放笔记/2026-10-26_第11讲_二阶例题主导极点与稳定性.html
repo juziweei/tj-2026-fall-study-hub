@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-10-26_第11讲_二阶例题主导极点与稳定性 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-10-26_第11讲_二阶例题主导极点与稳定性.md" download>下载本篇 Markdown</a></div><h3 id="11">第11讲：二阶例题、主导极点与稳定性起点</h3>
+<p><strong>授课时间：2026年10月26日，第7–8节，约95分钟。</strong> 对应第三章讲义PDF第36–52页，并含板书补充题。</p>
+<h3 id="_1">课前回顾 · 从一条阶跃曲线反求两个二阶参数</h3>
+<p><strong>00:00–10:06，第三章讲义 PDF 第 14–36 页。</strong> 老师从延迟、上升、峰值、调节时间和超调量，回到一阶模型的时间常数，再比较不同阻尼比下二阶极点和响应的形态。05:50 左右复习超调量及调节时间的误差带。09:18 前后反复说明标准欠阻尼二阶题的顺序：先用百分比超调量确定阻尼比，再用峰值时间、调节时间等指标确定无阻尼自然频率。10:06 起的例题要先求闭环传递函数，确认它符合标准形式。</p>
+<h3 id="_2">本讲复习重点</h3>
+<p><strong>【老师反复强调】先用超调确定阻尼比，再用时间指标确定固有频率；高阶降阶时保留静态增益。</strong> 标准二阶指标公式有模型条件，分子出现额外零点后要重新求响应。</p>
+<h3 id="1-32">1. 例3.2：已知开环，求闭环动态指标</h3>
+<p>单位反馈，开环为<span class="math-source">$G(s)=K/[s(T_ms+1)]$</span>，<span class="math-source">$T_m=0.2$</span>、<span class="math-source">$K=5$</span>：</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{K/T_m}{s^2+s/T_m+K/T_m}
+=\frac{25}{s^2+5s+25}.
+$$</span></p>
+<p>比较标准形式得<span class="math-source">$\omega_n=5$</span>、<span class="math-source">$\zeta=0.5$</span>，进而</p>
+<p><span class="math-source">$$
+M_p\approx16.3\%,\quad t_s\approx1.2\text{ s}\ (5\%),\quad
+t_p\approx0.726\text{ s},\quad t_r\approx0.484\text{ s}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p37.png" target="_blank" rel="noopener"><img alt="例3.2的完整标准化与计算，第三章讲义PDF第37页" src="../配图/第03章_课件p37.png" /></a></p>
+<p>按精确角度代入得<span class="math-source">$t_r\approx0.48368$</span>秒，课件近似写0.486秒，均约为0.48秒。本题以闭环分母<span class="math-source">$s^2+5s+25$</span>确定<span class="math-source">$\zeta$</span>与<span class="math-source">$\omega_n$</span>。</p>
+<h3 id="2-33">2. 例3.3：从响应曲线反求开环传递函数</h3>
+<p>已知标准单位反馈二阶系统，阶跃终值1、峰值1.3、峰值时间0.1秒。于是<span class="math-source">$M_p=0.3$</span>：</p>
+<p><span class="math-source">$$
+\zeta=\frac{-\ln M_p}{\sqrt{\pi^2+(\ln M_p)^2}}
+\approx0.3579,
+$$</span></p>
+<p><span class="math-source">$$
+\omega_n=\frac\pi{t_p\sqrt{1-\zeta^2}}\approx33.64.
+$$</span></p>
+<p>先写闭环：</p>
+<p><span class="math-source">$$
+\Phi(s)\approx\frac{1131.9}{s^2+24.08s+1131.9}.
+$$</span></p>
+<p>再用单位反馈关系<span class="math-source">$G=\Phi/(1-\Phi)$</span>：</p>
+<p><span class="math-source">$$
+\boxed{G(s)\approx\frac{1131.9}{s(s+24.08)}}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p38.png" target="_blank" rel="noopener"><img alt="由超调、峰值时间反求参数的例3.3，第三章讲义PDF第38页" src="../配图/第03章_课件p38.png" /></a></p>
+<p>课件使用较早舍入，写作约<span class="math-source">$\zeta=0.36,\omega_n=33.6$</span>及约<span class="math-source">$1.13\times10^3$</span>的系数。计算时统一保留精度。<strong>本题所求是开环<span class="math-source">$G(s)$</span>，求得闭环<span class="math-source">$\Phi(s)$</span>后还需用单位反馈关系换算。</strong></p>
+<h3 id="3">3. 有零点的二阶系统：由实际响应求性能指标</h3>
+<p>课堂比较了有一阶零点与无零点的二阶系统。闭环分子含<span class="math-source">$s$</span>项时，零点参与决定响应形状，指标应按实际响应计算。</p>
+<p>计算路线是：求实际<span class="math-source">$\Phi(s)$</span>；写<span class="math-source">$C(s)=\Phi(s)/s$</span>；反变换；按第一次到终值、首个峰值等定义求<span class="math-source">$t_r,t_p,M_p$</span>。</p>
+<p>若<span class="math-source">$\Phi(s)=(1+\tau_zs)\Phi_0(s)$</span>，零状态阶跃响应满足</p>
+<p><span class="math-source">$$
+c(t)=c_0(t)+\tau_z\dot c_0(t),
+$$</span></p>
+<p>分子零点由此改变各模态的权重和响应形状。</p>
+<h4 id="_3">板书例题：闭环极点相同，零点改变响应</h4>
+<p>课堂有零点系统的闭环为</p>
+<p><span class="math-source">$$
+\Phi_z(s)=\frac{0.4s+1}{s^2+s+1}.
+$$</span></p>
+<p>单位阶跃响应为</p>
+<p><span class="math-source">$$
+c_z(t)=1-e^{-t/2}\left[
+\cos\frac{\sqrt3t}{2}+\frac1{5\sqrt3}\sin\frac{\sqrt3t}{2}
+\right].
+$$</span></p>
+<p>由<span class="math-source">$c_z(t_r)=1$</span>取第一次到达终值的时刻，得<span class="math-source">$t_r\approx1.9465$</span>秒；由<span class="math-source">$\dot c_z(t_p)=0$</span>取首峰，得<span class="math-source">$t_p\approx3.1557$</span>秒、<span class="math-source">$M_p\approx18.0\%$</span>。</p>
+<p>与其闭环极点相同的无零点系统为<span class="math-source">$\Phi_0(s)=1/(s^2+s+1)$</span>，其<span class="math-source">$\zeta=0.5,\omega_n=1$</span>，所以<span class="math-source">$t_r\approx2.4184$</span>秒、<span class="math-source">$M_p\approx16.3\%$</span>。本例中零点使上升变快，同时使超调增大。</p>
+<p><a href="../配图/回放_1951796_00-23-00.jpg" target="_blank" rel="noopener"><img alt="有零点与无零点的课堂比较，回放23:00" src="../配图/回放_1951796_00-23-00.jpg" /></a></p>
+<p>已有阶跃响应后，零状态LTI条件下可直接求导得到单位冲激响应。本例为</p>
+<p><span class="math-source">$$
+h_z(t)=e^{-t/2}\left[
+\frac25\cos\frac{\sqrt3t}{2}+\frac8{5\sqrt3}\sin\frac{\sqrt3t}{2}
+\right],\qquad t\ge0.
+$$</span></p>
+<h3 id="4">4. 机械参数辨识：还要用终值确定静态增益</h3>
+<p>质量—弹簧—阻尼模型：</p>
+<p><span class="math-source">$$
+G(s)=\frac{X(s)}{F(s)}=\frac1{ms^2+bs+k}
+=\frac1k\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}.
+$$</span></p>
+<p>课堂给出约8.9牛顿的阶跃力，位移终值0.03米、峰值0.0329米、峰值时间2秒。</p>
+<p><a href="../配图/回放_1951796_00-30-00.jpg" target="_blank" rel="noopener"><img alt="机械参数辨识的机构与响应读数，回放30:00" src="../配图/回放_1951796_00-30-00.jpg" /></a></p>
+<p><span class="math-source">$$
+M_p=\frac{0.0329-0.03}{0.03}\approx0.09667,
+\quad \zeta\approx0.5968,
+\quad \omega_n\approx1.9576.
+$$</span></p>
+<p>终值定理或静力平衡给<span class="math-source">$k=F_0/x_\infty$</span>，再由<span class="math-source">$\omega_n^2=k/m$</span>和<span class="math-source">$2\zeta\omega_n=b/m$</span>求其余参数：</p>
+<p><span class="math-source">$$
+k\approx296.7\text{ N/m},\quad
+m\approx77.4\text{ kg},\quad
+b\approx180.9\text{ N s/m}.
+$$</span></p>
+<p><strong>【复习考点】超调和峰值时间给出两个关系；第三个关系来自输入幅值与输出终值。</strong> 本题静态增益为<span class="math-source">$x_\infty/F_0=0.03/8.9=1/k$</span>。</p>
+<h3 id="5">5. 用指标设计控制器参数</h3>
+<p>课堂补充系统先化简内部速度反馈，闭环整理为</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{10K_1}{s^2+(1+10K_2)s+10K_1}.
+$$</span></p>
+<p>要求超调16.3%、2%带调节时间1秒。前者给<span class="math-source">$\zeta\approx0.5$</span>，后者给<span class="math-source">$\zeta\omega_n\approx4$</span>，故<span class="math-source">$\omega_n\approx8$</span>。</p>
+<p><span class="math-source">$$
+10K_1=\omega_n^2=64,\qquad
+1+10K_2=2\zeta\omega_n=8.
+$$</span></p>
+<p><span class="math-source">$$
+K_1\approx6.4,\qquad K_2\approx0.7.
+$$</span></p>
+<p><a href="../配图/回放_1951796_00-36-00.jpg" target="_blank" rel="noopener"><img alt="带内部反馈的参数设计题，回放36:00" src="../配图/回放_1951796_00-36-00.jpg" /></a></p>
+<p>题目若改为5%带，调节时间系数就从4换成3，结果也随之改变。<strong>误差带必须写清。</strong></p>
+<h3 id="6">6. 根据指数项识别极点，比反复展开更快</h3>
+<p>板书给单位反馈系统<span class="math-source">$G(s)=K/[s(Ts+1)]$</span>，其阶跃响应为</p>
+<p><span class="math-source">$$
+c(t)=1-\frac43e^{-2t}+\frac13e^{-8t}.
+$$</span></p>
+<p>由指数项直接识别闭环极点<span class="math-source">$-2,-8$</span>，分母为<span class="math-source">$(s+2)(s+8)=s^2+10s+16$</span>。又闭环标准化分母为<span class="math-source">$s^2+s/T+K/T$</span>，比较得</p>
+<p><span class="math-source">$$
+T=0.1,\qquad K=1.6.
+$$</span></p>
+<p>单位冲激响应为<span class="math-source">$h(t)=\dfrac83(e^{-2t}-e^{-8t})$</span>。</p>
+<p><a href="../配图/回放_1951796_00-52-00.jpg" target="_blank" rel="noopener"><img alt="利用响应中的极点求参数，回放52:00" src="../配图/回放_1951796_00-52-00.jpg" /></a></p>
+<p>本题模型结构已给定，两个指数项显示闭环极点，由此可通过分母系数求出<span class="math-source">$K,T$</span>。</p>
+<h3 id="7">7. 高阶系统与主导极点</h3>
+<p>高阶响应可分解成多个实指数与共轭振荡模态的组合。极点位置决定模态形态，留数决定权重。近零极点对可能使某模态权重很小；较远的左半平面极点对应较快衰减的模态。</p>
+<p><strong>【老师强调】主导极点一般需满足：附近无零点，且最靠近虚轴；其他极点到虚轴距离约为其5倍以上。</strong> 降阶时同时检查模态权重，并在所关注的时间范围内评价近似效果。</p>
+<h4 id="_4">降阶例题：保留增益，去掉标准快环节</h4>
+<p><span class="math-source">$$
+\Phi(s)=\frac{10}{(s+5)(s^2+1.5s+2)}
+=\frac1{1+s/5}\frac2{s^2+1.5s+2}.
+$$</span></p>
+<p>极点<span class="math-source">$-5$</span>离虚轴距离为5；另两个极点约为<span class="math-source">$-0.75\pm j1.199$</span>，距离为0.75，快慢比约6.67。无零点抵消主导模态，可近似为</p>
+<p><span class="math-source">$$
+\Phi_{red}(s)=\frac2{s^2+1.5s+2}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p42.png" target="_blank" rel="noopener"><img alt="主导极点降阶及响应对比，第三章讲义PDF第42页" src="../配图/第03章_课件p42.png" /></a></p>
+<p><strong>【老师反复强调】将快环节归一化为<span class="math-source">$1/(1+s/5)$</span>后，以1近似它。</strong> 这样原系统与降阶系统的直流增益都为1。若直接删去<span class="math-source">$(s+5)$</span>而保留分子10，静态增益会误变为5。去掉快惯性后，近似曲线通常更快，初始阶段存在一定近似误差。</p>
+<h3 id="8">8. 稳定性起点：所有闭环极点都要看</h3>
+<p>扰动消失后能够回到原平衡状态，称为这里研究的稳定。持续等幅振荡或保留恒定偏移的临界情况，不满足本课程采用的渐近稳定要求。</p>
+<p><strong>【老师强调】稳定性是系统结构、参数决定的固有性质；判闭环系统时看闭环特征根。</strong> 对这里的连续LTI模型，所有特征根实部都小于零，模态才全部衰减。下一讲用劳斯判据避免直接解高次方程。</p>
+<h3 id="_5">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951796.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951796.txt">全文转写</a></p>
+<ul>
+<li>00:00-10:06：一阶二阶指标复习</li>
+<li>10:06-14:33：由开环计算二阶指标</li>
+<li>14:33-16:30：从响应曲线反求开环</li>
+<li>16:30-25:56：额外零点与指标公式适用性</li>
+<li>25:56-36:01：由响应辨识机械参数</li>
+<li>36:01-38:14：根据超调和调节时间设计参数</li>
+<li>38:14-52:57：高阶响应的模态组合</li>
+<li>52:57-59:42：由指数项识别极点和参数</li>
+<li>59:42-65:29：留数权重与近零极点对</li>
+<li>65:29-70:39：主导极点的近似条件</li>
+<li>70:39-78:01：主导极点降阶例题</li>
+<li>78:01-82:35：保留静态增益的降阶方法</li>
+<li>82:35-90:41：稳定性定义与临界情况</li>
+<li>90:41-93:56：闭环特征根的稳定条件</li>
+</ul></main></body></html>

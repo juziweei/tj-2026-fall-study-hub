@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03章_稳态误差与提高精度_课件补充 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="第03章_稳态误差与提高精度_课件补充.md" download>下载本篇 Markdown</a></div><h3 id="_1">第三章后半 · 怎样算稳态误差、怎样提高精度</h3>
+<p>本篇承接 10 月 28 日第 12 讲停下的第 76 页，依据<a href="../原始课件/第三章讲义%281%29.pdf#page=77">第三章原讲义，第 77–102 页</a>整理。原讲义页码与课堂板书可按文末时间索引交叉查阅。</p>
+<h4 id="7780">第 77–80 页 · 找到误差比较点和扰动注入点</h4>
+<p>设比较点偏差为 <span class="math-source">$E=R-HC$</span>，控制器为 <span class="math-source">$G_1$</span>，被控对象为 <span class="math-source">$G_2$</span>，扰动 <span class="math-source">$N$</span> 在二者之间以正号加入。写出 <span class="math-source">$C=G_2(G_1E+N)$</span>，代回比较点，得</p>
+<p><span class="math-source">$$
+E=\frac{R}{1+L}-\frac{G_2H}{1+L}N,\qquad L=G_1G_2H.
+$$</span></p>
+<p>闭环稳定、终值存在时，计算 <span class="math-source">$\lim_{s\to0}sE(s)$</span>。若 <span class="math-source">$N=A/s$</span> 且低频环路增益很大，扰动贡献近似为 <span class="math-source">$-A/G_1(0)$</span>。所以同样一个扰动，注入点前的增益对抑制它特别重要。若该段含积分环节，应对原传函取极限。</p>
+<p>考虑参数变化时，令 <span class="math-source">$R=r/s$</span>，<span class="math-source">$N=0$</span>。稳态输出 <span class="math-source">$c_{ss}=rG(0)/[1+G(0)H(0)]$</span>。微小相对变化近似满足</p>
+<p><span class="math-source">$$
+\frac{\Delta c_{ss}}{c_{ss}}\simeq
+\frac{1}{1+L(0)}\frac{\Delta G(0)}{G(0)}
+-\frac{L(0)}{1+L(0)}\frac{\Delta H(0)}{H(0)}.
+$$</span></p>
+<p>当 <span class="math-source">$L(0)\gg1$</span>，前向增益变化的影响变小，但传感器若多报约 1%，系统会把实际输出调低约 1%。这解释了原讲义对反馈检测准确度的要求。</p>
+<h4 id="8182">第 81–82 页 · 先判断有没有常数终值</h4>
+<ul>
+<li><strong>第 81 页，单位负反馈。</strong> 开环 <span class="math-source">$L=20/[(0.5s+1)(0.04s+1)]$</span>，直流增益为 20。单位阶跃的比较点偏差为 <span class="math-source">$1/(1+20)=1/21$</span>。单位斜坡作用下偏差随时间增长，没有有限终值。</li>
+<li><strong>第 82 页，正弦输入。</strong> 对 <span class="math-source">$L=1/(Ts)$</span>，<span class="math-source">$T&gt;0$</span>，偏差传函 <span class="math-source">$E/R=Ts/(1+Ts)$</span>。输入 <span class="math-source">$\sin\omega t$</span> 时，稳态偏差仍是正弦量，幅值为 <span class="math-source">$T\omega/\sqrt{1+(T\omega)^2}$</span>。<span class="math-source">$sE(s)$</span> 含 <span class="math-source">$\pm j\omega$</span> 极点，形式上代 <span class="math-source">$s=0$</span> 得到的 0 不能作为稳态偏差。这道题正好引向第五章的频率响应。</li>
+</ul>
+<h4 id="8391">第 83–91 页 · 根据型别和输入选择误差系数</h4>
+<p>写成归一化形式 <span class="math-source">$L(s)=K\,F(s)/s^\nu$</span>，其中 <span class="math-source">$F(0)=1$</span>。<span class="math-source">$\nu$</span> 是环路传函中净积分环节数；闭环特征多项式的次数给出阶数。计算前先判断闭环稳定。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>误差系数</th>
+<th>单位输入的稳态比较点偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阶跃，<span class="math-source">$R=1/s$</span></td>
+<td><span class="math-source">$K_p=\lim_{s\to0}L(s)$</span></td>
+<td><span class="math-source">$1/(1+K_p)$</span></td>
+</tr>
+<tr>
+<td>斜坡，<span class="math-source">$R=1/s^2$</span></td>
+<td><span class="math-source">$K_v=\lim_{s\to0}sL(s)$</span></td>
+<td><span class="math-source">$1/K_v$</span></td>
+</tr>
+<tr>
+<td>抛物线，<span class="math-source">$r=t^2/2$</span>，<span class="math-source">$R=1/s^3$</span></td>
+<td><span class="math-source">$K_a=\lim_{s\to0}s^2L(s)$</span></td>
+<td><span class="math-source">$1/K_a$</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>型别</th>
+<th>单位阶跃</th>
+<th>单位斜坡</th>
+<th>单位抛物线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 型</td>
+<td><span class="math-source">$1/(1+K)$</span></td>
+<td>无界</td>
+<td>无界</td>
+</tr>
+<tr>
+<td>I 型</td>
+<td>0</td>
+<td><span class="math-source">$1/K$</span></td>
+<td>无界</td>
+</tr>
+<tr>
+<td>II 型</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math-source">$1/K$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第三章_p84.png" target="_blank" rel="noopener"><img alt="第三章原讲义第84页，三种误差系数的来源" src="../配图/第三章_p84.png" /></a></p>
+<p><strong>第 91 页原题。</strong> I 型单位反馈系统的 <span class="math-source">$K_v=600\,\mathrm{s}^{-1}$</span>，以 <span class="math-source">$24^\circ/\mathrm{s}$</span> 的恒速跟踪。参考位置是斜坡，所以位置落后量为 <span class="math-source">$24/600=0.04^\circ$</span>。输出能跟上同一速度，但有固定的位置差。若速度加倍，稳态差也加倍。</p>
+<h4 id="9295">第 92–95 页 · 两道对比题</h4>
+<ol>
+<li><strong>同一环路中移动扰动位置。</strong> 依第 92–93 页的 <span class="math-source">$G(s)$</span>、<span class="math-source">$F(s)$</span> 框图，分别令另一扰动为零。对正向叠加的单位阶跃扰动，两处造成的偏差分别为 <span class="math-source">$-F(0)/[1+G(0)F(0)]$</span> 和 <span class="math-source">$-1/[1+G(0)F(0)]$</span>。先列输出关系可直接确认两个负号。</li>
+<li><strong>实际对象增益上升 10%。</strong> 第 94–95 页开环标称匹配 <span class="math-source">$K_cK=1$</span>，闭环取 <span class="math-source">$K_pK=100$</span>（此处 <span class="math-source">$K_p$</span> 是比例控制器增益）。标称时单位阶跃误差分别为 0 与 <span class="math-source">$1/101$</span>。固定控制器，使对象变成 <span class="math-source">$1.1K$</span> 后，开环为 <span class="math-source">$1-1.1=-0.1$</span>，闭环的精确值为 <span class="math-source">$1/111\approx0.00901$</span>；课件以一阶微分近似得到约 0.0089。区分近似变化量和精确误差有助于复核答案。</li>
+</ol>
+<h4 id="96102">第 96–102 页 · 按误差来源选择措施</h4>
+<p>第 96 页列出增大环路增益、引入 PI、闭环反馈以及输入或干扰补偿。第 97–98 页比较扰动前使用比例和 PI。若闭环稳定，且 PI 的积分作用位于该扰动点之前，恒值扰动引起的比较点偏差可以消失。增加积分后仍要重新检验闭环稳定性，第 12 讲的劳斯例题可用来核对这一点。</p>
+<p>第 99–101 页用标称增益匹配的开环与大增益闭环说明对参数变化的敏感性。第 102 页为章末页。做综合题时依次写清比较点定义、闭环特征式、输入或扰动传函、终值条件，再在最后一步代入信号幅值。</p>
+<h4 id="_2">按课堂回放复习</h4>
+<ul>
+<li><a href="../回放笔记/2026-11-02_第13讲_稳态误差型别与扰动补偿.html">第 13 讲 · 稳态误差、型别、双路扰动</a></li>
+<li><a href="../回放笔记/2026-11-09_第14讲_复合控制设计与频率响应.html">第 14 讲前半 · 两种补偿与第三章两道板书题</a></li>
+</ul></main></body></html>

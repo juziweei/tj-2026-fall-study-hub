@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>车辆工程控制基础 · 期末 90+ 高效学习总站</title>
+  <style>
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-soft: #f0fdfa;
+  --primary-border: #99f6e4;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --warn-ink: #92400e;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-ink: #991b1b;
+  --solution-bg: #f8fafc;
+  --solution-border: #cbd5e1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.85 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.92em;
+}
+.topbar {
+  background: linear-gradient(135deg, #0f3d4c 0%, #0f766e 100%);
+  color: #fff;
+  padding: 18px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+.topbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+.brand-sub { font-size: 12.5px; color: #ccfbf1; margin-top: 2px; }
+.topnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.topnav a {
+  color: #f0fdfa;
+  background: rgba(255, 255, 255, 0.13);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.topnav a:hover, .topnav a.active {
+  background: #ffffff;
+  color: #0f3d4c;
+  text-decoration: none;
+}
+.layout {
+  max-width: 1380px;
+  margin: 22px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.progress-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #115e59;
+  margin-bottom: 6px;
+}
+.progress-bar-bg {
+  height: 8px;
+  background: #ccfbf1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: #0d9488;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); }
+.tool-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s;
+}
+.tool-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.toc-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 12px 0 6px;
+  padding-left: 4px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.toc-item:hover { background: #f1f5f9; }
+.toc-item input[type="checkbox"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toc-item a {
+  color: var(--ink-secondary);
+  display: block;
+  flex: 1;
+}
+.toc-item a:hover { color: var(--primary); text-decoration: none; }
+main.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 14px;
+  padding: 24px 30px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.hero-card h1 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: #0f172a;
+}
+.hero-card blockquote {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  background: var(--primary-soft);
+  border-radius: 10px;
+  color: #134e4a;
+  font-size: 14.5px;
+}
+.hero-card blockquote p { margin: 4px 0; }
+.module-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 32px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.module-title {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ccfbf1;
+  font-size: 21px;
+  color: #0f3d4c;
+  scroll-margin-top: 95px;
+}
+.qtype-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-top: 22px;
+  background: #ffffff;
+  scroll-margin-top: 95px;
+  transition: border-color 0.2s;
+}
+.qtype-card.mastered {
+  border-color: #5eead4;
+  background: linear-gradient(to bottom, #f0fdfa 0%, #ffffff 60px);
+}
+.qtype-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.qtype-header h3 {
+  margin: 0;
+  font-size: 18.5px;
+  color: #0f172a;
+}
+.master-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+h4 {
+  font-size: 16px;
+  color: #0f3d4c;
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 3.5px solid #0d9488;
+}
+p { margin: 10px 0; color: var(--ink-secondary); }
+ul, ol { padding-left: 22px; color: var(--ink-secondary); }
+li { margin: 6px 0; }
+strong { color: #0f172a; }
+blockquote {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  border-radius: 8px;
+  color: var(--warn-ink);
+}
+blockquote p { color: #78350f; margin: 4px 0; }
+details.solution-box {
+  margin: 14px 0 18px;
+  background: var(--solution-bg);
+  border: 1px solid var(--solution-border);
+  border-radius: 10px;
+  padding: 10px 18px;
+}
+details.solution-box > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #0f766e;
+  padding: 4px 0;
+  user-select: none;
+}
+details.solution-box[open] > summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.65;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fafcfd; }
+img {
+  display: block;
+  max-width: min(100%, 760px);
+  height: auto;
+  margin: 16px auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.math-block {
+  overflow-x: auto;
+  padding: 6px 0;
+  margin: 8px 0;
+}
+.katex { font-size: 1.06em; }
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 95vw;
+  max-height: 92vh;
+  margin: 0;
+  border: none;
+  background: #fff;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .module-section { padding: 18px 16px; }
+  .qtype-card { padding: 16px 14px; }
+}
+@media print {
+  .topbar, .sidebar { display: none; }
+  .layout { display: block; max-width: none; margin: 0; padding: 0; }
+  .module-section, .qtype-card, .hero-card { box-shadow: none; break-inside: avoid; }
+}
+
+    .hub-wrap { max-width: 1160px; margin: 28px auto 60px; padding: 0 20px; display: flex; flex-direction: column; gap: 22px; }
+    .spotlight {
+      background: linear-gradient(135deg, #0f3d4c 0%, #0d9488 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.18);
+    }
+    .spotlight h1 { margin: 0 0 8px; font-size: 25px; }
+    .spotlight p { margin: 0; color: #e6fffa; max-width: 720px; font-size: 15px; }
+    .cta-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #0f3d4c;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: #f0fdfa; text-decoration: none; transform: translateY(-1px); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card-link {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: all 0.15s;
+    }
+    .card-link:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08); text-decoration: none; }
+    .card-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 8px; }
+    .card-title { font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">车辆工程控制基础 · 期末 90+ 冲刺实战站</div>
+        <div class="brand-sub">2026–2027 学年第一学期 · 戴海峰老师 · 平时 40% + 期末 60%</div>
+      </div>
+      <nav class="topnav">
+        <a href="index.html" class="active">课程总站</a>
+        <a href="期末90分冲刺实战手册.html">🔥 90+ 冲刺手册</a>
+        <a href="第二、三章常用公式速查表.html">二三章公式表</a>
+        <a href="拉氏变换速查表.html">拉氏变换表</a>
+        <a href="习题详解.html">作业与勘误</a>
+        <a href="课件索引.html">原版课件 PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hub-wrap">
+    <section class="spotlight">
+      <div>
+        <h1>📽️ 人话版 90+ 期末通关工作台（已同步 12-09 全 21 讲 · 306 页原版/投影 PPT！）</h1>
+        <p>全新重制交互工作台：支持<strong>左半看人话重点/难点/老师原音/拿分步骤、右半直接翻看第 1–3、5、6 章全 306 页 PPT</strong>；内置期末倒计时（<strong>2027-01-13 13:30–15:30 · 博楼B214</strong>）与 5 大复习模式（全部精讲 / 老师必考冲刺 / 考前排雷 / 21条公式速查 / 31道母题自测错题本）。</p>
+      </div>
+      <a class="cta-btn" href="人话版90分通关复习/index.html">立即打开 90+ 对照 PPT 工作台 →</a>
+    </section>
+
+    <section class="module-section">
+      <h2 class="module-title">⚡ 高频速查工具箱（做题/刷卷放手边）</h2>
+      <div class="grid-3">
+        <a class="card-link" href="第二、三章常用公式速查表.html">
+          <span class="card-tag">做题速查</span>
+          <div class="card-title">第二、三章常用公式速查表</div>
+          <div class="card-desc">建模折算、框图移点、一二阶指标、劳斯表特殊情况、稳态误差系数与抗扰公式一页查清。</div>
+        </a>
+        <a class="card-link" href="拉氏变换速查表.html">
+          <span class="card-tag">考场附表对照</span>
+          <div class="card-title">拉氏变换与反变换速查表</div>
+          <div class="card-desc">老师要求必背的 5 类基础信号变换 + 微分/复频移/延迟/初终值定理使用前提。</div>
+        </a>
+        <a class="card-link" href="习题详解.html">
+          <span class="card-tag">作业与勘误</span>
+          <div class="card-title">习题详解与原参考答案勘误</div>
+          <div class="card-desc">第 1、2 章官方答案链接及关键错处纠正（2-2(5)、2-13(e) 等）+ 第 3、5 章核心原题索引。</div>
+        </a>
+        <a class="card-link" href="课件索引.html">
+          <span class="card-tag">原版 PDF</span>
+          <div class="card-title">原始课件 PDF 与实验指导书</div>
+          <div class="card-desc">第 1、2-1、2-2、3、5 章原版 PPT 讲义 PDF 直达（第 5 章正在按页推进，当前已学完 p.1–5）。</div>
+        </a>
+        <a class="card-link" href="课程关键事项.html">
+          <span class="card-tag">老师原音证据</span>
+          <div class="card-title">课程关键事项与课堂原音录音</div>
+          <div class="card-desc">给分构成、实验分组、考试范围、Nyquist 必考等老师原话 MP3 切片随时回听核实。</div>
+        </a>
+        <a class="card-link" href="实验指导.html">
+          <span class="card-tag">平时成绩 40%</span>
+          <div class="card-title">实验指导（仿真 + 节气门实物 PID）</div>
+          <div class="card-desc">第 13、15 周两次实验要求（第 2 部分校正实验已取消，最多 5 人一组交一份报告）。</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="module-section">
+      <h2 class="module-title">📚 分章笔记与全部 21 讲课堂回放归档（已同步至 2026-12-09）</h2>
+      <p style="margin-top:0">主线复习直接看上面的 <strong>《期末 90+ 冲刺实战手册》</strong> 最高效；需要查某节课具体时间轴或某张板书原图时，再点下面对应讲次：</p>
+      <div class="grid-3" style="margin-bottom:18px">
+        <a class="card-link" href="章节合并/第01章_绪论.html"><div class="card-title">第 01 章 · 绪论</div><div class="card-desc">反馈原理、闭环组成与系统分类（第 1–2 讲）</div></a>
+        <a class="card-link" href="章节合并/第02章_控制系统的数学模型.html"><div class="card-title">第 02 章 · 控制系统的数学模型</div><div class="card-desc">节气门建模、拉氏变换、典型环节与框图（第 2–9 讲）</div></a>
+        <a class="card-link" href="章节合并/第03章_时域分析_截至10月28日.html"><div class="card-title">第 03 章（上）· 动态响应与劳斯判据</div><div class="card-desc">一二阶响应、主导极点、劳斯判稳（第 9–12 讲）</div></a>
+        <a class="card-link" href="章节合并/第03章_稳态误差与提高精度_课件补充.html"><div class="card-title">第 03 章（下）· 稳态误差与复合控制</div><div class="card-desc">型别、误差系数、扰动抑制与前馈补偿（第 12–14 讲）</div></a>
+        <a class="card-link" href="章节合并/第05章_控制系统的频域分析_课件笔记.html"><div class="card-title">第 05 章 · 控制系统的频域分析</div><div class="card-desc">频响概念、Nyquist、Bode、辨识、判稳与裕度（第 14–19 讲 + p.57–64）</div></a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>讲次</th><th>授课日期</th><th>主题与回放笔记入口</th><th>对应章节 / 课件范围</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>2026-09-14</td><td><a href="回放笔记/2026-09-14_第01讲_反馈控制与闭环系统.html">反馈控制与闭环系统</a></td><td>第一章 PDF p.2–10</td></tr>
+            <tr><td>02</td><td>2026-09-16</td><td><a href="回放笔记/2026-09-16_第02讲_系统分类与性能要求.html">系统分类与性能要求</a></td><td>第一章 PDF p.11–16</td></tr>
+            <tr><td>03</td><td>2026-09-16 补录</td><td><a href="回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">电子节气门完整建模</a></td><td>2-1 数学模型 PDF p.1–8</td></tr>
+            <tr><td>04</td><td>2026-09-21</td><td><a href="回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">建模方法、相似系统与线性化</a></td><td>2-1 数学模型 PDF p.8–10</td></tr>
+            <tr><td>05</td><td>2026-09-21 补录</td><td><a href="回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">拉普拉斯变换与基本定理</a></td><td>2-1 数学模型 PDF p.11–14</td></tr>
+            <tr><td>06</td><td>2026-09-28</td><td><a href="回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">初终值、卷积与拉氏反变换</a></td><td>2-1 数学模型 PDF p.14–25</td></tr>
+            <tr><td>07</td><td>2026-09-30</td><td><a href="回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">传递函数、零极点与典型环节（含运放）</a></td><td>2-2 传递函数 PDF p.1–12</td></tr>
+            <tr><td>08</td><td>2026-10-12</td><td><a href="回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">复杂系统建模与函数框图</a></td><td>2-2 传递函数 PDF p.13–21</td></tr>
+            <tr><td>09</td><td>2026-10-14</td><td><a href="回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">框图化简、扰动与时域分析入门</a></td><td>2-2 p.21–24；第三章 p.1–13</td></tr>
+            <tr><td>10</td><td>2026-10-19</td><td><a href="回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">一阶响应与二阶性能指标</a></td><td>第三章 PDF p.14–36</td></tr>
+            <tr><td>11</td><td>2026-10-26</td><td><a href="回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">二阶例题、主导极点降阶与稳定性概念</a></td><td>第三章 PDF p.37–51</td></tr>
+            <tr><td>12</td><td>2026-10-28</td><td><a href="回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">劳斯判据与稳态误差入门</a></td><td>第三章 PDF p.52–76</td></tr>
+            <tr><td>13</td><td>2026-11-02</td><td><a href="回放笔记/2026-11-02_第13讲_稳态误差型别与扰动补偿.html">稳态误差型别与扰动补偿</a></td><td>第三章 PDF p.77–101</td></tr>
+            <tr><td>14</td><td>2026-11-09</td><td><a href="回放笔记/2026-11-09_第14讲_复合控制设计与频率响应.html">复合控制两道大题与频率响应基本概念</a></td><td>第三章收尾；第五章 p.1–6</td></tr>
+            <tr><td>15</td><td>2026-11-11</td><td><a href="回放笔记/2026-11-11_第15讲_奈奎斯特图与二阶谐振.html">奈奎斯特图与二阶谐振</a></td><td>第五章 PDF p.6–18</td></tr>
+            <tr><td>16</td><td>2026-11-16</td><td><a href="回放笔记/2026-11-16_第16讲_开环幅相曲线与典型伯德图.html">开环幅相曲线规律与典型环节 Bode 图</a></td><td>第五章 PDF p.18–32</td></tr>
+            <tr><td>17</td><td>2026-11-23</td><td><a href="回放笔记/2026-11-23_第17讲_开环伯德图与频率辨识.html">开环 Bode 图正画与实验频率辨识</a></td><td>第五章 PDF p.32–39</td></tr>
+            <tr><td>18</td><td>2026-11-25</td><td><a href="回放笔记/2026-11-25_第18讲_Nyquist稳定判据与穿越法.html">Nyquist 稳定判据、穿越法与辅助圆弧</a></td><td>第五章 PDF p.38–48</td></tr>
+            <tr><td>19</td><td>2026-11-30</td><td><a href="回放笔记/2026-11-30_第19讲_含积分环节的频域判稳与稳定裕量.html">含积分环节的 Bode 判稳与双稳定裕度</a></td><td>第五章 PDF p.48–56</td></tr>
+            <tr><td>20</td><td>2026-12-07</td><td><a href="回放笔记/2026-12-07_第20讲_稳定裕量计算与闭环频率特性.html">稳定裕量计算、闭环频响与中频宽带证明</a></td><td>第五章 PDF p.55–64</td></tr>
+            <tr><td>21</td><td>2026-12-09</td><td><a href="回放笔记/2026-12-09_第21讲_控制系统综合与相位超前校正.html">控制系统综合、三频段整形与相位超前校正</a></td><td>第六章课堂投影 PDF p.1–75</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

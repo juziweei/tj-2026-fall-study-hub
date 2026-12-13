@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>拉氏变换速查表 · 车辆工程控制基础</title>
+  <link rel="stylesheet" href="阅读资源/katex/katex.min.css" />
+  <script defer src="阅读资源/katex/katex.min.js"></script>
+  <script defer src="阅读资源/katex/contrib/auto-render.min.js"></script>
+  <style>
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-soft: #f0fdfa;
+  --primary-border: #99f6e4;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --warn-ink: #92400e;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-ink: #991b1b;
+  --solution-bg: #f8fafc;
+  --solution-border: #cbd5e1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.85 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.92em;
+}
+.topbar {
+  background: linear-gradient(135deg, #0f3d4c 0%, #0f766e 100%);
+  color: #fff;
+  padding: 18px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+.topbar-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+.brand-sub { font-size: 12.5px; color: #ccfbf1; margin-top: 2px; }
+.topnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.topnav a {
+  color: #f0fdfa;
+  background: rgba(255, 255, 255, 0.13);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.topnav a:hover, .topnav a.active {
+  background: #ffffff;
+  color: #0f3d4c;
+  text-decoration: none;
+}
+.layout {
+  max-width: 1380px;
+  margin: 22px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.progress-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #115e59;
+  margin-bottom: 6px;
+}
+.progress-bar-bg {
+  height: 8px;
+  background: #ccfbf1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: #0d9488;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); }
+.tool-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s;
+}
+.tool-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.toc-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 12px 0 6px;
+  padding-left: 4px;
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.toc-item:hover { background: #f1f5f9; }
+.toc-item input[type="checkbox"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.toc-item a {
+  color: var(--ink-secondary);
+  display: block;
+  flex: 1;
+}
+.toc-item a:hover { color: var(--primary); text-decoration: none; }
+main.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 14px;
+  padding: 24px 30px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.hero-card h1 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: #0f172a;
+}
+.hero-card blockquote {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  background: var(--primary-soft);
+  border-radius: 10px;
+  color: #134e4a;
+  font-size: 14.5px;
+}
+.hero-card blockquote p { margin: 4px 0; }
+.module-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 32px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.module-title {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ccfbf1;
+  font-size: 21px;
+  color: #0f3d4c;
+  scroll-margin-top: 95px;
+}
+.qtype-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-top: 22px;
+  background: #ffffff;
+  scroll-margin-top: 95px;
+  transition: border-color 0.2s;
+}
+.qtype-card.mastered {
+  border-color: #5eead4;
+  background: linear-gradient(to bottom, #f0fdfa 0%, #ffffff 60px);
+}
+.qtype-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.qtype-header h3 {
+  margin: 0;
+  font-size: 18.5px;
+  color: #0f172a;
+}
+.master-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+h4 {
+  font-size: 16px;
+  color: #0f3d4c;
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 3.5px solid #0d9488;
+}
+p { margin: 10px 0; color: var(--ink-secondary); }
+ul, ol { padding-left: 22px; color: var(--ink-secondary); }
+li { margin: 6px 0; }
+strong { color: #0f172a; }
+blockquote {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  border-radius: 8px;
+  color: var(--warn-ink);
+}
+blockquote p { color: #78350f; margin: 4px 0; }
+details.solution-box {
+  margin: 14px 0 18px;
+  background: var(--solution-bg);
+  border: 1px solid var(--solution-border);
+  border-radius: 10px;
+  padding: 10px 18px;
+}
+details.solution-box > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #0f766e;
+  padding: 4px 0;
+  user-select: none;
+}
+details.solution-box[open] > summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.65;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+}
+tr:nth-child(even) td { background: #fafcfd; }
+img {
+  display: block;
+  max-width: min(100%, 760px);
+  height: auto;
+  margin: 16px auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.math-block {
+  overflow-x: auto;
+  padding: 6px 0;
+  margin: 8px 0;
+}
+.katex { font-size: 1.06em; }
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 95vw;
+  max-height: 92vh;
+  margin: 0;
+  border: none;
+  background: #fff;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .module-section { padding: 18px 16px; }
+  .qtype-card { padding: 16px 14px; }
+}
+@media print {
+  .topbar, .sidebar { display: none; }
+  .layout { display: block; max-width: none; margin: 0; padding: 0; }
+  .module-section, .qtype-card, .hero-card { box-shadow: none; break-inside: avoid; }
+}
+
+    .single-wrap { max-width: 1080px; margin: 26px auto 60px; padding: 0 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">车辆工程控制基础 · 期末 90+ 冲刺实战站</div>
+        <div class="brand-sub">同济大学汽车学院 · 2026 秋 · 戴海峰</div>
+      </div>
+      <nav class="topnav">
+        <a href="index.html">课程总站</a>
+        <a href="期末90分冲刺实战手册.html">🔥 90+ 冲刺手册</a>
+        <a href="第二、三章常用公式速查表.html" class="">二三章公式表</a>
+        <a href="拉氏变换速查表.html" class="active">拉氏变换表</a>
+        <a href="习题详解.html">作业与勘误</a>
+        <a href="课件索引.html">原版课件 PDF</a>
+      </nav>
+    </div>
+  </header>
+  <div class="single-wrap">
+    <main class="module-section" id="main-content">
+      <h1>车辆工程控制基础 · 拉氏变换速查表</h1>
+<p>按本课的单边拉普拉斯变换，$f(t)\longleftrightarrow F(s)$。从左往右查正变换，从右往左查反变换。$u(t)$ 是单位阶跃，表中的信号按因果信号理解。老师在 9 月 21 日课堂要求熟记<strong>冲激、阶跃、斜坡、指数</strong>四类信号。 <a href="回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第 5 讲，19:07–20:06</a></p>
+<h2>常用变换对</h2>
+<div class="table-wrap"><table><thead><tr><th>信号或反变换形状</th><th>时域 $f(t)$</th><th>复频域 $F(s)$</th></tr></thead><tbody><tr><td><strong>单位冲激（单位脉冲）</strong></td><td>$\delta(t)$</td><td>$1$</td></tr><tr><td><strong>单位阶跃</strong></td><td>$u(t)$</td><td>$\dfrac{1}{s}$</td></tr><tr><td><strong>单位斜坡</strong></td><td>$t\,u(t)$</td><td>$\dfrac{1}{s^2}$</td></tr><tr><td><strong>指数</strong></td><td>$e^{pt}u(t)$</td><td>$\dfrac{1}{s-p}$</td></tr><tr><td>正弦</td><td>$\sin(\omega t)u(t)$</td><td>$\dfrac{\omega}{s^2+\omega^2}$</td></tr><tr><td>余弦</td><td>$\cos(\omega t)u(t)$</td><td>$\dfrac{s}{s^2+\omega^2}$</td></tr><tr><td>衰减正弦</td><td>$e^{-at}\sin(\omega t)u(t)$</td><td>$\dfrac{\omega}{(s+a)^2+\omega^2}$</td></tr><tr><td>衰减余弦</td><td>$e^{-at}\cos(\omega t)u(t)$</td><td>$\dfrac{s+a}{(s+a)^2+\omega^2}$</td></tr><tr><td>二重极点</td><td>$t\,e^{pt}u(t)$</td><td>$\dfrac{1}{(s-p)^2}$</td></tr><tr><td>$m$ 重极点</td><td>$\dfrac{t^{m-1}}{(m-1)!}e^{pt}u(t)$</td><td>$\dfrac{1}{(s-p)^m}$，$m=1,2,\ldots$</td></tr><tr><td>延迟冲激</td><td>$\delta(t-\tau)$</td><td>$e^{-\tau s}$，$\tau\geq 0$</td></tr><tr><td>延迟阶跃</td><td>$u(t-\tau)$</td><td>$\dfrac{e^{-\tau s}}{s}$，$\tau\geq 0$</td></tr></tbody></table></div>
+<p>$a&gt;0$ 时，$\dfrac{1}{s+a}\longleftrightarrow e^{-at}u(t)$。看到分母 $s+a$，先读出极点 $-a$，再写指数。上表正弦、余弦中的 $\omega&gt;0$。</p>
+<h2>常用运算</h2>
+<p>设 $F(s)=\mathcal L\{f(t)\}$，$G(s)=\mathcal L\{g(t)\}$。</p>
+<div class="table-wrap"><table><thead><tr><th>运算</th><th>时域</th><th>复频域</th><th>使用条件</th></tr></thead><tbody><tr><td>线性</td><td>$af(t)+bg(t)$</td><td>$aF(s)+bG(s)$</td><td>常数系数可提出，各项分别变换</td></tr><tr><td><strong>复频移</strong></td><td>$e^{-at}f(t)$</td><td>$F(s+a)$</td><td>原式中每个 $s$ 都换成 $s+a$，包括分子</td></tr><tr><td><strong>时间延迟</strong></td><td>$f(t-\tau)u(t-\tau)$</td><td>$e^{-\tau s}F(s)$</td><td>$\tau\geq 0$，信号从 $t=\tau$ 开始</td></tr><tr><td>一阶导数</td><td>$\dot f(t)$</td><td>$sF(s)-f(0^+)$</td><td>对 $t&gt;0$ 的普通导数</td></tr><tr><td>二阶导数</td><td>$\ddot f(t)$</td><td>$s^2F(s)-sf(0^+)-\dot f(0^+)$</td><td>对 $t&gt;0$ 的普通导数</td></tr><tr><td>积分</td><td>$\displaystyle\int_0^t f(\lambda)\,d\lambda$</td><td>$\dfrac{F(s)}s$</td><td>表里的积分从零开始。若积分状态初值为 $z_0$，再加 $z_0/s$</td></tr><tr><td>时域乘 $t$</td><td>$t f(t)$</td><td>$-\dfrac{dF(s)}{ds}$</td><td>右边是对 $s$ 求导，有负号</td></tr><tr><td>时间尺度</td><td>$f(at)$</td><td>$\dfrac1a F(s/a)$</td><td>$a&gt;0$，保留前面的 $1/a$</td></tr><tr><td>卷积</td><td>$(f*g)(t)=\displaystyle\int_0^t f(t-\lambda)g(\lambda)\,d\lambda$</td><td>$F(s)G(s)$</td><td>两个信号均按因果信号处理</td></tr></tbody></table></div>
+<p>零初始条件下，各阶普通导数变换里相应的初值项消失。若把 $t=0$ 的跳变产生的冲激计入导数，改用 $0^-$ 初值。例如 $u(t)$ 的广义导数是 $\delta(t)$，对应 $s(1/s)-u(0^-)=1$。 <a href="回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第 5 讲微分定理</a> · <a href="回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第 6 讲积分、卷积与反变换</a></p>
+<h2>第 51 页那种分式怎么查</h2>
+<ol><li><strong>先分解分母，再拆部分分式。</strong> 实单极点写 $\dfrac{A}{s-p}$。若 $p$ 是 $m$ 重极点，从 $\dfrac{A_1}{s-p}$ 到 $\dfrac{A_m}{(s-p)^m}$ 都列出来。共轭复单极点合成一个二次因子，分子设为一次式。</li><li><strong>二次分母先配方。</strong> 看到 $(s+a)^2+\omega^2$，把分子写成 $M(s+a)+N$。前一项查余弦，后一项把分子凑成 $\omega$ 再查正弦。</li><li><strong>保留查表前的系数。</strong> 对 $t\geq0$，</li></ol>
+<div class="math-block">$$
+\frac{M(s+a)+N}{(s+a)^2+\omega^2}
+\ \longleftrightarrow\
+e^{-at}\left[M\cos(\omega t)+\frac{N}{\omega}\sin(\omega t)\right].
+$$</div>
+<p>用本课建模讲义第 23 页的例题检验这个步骤：</p>
+<div class="math-block">$$
+\frac{s+1}{s(s^2+s+1)}
+=\frac1s-\frac{s}{s^2+s+1}
+\ \longleftrightarrow\
+1-e^{-t/2}\cos\frac{\sqrt3t}{2}
++\frac{1}{\sqrt3}e^{-t/2}\sin\frac{\sqrt3t}{2}.
+$$</div>
+<p>这里 $s^2+s+1=(s+\tfrac12)^2+(\tfrac{\sqrt3}{2})^2$，$-s=-(s+\tfrac12)+\tfrac12$，所以正弦前的系数是 $(1/2)/(\sqrt3/2)=1/\sqrt3$。 <a href="原始课件/2-1控制系统的数学模型%281%29.pdf#page=23">第二章讲义第 23 页</a> · <a href="原始课件/第三章讲义%281%29.pdf#page=51">第三章讲义第 51 页</a></p>
+<h2>算响应时在哪一步用</h2>
+<p>零初始状态下，先算 $C(s)=\Phi(s)R(s)$，再拆分式、查表得到 $c(t)$。$\Phi(s)$ 是从参考输入到输出的闭环传递函数。</p>
+<div class="table-wrap"><table><thead><tr><th>要计算什么</th><th>可以直接写什么</th></tr></thead><tbody><tr><td>单位脉冲响应</td><td>$R(s)=1$，因此 $C(s)=\Phi(s)$</td></tr><tr><td>单位阶跃响应</td><td>$R(s)=1/s$，因此 $C(s)=\Phi(s)/s$</td></tr><tr><td>单位斜坡响应</td><td>$R(s)=1/s^2$，因此 $C(s)=\Phi(s)/s^2$</td></tr><tr><td>初值 $c(0^+)$</td><td>普通响应有有限右初值、零时刻无冲激项时，用 $\displaystyle\lim_{s\to+\infty}sC(s)$</td></tr><tr><td>终值 $c(\infty)$</td><td>先约去 $sC(s)$ 的公共因子，确认其全部极点实部小于零，再算 $\displaystyle\lim_{s\to0}sC(s)$</td></tr></tbody></table></div>
+<p><strong>第五章的正弦稳态响应。</strong> 稳定线性定常系统输入 $A\sin(\omega t+\phi)$，待暂态衰减后，把 $s=j\omega$ 代入相应的传递函数即可得到该频率的幅值和相位变化。稳态输出为 $A\lvert G(j\omega)\rvert\sin[\omega t+\phi+\arg G(j\omega)]$。 <a href="章节合并/第05章_控制系统的频域分析_课件笔记.html">第五章频域分析，第 1–7 页</a></p>
+    </main>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("main-content"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false,
+          strict: "ignore"
+        });
+      }
+    });
+  </script>
+</body>
+</html>

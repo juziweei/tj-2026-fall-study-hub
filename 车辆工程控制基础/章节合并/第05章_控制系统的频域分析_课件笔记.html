@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>第05章_控制系统的频域分析_课件笔记 · 车辆工程控制基础</title>
+<link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="第05章_控制系统的频域分析_课件笔记.md">下载本篇 Markdown</a></div><h3 id="_1">第五章 · 控制系统的频域分析</h3>
+<p>对应<a href="../原始课件/第五章讲义.pdf">第五章原讲义，第 1–64 页</a>。全章用一条开环频率响应回答三个问题：某一频率的信号能通过多少、闭环是否稳定、改变增益后还留有多少稳定裕度。下文原题按 PDF 页码回查，计算中角频率均用 rad/s。</p>
+<h4 id="17">第 1–7 页 · 从正弦输入求稳态输出</h4>
+<p>稳定线性定常系统输入 <span class="math-source">$A\sin(\omega t+\phi)$</span>，暂态衰减后，输出为 <span class="math-source">$A|G(j\omega)|\sin[\omega t+\phi+\arg G(j\omega)]$</span>。频率不变，幅值按模缩放，相位加上相角。实验上用同一频率下稳态输出与输入的幅比、相位差获得一个频响点，改变频率就能逐点作图。</p>
+<p><strong>第 7 页原题。</strong> <span class="math-source">$G(s)=7/(3s+2)$</span>，输入 <span class="math-source">$r(t)=\tfrac17\sin(2t/3+45^\circ)$</span>。代 <span class="math-source">$\omega=2/3$</span> 得 <span class="math-source">$G(j\omega)=7/(2+2j)$</span>，模为 <span class="math-source">$7/(2\sqrt2)$</span>，相角 <span class="math-source">$-45^\circ$</span>。故</p>
+<p><span class="math-source">$$
+c_{ss}(t)=\frac{\sqrt 2}{4}\sin(2t/3).
+$$</span></p>
+<h4 id="823-nyquist">第 8–23 页 · Nyquist 图怎么画</h4>
+<p>把 <span class="math-source">$L(j\omega)=u+jv$</span> 放在复平面，横轴为实部 <span class="math-source">$u$</span>，纵轴为虚部 <span class="math-source">$v$</span>。先标 <span class="math-source">$\omega\to0^+$</span> 和 <span class="math-source">$\omega\to\infty$</span> 两端，求实轴、虚轴交点，最后标频率递增方向。实系数系统的负频率曲线与正频率曲线关于实轴对称。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>典型环节</th>
+<th>正频率轨迹或可识别特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正比例 <span class="math-source">$K$</span></td>
+<td>正实轴上的一个点</td>
+</tr>
+<tr>
+<td>积分 <span class="math-source">$1/(j\omega)$</span>、微分 <span class="math-source">$j\omega$</span></td>
+<td>积分沿负虚轴趋向原点，微分沿正虚轴远离原点</td>
+</tr>
+<tr>
+<td>惯性 <span class="math-source">$1/(1+j\omega T)$</span></td>
+<td><span class="math-source">$(u-\tfrac12)^2+v^2=\tfrac14$</span> 的下半圆，从 1 走到 0</td>
+</tr>
+<tr>
+<td>一阶微分 <span class="math-source">$1+j\omega T$</span></td>
+<td>从 <span class="math-source">$(1,0)$</span> 沿直线 <span class="math-source">$u=1$</span> 向上</td>
+</tr>
+<tr>
+<td>标准二阶低通</td>
+<td>在 <span class="math-source">$\omega_n$</span> 相角到 <span class="math-source">$-90^\circ$</span>。<span class="math-source">$0&lt;\zeta&lt;1/\sqrt2$</span> 时，幅值曲线在 <span class="math-source">$\omega_r=\omega_n\sqrt{1-2\zeta^2}$</span> 处有峰值</td>
+</tr>
+<tr>
+<td>纯延迟 <span class="math-source">$e^{-j\omega\tau}$</span></td>
+<td>单位圆，相角 <span class="math-source">$-\omega\tau$</span> 随频率增加而减小，单位为 rad</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第五章_p11.png" rel="noopener" target="_blank"><img alt="第五章第11页，读出一阶惯性环节的半圆和方向" src="../配图/第五章_p11.png"/></a></p>
+<p>串联系统的幅值相乘、相位相加。有 <span class="math-source">$\nu$</span> 个净积分环节时，对于正增益、其余因子低频归一的系统，起始相角为 <span class="math-source">$-90^\circ\nu$</span>。高频相角再看分子、分母的阶次和零极点位置。含纯延迟时相位随频率继续转动。</p>
+<h4 id="2435-bode">第 24–35 页 · Bode 图先归一化，再叠加</h4>
+<p>纵轴分别为 <span class="math-source">$L_{\rm dB}=20\log_{10}|L(j\omega)|$</span> 和相角，横轴使用对数刻度。增加十倍频率称一 decade。常数 <span class="math-source">$K&gt;0$</span> 贡献 <span class="math-source">$20\log_{10}K$</span> dB；一个原点极点从起始段就给 <span class="math-source">$-20$</span> dB/dec 和 <span class="math-source">$-90^\circ$</span>。一阶惯性在折点 <span class="math-source">$1/T$</span> 后把斜率再减 20 dB/dec，一阶零点则加 20 dB/dec。二阶极点对在 <span class="math-source">$\omega_n$</span> 后减 40 dB/dec，折点附近的实际曲线还依赖阻尼比。</p>
+<p><strong>第 33–34 页原题。</strong> 化成 <span class="math-source">$L=3(1+0.5s)/[(1+2.5s)(1+0.025s)]$</span>。横轴标 <span class="math-source">$0.4,2,40$</span>。由低到高四段斜率依次为 <span class="math-source">$0,-20,0,-20$</span> dB/dec。起始水平线是 <span class="math-source">$20\log_{10}3\approx9.54$</span> dB；到 <span class="math-source">$\omega=2$</span> 的渐近值为 <span class="math-source">$9.54-20\log_{10}(2/0.4)\approx-4.44$</span> dB。相角为 <span class="math-source">$\arctan(0.5\omega)-\arctan(2.5\omega)-\arctan(0.025\omega)$</span>。在各折点附近需区分直线渐近值与精确值。</p>
+<p><a href="../配图/第五章_p33.png" rel="noopener" target="_blank"><img alt="第五章第33页，开环Bode图的原题与分解" src="../配图/第五章_p33.png"/></a></p>
+<h4 id="3539">第 35–39 页 · 从实测曲线辨识模型</h4>
+<p>用低频斜率判断积分环节数，根据低频直线求归一化增益，再按斜率每次增加或减少 20 dB/dec 添一个零点或极点。最后用相位校验。右半平面零点 <span class="math-source">$(1-Ts)$</span> 与左半平面零点 <span class="math-source">$(1+Ts)$</span> 的模完全相同，相角相反；纯延迟也不改变模。只凭幅值不能唯一恢复非最小相位系统。</p>
+<h4 id="3952">第 39–52 页 · 用开环频率曲线判闭环稳定性</h4>
+<p>单位或一般负反馈的闭环特征式为 <span class="math-source">$1+L=0$</span>，故临界点是 <span class="math-source">$-1+j0$</span>。按第 41 页约定，取完整 Nyquist 轨迹，<span class="math-source">$P$</span> 为开环右半平面极点数，<span class="math-source">$N$</span> 为对临界点的<strong>净逆时针</strong>圈数，闭环右半平面极点数 <span class="math-source">$Z=P-N$</span>。严格稳定要求 <span class="math-source">$Z=0$</span> 且闭环没有虚轴极点。若有开环虚轴极点，要按课件第 47–48 页补画绕避极点的映射圆弧。正频率半条轨迹的穿越次数和完整轨迹的圈数须分开计数。</p>
+<p><strong>第 41–42 页原题。</strong> 对 <span class="math-source">$L=K/[(1+0.1s)(1+0.05s)(1+0.01s)]$</span>，<span class="math-source">$K&gt;0$</span>。分母在 <span class="math-source">$s=j\omega$</span> 时的虚部是 <span class="math-source">$0.16\omega-0.00005\omega^3$</span>，非零交点为 <span class="math-source">$\omega=\sqrt{3200}$</span>；实部是 <span class="math-source">$1-0.0065\omega^2=-19.8$</span>。所以轨迹交负实轴于 <span class="math-source">$-K/19.8$</span>。临界增益为 19.8，正增益的严格稳定范围是 <span class="math-source">$0&lt;K&lt;19.8$</span>，上端对应虚轴根。</p>
+<h4 id="5358">第 53–58 页 · 两个裕度读两个交界频率</h4>
+<p>先在幅频图找 <span class="math-source">$|L(j\omega_c)|=1$</span> 的增益交界频率，移到相频图读相角，得到相位裕度 <span class="math-source">$\gamma=180^\circ+\arg L(j\omega_c)$</span>。再在相频图找相角等于 <span class="math-source">$-180^\circ$</span> 的频率 <span class="math-source">$\omega_g$</span>，移到幅频图读增益，得到幅值裕度 <span class="math-source">$G_m=1/|L(j\omega_g)|$</span> 或 <span class="math-source">$G_{m,\mathrm{dB}}=-20\log_{10}|L(j\omega_g)|$</span>。多个交越或开环不稳定时需结合完整 Nyquist 图。</p>
+<p><strong>第 57–58 页例 5-10。</strong> <span class="math-source">$L=a/[s(s+1)(s+5)]$</span>。相角交界处满足 <span class="math-source">$\arctan\omega+\arctan(\omega/5)=90^\circ$</span>，得 <span class="math-source">$\omega_g=\sqrt5$</span>，此处 <span class="math-source">$|L|=a/30$</span>。精确的 <span class="math-source">$\omega_c$</span> 满足 <span class="math-source">$\omega_c^2(1+\omega_c^2)(25+\omega_c^2)=a^2$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><span class="math-source">$a$</span></th>
+<th>精确 <span class="math-source">$\omega_c$</span></th>
+<th>精确相位裕度</th>
+<th>精确幅值裕度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>1.227</td>
+<td><span class="math-source">$25.39^\circ$</span></td>
+<td><span class="math-source">$30/10=3$</span>，即 <span class="math-source">$+9.54$</span> dB</td>
+</tr>
+<tr>
+<td>100</td>
+<td>3.907</td>
+<td><span class="math-source">$-23.65^\circ$</span></td>
+<td><span class="math-source">$30/100=0.3$</span>，即 <span class="math-source">$-10.46$</span> dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>课件按渐近线作图，<span class="math-source">$a=10$</span> 时读得约 <span class="math-source">$19.5^\circ$</span> 和 <span class="math-source">$7.95$</span> dB。将增益放大十倍，整条幅频图上移 20 dB，而相位曲线不动，所以用同一近似应得 <span class="math-source">$7.95-20=-12.05$</span> dB。第 58 页写成约 <span class="math-source">$12$</span> dB，遗漏负号。以闭环特征多项式 <span class="math-source">$s^3+6s^2+5s+a$</span> 作劳斯检验，也得到 <span class="math-source">$0&lt;a&lt;30$</span>。</p>
+<p><a href="../配图/第五章_p58.png" rel="noopener" target="_blank"><img alt="第五章第58页，增益增大后的裕度符号可对照上式核查" src="../配图/第五章_p58.png"/></a></p>
+<h4 id="5964">第 59–64 页 · 从开环读闭环性能</h4>
+<p>单位负反馈下，参考到输出的闭环传函为 <span class="math-source">$T=L/(1+L)$</span>。低频 <span class="math-source">$|L|\gg1$</span> 时，<span class="math-source">$T\approx1$</span>，对应跟踪性能；中频靠近 0 dB 交点，要结合相角判断稳定裕度和动态响应；高频 <span class="math-source">$|L|\ll1$</span> 时，<span class="math-source">$T\approx L$</span>，测量噪声到输出的幅值随之减小。评价扰动抑制时要先看噪声从哪里注入。课件建议在常规设计中让中频以约 <span class="math-source">$-20$</span> dB/dec 穿越 0 dB；这是形状选择，最后仍需用完整模型检验稳定性与指标。</p>
+<h4 id="_2">按课堂回放复习</h4>
+<ul>
+<li><a href="../回放笔记/2026-11-09_第14讲_复合控制设计与频率响应.html">第 14 讲后半 · 正弦稳态、RC 低通，p1–6</a></li>
+<li><a href="../回放笔记/2026-11-11_第15讲_奈奎斯特图与二阶谐振.html">第 15 讲 · 复平面作图、谐振、实轴交点，p6–18</a></li>
+<li><a href="../回放笔记/2026-11-16_第16讲_开环幅相曲线与典型伯德图.html">第 16 讲 · 开环曲线与典型 Bode 图，p18–32</a></li>
+<li><a href="../回放笔记/2026-11-23_第17讲_开环伯德图与频率辨识.html">第 17 讲 · 开环 Bode 图的正画与反求</a></li>
+<li><a href="../回放笔记/2026-11-25_第18讲_Nyquist稳定判据与穿越法.html">第 18 讲 · 幅角原理、Nyquist 判稳与积分环节的辅助圆弧，p38–48</a></li>
+</ul>
+<h3 id="12-1">12 月 1 日更新</h3>
+<ul>
+<li>2026-11-30 · <a href="../回放笔记/2026-11-30_第19讲_含积分环节的频域判稳与稳定裕量.html">含积分环节的频域判稳与稳定裕量</a> · 第五章讲义 PDF p.48–56（每页两张投影片）</li>
+</ul></main></body></html>

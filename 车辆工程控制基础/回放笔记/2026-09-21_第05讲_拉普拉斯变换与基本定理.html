@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-21_第05讲_拉普拉斯变换与基本定理 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-21_第05讲_拉普拉斯变换与基本定理.md" download>下载本篇 Markdown</a></div><h3 id="05">第05讲：拉普拉斯变换、典型信号与基本定理</h3>
+<p><strong>授课时间：2026年9月21日补录，约61分钟。</strong> 对应《2-1控制系统的数学模型》PDF第11–15页；课末写出微分方程例题，留待下一讲继续。</p>
+<h3 id="_1">补录开头 · 为什么从微分方程转入复频域</h3>
+<p><strong>00:08–03:00，《2-1 控制系统的数学模型》PDF 第 10–11 页衔接处。</strong> 老师用前一段板书留下两个问题：含导数的多个环节方程不易消去中间变量，消元后得到的高阶方程也不易直接求解。01:24 左右给出同一条出路：对各式作拉普拉斯变换，用代数运算消元并求解。时域的自变量是时间，变换后是具有实部和虚部的复变量。约 03:00 转入单边拉普拉斯变换的定义。</p>
+<h3 id="_2">课程关键事项</h3>
+<p><strong>【老师明确说明｜19:07–20:06、40:14–40:32】考试会提供常见信号的拉普拉斯正、反变换表；指数、阶跃、冲激、斜坡这四类典型信号仍要求熟记。</strong> 变换性质、初值处理和求解步骤仍需掌握。</p>
+<h3 id="1">1. 为什么引入拉普拉斯变换</h3>
+<p>前面建模有两个困难：联立微分方程时不容易消去中间变量，高阶微分方程即使写出来也不容易直接求解。拉普拉斯变换把时间域中的微分运算变为复频域中的代数运算，从而简化消元和求解。</p>
+<p>课堂采用<strong>单边拉普拉斯变换</strong>，主要研究<span class="math-source">$t\ge0$</span>的信号：</p>
+<p><span class="math-source">$$
+F(s)=\mathcal L\{f(t)\}=\int_0^\infty f(t)e^{-st}\,dt,
+\qquad s=\sigma+j\omega.
+$$</span></p>
+<p><span class="math-source">$F(s)$</span>是<span class="math-source">$f(t)$</span>的象函数，<span class="math-source">$s$</span>是复频率变量，其中实部<span class="math-source">$\sigma$</span>与虚部<span class="math-source">$\omega$</span>分别参与描述指数包络和振荡。</p>
+<h3 id="2">2. 复频率的实部与虚部各起什么作用</h3>
+<p><span class="math-source">$$
+e^{-st}=e^{-\sigma t}e^{-j\omega t}.
+$$</span></p>
+<p><span class="math-source">$e^{-\sigma t}$</span>引入指数衰减或增长，影响积分的收敛；<span class="math-source">$e^{-j\omega t}$</span>模长为1，引入频率和相位信息，本身不改变幅值。</p>
+<p>以<span class="math-source">$f(t)=Ae^{\alpha t}$</span>为例，乘上<span class="math-source">$e^{-st}$</span>后，幅值因子变成<span class="math-source">$e^{-(\sigma-\alpha)t}$</span>。当<span class="math-source">$\sigma&gt;\alpha$</span>时可以收敛。这解释了为什么一些原本随时间增长的信号仍能做拉普拉斯变换。</p>
+<p>课堂给出的常用充分条件是分段连续并满足指数阶增长限制，例如<span class="math-source">$|f(t)|\le Me^{\alpha t}$</span>。相应的<span class="math-source">$\operatorname{Re}(s)&gt;\alpha$</span>属于收敛区域。</p>
+<h3 id="3">3. 四类必须熟悉的典型信号</h3>
+<p>以下信号均按因果信号理解，即<span class="math-source">$t&lt;0$</span>取零。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>时间域信号</th>
+<th>拉氏变换</th>
+<th>核心辨识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指数<span class="math-source">$Ae^{\alpha t}u(t)$</span></td>
+<td><span class="math-source">$A/(s-\alpha)$</span></td>
+<td>指数为<span class="math-source">$-at$</span>时，分母为<span class="math-source">$s+a$</span></td>
+</tr>
+<tr>
+<td>单位阶跃<span class="math-source">$u(t)$</span></td>
+<td><span class="math-source">$1/s$</span></td>
+<td>从0跳到1，并保持</td>
+</tr>
+<tr>
+<td>单位冲激<span class="math-source">$\delta(t)$</span></td>
+<td><span class="math-source">$1$</span></td>
+<td>面积为1的理想瞬时脉冲</td>
+</tr>
+<tr>
+<td>单位斜坡<span class="math-source">$tu(t)$</span></td>
+<td><span class="math-source">$1/s^2$</span></td>
+<td>从0开始，以单位斜率增长</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师强调】指数信号尤其重要，后续反变换经常从<span class="math-source">$1/(s+a)$</span>直接识别<span class="math-source">$e^{-at}$</span>。</strong> 阶跃是指数信号在<span class="math-source">$\alpha=0,A=1$</span>时的特例。斜坡变换可用分部积分得到。</p>
+<h3 id="4">4. 单位冲激：面积、抽取与信号分解</h3>
+<h4 id="_3">用单位面积定义冲激</h4>
+<p>用宽度<span class="math-source">$\Delta t$</span>、高度<span class="math-source">$1/\Delta t$</span>的窄矩形脉冲取极限，可直观理解单位冲激：宽度趋零，高度增大，面积始终为1。</p>
+<p><span class="math-source">$$
+\int_{-\infty}^{\infty}\delta(t)\,dt=1.
+$$</span></p>
+<p>因此<span class="math-source">$A\delta(t)$</span>的强度或面积为<span class="math-source">$A$</span>。只记“零时刻无穷大、其他时刻为零”而漏掉面积条件是不完整的。</p>
+<h4 id="_4">抽取性质</h4>
+<p><span class="math-source">$$
+\int_{-\infty}^{\infty}f(t)\delta(t-t_0)\,dt=f(t_0).
+$$</span></p>
+<p>冲激选择了<span class="math-source">$t_0$</span>时刻的信号值。用周期冲激序列可表示理想采样：</p>
+<p><span class="math-source">$$
+p(t)=\sum_k\delta(t-kT),\qquad
+f(t)p(t)=\sum_k f(kT)\delta(t-kT).
+$$</span></p>
+<p>采样后的冲激面积携带各采样时刻的值，连续信号由此对应到一组离散采样值。</p>
+<h4 id="_5">任意信号的冲激分解</h4>
+<p><span class="math-source">$$
+f(t)=\int_{-\infty}^{\infty}f(\tau)\delta(t-\tau)\,d\tau.
+$$</span></p>
+<p>积分变量是<span class="math-source">$\tau$</span>，<span class="math-source">$t$</span>在积分中作为参数。它表示信号可看成许多不同发生时刻、不同强度冲激的叠加。后续卷积定理和系统冲激响应都与这个想法相关。</p>
+<h3 id="5">5. 基本性质：必须分清“谁在移动”</h3>
+<p>设<span class="math-source">$\mathcal L\{f(t)\}=F(s)$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>性质</th>
+<th>变换关系</th>
+<th>使用条件或含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性</td>
+<td><span class="math-source">$\mathcal L\{af+bg\}=aF+bG$</span></td>
+<td>常数可提出，线性组合逐项变换</td>
+</tr>
+<tr>
+<td>延迟／时移</td>
+<td><span class="math-source">$f(t-T)u(t-T)\leftrightarrow e^{-Ts}F(s)$</span></td>
+<td><span class="math-source">$T\ge0$</span>，整个因果信号延后</td>
+</tr>
+<tr>
+<td>位移／复频移</td>
+<td><span class="math-source">$e^{-at}f(t)\leftrightarrow F(s+a)$</span></td>
+<td>时间域乘指数，复频域移动自变量</td>
+</tr>
+<tr>
+<td>相似／尺度变换</td>
+<td><span class="math-source">$f(at)\leftrightarrow \dfrac1aF(s/a)$</span></td>
+<td>这里取<span class="math-source">$a&gt;0$</span></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="_6">延迟保持信号幅值与形状</h4>
+<p><span class="math-source">$e^{-Ts}$</span>表示纯延时。原信号形状与幅值不变，只在时间轴上向后平移<span class="math-source">$T$</span>。对正弦信号，延迟带来的相位差为<span class="math-source">$-\omega T$</span>，且不同频率对应不同相位差。</p>
+<p>计算延迟时保留<span class="math-source">$f(t-T)u(t-T)$</span>的阶跃条件，指数取负号<span class="math-source">$e^{-Ts}$</span>。时间延迟对应乘<span class="math-source">$e^{-Ts}$</span>，复频移对应将自变量<span class="math-source">$s$</span>替换为<span class="math-source">$s+a$</span>。</p>
+<h4 id="_7">复频移与尺度变换的直观含义</h4>
+<p>时间域乘<span class="math-source">$e^{-at}$</span>可给信号加入衰减包络，对应复频域<span class="math-source">$s$</span>替换为<span class="math-source">$s+a$</span>。若指数为复数，则还涉及频率位置变化，课堂用调制的例子帮助理解。</p>
+<p><span class="math-source">$a&gt;1$</span>时，<span class="math-source">$f(at)$</span>在时间上压缩，频率范围相应拓宽。课堂用音频加快播放后声音变尖说明这一关系；变换式同时包含<span class="math-source">$1/a$</span>幅值系数。</p>
+<h3 id="6">6. 微分定理：把微分方程转成代数方程的关键</h3>
+<p><span class="math-source">$$
+\mathcal L\{\dot f\}=sF(s)-f(0^+),
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\{\ddot f\}=s^2F(s)-sf(0^+)-\dot f(0^+).
+$$</span></p>
+<p>一般形式为</p>
+<p><span class="math-source">$$
+\mathcal L\{f^{(n)}(t)\}
+=s^nF(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0^+).
+$$</span></p>
+<p><strong>【老师强调｜57:17以后】“求一次导就乘<span class="math-source">$s$</span>”只是初始值全为零时的特例。</strong> 初始状态不为零时，必须把各阶初值项逐项写出。</p>
+<p>这里按课件第14页的<span class="math-source">$0^+$</span>约定，对<span class="math-source">$t&gt;0$</span>的普通导数作变换。若将起始跳变产生的冲激也计入导数，则应统一使用<span class="math-source">$0^-$</span>的初值。第06讲板书例题的两种起始处理需要在这一点上区分。</p>
+<p><a href="../配图/回放_1983541_00-59-40.jpg" target="_blank" rel="noopener"><img alt="微分定理与各阶初值，回放59:40" src="../配图/回放_1983541_00-59-40.jpg" /></a></p>
+<p>斜坡、阶跃、冲激之间可以通过求导建立联系，对应变换<span class="math-source">$1/s^2\to1/s\to1$</span>。处理<span class="math-source">$t=0$</span>的跳变时，按所用单边变换约定写出冲激和初值项。</p>
+<h3 id="_8">解题模板与自测</h3>
+<p>对含初值的微分方程：写出输入变换；对输出各阶导数使用微分定理；把<span class="math-source">$Y(s)$</span>项合并；求出<span class="math-source">$Y(s)$</span>；分解成可查表的形式；反变换，并用初始条件和原方程核对。</p>
+<ol>
+<li>为什么<span class="math-source">$e^{2t}$</span>的变换写成<span class="math-source">$1/(s-2)$</span>，而不是<span class="math-source">$1/(s+2)$</span>？收敛条件是什么？</li>
+<li><span class="math-source">$f(t-3)u(t-3)$</span>与<span class="math-source">$e^{-3t}f(t)$</span>分别怎样变换？</li>
+<li>若<span class="math-source">$f(0^+)=2$</span>，<span class="math-source">$\mathcal L\{\dot f\}$</span>为什么不能直接写成<span class="math-source">$sF(s)$</span>？</li>
+<li>冲激的“强度为1”具体指什么？抽取性质中的积分变量是谁？</li>
+</ol>
+<h3 id="_9">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1983541.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1983541.txt">全文转写</a></p>
+<ul>
+<li>00:00-03:00：拉氏变换简化消元和高阶求解</li>
+<li>03:00-09:00：单边定义与复频率实部虚部</li>
+<li>09:00-16:50：收敛区域、增长条件与说明</li>
+<li>16:50-21:50：指数信号与考试变换表要求</li>
+<li>21:50-23:10：单位阶跃</li>
+<li>23:10-27:50：冲激定义及其变换</li>
+<li>27:50-33:20：冲激抽取和理想采样</li>
+<li>33:20-38:10：信号的冲激分解</li>
+<li>38:10-42:10：单位斜坡及四类典型信号关系</li>
+<li>42:10-43:10：线性定理</li>
+<li>43:10-49:20：延迟定理与纯延时</li>
+<li>49:20-53:20：复频移与调制的解释</li>
+<li>53:20-56:30：相似定理与时间压缩</li>
+<li>56:30-59:10：微分定理与初值</li>
+<li>59:10-60:15：微分方程例题引入</li>
+</ul></main></body></html>

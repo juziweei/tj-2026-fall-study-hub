@@ -1,0 +1,188 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-10-28_第12讲_劳斯判据与稳态误差 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-10-28_第12讲_劳斯判据与稳态误差.md" download>下载本篇 Markdown</a></div><h3 id="12">第12讲：劳斯判据、稳定度与稳态误差起点</h3>
+<p><strong>授课时间：2026年10月28日，第7–8节，约95分钟。</strong> 对应第三章讲义PDF第49–76页，并含PI控制对比板书。</p>
+<h3 id="_1">课前回顾 · 哪个极点真正主导输出</h3>
+<p><strong>00:07–05:03，第三章讲义 PDF 第 39–49 页。</strong> 老师从高阶阶跃响应的分解入手：极点决定模态的形态，留数决定它在输出中的权重。附近有零点时该模态的权重可能很小；远离虚轴的左半平面极点对应的分量通常衰减很快。做降阶题先辨认靠近虚轴且附近没有零点的主导极点，再把拟省略的环节写成标准形式，以保留静态增益。约 04:12 转入稳定性的物理判断：扰动撤去后，系统能否回到原平衡状态？</p>
+<h3 id="_2">课程关键事项</h3>
+<p><strong>【交作业｜93:06–93:09】老师明确提醒“下周一把作业带过来交”，即2026年11月2日（周一）。</strong> 补充作业与章作业的具体题目、提交细节按课程群通知核对。</p>
+<p><strong>【老师说明｜61:29–62:20】课堂采用劳斯判据；赫尔维茨行列式法留作有兴趣时自学，老师说掌握其中一种方法即可。</strong></p>
+<h3 id="1">1. 稳定的充要条件：全部闭环特征根在开左半平面</h3>
+<p>在初始平衡状态下给系统一个单位冲激，冲激结束后，输出增量应逐渐衰减到零。对这里研究的有限维连续LTI模型，渐近稳定要求</p>
+<p><span class="math-source">$$
+\operatorname{Re}(p_i)&lt;0\quad\text{for all }i.
+$$</span></p>
+<p><a href="../配图/第03章_课件p52.png" target="_blank" rel="noopener"><img alt="稳定条件与不同极点位置，第三章讲义PDF第52页" src="../配图/第03章_课件p52.png" /></a></p>
+<ul>
+<li>左半平面模态衰减；右半平面模态增长。</li>
+<li>简单虚轴极点可能产生持续振荡；简单原点极点可能留下常值，均不满足这里的渐近稳定要求。</li>
+<li>虚轴或原点重极点会在相应模态中产生<span class="math-source">$t$</span>的多项式因子，响应可能无界增长。</li>
+</ul>
+<p><strong>【老师强调】闭环稳定性由闭环特征方程判断。</strong> 稳定的一阶标准模型要求时间常数为正，稳定的二阶标准模型要求<span class="math-source">$\omega_n&gt;0,\zeta&gt;0$</span>。</p>
+<p>给定闭环特征方程后，闭环零点不改变这些特征根。<strong>调整控制器零点会改变闭环特征方程，因而可能改变稳定性</strong>，后面的PI例题体现了这一点。若模型存在不稳定零极点约消，还需检查被约消模态对应的内部稳定性。</p>
+<h3 id="2">2. 系数同号、无缺项只是必要条件</h3>
+<p>写成</p>
+<p><span class="math-source">$$
+D(s)=a_0s^n+a_1s^{n-1}+\cdots+a_n,
+\qquad a_0&gt;0.
+$$</span></p>
+<p>渐近稳定要求各项系数全正且无缺项。若有负系数或缺项，可直接排除严格稳定；<strong>全部正仍不保证高阶系统稳定</strong>。是否有右半平面根还需劳斯等方法判断。</p>
+<h3 id="3">3. 劳斯阵列：首列变号次数等于右半平面根数</h3>
+<p>前两行交错取多项式系数，不足处补零：</p>
+<p><span class="math-source">$$
+\begin{array}{c|cccc}
+s^n&amp;a_0&amp;a_2&amp;a_4&amp;\cdots\\
+s^{n-1}&amp;a_1&amp;a_3&amp;a_5&amp;\cdots\\
+s^{n-2}&amp;b_1&amp;b_2&amp;b_3&amp;\cdots\\
+s^{n-3}&amp;c_1&amp;c_2&amp;c_3&amp;\cdots
+\end{array}
+$$</span></p>
+<p><span class="math-source">$$
+b_1=\frac{a_1a_2-a_0a_3}{a_1},\qquad
+b_2=\frac{a_1a_4-a_0a_5}{a_1},\qquad
+c_1=\frac{b_1a_3-a_1b_2}{b_1}.
+$$</span></p>
+<p>后续每行由前两行计算，分母是上一行首元素。<strong>【老师强调】首列符号改变几次，就有几个实部为正的根；不是数“正实数根”，复根也计入。</strong></p>
+<p>首系数取正、并正确处理特殊情况后，严格稳定要求首列均正且无虚轴根。整行可同除一个正数以简化计算，保持第一列符号不变。</p>
+<h4 id="_3">普通例题：系数全正仍可能不稳定</h4>
+<p><span class="math-source">$$
+D(s)=s^4+2s^3+3s^2+4s+5.
+$$</span></p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;5\\s^3&amp;2&amp;4&amp;0\\s^2&amp;1&amp;5&amp;0\\s^1&amp;-6&amp;0&amp;0\\s^0&amp;5&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>首列<span class="math-source">$1,2,1,-6,5$</span>变号两次，有两个右半平面根，故不稳定。</p>
+<h3 id="4">4. 参数范围例题：边界一般不能算作稳定区间</h3>
+<p>单位反馈开环</p>
+<p><span class="math-source">$$
+G(s)=\frac K{s(s+2)(s^2+s+1)}
+$$</span></p>
+<p>对应闭环特征多项式</p>
+<p><span class="math-source">$$
+D(s)=s^4+3s^3+3s^2+2s+K.
+$$</span></p>
+<p>劳斯阵列：</p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;K\\s^3&amp;3&amp;2&amp;0\\s^2&amp;7/3&amp;K&amp;0\\
+s^1&amp;2-9K/7&amp;0&amp;0\\s^0&amp;K&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>首列均正要求<span class="math-source">$K&gt;0$</span>且<span class="math-source">$2-9K/7&gt;0$</span>：</p>
+<p><span class="math-source">$$
+\boxed{0&lt;K&lt;\frac{14}{9}}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p60.png" target="_blank" rel="noopener"><img alt="参数稳定范围例题，第三章讲义PDF第60页" src="../配图/第03章_课件p60.png" /></a></p>
+<p><span class="math-source">$K=14/9$</span>时出现虚轴根，属于稳定边界，不包括在严格稳定区间内。由辅助二次式可得该处振荡角频率<span class="math-source">$\sqrt{2/3}$</span>。将<span class="math-source">$(s+2)$</span>归一化为<span class="math-source">$2(1+s/2)$</span>后，标准因式形式中的开环增益系数为<span class="math-source">$K/2$</span>。</p>
+<h3 id="5">5. 相对稳定性：平移变量后仍用劳斯</h3>
+<p>若要判断多少根在<span class="math-source">$\operatorname{Re}(s)=-a$</span>右侧，令</p>
+<p><span class="math-source">$$
+s=z-a.
+$$</span></p>
+<p>原问题变成判断新多项式<span class="math-source">$D(z-a)$</span>有多少根位于<span class="math-source">$z$</span>右半平面。若要所有闭环根比<span class="math-source">$-a$</span>更靠左，则要求新多项式严格稳定。这可用于分析衰减速度或相对稳定程度，但高阶参数不等式可能难以手算。</p>
+<h4 id="61">课件第61页的计算校正</h4>
+<p>页首给出的原式为</p>
+<p><span class="math-source">$$
+D(s)=s^3+7s^2+14s+8=(s+1)(s+2)(s+4).
+$$</span></p>
+<p>按此式作<span class="math-source">$s=z-1$</span>替换，<strong>正确结果是</strong></p>
+<p><span class="math-source">$$
+D(z-1)=z^3+4z^2+3z=z(z+1)(z+3),
+$$</span></p>
+<p>并不是该页后续写的<span class="math-source">$z^3+4z^2+3z+14$</span>。按页首题目，原根为<span class="math-source">$-1,-2,-4$</span>，<strong>严格在<span class="math-source">$-1$</span>右侧的根为0个，另有1根恰在边界上。</strong></p>
+<p><a href="../配图/第03章_课件p61.png" target="_blank" rel="noopener"><img alt="原式与替换后常数项存在不一致的课件页，第三章讲义PDF第61页" src="../配图/第03章_课件p61.png" /></a></p>
+<p>若使用该页后面的<span class="math-source">$+14$</span>阵列，确实会得到两个右半平面根，但那对应原多项式常数项22，不能与页首的8混用。<strong>做题以实际题面为准，并自行展开核对。</strong></p>
+<h3 id="6-00">6. 特殊情况一：首元素为0，但整行不全为0</h3>
+<p>用<span class="math-source">$\varepsilon&gt;0$</span>代替这个0，继续计算，最后考察<span class="math-source">$\varepsilon\to0^+$</span>时的首列符号。</p>
+<p>例：<span class="math-source">$D=s^4+s^3+3s^2+3s+2$</span>。</p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;2\\s^3&amp;1&amp;3&amp;0\\s^2&amp;\varepsilon&amp;2&amp;0\\
+s^1&amp;3-2/\varepsilon&amp;0&amp;0\\s^0&amp;2&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>当<span class="math-source">$\varepsilon\to0^+$</span>时，<span class="math-source">$3-2/\varepsilon&lt;0$</span>，首列两次变号，有两个右半平面根。<strong>用极限确定首列符号，尤其要保留含参数项的符号条件。</strong></p>
+<h3 id="7-0">7. 特殊情况二：某一行全为0</h3>
+<p>用上一行构造辅助多项式<span class="math-source">$A(s)$</span>，求导<span class="math-source">$A'(s)$</span>，将导数系数填入全零行，再继续列阵。还必须分析辅助多项式的根，检查虚轴根等情况。</p>
+<p>课堂例子：</p>
+<p><span class="math-source">$$
+D=s^5+s^4+5s^3+5s^2+6s+6.
+$$</span></p>
+<p>第三行全零，上一行对应<span class="math-source">$A=s^4+5s^2+6$</span>。求导<span class="math-source">$A'=4s^3+10s$</span>，以4、10替代全零行。</p>
+<p><a href="../配图/第03章_课件p64.png" target="_blank" rel="noopener"><img alt="全零行、辅助多项式与虚轴根，第三章讲义PDF第64页" src="../配图/第03章_课件p64.png" /></a></p>
+<p>虽然续算首列均正，但</p>
+<p><span class="math-source">$$
+D=(s+1)(s^2+2)(s^2+3),
+$$</span></p>
+<p>存在<span class="math-source">$\pm j\sqrt2,\pm j\sqrt3$</span>，故为临界稳定而非渐近稳定。<strong>【老师强调】全零行意味着存在关于原点对称的一组根；辅助方程用于进一步确定这些根的位置。</strong> 辅助根若含右半平面根则不稳定；若为简单虚轴根，则结合其余根判断临界情况。</p>
+<h3 id="8-pi">8. PI与纯积分对比：增加积分不保证稳定</h3>
+<p>课堂被控对象<span class="math-source">$G_p=10/[s(s+5)]$</span>，比较<span class="math-source">$G_{c1}=0.5+1/s$</span>与<span class="math-source">$G_{c2}=1/s$</span>。</p>
+<p>PI控制时：</p>
+<p><span class="math-source">$$
+L_1=\frac{5s+10}{s^2(s+5)},\qquad
+D_1=s^3+5s^2+5s+10.
+$$</span></p>
+<p>三阶劳斯条件<span class="math-source">$5\times5&gt;10$</span>成立，首列为<span class="math-source">$1,5,3,10$</span>，系统稳定。</p>
+<p>纯积分时：</p>
+<p><span class="math-source">$$
+L_2=\frac{10}{s^2(s+5)},\qquad
+D_2=s^3+5s^2+10.
+$$</span></p>
+<p>缺少<span class="math-source">$s$</span>项，已不满足稳定必要条件；劳斯首列<span class="math-source">$1,5,-2,10$</span>有两次变号。</p>
+<p><a href="../配图/回放_1951785_01-08-20.jpg" target="_blank" rel="noopener"><img alt="PI与纯积分的课堂对比，回放68:20" src="../配图/回放_1951785_01-08-20.jpg" /></a></p>
+<p><strong>【老师希望记住的例子】将PI写成<span class="math-source">$(0.5s+1)/s$</span>，可直接读出积分极点0和零点<span class="math-source">$-2$</span>。</strong> 本例中该PI控制使闭环稳定；纯积分控制下闭环有两个右半平面根。积分用于改善稳态性能，控制器参数的选取同时受闭环稳定性约束。</p>
+<h3 id="9">9. 误差与偏差：量纲和标定关系必须说清</h3>
+<p>恒温箱中，给定电压减反馈电压是<strong>偏差</strong>，单位为伏；希望温度减实际温度是<strong>物理误差</strong>，单位为摄氏度。两者通过传感器的标定关系换算。</p>
+<p>一般框图的比较点偏差为</p>
+<p><span class="math-source">$$
+E=R-HC.
+$$</span></p>
+<p>若参考采用相同反馈标定<span class="math-source">$R=HC_r$</span>，则</p>
+<p><span class="math-source">$$
+E=H(C_r-C),\qquad E_{phys}=C_r-C=E/H.
+$$</span></p>
+<p><strong>【老师说明】后续课堂所说的误差信号，通常按比较点偏差<span class="math-source">$E$</span>分析。</strong> 单位反馈时两者可重合；非单位反馈时要保留换算关系。</p>
+<h3 id="10">10. 稳态误差计算的起点：叠加与终值定理</h3>
+<p>若扰动在<span class="math-source">$G_1$</span>之后、<span class="math-source">$G_2$</span>之前相加，外层反馈为<span class="math-source">$H$</span>：</p>
+<p><span class="math-source">$$
+C=G_2(G_1E+N),\qquad E=R-HC,
+$$</span></p>
+<p><span class="math-source">$$
+E=\frac{R}{1+G_1G_2H}-\frac{HG_2N}{1+G_1G_2H}
+=E_R+E_N.
+$$</span></p>
+<p>参考作用和扰动作用分别求：算<span class="math-source">$E_R$</span>时令<span class="math-source">$N=0$</span>，算<span class="math-source">$E_N$</span>时令<span class="math-source">$R=0$</span>。<strong>后一种情况下比较点为“0减反馈”，因此扰动项带负号。</strong></p>
+<p>当<span class="math-source">$sE(s)$</span>的全部极点都位于开左半平面、终值存在时，可用终值定理：</p>
+<p><span class="math-source">$$
+e_{ss}=\lim_{s\to0}sE(s)
+=\lim_{s\to0}sE_R(s)+\lim_{s\to0}sE_N(s).
+$$</span></p>
+<p><a href="../配图/第03章_课件p76.png" target="_blank" rel="noopener"><img alt="扰动作用下的偏差与稳态误差，第三章讲义PDF第76页" src="../配图/第03章_课件p76.png" /></a></p>
+<p>课件第76页的扰动传递函数和下方终值式都带负号。扰动在 <span class="math-source">$G_2$</span> 前以正号接入，反馈从比较点的负端进入，故 <span class="math-source">$R=0$</span> 时 <span class="math-source">$E=-HC$</span>。若题目要求误差大小，最后取绝对值。</p>
+<p><strong>【老师强调】参考引起的偏差主要由输入及环路传递函数<span class="math-source">$L=G_1G_2H$</span>决定。</strong> 扰动误差还与扰动注入位置有关。系统结构参数、输入及扰动的大小、参数变化都会影响精度。</p>
+<p>稳态误差分析以闭环稳定、相关终值存在为前提。误差计算前应先判稳定性，再核对终值定理的极点条件；增益设计同时考虑精度与稳定性。本讲内容到这一计算框架为止。</p>
+<h3 id="_4">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951785.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951785.txt">全文转写</a></p>
+<ul>
+<li>00:00-05:03：主导极点与稳定性复习</li>
+<li>05:03-10:09：冲激响应与稳定条件</li>
+<li>10:09-18:30：闭环极点必须全在左半平面</li>
+<li>18:30-22:39：稳定系数的必要条件</li>
+<li>22:39-29:10：劳斯阵列构造</li>
+<li>29:10-31:37：首列变号与右半平面根数</li>
+<li>31:37-33:29：系数全正仍不稳定的例题</li>
+<li>33:29-40:33：含参数的稳定范围</li>
+<li>40:33-51:23：变量平移与相对稳定性</li>
+<li>51:23-52:58：稳定边界距离的拓展</li>
+<li>52:58-55:17：首元素为零的处理</li>
+<li>55:17-62:23：全零行和辅助多项式</li>
+<li>62:23-64:11：赫尔维茨法的说明</li>
+<li>64:11-74:04：PI与纯积分稳定性对比</li>
+<li>74:04-84:33：偏差与物理误差的标定</li>
+<li>84:33-88:08：稳态误差与终值定理</li>
+<li>88:08-93:06：扰动误差的框图推导</li>
+<li>93:06-93:42：下周一交作业提醒</li>
+</ul></main></body></html>

@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-09_第14讲_复合控制设计与频率响应 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-09_第14讲_复合控制设计与频率响应.md" download>下载本篇 Markdown</a></div><h3 id="14">第 14 讲 · 复合控制设计与频率响应</h3>
+<p>2026 年 11 月 9 日，第 7–8 节。前半有课堂板书，后半从第五章频域分析的封面讲至 p6 的 RC 环节。Look 讲次 98278_1951798。</p>
+<h3 id="_1">课前回顾 · 给定和扰动分别从哪里进入</h3>
+<p><strong>00:00–11:15。</strong> 回放开头正在回顾第三章：按叠加原理分别计算给定偏差和外部扰动偏差，再合成并取终值。提高扰动点之前的增益可改善抑制效果；环路增益大时，还须特别注意传感器误差。接着回顾三类误差系数、用 PI 提高型别时的稳定性复核，又把 11 月 2 日末尾输入量补偿的 <span class="math-source">$G_c=1/G_2$</span> 写回黑板。11:15 后转向另一个设计目标：使输出对可测扰动不敏感。<a href="../原始课件/第三章讲义%281%29.pdf#page=84">第三章 p84–101</a></p>
+<h3 id="_2">两种补偿各消去哪条通道</h3>
+<p>11:15–19:35。单位反馈中，扰动 <span class="math-source">$N$</span> 在 <span class="math-source">$G_1$</span> 后以正号进入，同时取它的测量值经 <span class="math-source">$G_c$</span> 在 <span class="math-source">$G_1$</span> 前以负号进入。令 <span class="math-source">$R=0$</span>，由 <span class="math-source">$C=G_2[G_1(-C-G_cN)+N]$</span> 得</p>
+<p><span class="math-source">$$
+\frac{C}{N}=\frac{G_2(1-G_1G_c)}{1+G_1G_2}.
+$$</span></p>
+<p>令 <span class="math-source">$G_c=1/G_1$</span>，两路扰动在名义模型中恰好抵消。上一讲输入量补偿要求 <span class="math-source">$E/R=0$</span>；这一题干扰量补偿要求 <span class="math-source">$C/N=0$</span>。两图包围的通道不同，取倒数时先圈出是哪一个环节。老师举主动悬架为例，若路面起伏可测，可据此前馈调节悬架以减少车身振动。实际还受逆模型能否实现和测量精度限制。</p>
+<p><a href="../配图/回放_1951798_板书13-50.png" target="_blank" rel="noopener"><img alt="11月9日13:50，测得扰动进入两个加法点的实际板书" src="../配图/回放_1951798_板书13-50.png" /></a></p>
+<h3 id="6">第三章板书题一 · 混合输入中的系数 6</h3>
+<p>两套单位反馈系统的开环分别是 <span class="math-source">$L_1=10/[s(s+4)]$</span> 和 <span class="math-source">$L_2=10(s+1)/[s^2(s+4)]$</span>，输入 <span class="math-source">$r(t)=4+6t+3t^2$</span>（<span class="math-source">$t\geq0$</span>）。板书要求会用两种方法。</p>
+<ol>
+<li><span class="math-source">$R=4/s+6/s^2+6/s^3$</span>，分别代 <span class="math-source">$E_i=R/(1+L_i)$</span>，在闭环稳定条件下求 <span class="math-source">$\lim_{s\to0}sE_i(s)$</span>。两套闭环均稳定，第一套的偏差无界，第二套的稳态偏差为 <span class="math-source">$2.4$</span>。</li>
+<li>三个基准输入取 <span class="math-source">$1,t,t^2/2$</span>，对应系数是 <span class="math-source">$4,6,6$</span>。第一套 I 型，<span class="math-source">$K_v=2.5$</span> 但 <span class="math-source">$K_a=0$</span>，最后一项使总误差无界。第二套 II 型，常量和斜坡贡献均为零，<span class="math-source">$K_a=10/4=2.5$</span>，故 <span class="math-source">$e_{ss}=6/2.5=2.4$</span>。</li>
+</ol>
+<p>28:00 变式删掉第二套分子上的 <span class="math-source">$(s+1)$</span>。此时虽形式上仍有 <span class="math-source">$K_a=2.5$</span>，特征方程 <span class="math-source">$s^3+4s^2+10=0$</span> 的劳斯首列为 <span class="math-source">$1,4,-2.5,10$</span>，有两个右半平面根。因此 <strong>2.4 已不成立</strong>。原题在对象前加 PI，删零点后相当于只加积分。老师借此强调，改变型别后应验闭环稳定。</p>
+<p><a href="../配图/回放_1951798_板书22-50.png" target="_blank" rel="noopener"><img alt="11月9日22:50，两个单位反馈系统与复合给定的实际板书" src="../配图/回放_1951798_板书22-50.png" /></a></p>
+<h3 id="_3">第三章板书题二 · 抗扰、超调量和峰值时间分别约束什么</h3>
+<p>33:50–42:20。图中 <span class="math-source">$G_1=K_1$</span>，<span class="math-source">$G_2=1/s^2$</span>，速度反馈 <span class="math-source">$G_f=K_fs$</span>。要求阶跃超调量为 25%、峰值时间为 2 s，并且输出不受 <span class="math-source">$N$</span> 影响。老师先按扰动通道求补偿，再给出二阶指标公式。下列数值据板书补算。</p>
+<ol>
+<li>扰动一路在输出端相加，另一路经 <span class="math-source">$G_N$</span> 在 <span class="math-source">$G_2$</span> 前相加。两者抵消要求 <span class="math-source">$1+G_NG_2=0$</span>，即 <span class="math-source">$G_N=-1/G_2=-s^2$</span>。这是理想补偿条件，实际系统不能直接实现理想二阶微分。</li>
+<li>在 <span class="math-source">$N=0$</span> 时，两条反馈共用输出，<span class="math-source">$C/R=K_1/(s^2+K_1K_fs+K_1)$</span>。与标准分母比较，<span class="math-source">$K_1=\omega_n^2$</span>、<span class="math-source">$K_1K_f=2\zeta\omega_n$</span>。</li>
+<li>令 <span class="math-source">$\omega_d=\pi/t_p=\pi/2$</span>，<span class="math-source">$\alpha=\zeta\omega_n=-\ln(0.25)/t_p=\ln 4/2$</span>。故 <span class="math-source">$K_1=\omega_d^2+\alpha^2\approx2.948$</span>，<span class="math-source">$K_f=2\alpha/K_1\approx0.470$</span>。代回 <span class="math-source">$e^{-\alpha t_p}=0.25$</span> 可以复核超调量。</li>
+</ol>
+<p><a href="../配图/回放_1951798_板书41-50.png" target="_blank" rel="noopener"><img alt="11月9日41:50，抗扰前馈和二阶设计指标的实际板书" src="../配图/回放_1951798_板书41-50.png" /></a></p>
+<p><strong>42:20–01:02:50，第三章小结与第五章范围。</strong> 老师重申欠阻尼标准二阶的上升时间、峰值时间、调整时间和超调量要会算。以主导极点简化高阶系统时保留直流增益。约 55 分钟确认本课跳过第四章根轨迹。第五章先建立频率特性与作图方法，再讲几何稳定判据和相对稳定性，最后讲闭环特性。时域和频域指标的关系随相关内容穿插。</p>
+<h3 id="_4">从时域响应到频率响应</h3>
+<p>第五章不再只看一次阶跃的上升时间、峰值和终值，而是在输入 <span class="math-source">$r(t)=A\sin\omega t$</span> 后，等暂态衰减，再测稳态输出的振幅和相位。同一个系统在不同 <span class="math-source">$\omega$</span> 处可以表现出不同的衰减和滞后。01:01:05 出现章节内容，01:02:50 展示输入与稳态输出的同频正弦图。<a href="../原始课件/第五章讲义.pdf#page=1">第五章 p1–2</a></p>
+<p>稳定、线性、定常是本讲用传递函数得到稳态正弦响应的条件。线性使幅值按比例缩放，定常意味着改变起始时间只产生相应平移，稳定使系统自身的暂态模态衰减。最终留下的两条信息是幅比和相位差：</p>
+<p><span class="math-source">$$
+\frac{A_{\rm out}}{A_{\rm in}}=|G(j\omega)|,\qquad
+\phi_{\rm out}-\phi_{\rm in}=\arg G(j\omega).
+$$</span></p>
+<h3 id="s-j">为什么可以把传递函数里的 s 换成 jω</h3>
+<p>01:09:40 的板面把 <span class="math-source">$G(s)$</span> 乘以 <span class="math-source">$A\omega/(s^2+\omega^2)$</span>。在输入频率有限且 <span class="math-source">$\omega&gt;0$</span> 时，输入引入共轭极点 <span class="math-source">$\pm j\omega$</span>。系统稳定，自身极点只贡献衰减的暂态。留在 <span class="math-source">$\pm j\omega$</span> 的两项分别为</p>
+<p><span class="math-source">$$
+\frac{A}{2j}G(j\omega)e^{j\omega t},
+\qquad -\frac{A}{2j}G(-j\omega)e^{-j\omega t}.
+$$</span></p>
+<p>实系数系统满足 <span class="math-source">$G(-j\omega)=\overline{G(j\omega)}$</span>，两项相加即 <span class="math-source">$A|G(j\omega)|\sin[\omega t+\arg G(j\omega)]$</span>。频率相同；图解时把输入的初相位也加回去。<a href="../原始课件/第五章讲义.pdf#page=3">第五章 p3–4</a></p>
+<p><a href="../配图/回放_1951798_01-12-45.jpg" target="_blank" rel="noopener"><img alt="11月9日01:12:45，从共轭项合成输出正弦；第五章p3" src="../配图/回放_1951798_01-12-45.jpg" /></a></p>
+<h3 id="_5">实部、虚部、模、相角是同一个复数的四种读数</h3>
+<p>写成 <span class="math-source">$G(j\omega)=U+jV=A(\omega)e^{j\phi(\omega)}$</span>。于是 <span class="math-source">$U=A\cos\phi$</span>、<span class="math-source">$V=A\sin\phi$</span>、<span class="math-source">$A=\sqrt{U^2+V^2}$</span>。相角须根据实虚部共同确定象限，可用 <span class="math-source">$\operatorname{atan2}(V,U)$</span>。相位领先或滞后可由相同零交叉点的水平距离得到；当输出领先时 <span class="math-source">$\phi&gt;0$</span>。相位用 rad 时，同频输出相对输入滞后 <span class="math-source">$\Delta t$</span> 对应 <span class="math-source">$\phi=-\omega\Delta t$</span>，相位周期为 <span class="math-source">$2\pi$</span>。<a href="../原始课件/第五章讲义.pdf#page=4">第五章 p4–5</a></p>
+<h3 id="rc">怎样获得频率特性 · RC 低通例题</h3>
+<p>01:25:55 出现三种途径：从微分方程求正弦稳态，从已有 <span class="math-source">$G(s)$</span> 代 <span class="math-source">$s=j\omega$</span>，或在多个频率上实际测量幅比和相位差。实验测量在暂态衰减后取数据，每个频率给出一个复数点。</p>
+<p>01:27:15 的 RC 电路以电容两端电压为输出，<span class="math-source">$T=RC$</span>，<span class="math-source">$G(s)=1/(1+Ts)$</span>。所以</p>
+<p><span class="math-source">$$
+|G(j\omega)|=\frac1{\sqrt{1+(T\omega)^2}},
+\qquad \phi=-\arctan(T\omega).
+$$</span></p>
+<p><span class="math-source">$\omega T\ll1$</span> 时，幅比接近 1、相位近 0；<span class="math-source">$\omega T\gg1$</span> 时，幅比很小、相位接近 <span class="math-source">$-90^\circ$</span>。在 <span class="math-source">$\omega=1/T$</span>，幅比 <span class="math-source">$1/\sqrt 2$</span>、相角 <span class="math-source">$-45^\circ$</span>。频率响应描述系统的固有输入输出关系，与选哪一给定正弦的幅值无关。<a href="../原始课件/第五章讲义.pdf#page=5">第五章 p5–6</a></p>
+<h3 id="_6">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951798.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951798.txt">全文转写</a></p>
+<ul>
+<li>00:00–11:15　第三章回顾：两个外部输入、内部参数、静态误差系数、PI 与输入量补偿</li>
+<li>11:15–19:35　板书：把可测扰动分两路抵消，主动悬架的例子</li>
+<li>19:35–32:50　两种方法算混合输入的偏差，删去 PI 零点后再判闭环稳定</li>
+<li>32:50–42:20　板书：超调量 25%、峰值时间 2 秒与完全抗扰，求前馈环节和反馈参数</li>
+<li>42:20–55:40　第三章总结：五项时域指标、低阶近似、劳斯判据与误差；中间课间</li>
+<li>55:40–01:02:50　转入第五章，介绍实验求频率特性、章节顺序、几何稳定判据与相对稳定性</li>
+<li>01:02:50–01:16:05　从正弦输入、衰减瞬态推导复频率响应，p2–4</li>
+<li>01:16:05–01:27:15　幅比、相位差、实虚部和测量方法，p4–5</li>
+<li>01:27:15–01:34:00　RC 低通的频率响应，电容电压连续与信号平滑，p6；留下傅里叶和拉普拉斯的衔接问题</li>
+</ul></main></body></html>

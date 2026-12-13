@@ -1,0 +1,1045 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第02章_控制系统的数学模型 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="第02章_控制系统的数学模型.md" download>下载本篇 Markdown</a></div><h3 id="_1">第二章：控制系统的数学模型</h3>
+<p>授课范围：9月16日至10月14日。内容分为物理建模、拉氏变换、传递函数和函数框图四条主线。</p>
+<p><strong><a href="../课程关键事项.html">课程成绩、交作业日期与老师说明的要求</a></strong></p>
+<h4 id="_2">各讲开头的知识衔接</h4>
+<ul>
+<li><a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲 · 接回电子节气门的建模问题</a>。01:03–03:40，《2-1 控制系统的数学模型》PDF 第 1–2 页。</li>
+<li><a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲 · 节气门的三阶方程是怎样连出来的</a>。00:30–05:10，《2-1 控制系统的数学模型》PDF 第 2–8 页。</li>
+<li><a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲 · 为什么从微分方程转入复频域</a>。00:08–03:00，《2-1 控制系统的数学模型》PDF 第 10–11 页衔接处。</li>
+<li><a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲 · 从典型信号接到含初值求解</a>。00:02–04:46，《2-1 控制系统的数学模型》PDF 第 11–15 页。</li>
+<li><a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲 · 反变换怎样读出衰减和振荡</a>。00:28–16:13，《2-1 控制系统的数学模型》PDF 第 16–25 页，接《2-2 传递函数》第 1 页。</li>
+<li><a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲 · 传递函数里的零点、极点各管什么</a>。00:20–06:45，《2-2 传递函数》PDF 第 1–12 页。</li>
+<li><a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲 · 四条移点规则怎样自己推</a>。00:10–04:02，《2-2 传递函数》PDF 第 13–17、20–22 页。</li>
+</ul>
+<h3 id="_3">章节目录</h3>
+<ul>
+<li><a href="#module-1">1. 物理建模、机械等效与线性化</a></li>
+<li><a href="#module-2">2. 拉普拉斯变换与含初值求解</a></li>
+<li><a href="#module-3">3. 卷积、冲激响应与反变换</a></li>
+<li><a href="#module-4">4. 传递函数、零极点与典型环节</a></li>
+<li><a href="#module-5">5. 复杂机构、电路与机电耦合例题</a></li>
+<li><a href="#module-6">6. 函数框图、化简与扰动分析</a></li>
+</ul>
+<p><a id="module-1"></a></p>
+<h3 id="1">1. 物理建模、机械等效与线性化</h3>
+<h4 id="11">1.1 建模四步，真正困难常在最后一步</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲</a>。</p>
+<ol>
+<li><strong>划分环节。</strong> 根据物理功能与连接关系，把系统拆成可描述的部分。</li>
+<li><strong>确定输入输出。</strong> 每个环节分别选取输入量、输出量，必要时引入中间位移、电流、力等变量。</li>
+<li><strong>列原始方程。</strong> 根据牛顿定律、基尔霍夫定律等写出各环节关系，并说明刚性、线性、忽略某些效应等假设。</li>
+<li><strong>联立消元。</strong> 消去内部变量，使最终方程只含系统的输入、输出及结构参数。</li>
+</ol>
+<p><a href="../配图/第02章_建模_课件p8.png" target="_blank" rel="noopener"><img alt="节气门最终模型与建模四步，建模课件PDF第8页" src="../配图/第02章_建模_课件p8.png" /></a></p>
+<p>前一讲的电子节气门模型说明，同一系统可以同时包含机械、电气和电磁过程。各子环节方程联立消元后，才形成整体的输入输出关系。<strong>系统阶次看化简后的微分方程中输出变量的最高导数阶数。</strong></p>
+<h4 id="12">1.2 建模目标和符号</h4>
+<p>回放：<a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲</a>。</p>
+<p>系统输入为给定参考电压<span class="math-source">$e_r(t)$</span>，代表希望的节气门开度；输出为节气门活瓣角位移<span class="math-source">$\theta_c(t)$</span>。电机经过两级齿轮减速驱动活瓣，位置检测元件提供负反馈。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$e_c,e,e_a$</span></td>
+<td>反馈电压、偏差电压、放大器输出／电机电枢电压</td>
+</tr>
+<tr>
+<td><span class="math-source">$k_c,k_1$</span></td>
+<td>位置检测转换系数、放大系数</td>
+</tr>
+<tr>
+<td><span class="math-source">$\theta_1,\theta_2,\theta_3$</span></td>
+<td>三根传动轴的角位移，<span class="math-source">$\theta_c=\theta_3$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$J_i,f_i$</span></td>
+<td>第<span class="math-source">$i$</span>根轴及相关部件的转动惯量、黏性阻尼系数；<span class="math-source">$J_3,f_3$</span>包含输出负载的惯量与黏性摩擦</td>
+</tr>
+<tr>
+<td><span class="math-source">$Z_1,Z_2,Z_3,Z_4$</span></td>
+<td>两级齿轮的齿数</td>
+</tr>
+<tr>
+<td><span class="math-source">$J_m,f_m$</span></td>
+<td>电机转子自身的转动惯量与阻尼</td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂把轴看成绝对刚性，采用固定齿数比的理想齿轮传动和简化的线性机电关系。齿轮转角和转矩正方向沿课件箭头约定取值，各轴的运动关系按这一组方向统一书写。</p>
+<h4 id="13">1.3 先写最简单的三个信号关系</h4>
+<p>回放：<a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲</a>。</p>
+<p><span class="math-source">$$
+e_c(t)=k_c\theta_c(t),\qquad
+e(t)=e_r(t)-e_c(t),\qquad
+e_a(t)=k_1e(t)
+$$</span></p>
+<p>它们分别对应检测、比较和放大。课件中位置检测系数为</p>
+<p><span class="math-source">$$k_c=\frac{u_b}{\theta_{c\max}},$$</span></p>
+<p>其中<span class="math-source">$u_b$</span>为电位器供电电压，<span class="math-source">$\theta_{c\max}$</span>为活瓣最大转角，<span class="math-source">$k_c$</span>的单位为V/rad。这一表达式采用电位器电压随转角成正比的模型。</p>
+<p>建模的主体是“两级机械减速机构”和“电机的机电耦合”；最后将检测、比较、放大关系代入，就得到整个闭环系统模型。</p>
+<h4 id="14">1.4 两级减速机构：把三根轴折算到输入轴</h4>
+<p>回放：<a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲</a>。</p>
+<h5 id="31">3.1 分别对三根轴列转矩平衡</h5>
+<p>按课件符号：</p>
+<p><span class="math-source">$$
+\begin{aligned}
+T_m&amp;=J_1\ddot\theta_1+f_1\dot\theta_1+T_1,\\
+T_2&amp;=J_2\ddot\theta_2+f_2\dot\theta_2+T_3,\\
+T_4&amp;=J_3\ddot\theta_3+f_3\dot\theta_3+T_L.
+\end{aligned}
+$$</span></p>
+<p><span class="math-source">$T_m$</span>是电机传给减速机构的输入转矩，<span class="math-source">$T_L$</span>是末端负载转矩。每个式子都体现“输入转矩＝惯性项＋黏性阻尼项＋传给后级或负载的转矩”。</p>
+<h5 id="32">3.2 用齿轮啮合关系消去中间变量</h5>
+<p><span class="math-source">$$
+T_2=\frac{Z_2}{Z_1}T_1,\quad
+T_4=\frac{Z_4}{Z_3}T_3,\quad
+\theta_2=\frac{Z_1}{Z_2}\theta_1,\quad
+\theta_3=\frac{Z_1Z_3}{Z_2Z_4}\theta_1.
+$$</span></p>
+<p>转速、角加速度之间也满足相同的角位移比例，因为齿数比是常数。代入时应从末端向前：先用第三根轴的方程消去<span class="math-source">$T_4$</span>，再消去<span class="math-source">$T_3,T_2,T_1$</span>，最后把<span class="math-source">$\theta_2,\theta_3$</span>统一换成<span class="math-source">$\theta_1$</span>。</p>
+<p><a href="../配图/第02章_建模_课件p3.png" target="_blank" rel="noopener"><img alt="三轴转矩方程、齿轮比例与消元过程，建模课件PDF第3页" src="../配图/第02章_建模_课件p3.png" /></a></p>
+<h5 id="33">3.3 等效量：惯量与阻尼为什么出现传动比的平方</h5>
+<p>令</p>
+<p><span class="math-source">$$
+q=\frac{Z_1}{Z_2},\qquad
+k_m=\frac{\theta_3}{\theta_1}=\frac{Z_1Z_3}{Z_2Z_4}.
+$$</span></p>
+<p>得到折算到输入轴的等效量：</p>
+<p><span class="math-source">$$
+J_{eq}=J_1+q^2J_2+k_m^2J_3,
+$$</span></p>
+<p><span class="math-source">$$
+f_{eq}=f_1+q^2f_2+k_m^2f_3,\qquad
+T_{Leq}=k_mT_L.
+$$</span></p>
+<p>于是三轴机构可写成单轴形式：</p>
+<p><span class="math-source">$$
+T_m=J_{eq}\ddot\theta_1+f_{eq}\dot\theta_1+T_{Leq},\qquad
+\theta_c=k_m\theta_1.
+$$</span></p>
+<p><strong>【复习考点】惯量和黏性阻尼折算使用角位移比的平方；外加负载转矩折算使用一次比。</strong> 消元时，转矩换算带来一次比例，角位移／角速度／角加速度换算又带来一次比例，因此惯性项和阻尼项出现平方。</p>
+<p>也可以从能量与耗散功率理解这一折算。三轴的总动能为<span class="math-source">$\tfrac12J_{eq}\dot\theta_1^2$</span>，总黏性耗散功率为<span class="math-source">$f_{eq}\dot\theta_1^2$</span>；把<span class="math-source">$\dot\theta_2=q\dot\theta_1$</span>、<span class="math-source">$\dot\theta_3=k_m\dot\theta_1$</span>代入，分别得到上面的<span class="math-source">$J_{eq}$</span>与<span class="math-source">$f_{eq}$</span>。外负载功率满足<span class="math-source">$T_L\dot\theta_3=T_{Leq}\dot\theta_1$</span>，因此负载转矩按一次比折算。</p>
+<p><strong>【老师反复说明】先将负载参数等效到第一轴，再用<span class="math-source">$\theta_c=k_m\theta_1$</span>换算活瓣的输出转角。</strong> 课堂后续采用活瓣无外加负载转矩的情形，即<span class="math-source">$T_L=0$</span>。</p>
+<h4 id="15">1.5 加入电机：机械部分与电气部分一起建模</h4>
+<p>回放：<a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲</a>。</p>
+<p>电机转子本身也有惯量和阻尼。它与减速器输入轴同轴，故</p>
+<p><span class="math-source">$$
+\theta_0=\theta_1,\qquad
+J=J_m+J_{eq},\qquad f=f_m+f_{eq}.
+$$</span></p>
+<p><strong>【老师强调｜约26:02–26:14】区分电机电磁转矩<span class="math-source">$T$</span>与传给减速器的转矩<span class="math-source">$T_m$</span>。</strong> 电磁转矩先承担电机转子自身的惯性与黏性阻力，再驱动减速器；二者满足<span class="math-source">$T=J_m\ddot\theta_0+f_m\dot\theta_0+T_m$</span>。合并同轴机械部分后，<span class="math-source">$T$</span>满足下面的整体机械平衡。</p>
+<p><a href="../配图/第02章_建模_课件p5.png" target="_blank" rel="noopener"><img alt="电机与等效机械负载及参数含义，建模课件PDF第5页" src="../配图/第02章_建模_课件p5.png" /></a></p>
+<h5 id="_4">四个基础关系</h5>
+<p><span class="math-source">$$
+\begin{aligned}
+e_i(t)&amp;=R_ai_a(t)+L_a\dot i_a(t)+e_m(t),\\
+T(t)&amp;=K_Ti_a(t),\\
+e_m(t)&amp;=K_e\dot\theta_0(t),\\
+T(t)&amp;=J\ddot\theta_0(t)+f\dot\theta_0(t).
+\end{aligned}
+$$</span></p>
+<p><span class="math-source">$R_a,L_a$</span>是电枢电阻、电感；<span class="math-source">$K_T$</span>是转矩常数；<span class="math-source">$K_e$</span>是反电动势常数。这里<span class="math-source">$e_i$</span>是电机输入电压，闭环图中也写成<span class="math-source">$e_a$</span>。</p>
+<p>第1式是电枢回路的<strong>基尔霍夫电压定律（KVL）</strong>。电枢电压产生电流，电流产生电磁转矩，转矩驱动机械部分；转速又产生反电动势，影响电枢回路。机械与电气方程通过电流、转矩和转速联立。</p>
+<h5 id="_5">消去电流，得到电压到转角的关系</h5>
+<p>由机械平衡和转矩关系：</p>
+<p><span class="math-source">$$
+i_a=\frac{J}{K_T}\ddot\theta_0+\frac{f}{K_T}\dot\theta_0,
+\qquad
+\dot i_a=\frac{J}{K_T}\theta_0^{(3)}+\frac{f}{K_T}\ddot\theta_0.
+$$</span></p>
+<p>代入电枢回路，再代入反电动势关系，整理得</p>
+<p><span class="math-source">$$
+L_aJ\theta_0^{(3)}+(L_af+R_aJ)\ddot\theta_0
++(R_af+K_TK_e)\dot\theta_0=K_Te_i(t).
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p6.png" target="_blank" rel="noopener"><img alt="电机的四个关系及消元结果，建模课件PDF第6页" src="../配图/第02章_建模_课件p6.png" /></a></p>
+<p><strong>【复习考点】三阶导数来自电感项<span class="math-source">$L_a\dot i_a$</span>与机械加速度关系的联立。</strong> 保留电感的模型含三阶项；题设若采用忽略电感的近似，才相应令<span class="math-source">$L_a=0$</span>并化为二阶模型。</p>
+<h4 id="16">1.6 输出轴变换与闭环联立：得到最终模型</h4>
+<p>回放：<a href="../回放笔记/2026-09-16_第03讲_电子节气门完整建模.html">第03讲</a>。</p>
+<p>利用<span class="math-source">$\theta_c=k_m\theta_0$</span>、<span class="math-source">$e_i=e_a$</span>：</p>
+<p><span class="math-source">$$
+\frac{L_aJ}{k_m}\theta_c^{(3)}
++\frac{L_af+R_aJ}{k_m}\ddot\theta_c
++\frac{R_af+K_TK_e}{k_m}\dot\theta_c
+=K_Te_a(t).
+$$</span></p>
+<p>再代入<span class="math-source">$e_a=k_1(e_r-k_c\theta_c)$</span>，把含输出的项移到左边：</p>
+<p><span class="math-source">$$
+L_aJ\theta_c^{(3)}+(L_af+R_aJ)\ddot\theta_c
++(R_af+K_TK_e)\dot\theta_c
++k_mK_Tk_1k_c\theta_c
+=k_mK_Tk_1e_r(t).
+$$</span></p>
+<p>这就是输入参考信号<span class="math-source">$e_r(t)$</span>与实际节气门转角<span class="math-source">$\theta_c(t)$</span>之间的闭环微分方程。保留<span class="math-source">$L_a&gt;0$</span>、<span class="math-source">$J&gt;0$</span>且各参数为常数时，它是<strong>三阶常系数线性微分方程</strong>，对应三阶线性定常系统。将全式除以<span class="math-source">$k_mK_Tk_1$</span>，即得到课件PDF第8页上半部分以<span class="math-source">$e_r(t)$</span>为右端的形式。</p>
+<p><a href="../配图/第02章_建模_课件p7.png" target="_blank" rel="noopener"><img alt="输出转角变换与反馈、比较、放大关系，建模课件PDF第7页" src="../配图/第02章_建模_课件p7.png" /></a></p>
+<h4 id="17">1.7 相似系统：物理结构不同，数学形式相同</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>物理系统</th>
+<th>输入与输出</th>
+<th>动态方程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>质量—弹簧—阻尼平移系统</td>
+<td>力<span class="math-source">$F$</span>、位移<span class="math-source">$x$</span></td>
+<td><span class="math-source">$m\ddot x+f\dot x+kx=F$</span></td>
+</tr>
+<tr>
+<td>惯量—扭转弹簧—阻尼回转系统</td>
+<td>转矩<span class="math-source">$T$</span>、转角<span class="math-source">$\theta$</span></td>
+<td><span class="math-source">$J\ddot\theta+f\dot\theta+k\theta=T$</span></td>
+</tr>
+<tr>
+<td>串联RLC电路</td>
+<td>电压<span class="math-source">$u_i$</span>、电容电量<span class="math-source">$q$</span></td>
+<td><span class="math-source">$L\ddot q+R\dot q+q/C=u_i$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>RLC式中<span class="math-source">$i=\dot q$</span>，电容电压为<span class="math-source">$q/C$</span>，电阻电压为<span class="math-source">$R\dot q$</span>，电感电压为<span class="math-source">$L\ddot q$</span>。本例以电容电量<span class="math-source">$q$</span>作为输出，三种元件电压相加即为输入端电压<span class="math-source">$u_i$</span>。</p>
+<p><a href="../配图/第02章_建模_课件p9.png" target="_blank" rel="noopener"><img alt="三类相似系统及一般微分方程，建模课件PDF第9页" src="../配图/第02章_建模_课件p9.png" /></a></p>
+<p>三个系统都可以写成</p>
+<p><span class="math-source">$$
+b_2\ddot y+b_1\dot y+b_0y=a_0u.
+$$</span></p>
+<p><strong>相似系统</strong>指实际物理构造不同，但描述其动态关系的微分方程具有相同形式的系统。证明相似时，分别建模并比较方程形式。这里的对应关系为<span class="math-source">$m\leftrightarrow J\leftrightarrow L$</span>、<span class="math-source">$f\leftrightarrow f\leftrightarrow R$</span>、<span class="math-source">$k\leftrightarrow k\leftrightarrow1/C$</span>，以及<span class="math-source">$x\leftrightarrow\theta\leftrightarrow q$</span>。相似性使一种系统的分析方法可迁移到另一种系统。</p>
+<h4 id="18">1.8 系统阶次与独立储能元件</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲</a>。</p>
+<p>线性定常系统的一般输入输出方程写成</p>
+<p><span class="math-source">$$
+\sum_{i=0}^{n}B_i y^{(i)}(t)=\sum_{j=0}^{m}A_j u^{(j)}(t).
+$$</span></p>
+<p>在<span class="math-source">$B_n\ne0$</span>且方程已化简时，以输出最高求导阶次<span class="math-source">$n$</span>称为该输入输出模型的阶次。本课采用因果且高频增益有限的有理传递函数模型，满足<span class="math-source">$n\ge m$</span>，即分母阶次不低于分子阶次，允许<span class="math-source">$n=m$</span>时的直接传递；后续传递函数部分会继续解释。</p>
+<p><strong>【老师强调｜约22:55–23:21】本页三个系统都具有两个独立储能元件，对应二阶动态。</strong> 平移系统中质量储存动能、弹簧储存势能；RLC系统中电感、电容分别储能，电阻主要耗能。机械动能与弹性势能、或电感磁场能与电容电场能之间的交换，可形成振荡过程。</p>
+<p>这里的关键词是<strong>独立</strong>：应结合连接约束确定可独立变化的储能状态。判断阶次时还要结合所选输出的运动学关系。前一讲的电机模型以<span class="math-source">$i_a$</span>、<span class="math-source">$\dot\theta_0$</span>、<span class="math-source">$\theta_0$</span>为三个状态，电感储能和转子动能之外，还含角速度到角位移的积分，故电压到转角的完整模型是三阶。阶次最终以化简后的输入输出方程确认；某一组输入、输出的传递函数经公共因子约分后，阶次也可能低于整个物理系统的状态阶次。</p>
+<h4 id="19">1.9 线性化：在工作点附近建立小范围近似</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲</a>。</p>
+<p>实际元件通常存在非线性。本课程在选定工作范围内对实际关系作线性近似，再利用线性系统的方法分析和设计。</p>
+<h5 id="_6">齿轮间隙的近似</h5>
+<p>减速器间隙会产生非线性滞环。间隙很小时，可以用图中的平均直线关系作工程近似；间隙较大时，这种近似误差也随之增大。对下面光滑、单值的输入输出曲线，则采用工作点处的切线近似。</p>
+<h5 id="_7">光滑单值关系的切线近似</h5>
+<p>对<span class="math-source">$y=f(x)$</span>，在工作点<span class="math-source">$(x_0,y_0)$</span>附近，保留泰勒展开的一次项：</p>
+<p><span class="math-source">$$
+y\approx f(x_0)+f'(x_0)(x-x_0).
+$$</span></p>
+<p>定义偏差变量<span class="math-source">$\Delta x=x-x_0$</span>、<span class="math-source">$\Delta y=y-y_0$</span>，则</p>
+<p><span class="math-source">$$
+\Delta y\approx f'(x_0)\Delta x.
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p10.png" target="_blank" rel="noopener"><img alt="间隙与切线线性化，建模课件PDF第10页" src="../配图/第02章_建模_课件p10.png" /></a></p>
+<p><strong>适用条件：</strong>工作点附近函数单值且足够光滑，输入变化范围较小，选定区间内的一阶近似误差可接受。若选工作点为坐标原点且<span class="math-source">$f(0)=0$</span>，则令<span class="math-source">$k=f'(0)$</span>，可写成<span class="math-source">$y\approx kx$</span>；一般工作点采用偏差变量形式<span class="math-source">$\Delta y\approx k\Delta x$</span>，其中<span class="math-source">$k=f'(x_0)$</span>。</p>
+<p><a id="module-2"></a></p>
+<h3 id="2">2. 拉普拉斯变换与含初值求解</h3>
+<h4 id="21">2.1 为什么引入拉普拉斯变换</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<p>前面建模有两个困难：联立微分方程时不容易消去中间变量，高阶微分方程即使写出来也不容易直接求解。拉普拉斯变换把时间域中的微分运算变为复频域中的代数运算，从而简化消元和求解。</p>
+<p>课堂采用<strong>单边拉普拉斯变换</strong>，主要研究<span class="math-source">$t\ge0$</span>的信号：</p>
+<p><span class="math-source">$$
+F(s)=\mathcal L\{f(t)\}=\int_0^\infty f(t)e^{-st}\,dt,
+\qquad s=\sigma+j\omega.
+$$</span></p>
+<p><span class="math-source">$F(s)$</span>是<span class="math-source">$f(t)$</span>的象函数，<span class="math-source">$s$</span>是复频率变量，其中实部<span class="math-source">$\sigma$</span>与虚部<span class="math-source">$\omega$</span>分别参与描述指数包络和振荡。</p>
+<h4 id="22">2.2 复频率的实部与虚部各起什么作用</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<p><span class="math-source">$$
+e^{-st}=e^{-\sigma t}e^{-j\omega t}.
+$$</span></p>
+<p><span class="math-source">$e^{-\sigma t}$</span>引入指数衰减或增长，影响积分的收敛；<span class="math-source">$e^{-j\omega t}$</span>模长为1，引入频率和相位信息，本身不改变幅值。</p>
+<p>以<span class="math-source">$f(t)=Ae^{\alpha t}$</span>为例，乘上<span class="math-source">$e^{-st}$</span>后，幅值因子变成<span class="math-source">$e^{-(\sigma-\alpha)t}$</span>。当<span class="math-source">$\sigma&gt;\alpha$</span>时可以收敛。这解释了为什么一些原本随时间增长的信号仍能做拉普拉斯变换。</p>
+<p>课堂给出的常用充分条件是分段连续并满足指数阶增长限制，例如<span class="math-source">$|f(t)|\le Me^{\alpha t}$</span>。相应的<span class="math-source">$\operatorname{Re}(s)&gt;\alpha$</span>属于收敛区域。</p>
+<h4 id="23">2.3 四类必须熟悉的典型信号</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<p>以下信号均按因果信号理解，即<span class="math-source">$t&lt;0$</span>取零。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>时间域信号</th>
+<th>拉氏变换</th>
+<th>核心辨识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指数<span class="math-source">$Ae^{\alpha t}u(t)$</span></td>
+<td><span class="math-source">$A/(s-\alpha)$</span></td>
+<td>指数为<span class="math-source">$-at$</span>时，分母为<span class="math-source">$s+a$</span></td>
+</tr>
+<tr>
+<td>单位阶跃<span class="math-source">$u(t)$</span></td>
+<td><span class="math-source">$1/s$</span></td>
+<td>从0跳到1，并保持</td>
+</tr>
+<tr>
+<td>单位冲激<span class="math-source">$\delta(t)$</span></td>
+<td><span class="math-source">$1$</span></td>
+<td>面积为1的理想瞬时脉冲</td>
+</tr>
+<tr>
+<td>单位斜坡<span class="math-source">$tu(t)$</span></td>
+<td><span class="math-source">$1/s^2$</span></td>
+<td>从0开始，以单位斜率增长</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师强调】指数信号尤其重要，后续反变换经常从<span class="math-source">$1/(s+a)$</span>直接识别<span class="math-source">$e^{-at}$</span>。</strong> 阶跃是指数信号在<span class="math-source">$\alpha=0,A=1$</span>时的特例。斜坡变换可用分部积分得到。</p>
+<h4 id="24">2.4 单位冲激：面积、抽取与信号分解</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<h5 id="_8">用单位面积定义冲激</h5>
+<p>用宽度<span class="math-source">$\Delta t$</span>、高度<span class="math-source">$1/\Delta t$</span>的窄矩形脉冲取极限，可直观理解单位冲激：宽度趋零，高度增大，面积始终为1。</p>
+<p><span class="math-source">$$
+\int_{-\infty}^{\infty}\delta(t)\,dt=1.
+$$</span></p>
+<p>因此<span class="math-source">$A\delta(t)$</span>的强度或面积为<span class="math-source">$A$</span>。只记“零时刻无穷大、其他时刻为零”而漏掉面积条件是不完整的。</p>
+<h5 id="_9">抽取性质</h5>
+<p><span class="math-source">$$
+\int_{-\infty}^{\infty}f(t)\delta(t-t_0)\,dt=f(t_0).
+$$</span></p>
+<p>冲激选择了<span class="math-source">$t_0$</span>时刻的信号值。用周期冲激序列可表示理想采样：</p>
+<p><span class="math-source">$$
+p(t)=\sum_k\delta(t-kT),\qquad
+f(t)p(t)=\sum_k f(kT)\delta(t-kT).
+$$</span></p>
+<p>采样后的冲激面积携带各采样时刻的值，连续信号由此对应到一组离散采样值。</p>
+<h5 id="_10">任意信号的冲激分解</h5>
+<p><span class="math-source">$$
+f(t)=\int_{-\infty}^{\infty}f(\tau)\delta(t-\tau)\,d\tau.
+$$</span></p>
+<p>积分变量是<span class="math-source">$\tau$</span>，<span class="math-source">$t$</span>在积分中作为参数。它表示信号可看成许多不同发生时刻、不同强度冲激的叠加。后续卷积定理和系统冲激响应都与这个想法相关。</p>
+<h4 id="25">2.5 基本性质：必须分清“谁在移动”</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<p>设<span class="math-source">$\mathcal L\{f(t)\}=F(s)$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>性质</th>
+<th>变换关系</th>
+<th>使用条件或含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线性</td>
+<td><span class="math-source">$\mathcal L\{af+bg\}=aF+bG$</span></td>
+<td>常数可提出，线性组合逐项变换</td>
+</tr>
+<tr>
+<td>延迟／时移</td>
+<td><span class="math-source">$f(t-T)u(t-T)\leftrightarrow e^{-Ts}F(s)$</span></td>
+<td><span class="math-source">$T\ge0$</span>，整个因果信号延后</td>
+</tr>
+<tr>
+<td>位移／复频移</td>
+<td><span class="math-source">$e^{-at}f(t)\leftrightarrow F(s+a)$</span></td>
+<td>时间域乘指数，复频域移动自变量</td>
+</tr>
+<tr>
+<td>相似／尺度变换</td>
+<td><span class="math-source">$f(at)\leftrightarrow \dfrac1aF(s/a)$</span></td>
+<td>这里取<span class="math-source">$a&gt;0$</span></td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="_11">延迟保持信号幅值与形状</h5>
+<p><span class="math-source">$e^{-Ts}$</span>表示纯延时。原信号形状与幅值不变，只在时间轴上向后平移<span class="math-source">$T$</span>。对正弦信号，延迟带来的相位差为<span class="math-source">$-\omega T$</span>，且不同频率对应不同相位差。</p>
+<p>计算延迟时保留<span class="math-source">$f(t-T)u(t-T)$</span>的阶跃条件，指数取负号<span class="math-source">$e^{-Ts}$</span>。时间延迟对应乘<span class="math-source">$e^{-Ts}$</span>，复频移对应将自变量<span class="math-source">$s$</span>替换为<span class="math-source">$s+a$</span>。</p>
+<h5 id="_12">复频移与尺度变换的直观含义</h5>
+<p>时间域乘<span class="math-source">$e^{-at}$</span>可给信号加入衰减包络，对应复频域<span class="math-source">$s$</span>替换为<span class="math-source">$s+a$</span>。若指数为复数，则还涉及频率位置变化，课堂用调制的例子帮助理解。</p>
+<p><span class="math-source">$a&gt;1$</span>时，<span class="math-source">$f(at)$</span>在时间上压缩，频率范围相应拓宽。课堂用音频加快播放后声音变尖说明这一关系；变换式同时包含<span class="math-source">$1/a$</span>幅值系数。</p>
+<h4 id="26">2.6 微分定理：把微分方程转成代数方程的关键</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第05讲_拉普拉斯变换与基本定理.html">第05讲</a>。</p>
+<p><span class="math-source">$$
+\mathcal L\{\dot f\}=sF(s)-f(0^+),
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\{\ddot f\}=s^2F(s)-sf(0^+)-\dot f(0^+).
+$$</span></p>
+<p>一般形式为</p>
+<p><span class="math-source">$$
+\mathcal L\{f^{(n)}(t)\}
+=s^nF(s)-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0^+).
+$$</span></p>
+<p><strong>【老师强调｜57:17以后】“求一次导就乘<span class="math-source">$s$</span>”只是初始值全为零时的特例。</strong> 初始状态不为零时，必须把各阶初值项逐项写出。</p>
+<p>这里按课件第14页的<span class="math-source">$0^+$</span>约定，对<span class="math-source">$t&gt;0$</span>的普通导数作变换。若将起始跳变产生的冲激也计入导数，则应统一使用<span class="math-source">$0^-$</span>的初值。第06讲板书例题的两种起始处理需要在这一点上区分。</p>
+<p><a href="../配图/回放_1983541_00-59-40.jpg" target="_blank" rel="noopener"><img alt="微分定理与各阶初值，回放59:40" src="../配图/回放_1983541_00-59-40.jpg" /></a></p>
+<p>斜坡、阶跃、冲激之间可以通过求导建立联系，对应变换<span class="math-source">$1/s^2\to1/s\to1$</span>。处理<span class="math-source">$t=0$</span>的跳变时，按所用单边变换约定写出冲激和初值项。</p>
+<h4 id="27">2.7 积分定理与初值定理</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p>在零积分初值下：</p>
+<p><span class="math-source">$$
+\mathcal L\left\{\int_0^t f(\tau)\,d\tau\right\}=\frac{F(s)}s.
+$$</span></p>
+<p>若积分状态<span class="math-source">$z$</span>满足<span class="math-source">$\dot z=f$</span>且<span class="math-source">$z(0^+)\ne0$</span>，则<span class="math-source">$Z(s)=F(s)/s+z(0^+)/s$</span>。所以“微分乘<span class="math-source">$s$</span>、积分除<span class="math-source">$s$</span>”都要与初值条件一起使用。</p>
+<p>初值定理在相应存在条件下给出</p>
+<p><span class="math-source">$$
+f(0^+)=\lim_{s\to\infty}sF(s).
+$$</span></p>
+<p>它可用来快速核对普通响应的有限右初值；含起始冲激的信号需将冲激项单独处理。</p>
+<h4 id="28">2.8 含初值的微分方程：初值项必须逐项带入</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p>基本流程是“微分方程—拉氏变换—代数求解—反变换”。求出<span class="math-source">$Y(s)$</span>还没有完成，题目要时间响应时仍需还原为<span class="math-source">$y(t)$</span>。</p>
+<p>课堂板书例题为</p>
+<p><span class="math-source">$$
+\ddot y+5\dot y+6y=\dot x+x,\qquad x(t)=e^{-4t}u(t).
+$$</span></p>
+<p>对导数使用微分定理，设相同起始约定下的初值为<span class="math-source">$y_0,y_1,x_0$</span>：</p>
+<p><span class="math-source">$$
+(s^2+5s+6)Y(s)
+=(s+5)y_0+y_1+(s+1)X(s)-x_0,
+\qquad X(s)=\frac1{s+4}.
+$$</span></p>
+<p><strong>【复习考点】输入、输出导数的初值项都要带入。</strong> 按题目给定的<span class="math-source">$0^-$</span>或<span class="math-source">$0^+$</span>统一处理，并说明是否计入起始跳变产生的冲激。</p>
+<p>板书写出<span class="math-source">$y(0^+)=2,\dot y(0^+)=1$</span>。按这组题面初值、对<span class="math-source">$t&gt;0$</span>的普通导数求解，应取<span class="math-source">$x(0^+)=1$</span>，得到</p>
+<p><span class="math-source">$$
+Y(s)=\frac{11/2}{s+2}-\frac2{s+3}-\frac{3/2}{s+4},
+$$</span></p>
+<p><span class="math-source">$$
+y(t)=\frac{11}{2}e^{-2t}-2e^{-3t}-\frac32e^{-4t},\qquad t&gt;0.
+$$</span></p>
+<p>代入原微分方程并求右极限，分别得到<span class="math-source">$y(0^+)=2,\dot y(0^+)=1$</span>。</p>
+<p><a href="../配图/回放_1951792_00-12-20.jpg" target="_blank" rel="noopener"><img alt="含初值求解的课堂板书，回放12:20" src="../配图/回放_1951792_00-12-20.jpg" /></a></p>
+<p><strong>【板书校正】</strong>原板书部分分式写成<span class="math-source">$Y(s)=\dfrac{13/2}{s+2}-\dfrac3{s+3}-\dfrac{3/2}{s+4}$</span>，其反变换满足<span class="math-source">$\dot y(0^+)=2$</span>，与题面写出的<span class="math-source">$\dot y(0^+)=1$</span>不一致。若把给定导数1解释为<span class="math-source">$0^-$</span>的值，并把<span class="math-source">$x(t)$</span>的单位阶跃跳变所产生的冲激计入，则<span class="math-source">$\dot y$</span>在零时刻增加1，原板书结果才相容。<strong>按截图所列<span class="math-source">$0^+$</span>初值复习时，采用上面的<span class="math-source">$11/2,-2,-3/2$</span>这组系数。</strong></p>
+<h4 id="29">2.9 终值定理：先查极点，再取极限</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p><span class="math-source">$$
+f(\infty)=\lim_{s\to0}sF(s).
+$$</span></p>
+<p>对本课程常见的普通因果时间响应及其有理象函数，检查方式是：<strong>约去可消因子后，<span class="math-source">$sF(s)$</span>的所有极点都应位于开左半平面。</strong> 等价地，<span class="math-source">$F(s)$</span>可有一个简单原点极点，其余极点都在开左半平面。原点重极点、其他虚轴极点和右半平面极点都不满足这一条件。</p>
+<p>课件用“<span class="math-source">$F(s)$</span>极点在左半平面”作简述，课堂补充了允许简单原点极点这一情形。</p>
+<h5 id="_13">两个必须会解释的反例</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>信号或象函数</th>
+<th>如果硬套会怎样</th>
+<th>为什么不能用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\sin\omega t$</span>、<span class="math-source">$\cos\omega t$</span>，<span class="math-source">$\omega&gt;0$</span></td>
+<td>可能算出0</td>
+<td>极点在<span class="math-source">$\pm j\omega$</span>，信号持续振荡，没有通常意义的终值</td>
+</tr>
+<tr>
+<td><span class="math-source">$Y(s)=3/[s(s-2)]$</span></td>
+<td>形式极限为<span class="math-source">$-3/2$</span></td>
+<td>存在右半平面极点2；实际<span class="math-source">$y(t)=-3/2+(3/2)e^{2t}$</span>发散</td>
+</tr>
+</tbody>
+</table></div>
+<p>正例：<span class="math-source">$F(s)=1/[s(s+2)]$</span>，<span class="math-source">$sF(s)=1/(s+2)$</span>只剩左半平面极点，终值为<span class="math-source">$1/2$</span>。</p>
+<p><strong>【老师强调】证明过程的重要性低于适用条件与正确使用。</strong> 求稳态值时，先检查稳定与收敛条件。</p>
+<h4 id="210">2.10 象函数的微分、积分性质：区分运算所在的域</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p><span class="math-source">$$
+\mathcal L\{tf(t)\}=-\frac{dF(s)}{ds},
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\left\{\frac{f(t)}t\right\}=\int_s^\infty F(\xi)\,d\xi,
+$$</span></p>
+<p>第二式要求<span class="math-source">$f(t)/t$</span>在零附近可积，且对应变换与复频域积分收敛；例如<span class="math-source">$f(t)$</span>在零附近趋于非零常数时，不能直接套用。<strong>课件第17页把右端积分下限印为0，应改为<span class="math-source">$s$</span>。</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>操作发生在哪里</th>
+<th>对应到另一域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间域对<span class="math-source">$t$</span>微分</td>
+<td>复频域乘<span class="math-source">$s$</span>，并处理初值</td>
+</tr>
+<tr>
+<td>时间域积分</td>
+<td>复频域除<span class="math-source">$s$</span>，并处理积分状态初值</td>
+</tr>
+<tr>
+<td>复频域对<span class="math-source">$s$</span>微分</td>
+<td>时间域乘<span class="math-source">$-t$</span></td>
+</tr>
+<tr>
+<td>复频域积分</td>
+<td>时间域涉及除以<span class="math-source">$t$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂借此说明时域与复频域之间的对偶关系。做题时应明确是对<span class="math-source">$t$</span>求导，还是对<span class="math-source">$s$</span>求导。</p>
+<p><a id="module-3"></a></p>
+<h3 id="3">3. 卷积、冲激响应与反变换</h3>
+<h4 id="31_1">3.1 卷积定理：时域积分对应复频域相乘</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p>对因果信号：</p>
+<p><span class="math-source">$$
+(f*g)(t)=\int_0^t f(t-\tau)g(\tau)\,d\tau,
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\{f*g\}=F(s)G(s),\qquad f*g=g*f.
+$$</span></p>
+<p>卷积对翻转、平移后的信号乘积作积分，变量为<span class="math-source">$\tau$</span>，积分上限随<span class="math-source">$t$</span>变化。交换次序可通过<span class="math-source">$t-\tau$</span>的换元说明。</p>
+<h5 id="_14">为什么卷积能表示线性时不变系统的输出</h5>
+<p>设系统零状态下对单位冲激<span class="math-source">$\delta(t)$</span>的响应为<span class="math-source">$h(t)$</span>。</p>
+<ol>
+<li>时不变性使<span class="math-source">$\delta(t-\tau)$</span>的响应成为<span class="math-source">$h(t-\tau)$</span>。</li>
+<li>线性使<span class="math-source">$f(\tau)\delta(t-\tau)$</span>的响应按同样系数缩放。</li>
+<li>任意输入可分解成这些加权冲激；把各分量响应叠加，得到</li>
+</ol>
+<p><span class="math-source">$$
+y(t)=\int_0^t f(\tau)h(t-\tau)\,d\tau=f*h.
+$$</span></p>
+<p>拉氏变换后：</p>
+<p><span class="math-source">$$
+Y(s)=F(s)H(s).
+$$</span></p>
+<p>因此<strong>系统传递函数就是其单位冲激响应的拉普拉斯变换</strong>。这里说的是零状态响应；有非零初始状态时还要加上零输入响应。</p>
+<p>卷积把时域分析与传递函数分析连接起来：时域中对各个冲激分量的响应求和，复频域中则直接将输入变换与传递函数相乘。</p>
+<h4 id="32_1">3.2 拉氏反变换：理解定义，计算用部分分式</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p>形式上：</p>
+<p><span class="math-source">$$
+f(t)=\frac1{2\pi j}\int_{r-j\infty}^{r+j\infty}F(s)e^{st}\,ds.
+$$</span></p>
+<p>积分路线平行于虚轴，<span class="math-source">$r$</span>取在相应奇点右侧。课堂用它解释“把信号分解为指数信号，再叠加各分量响应”的思路。<strong>考试计算不要求直接求这个复积分。</strong></p>
+<p>实际常把有理函数<span class="math-source">$F(s)=B(s)/A(s)$</span>分解成标准项，再逐项查表。分子次数不低于分母时，先作多项式除法，将多项式部分与真分式部分分别处理。</p>
+<h5 id="_15">情形一：互异单极点</h5>
+<p><span class="math-source">$$
+F(s)=\sum_i\frac{k_i}{s-p_i},\qquad
+k_i=\left[(s-p_i)F(s)\right]_{s=p_i}
+=\frac{B(p_i)}{A'(p_i)}.
+$$</span></p>
+<p><span class="math-source">$$
+f(t)=\sum_i k_i e^{p_it}.
+$$</span></p>
+<p><span class="math-source">$B(p_i)/A'(p_i)$</span>适用于单极点，不能不加区分地用于重极点。</p>
+<h5 id="_16">情形二：共轭复极点</h5>
+<p>可分别按复数单极点算，也可把一对共轭极点合成实系数二次项，配方后对应衰减正弦、余弦。</p>
+<p>课件例子整理为</p>
+<p><span class="math-source">$$
+F(s)=\frac{s+1}{s(s^2+s+1)}=\frac1s-\frac{s}{s^2+s+1}
+=\frac1s-\frac{s+1/2}{(s+1/2)^2+3/4}
++\frac{1/2}{(s+1/2)^2+3/4}.
+$$</span></p>
+<p><span class="math-source">$$
+f(t)=1-e^{-t/2}\cos\frac{\sqrt3t}{2}
++\frac1{\sqrt3}e^{-t/2}\sin\frac{\sqrt3t}{2}.
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p23.png" target="_blank" rel="noopener"><img alt="共轭复极点例子：配方后对应标准变换，建模课件PDF第23页上半" src="../配图/第02章_建模_课件p23.png" /></a></p>
+<p><strong>易错：</strong>分子需要改写成<span class="math-source">$s+1/2$</span>及常数的组合；正弦标准项的分子应对应<span class="math-source">$\omega$</span>，多出的系数要保留。</p>
+<h5 id="_17">情形三：重极点，所有幂次都要写全</h5>
+<p>若<span class="math-source">$p$</span>为<span class="math-source">$m$</span>重极点，部分分式中必须包含</p>
+<p><span class="math-source">$$
+\frac{C_1}{s-p}+\frac{C_2}{(s-p)^2}+\cdots+\frac{C_m}{(s-p)^m}.
+$$</span></p>
+<p><span class="math-source">$$
+C_k=\frac1{(m-k)!}\left[\frac{d^{m-k}}{ds^{m-k}}
+\big((s-p)^mF(s)\big)\right]_{s=p}.
+$$</span></p>
+<p>反变换对应</p>
+<p><span class="math-source">$$
+\mathcal L^{-1}\left\{\frac1{(s-p)^k}\right\}
+=\frac{t^{k-1}}{(k-1)!}e^{pt}.
+$$</span></p>
+<p><strong>【复习考点】重极点的时域项含<span class="math-source">$t$</span>的多项式，不能全部写成常数乘指数。</strong></p>
+<h4 id="33_1">3.3 重极点完整例题</h4>
+<p>回放：<a href="../回放笔记/2026-09-28_第06讲_初终值卷积与拉氏反变换.html">第06讲</a>。</p>
+<p><span class="math-source">$$
+F(s)=\frac1{s(s+2)^3(s+3)}.
+$$</span></p>
+<p>极点为0、<span class="math-source">$-3$</span>，以及三重极点<span class="math-source">$-2$</span>。分解为</p>
+<p><span class="math-source">$$
+F(s)=-\frac{1/2}{(s+2)^3}+\frac{1/4}{(s+2)^2}
+-\frac{3/8}{s+2}+\frac{1/24}{s}+\frac{1/3}{s+3}.
+$$</span></p>
+<p>简单极点系数通过乘因子后代入得到；<span class="math-source">$-2$</span>处先计算<span class="math-source">$Q(s)=(s+2)^3F(s)=1/[s(s+3)]$</span>，再取<span class="math-source">$Q(-2)$</span>、<span class="math-source">$Q'(-2)$</span>、<span class="math-source">$Q''(-2)/2!$</span>。</p>
+<p>于是</p>
+<p><span class="math-source">$$
+f(t)=-\frac14t^2e^{-2t}+\frac14te^{-2t}
+-\frac38e^{-2t}+\frac1{24}+\frac13e^{-3t}.
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p25.png" target="_blank" rel="noopener"><img alt="三重极点分解后的反变换，建模课件PDF第25页" src="../配图/第02章_建模_课件p25.png" /></a></p>
+<p>课件第25页求最低次项系数的二阶求导中间式，将<span class="math-source">$s(s+3)$</span>误印成<span class="math-source">$s(s-3)$</span>。按第24页题式，始终应使用<span class="math-source">$Q(s)=1/[s(s+3)]$</span>；最终系数<span class="math-source">$-3/8$</span>与上面的反变换一致。</p>
+<p>自检：<span class="math-source">$f(0^+)=0$</span>，与<span class="math-source">$\lim_{s\to\infty}sF(s)=0$</span>一致；<span class="math-source">$sF(s)$</span>极点都在左半平面，终值为<span class="math-source">$1/24$</span>，也与时间表达式一致。</p>
+<p><a id="module-4"></a></p>
+<h3 id="4">4. 传递函数、零极点与典型环节</h3>
+<h4 id="41">4.1 从极点位置理解时间响应</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>拉氏反变换把响应写成指数模态的组合。对简单极点<span class="math-source">$p=\sigma+j\omega$</span>，基本因子是</p>
+<p><span class="math-source">$$
+e^{pt}=e^{\sigma t}e^{j\omega t}.
+$$</span></p>
+<p>实部决定包络衰减还是增长，虚部决定振荡频率。对实系数模型，非实极点成共轭对，组合后得到实值的正弦、余弦响应。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>极点或共轭极点位置</th>
+<th>对应模态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负实轴</td>
+<td>指数衰减</td>
+</tr>
+<tr>
+<td>开左半平面的共轭对</td>
+<td>衰减振荡</td>
+</tr>
+<tr>
+<td>正实轴</td>
+<td>指数增长</td>
+</tr>
+<tr>
+<td>开右半平面的共轭对</td>
+<td>幅值增长的振荡</td>
+</tr>
+<tr>
+<td>非零虚轴上的简单共轭对</td>
+<td>等幅振荡</td>
+</tr>
+<tr>
+<td>简单原点极点</td>
+<td>常值分量</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些模态是终值条件和后续稳定性判断的基础。上表描述单个模态；多个模态按各自系数叠加形成总响应。重极点还会带<span class="math-source">$t$</span>的多项式，原点重极点对应的项也会随时间变化。</p>
+<h4 id="42">4.2 传递函数定义：零初始条件不可省</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>对线性定常系统</p>
+<p><span class="math-source">$$
+\sum_{i=0}^{n}a_i y^{(i)}(t)=\sum_{j=0}^{m}b_j x^{(j)}(t),
+$$</span></p>
+<p>在<strong>零初始条件</strong>下作拉氏变换：</p>
+<p><span class="math-source">$$
+G(s)=\frac{Y(s)}{X(s)}
+=\frac{b_ms^m+\cdots+b_1s+b_0}{a_ns^n+\cdots+a_1s+a_0}.
+$$</span></p>
+<p>传递函数描述给定输入与输出之间的关系，取决于系统结构、参数和变量选择，不取决于这次施加了哪一条具体输入信号。</p>
+<p><strong>有非零初始状态时，总输出为零状态响应与零输入响应之和。</strong> 其中零状态响应满足<span class="math-source">$Y_{zs}=GX$</span>，零输入响应由初始状态决定。</p>
+<h5 id="_18">同一传递函数可以对应多种物理结构</h5>
+<p>质量—弹簧—阻尼系统和RLC电路，可以分别得到</p>
+<p><span class="math-source">$$
+\frac{X_o(s)}{F_i(s)}=\frac1{ms^2+fs+k},
+\qquad
+\frac{U_o(s)}{U_i(s)}=\frac1{LCs^2+RCs+1}.
+$$</span></p>
+<p>它们具有相同类型的二阶数学形式，通过参数对应可讨论相似系统。同一种输入输出关系可以由不同物理结构实现。</p>
+<p>通常讨论的物理可实现有理传递函数满足分母阶次不低于分子阶次，即<span class="math-source">$n\ge m$</span>；严格真分式满足<span class="math-source">$n&gt;m$</span>。比例环节对应<span class="math-source">$n=m=0$</span>。讨论系统阶次时，需说明所用传递函数是否已约去公共因子，以及原系统是否还有被约去的内部状态。</p>
+<h4 id="43">4.3 零点、极点与特征方程</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p><span class="math-source">$$
+G(s)=K\frac{\prod_{i=1}^{m}(s-z_i)}{\prod_{j=1}^{n}(s-p_j)}.
+$$</span></p>
+<p>在约去分子、分母的公共因子后，分子为零的根是零点<span class="math-source">$z_i$</span>，分母为零的根是极点<span class="math-source">$p_j$</span>。对应分母方程称为特征方程，其根也称特征根。在复平面画图时，通常用圆圈表示零点，用叉号表示极点。</p>
+<p><a href="../配图/第02章_传函_课件p2.png" target="_blank" rel="noopener"><img alt="零极点定义与说明，传函课件PDF第2页" src="../配图/第02章_传函_课件p2.png" /></a></p>
+<p><strong>【复习考点】先分清自己看的是系统<span class="math-source">$G(s)$</span>还是某个输入下的输出<span class="math-source">$Y(s)$</span>。</strong> 输入信号也可能引入额外极点；它们不能全算成系统自身极点。</p>
+<h5 id="_19">极点决定模态，零点影响模态的权重</h5>
+<p>单位冲激输入满足<span class="math-source">$X(s)=1$</span>，所以<span class="math-source">$Y(s)=G(s)$</span>。若极点互异：</p>
+<p><span class="math-source">$$
+h(t)=\sum_i k_i e^{p_it},\qquad
+k_i=\left[(s-p_i)G(s)\right]_{s=p_i}.
+$$</span></p>
+<p><span class="math-source">$p_i$</span>决定该分量是衰减、增长还是振荡，分子零点和增益影响<span class="math-source">$k_i$</span>。零点靠近某个极点时，对应模态在外部响应中的权重可能较小；完全重合时，代数式可出现约消。</p>
+<p>课堂用这一点预览零极点配置与校正。分析含不稳定零极点抵消的模型时，还需检查被约去的内部模态及参数误差对抵消效果的影响。</p>
+<h4 id="44">4.4 典型环节总表：同样的因子在分子、分母含义不同</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p><a href="../配图/第02章_传函_课件p3.png" target="_blank" rel="noopener"><img alt="基本环节的因式表示，传函课件PDF第3页" src="../配图/第02章_传函_课件p3.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>常见传递函数</th>
+<th>主要特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比例</td>
+<td><span class="math-source">$K$</span></td>
+<td>输出即时按比例变化，静态关系</td>
+</tr>
+<tr>
+<td>一阶惯性</td>
+<td><span class="math-source">$K/(Ts+1)$</span></td>
+<td>储能造成渐变，时间常数<span class="math-source">$T$</span>决定快慢</td>
+</tr>
+<tr>
+<td>纯微分</td>
+<td><span class="math-source">$K_ds$</span></td>
+<td>输出反映输入变化率，理想高频增益无限</td>
+</tr>
+<tr>
+<td>积分</td>
+<td><span class="math-source">$K_i/s$</span>，也可记<span class="math-source">$1/(Ts)$</span></td>
+<td>累积输入，原点有极点</td>
+</tr>
+<tr>
+<td>二阶环节</td>
+<td><span class="math-source">$K\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$</span></td>
+<td><span class="math-source">$\omega_n$</span>为无阻尼固有角频率，<span class="math-source">$\zeta$</span>为阻尼比</td>
+</tr>
+<tr>
+<td>一阶比例微分</td>
+<td><span class="math-source">$K(\tau s+1)$</span></td>
+<td>分子一阶因子，包含比例和微分作用</td>
+</tr>
+<tr>
+<td>二阶微分</td>
+<td><span class="math-source">$K(\tau^2s^2+2\zeta\tau s+1)$</span></td>
+<td>分子二阶因子</td>
+</tr>
+<tr>
+<td>纯延迟</td>
+<td><span class="math-source">$e^{-\tau s}$</span></td>
+<td>整个信号延后，形状不变</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="45">4.5 一阶惯性环节：时间常数与储能</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p><span class="math-source">$$
+T\dot y+y=Kx,\qquad G(s)=\frac{K}{Ts+1}.
+$$</span></p>
+<p>零初始状态下输入单位阶跃，输出为</p>
+<p><span class="math-source">$$
+y(t)=K(1-e^{-t/T}),\qquad T&gt;0.
+$$</span></p>
+<p><span class="math-source">$T$</span>越大，指数衰减越慢，响应越慢；最终值由<span class="math-source">$K$</span>决定。输入变化后，输出即开始逐渐响应。</p>
+<p>RC电路以电容电压为输出时，<span class="math-source">$G=1/(RCs+1)$</span>，时间常数为<span class="math-source">$T=RC$</span>。课件第5页的机械例子是忽略活塞惯性的液压缸—弹簧—阻尼系统：压力<span class="math-source">$p$</span>作用在面积<span class="math-source">$A$</span>上，输出为活塞位移<span class="math-source">$y$</span>，满足</p>
+<p><span class="math-source">$$
+Ap=f\dot y+ky,\qquad
+\frac{Y(s)}{P(s)}=\frac{A}{fs+k}
+=\frac{A/k}{(f/k)s+1}.
+$$</span></p>
+<p>因此增益为<span class="math-source">$A/k$</span>、时间常数为<span class="math-source">$f/k$</span>；该例的独立储能元件是弹簧。</p>
+<p><strong>【老师解释应用】惯性环节可用于平滑高频抖动和噪声。</strong> 较大的时间常数增强平滑作用，同时带来更慢的响应和更大的相位滞后；闭环稳定性仍由完整闭环模型决定。</p>
+<h4 id="46">4.6 微分：趋势信息与实际实现</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>纯微分满足<span class="math-source">$y=K_d\dot x$</span>。测速发电机若把转角视为输入、输出电压与转速成正比，也体现微分关系；若把转速选作输入，则它又是比例关系。<strong>环节类型要与选定的输入、输出一起说。</strong></p>
+<p>阶跃的理想微分是冲激，高频输入也会被强烈放大，所以理想纯微分难以在无限频带内实现。常用带滤波的形式：</p>
+<p><span class="math-source">$$
+G_d(s)=\frac{K_ds}{1+T_fs}.
+$$</span></p>
+<p>在<span class="math-source">$|sT_f|\ll1$</span>的频段内近似<span class="math-source">$K_ds$</span>，高频增益趋于<span class="math-source">$K_d/T_f$</span>。课件第6页写作<span class="math-source">$KTs/(Ts+1)$</span>，与此式对应的参数为<span class="math-source">$T_f=T,K_d=KT$</span>。较小的<span class="math-source">$T_f$</span>扩大近似微分频段，也会提高高频增益和噪声敏感性。</p>
+<h4 id="47">4.7 积分与运放电路：必须会建模</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>理想积分满足<span class="math-source">$\dot y=K_ix$</span>。输入为常值时，输出线性增长；撤去输入后，积分停止，输出保持在已有值，体现出记忆作用。</p>
+<p>电容以电流为输入、端电压为输出，零初值下：</p>
+<p><span class="math-source">$$
+i=C\dot u_C,\qquad \frac{U_C(s)}{I(s)}=\frac1{Cs}.
+$$</span></p>
+<p>在复频域，可用<span class="math-source">$Z_R=R,Z_L=sL,Z_C=1/(sC)$</span>分析零初值电路。这些运算阻抗已经包含电感、电容的储能动态。</p>
+<h5 id="_20">有源积分器完整步骤</h5>
+<p>理想运放在线性负反馈工作区，使用：<strong>虚短，<span class="math-source">$u_-=u_+$</span>；虚断，输入端电流为零。</strong> 图中同相端接地，因此反相端为虚地，输入电阻电流全部进入反馈电容：</p>
+<p><span class="math-source">$$
+\frac{u_i}{R}=-C\frac{du_o}{dt},\qquad
+\frac{U_o(s)}{U_i(s)}=-\frac1{RCs}.
+$$</span></p>
+<p><a href="../配图/第02章_传函_课件p8.png" target="_blank" rel="noopener"><img alt="反相积分器的虚地、电流关系和传递函数，传函课件PDF第8页上半" src="../配图/第02章_传函_课件p8.png" /></a></p>
+<p><strong>【老师强调】这类有源电路要求掌握。</strong> 易错点是漏掉反相负号，或把“虚断”理解成反馈支路没有电流。</p>
+<h4 id="48">4.8 二阶环节：固有角频率与阻尼比</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>两个独立储能状态之间交换能量，耗能环节决定振荡衰减。标准形式为</p>
+<p><span class="math-source">$$
+G(s)=\frac{K\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}.
+$$</span></p>
+<p>机械系统<span class="math-source">$1/(ms^2+Bs+k)$</span>的参数为</p>
+<p><span class="math-source">$$
+K=\frac1k,\qquad \omega_n=\sqrt{\frac{k}{m}},\qquad
+\zeta=\frac{B}{2\sqrt{mk}}.
+$$</span></p>
+<p>RLC电路<span class="math-source">$1/(LCs^2+RCs+1)$</span>的参数为</p>
+<p><span class="math-source">$$
+K=1,\qquad \omega_n=\frac1{\sqrt{LC}},\qquad
+\zeta=\frac R2\sqrt{\frac CL}.
+$$</span></p>
+<p><a href="../配图/第02章_传函_课件p9.png" target="_blank" rel="noopener"><img alt="机械与电气二阶模型的标准化，传函课件PDF第9页" src="../配图/第02章_传函_课件p9.png" /></a></p>
+<p><span class="math-source">$\omega_n$</span>是无阻尼固有角频率，单位为rad/s，反映储能交换的固有时间尺度；<span class="math-source">$\zeta$</span>为无量纲阻尼比。对标准无零点二阶系统，<span class="math-source">$0&lt;\zeta&lt;1$</span>时有衰减振荡，<span class="math-source">$\zeta=1$</span>时为两个重合负实极点，<span class="math-source">$\zeta&gt;1$</span>时为两个互异负实极点。详细响应指标留在第三章。</p>
+<h4 id="49">4.9 延迟与惯性必须分清</h4>
+<p>回放：<a href="../回放笔记/2026-09-30_第07讲_传递函数零极点与典型环节.html">第07讲</a>。</p>
+<p>纯延迟：<span class="math-source">$y(t)=x(t-\tau)$</span>，<span class="math-source">$G=e^{-\tau s}$</span>。输入从零时刻开始时，<span class="math-source">$0\le t&lt;\tau$</span>没有该输入造成的输出，之后原样延后。</p>
+<p>一阶惯性：输入变化后立即开始逐渐响应，经过一段过渡过程才接近终值。两者都有“跟不上”的现象，但数学机制不同。</p>
+<p><span class="math-source">$e^{-\tau s}$</span>是超越函数，纯延迟本身是线性时不变环节。课件第11页用泰勒展开给出<span class="math-source">$e^{-\tau s}\approx1-\tau s$</span>或<span class="math-source">$1/(1+\tau s)$</span>；这些是<span class="math-source">$|\tau s|\ll1$</span>时的低阶有理近似，主要用于低频分析。</p>
+<p><a id="module-5"></a></p>
+<h3 id="5">5. 复杂机构、电路与机电耦合例题</h3>
+<h4 id="51">5.1 课堂弹簧—阻尼例子：为什么直接消元麻烦</h4>
+<p>回放：<a href="../回放笔记/2026-09-21_第04讲_建模方法相似系统与线性化.html">第04讲</a>。</p>
+<p>机构由底部弹簧<span class="math-source">$k_1$</span>、中间阻尼<span class="math-source">$f_1$</span>、上方并联的弹簧<span class="math-source">$k_2$</span>与阻尼<span class="math-source">$f_2$</span>构成。顶部位移为输入<span class="math-source">$x_i$</span>，上方并联部分与中间阻尼连接处位移为输出<span class="math-source">$x_o$</span>；底部弹簧上端位移记作<span class="math-source">$x_1$</span>。</p>
+<p>按板书方向，各环节传递的力记作<span class="math-source">$F_1$</span>。连接点的质量忽略，三段串联环节传递的合力相等：</p>
+<p><span class="math-source">$$
+\begin{aligned}
+F_1&amp;=k_1x_1,\\
+F_1&amp;=f_1(\dot x_o-\dot x_1),\\
+F_1&amp;=f_2(\dot x_i-\dot x_o)+k_2(x_i-x_o).
+\end{aligned}
+$$</span></p>
+<p><a href="../配图/回放_1951791_00-15-30.jpg" target="_blank" rel="noopener"><img alt="课堂机构及三条原始方程，回放15:30" src="../配图/回放_1951791_00-15-30.jpg" /></a></p>
+<p><strong>【复习考点】弹簧力取决于两端相对位移，阻尼力取决于两端相对速度。</strong> 两端都在运动时，分别用位移差与速度差表示元件的变形和相对运动。</p>
+<p>消元时需要同时处理<span class="math-source">$x_1$</span>与<span class="math-source">$\dot x_1$</span>，可对方程求导后联立。拉普拉斯变换把导数转成代数项，能更直接地消去中间变量。</p>
+<h5 id="_21">复习推导：将课堂三式继续消元</h5>
+<p>在零初始条件下，三式变为</p>
+<p><span class="math-source">$$
+F_1=k_1X_1=f_1s(X_o-X_1)
+=(f_2s+k_2)(X_i-X_o).
+$$</span></p>
+<p>前两个等号给出<span class="math-source">$X_1=\dfrac{f_1s}{k_1+f_1s}X_o$</span>。代入第三个等号得到</p>
+<p><span class="math-source">$$
+\frac{X_o}{X_i}
+=\frac{(f_2s+k_2)(f_1s+k_1)}
+{(f_2s+k_2)(f_1s+k_1)+k_1f_1s}.
+$$</span></p>
+<p>对应微分方程为</p>
+<p><span class="math-source">$$
+\begin{aligned}
+f_1f_2\ddot x_o+(f_2k_1+f_1k_2+k_1f_1)\dot x_o+k_1k_2x_o\\
+=f_1f_2\ddot x_i+(f_2k_1+f_1k_2)\dot x_i+k_1k_2x_i.
+\end{aligned}
+$$</span></p>
+<p>解题主线是三条环节关系、统一变量、消去<span class="math-source">$X_1$</span>与<span class="math-source">$F_1$</span>，再恢复输入输出微分方程。上式的输入与输出最高导数均为二阶；输入导数项来自上方并联阻尼的相对速度关系。</p>
+<h4 id="52">5.2 复杂机械例题：用拉氏变换完成消元</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p>机构为质量<span class="math-source">$m$</span>与弹簧<span class="math-source">$k_2$</span>相连，另一端通过并联的弹簧<span class="math-source">$k_1$</span>、阻尼<span class="math-source">$f$</span>接地。输入为作用于质量的力<span class="math-source">$F_i$</span>，输出为无质量连接点的位移<span class="math-source">$x_o$</span>；质量位移<span class="math-source">$x_1$</span>和传递力<span class="math-source">$F$</span>是中间变量。</p>
+<p><span class="math-source">$$
+F_i=m\ddot x_1+F,\qquad
+F=k_2(x_1-x_o),\qquad
+F=k_1x_o+f\dot x_o.
+$$</span></p>
+<p><a href="../配图/回放_1951794_00-12-00.jpg" target="_blank" rel="noopener"><img alt="机械机构与原始、拉氏方程，回放12:00" src="../配图/回放_1951794_00-12-00.jpg" /></a></p>
+<p>零初值下，第三式给<span class="math-source">$F=(k_1+fs)X_o$</span>；第二式给<span class="math-source">$X_1=X_o+F/k_2$</span>。代入第一式：</p>
+<p><span class="math-source">$$
+F_i=ms^2X_o+\left(1+\frac{ms^2}{k_2}\right)(k_1+fs)X_o.
+$$</span></p>
+<p><span class="math-source">$$
+\boxed{\frac{X_o}{F_i}=\frac{k_2}{mf s^3+m(k_1+k_2)s^2+k_2fs+k_1k_2}}.
+$$</span></p>
+<p><strong>【复习考点】这是三阶模型。</strong> 两弹簧变形与质量速度共同形成三个独立储能状态。列式时分别保留连接点位移<span class="math-source">$x_o$</span>和质量位移<span class="math-source">$x_1$</span>。</p>
+<h4 id="53">5.3 电路例题：输出取整段电压，阻抗关系要对应正确</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p>输入、输出节点之间为<span class="math-source">$R_1$</span>与<span class="math-source">$C_1$</span>并联；输出节点到地为<span class="math-source">$R_2$</span>与<span class="math-source">$C_2$</span>串联。<strong>输出取<span class="math-source">$R_2$</span>与<span class="math-source">$C_2$</span>串联支路的整段电压。</strong></p>
+<p><a href="../配图/回放_1951794_00-18-00.jpg" target="_blank" rel="noopener"><img alt="电路连接与环节方程，回放18:00" src="../配图/回放_1951794_00-18-00.jpg" /></a></p>
+<p>方法一是分别写电容、电阻支路关系与节点电流守恒，拉氏变换后消去支路电流。方法二是在零初值下直接用运算阻抗：</p>
+<p><span class="math-source">$$
+Z_a=R_1\parallel\frac1{sC_1}=\frac{R_1}{1+sR_1C_1},\qquad
+Z_b=R_2+\frac1{sC_2}.
+$$</span></p>
+<p>由分压得</p>
+<p><span class="math-source">$$
+\boxed{\frac{U_o}{U_i}=\frac{Z_b}{Z_a+Z_b}
+=\frac{(1+sR_1C_1)(1+sR_2C_2)}
+{(1+sR_1C_1)(1+sR_2C_2)+sR_1C_2}}.
+$$</span></p>
+<p>检查低频极限为1，高频极限也为1，与低频电容近似断开、高频<span class="math-source">$C_1$</span>近似短接的连接特点相符。<strong>阻抗法更快，但必须先看清串并联与输出位置；不熟时逐环节列式更可靠。</strong></p>
+<h4 id="54">5.4 机电耦合例题：不能漏掉运动反电动势</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p>课堂机构包含输入电阻<span class="math-source">$R_1$</span>、电容<span class="math-source">$C$</span>、电感<span class="math-source">$L$</span>和电磁执行器，带动质量—弹簧—阻尼部分。为分清系数，以下用<span class="math-source">$K_f$</span>表示电磁力系数、<span class="math-source">$K_b$</span>表示反电动势系数、<span class="math-source">$k_s$</span>表示弹簧刚度。</p>
+<p><span class="math-source">$$
+e_b=K_b\dot x,\qquad F=K_fi_2.
+$$</span></p>
+<p>以电容电压为<span class="math-source">$u_c$</span>、输入支路电流为<span class="math-source">$i_1$</span>、线圈电流为<span class="math-source">$i_2$</span>，列式为</p>
+<p><span class="math-source">$$
+\begin{aligned}
+e-u_c&amp;=R_1i_1,\\
+i_1-i_2&amp;=C\dot u_c,\\
+u_c&amp;=L\dot i_2+K_b\dot x,\\
+K_fi_2&amp;=m\ddot x+f\dot x+k_sx.
+\end{aligned}
+$$</span></p>
+<p><a href="../配图/回放_1951794_00-30-30.jpg" target="_blank" rel="noopener"><img alt="含反电动势的机电耦合机构，回放30:30" src="../配图/回放_1951794_00-30-30.jpg" /></a></p>
+<p>零初值下令<span class="math-source">$D_m(s)=ms^2+fs+k_s$</span>，由机械式得<span class="math-source">$I_2=D_mX/K_f$</span>；由电感回路得<span class="math-source">$U_c=LsI_2+K_bsX$</span>。节点关系给</p>
+<p><span class="math-source">$$
+E=(1+R_1Cs)U_c+R_1I_2.
+$$</span></p>
+<p>联立得到保持因式形式的传递函数：</p>
+<p><span class="math-source">$$
+\boxed{\frac{X}{E}=\frac{K_f}
+{(R_1CLs^2+Ls+R_1)D_m(s)+K_fK_bs(1+R_1Cs)}}.
+$$</span></p>
+<p><strong>【复习考点】运动经反电动势回到电气部分，形成内在耦合。</strong> 电气式保留<span class="math-source">$K_b\dot x$</span>，并与机械方程联立求解。本题电气元件按板书图中的<span class="math-source">$R_1,C,L$</span>取值。</p>
+<p><a id="module-6"></a></p>
+<h3 id="6">6. 函数框图、化简与扰动分析</h3>
+<h4 id="61">6.1 结构框图与函数框图的区别</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p>结构框图在方框中写元件名称或功能，用于说明组成、工作原理。函数框图在方框中写传递函数，用信号线说明数学关系，可作定量分析。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>基本要素</th>
+<th>数学含义</th>
+<th>易错点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方框<span class="math-source">$G$</span></td>
+<td><span class="math-source">$Y=GX$</span></td>
+<td>箭头方向决定输入输出</td>
+</tr>
+<tr>
+<td>比较／求和点</td>
+<td>按符号作代数和</td>
+<td>各输入同量纲；多个输入、一个输出</td>
+</tr>
+<tr>
+<td>引出点</td>
+<td>同一信号复制到各支路</td>
+<td>各支路保持相同的信号数值和性质</td>
+</tr>
+</tbody>
+</table></div>
+<p>绘图三步：列各环节方程；零初值拉氏变换并画基本方框；按变量和连接关系连线。<strong>函数框图中的信号方向由各方程的输入输出关系确定。</strong></p>
+<h4 id="62">6.2 串联、并联和反馈连接</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p><span class="math-source">$$
+G_{series}=\prod_iG_i,\qquad G_{parallel}=\sum_i\varepsilon_iG_i,\quad \varepsilon_i=\pm1.
+$$</span></p>
+<p>串联相乘要求各环节原有输入输出关系在连接后仍成立。并联连接的各支路输入相同，输出按比较点的符号相加。</p>
+<h5 id="_22">负载效应</h5>
+<p>两个电路直接连接后，后级输入阻抗可能改变前级分压关系。课堂用<span class="math-source">$R_1,R_2$</span>分压电路后接RC环节举例（课件第14–15页）。令</p>
+<p><span class="math-source">$$
+k=\frac{R_2}{R_1+R_2},\qquad R_{th}=R_1\parallel R_2,
+$$</span></p>
+<p>连接后的总传递函数为</p>
+<p><span class="math-source">$$
+G(s)=\frac{k}{[(R_{th}+R)C]s+1},
+$$</span></p>
+<p>其时间常数为<span class="math-source">$(R_{th}+R)C$</span>，而独立两段直接相乘给出的是<span class="math-source">$k/(RCs+1)$</span>。差别来自前级等效内阻。降低源等效内阻、提高负载输入阻抗，有助于减轻负载影响。</p>
+<p><strong>【老师说明】后续课程给出的标准框图运算一般不考虑负载效应，可按串联乘积计算；真实硬件连接仍须检查。</strong></p>
+<h5 id="_23">反馈与三个必须分清的传递函数</h5>
+<p>设<span class="math-source">$E=R-HC$</span>、<span class="math-source">$C=GE$</span>：</p>
+<p><span class="math-source">$$
+\frac CR=\frac{G}{1+GH},\qquad
+\frac ER=\frac1{1+GH}.
+$$</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>表达式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前向传递函数</td>
+<td><span class="math-source">$G$</span></td>
+<td>比较点到输出的前向关系</td>
+</tr>
+<tr>
+<td><strong>开环／环路传递函数</strong></td>
+<td><span class="math-source">$L=GH$</span></td>
+<td>对闭环回路断开后，绕一圈的环节乘积</td>
+</tr>
+<tr>
+<td>闭环传递函数</td>
+<td><span class="math-source">$G/(1+GH)$</span></td>
+<td>给定到输出的整体关系</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师反复强调】本节“开环传递函数”指闭环回路的环路传递函数<span class="math-source">$GH$</span>。</strong> 在单位反馈<span class="math-source">$H=1$</span>时，它与前向传递函数<span class="math-source">$G$</span>相同。</p>
+<p>按比较点符号判断反馈极性：正反馈时<span class="math-source">$E=R+HC$</span>，闭环分母为<span class="math-source">$1-GH$</span>。负反馈的<span class="math-source">$1+GH=0$</span>整理成多项式后，即可求闭环特征根。</p>
+<h4 id="63">6.3 把电子节气门画成函数框图</h4>
+<p>回放：<a href="../回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第08讲</a>。</p>
+<p>放大器、减速器、反馈检测是比例环节；电机内部包含电枢、电磁转矩、机械转动和反电动势回路。按课件第18–20页，各块可对应为</p>
+<p><span class="math-source">$$
+\frac{I_a}{E_a-E_f}=\frac1{L_as+R_a},\qquad
+\frac{\Theta}{I_a}=\frac{k_T}{s(J_{eq}s+f_{eq})},\qquad
+\frac{E_f}{\Theta}=k_fs.
+$$</span></p>
+<p>电机转角经<span class="math-source">$k_fs$</span>产生反电动势，构成电机内部的负反馈。外侧位置环节满足</p>
+<p><span class="math-source">$$
+\Theta_c=k_N\Theta,\qquad E_c=k_c\Theta_c,\qquad E=E_r-E_c.
+$$</span></p>
+<p><a href="../配图/第02章_传函_课件p20.png" target="_blank" rel="noopener"><img alt="电子节气门函数框图及内部反电动势反馈，传函课件PDF第20页" src="../配图/第02章_传函_课件p20.png" /></a></p>
+<p><strong>课件第19页最下方独立反馈小框图的两侧符号与上方方程次序不一致；按<span class="math-source">$E_c=k_c\Theta_c$</span>和第20页总框图，反馈块输入为<span class="math-source">$\Theta_c$</span>，输出为<span class="math-source">$E_c$</span>。</strong> 画图时把位置、电压、电流等变量逐一对应，并保留减速比和检测系数。</p>
+<h4 id="64">6.4 框图移动规则：用等式检查，避免只背口诀</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>需要补偿的支路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引出点从<span class="math-source">$G$</span>前移到<span class="math-source">$G$</span>后</td>
+<td>乘<span class="math-source">$1/G$</span>，使支路仍为原输入信号</td>
+</tr>
+<tr>
+<td>引出点从<span class="math-source">$G$</span>后移到<span class="math-source">$G$</span>前</td>
+<td>乘<span class="math-source">$G$</span>，使支路仍为原输出信号</td>
+</tr>
+<tr>
+<td>比较点从<span class="math-source">$G$</span>前移到<span class="math-source">$G$</span>后</td>
+<td>侧向输入乘<span class="math-source">$G$</span></td>
+</tr>
+<tr>
+<td>比较点从<span class="math-source">$G$</span>后移到<span class="math-source">$G$</span>前</td>
+<td>侧向输入乘<span class="math-source">$1/G$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>比较点后移的等式依据是<span class="math-source">$G(a\pm b)=Ga\pm Gb$</span>。引出点后移时，主路已从<span class="math-source">$a$</span>变成<span class="math-source">$Ga$</span>，支路必须除以<span class="math-source">$G$</span>才能保持为<span class="math-source">$a$</span>。分别核对比较点与引出支路的信号，就能确定需要乘还是除。</p>
+<p><a href="../配图/第02章_传函_课件p21.png" target="_blank" rel="noopener"><img alt="引出点、比较点的等效移动，传函课件PDF第21页" src="../配图/第02章_传函_课件p21.png" /></a></p>
+<p>相邻求和点可按代数交换、结合运算调整，前提是中间没有其他环节或会改变支路关系的引出点。</p>
+<p><strong>【老师强调】结构移动时核对前向通道乘积和各回路乘积不变。</strong> 子系统整体等效成一个方框后，内部结构由其等效传递函数表示。</p>
+<h4 id="65">6.5 多回路化简的实际目标</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<p>找到内部信号只供本环使用的局部反馈环，把它化为<span class="math-source">$G/(1+GH)$</span>（负反馈）或<span class="math-source">$G/(1-GH)$</span>（正反馈），再由内向外继续简化。若内部引出点还服务于其他支路，先移点或保留相应信号关系，再合并该环。</p>
+<p>常用顺序是：选最容易处理的局部环；移走妨碍合并的比较点或引出点；合并串联、并联；化简该反馈环；处理外层。<strong>以每一步信号等价为判据。</strong></p>
+<h5 id="2-15">课件例2-15</h5>
+<p><a href="../配图/第02章_传函_课件p24.png" target="_blank" rel="noopener"><img alt="单前向通道、三条反馈回路的例题与结果，传函课件PDF第24页" src="../配图/第02章_传函_课件p24.png" /></a></p>
+<p>这张图有一条前向通道<span class="math-source">$P=G_1G_2G_3G_4$</span>；三条负反馈回路分别包含</p>
+<p><span class="math-source">$$
+G_2G_3G_5,\qquad G_3G_4G_6,\qquad G_1G_2G_3G_4G_7.
+$$</span></p>
+<p>它们共有<span class="math-source">$G_3$</span>，整理得到</p>
+<p><span class="math-source">$$
+\frac CR=\frac{G_1G_2G_3G_4}
+{1+G_2G_3G_5+G_3G_4G_6+G_1G_2G_3G_4G_7}.
+$$</span></p>
+<p><strong>【复习考点】本例的快捷式适用于单前向通道、各局部反馈回路存在公共方框的结构。</strong> 对更一般的多回路结构，用逐步化简或内部信号方程求取传递关系。</p>
+<h4 id="66">6.6 参考输入与扰动：分别求解，再相加</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<p>线性系统中：</p>
+<p><span class="math-source">$$
+C=\Phi_R R+\Phi_N N.
+$$</span></p>
+<p>求<span class="math-source">$\Phi_R=C/R$</span>时令<span class="math-source">$N=0$</span>；求<span class="math-source">$\Phi_N=C/N$</span>时令<span class="math-source">$R=0$</span>。<strong>输入置零后保留其余反馈结构。</strong> 比较点可能变成“0减某信号”，该负号要保留。</p>
+<p>若同一扰动通过两条路径进入系统，可分别计算两条注入路径的贡献后相加，前馈补偿支路也计入其中。</p>
+<h5 id="_24">课堂双路径扰动例题</h5>
+<p>将板书结构写成信号方程：</p>
+<p><span class="math-source">$$
+C=G_2\{G_1[R-HC-G_3N]+N\}.
+$$</span></p>
+<p>整理得到：</p>
+<p><span class="math-source">$$
+\Phi_R=\frac{G_1G_2}{1+G_1G_2H},\qquad
+\Phi_N=\frac{G_2(1-G_1G_3)}{1+G_1G_2H}.
+$$</span></p>
+<p><a href="../配图/回放_1951784_00-55-40.jpg" target="_blank" rel="noopener"><img alt="扰动经两条路径进入的课堂分析，回放55:40" src="../配图/回放_1951784_00-55-40.jpg" /></a></p>
+<p>在此模型中，两条扰动路径在<span class="math-source">$G_2$</span>前相消，补偿条件为<span class="math-source">$G_1G_3=1$</span>，此时<span class="math-source">$\Phi_N=0$</span>。实现该补偿还需校核闭环稳定性与<span class="math-source">$G_3$</span>的可实现性。</p>
+<h4 id="67">6.7 用误差表达式看“增益放在哪里”</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<p>另一个例子是<span class="math-source">$G_1$</span>之后叠加扰动<span class="math-source">$N$</span>，再经过<span class="math-source">$G_2$</span>，外层反馈为<span class="math-source">$H$</span>：</p>
+<p><span class="math-source">$$
+C=G_2(G_1E+N),\qquad E=R-HC.
+$$</span></p>
+<p>联立得</p>
+<p><span class="math-source">$$
+E=\frac{R}{1+G_1G_2H}-\frac{HG_2}{1+G_1G_2H}N.
+$$</span></p>
+<p>当相关低频范围内环路增益足够大时，参考引起的偏差项可减小；扰动项近似为<span class="math-source">$-N/G_1$</span>。所以<strong>提高扰动注入点之前的适当增益</strong>有助于减轻这一路扰动影响。</p>
+<p><strong>【复习辨析】增益设计须同时满足闭环稳定性，并结合关注频段与噪声情况。</strong> 非单位反馈时，比较点偏差为<span class="math-source">$E=R-HC$</span>，物理跟踪误差则为<span class="math-source">$R-C$</span>，两者使用的标定关系不同。</p></main></body></html>

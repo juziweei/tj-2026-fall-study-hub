@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>习题详解 · 车辆工程控制基础</title>
+<link href="阅读资源/style.css" rel="stylesheet"/><link href="阅读资源/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="阅读资源/katex/katex.min.js"></script><script defer="" src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><!-- look-dec2026 -->
+<section style="margin:1rem 0 2rem;padding:1.3rem;background:#f3faf6;color:#173c33;border-left:4px solid #19745f;border-radius:8px;line-height:1.8;overflow-wrap:anywhere"><h2>期末复习 · 更新至 2026-12-09</h2>
+<p>考试　2027-01-13　13:30–15:30　博楼B214</p>
+<p>LOOK 共 21 场。本地课件共 7 份。</p>
+<h3>2026-12-07　稳定裕量计算与闭环频率特性</h3>
+<p><strong>例 5-10 中，a 从 10 变为 100，为什么幅值裕量会变成负的？</strong></p>
+<p>增益乘 10，整条对数幅频曲线上移 20 dB，相频曲线不变，ωg 也不变。按讲义图解，原裕量约 7.95 dB，变成 7.95 − 20 ≈ −12.05 dB。精确核算时，ωg = √5 处 |L| = a/30，对应 a = 10 和 100 的精确裕量为 9.54 dB、−10.46 dB。两种方法对稳定性的判断一致。</p>
+<h3>2026-12-09　控制系统综合与相位超前校正</h3>
+<p><strong>复习练习，要求最大超前角 30°，放在 6 rad/s，按投影表达式求 α 与 τ。</strong></p>
+<p>α = (1−sin 30°)/(1+sin 30°) = 1/3。τ = 1/(6√α) = √3/6 ≈ 0.289 s。两个转折频率约为 3.46 和 10.39 rad/s，几何平均为 6 rad/s。</p>
+<hr />
+<h3>11 月及之前的整理记录</h3></section>
+<!-- /look-dec2026 --><nav><a href="复习目录.html">复习目录</a> <a href="车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="课件索引.html">原始课件</a> <a href="习题详解.html">习题详解</a> <a href="实验指导.html">实验指导</a> <a href="课程关键事项.html">课程事项</a> <a href="核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="习题详解.md">下载本篇 Markdown</a></div><h3 id="_1">自控习题 · 题号、原图与复算</h3>
+<p>第一、二章作业沿用 11 月 2 日保存的题目清单和两份原答案。11 月 25 日老师确认第三章作业已发课程群，当时尚未通知截止时间。下面第三、五章练习按讲义或课堂板书列出；第三章作业的实际题号见课程群原题。凡是带有教材题图的题，先按箭头确认输入和输出，再对照传函。<a href="核对资料/1951787_5674-5694.mp3">11 月 25 日课后原音</a></p>
+<h4 id="_2">第一、二章作业从哪里查</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>清单与位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="作业/参考答案/控制工程基础--第一章答案%281%29.pdf">第一章原参考答案，6 页</a></td>
+<td>1-2（1–14）、1-3（1–3）、1-4（1–2）、1-5 至 1-8。原答案未列 1-3。</td>
+</tr>
+<tr>
+<td><a href="作业/参考答案/第二章作业参考答案%281%29.pdf">第二章原参考答案，8 页</a></td>
+<td>2-2（5–8）、2-4（b、d）、2-5（1–4）、2-8、2-13（a、c、e）、2-18、2-19、2-20、2-22（图 2-31、图 2-35b）。</td>
+</tr>
+<tr>
+<td><a href="回放笔记/2026-10-12_第08讲_复杂系统建模与函数框图.html">第 08 讲补充题</a></td>
+<td>机械与电路各一题，按输入输出列式、画函数框图、消元求传函。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1-2（2），分类时先确定唯一输入。</strong> 题面 <span class="math-source">$\dot c+5c=e^{-t}+r$</span>。把 <span class="math-source">$r$</span> 视为输入，<span class="math-source">$e^{-t}$</span> 是固定外加量，零输入和零初始状态下仍能产生输出，故输入输出映射不满足线性齐次性。将 <span class="math-source">$r(t)$</span> 延迟，固定源 <span class="math-source">$e^{-t}$</span> 的时间原点没有随之延迟，系统时变。方程含 <span class="math-source">$\dot c$</span>，属于动态系统。</p>
+<p><strong>2-2（6），变换是否存在。</strong> <span class="math-source">$\cos(2t)/t$</span> 在 <span class="math-source">$t\to0^+$</span> 时相当于 <span class="math-source">$1/t$</span>。单边拉普拉斯积分的因子 <span class="math-source">$e^{-st}$</span> 在零附近趋近 1，无法消除这个发散点。按原题函数，普通单边拉氏变换不存在。遇到同类题，先判断端点可积性再套公式。</p>
+<p><strong>2-5，把“延迟接通”和“改变初相位”分清楚。</strong> 对 <span class="math-source">$u(t-t_0)\sin[\omega(t-t_0)]$</span>，是将整个因果正弦延迟，故变换为 <span class="math-source">$e^{-t_0s}\omega/(s^2+\omega^2)$</span>。若改为 <span class="math-source">$u(t-t_0)\sin(\omega t)$</span>，接通时正弦已经走到 <span class="math-source">$\omega t_0$</span>；令 <span class="math-source">$\tau=t-t_0$</span>，展开 <span class="math-source">$\sin[\omega(\tau+t_0)]$</span>，得 <span class="math-source">$e^{-t_0s}[\omega\cos(\omega t_0)+s\sin(\omega t_0)]/(s^2+\omega^2)$</span>。可对照<a href="作业/配图/2-5_原题图.png">原题图</a>判断各小题截取的信号。</p>
+<p><strong>2-8，周期信号的变换。</strong> 设 <span class="math-source">$f(t+T)=f(t)$</span>，先对 <span class="math-source">$[0,T]$</span> 积分得到 <span class="math-source">$I(s)=\int_0^T f(t)e^{-st}\,dt$</span>。后续每个周期的积分等于前一周期乘 <span class="math-source">$e^{-sT}$</span>。当级数收敛，<span class="math-source">$F(s)=I(s)/(1-e^{-sT})$</span>。</p>
+<h4 id="_3">参考答案中影响作答的几处细节</h4>
+<ul>
+<li><strong>2-2（5）</strong> 展开和角后，正弦项系数为 <span class="math-source">$1/2$</span>，最后得 <span class="math-source">$(\sqrt3\,s+5)/[2(s^2+25)]$</span>。原答案第一页中间式多乘了 5。</li>
+<li><strong>2-13（e）</strong> 令 <span class="math-source">$u_i$</span> 为输入、<span class="math-source">$u_m$</span> 为中间节点、<span class="math-source">$u_o$</span> 为题图标出的输出。先按并联支路 <span class="math-source">$1/(sL)+sC_3$</span> 写电流，再分别列两节点 KCL。消去 <span class="math-source">$u_m$</span> 后，<span class="math-source">$U_o/U_i$</span> 的分子为 <span class="math-source">$1+LC_3s^2$</span>，分母为 <span class="math-source">$LR(C_1C_2+C_1C_3+C_2C_3)s^3+L(C_2+C_3)s^2+R(C_1+C_2)s+1$</span>。原参考式分子对应中间节点。可用 <span class="math-source">$s=0$</span> 时电感短路、电容开路，核对直流增益为 1。<a href="作业/配图/2-13_e_原题图.png">原题图</a></li>
+<li><strong>2-19</strong> 在动力学方程中阻尼力是 <span class="math-source">$f_0\dot x_0$</span>，两次求导项由质量 <span class="math-source">$m_0$</span> 相乘。厚度增量是 <span class="math-source">$\Delta h=x_1-x_2$</span>，实际厚度需加初值 <span class="math-source">$h_0$</span>。<a href="作业/配图/2-19_原题图.png">原题图</a></li>
+<li><strong>2-22（图 2-31）</strong> 输入是作用于质量块的力 <span class="math-source">$F_i$</span>，输出取 <span class="math-source">$k_1$</span> 与阻尼 <span class="math-source">$f$</span> 的并联支路和 <span class="math-source">$k_2$</span> 之间连接点的位移 <span class="math-source">$X_o$</span>。令质量块位移为 <span class="math-source">$X$</span>、弹簧传力为 <span class="math-source">$F$</span>，列出 <span class="math-source">$ms^2X=F_i-F$</span>、<span class="math-source">$F=k_2(X-X_o)=(k_1+fs)X_o$</span>。消去 <span class="math-source">$X,F$</span>，得到 <span class="math-source">$X_o/F_i=k_2/[mfs^3+m(k_1+k_2)s^2+k_2fs+k_1k_2]$</span>。静态极限为 <span class="math-source">$1/k_1$</span>，量纲为位移对力。<a href="作业/配图/2-22_图2-31原题图.png">原题图</a> · <a href="作业/配图/2-22_a_解答框图.png">解答框图</a></li>
+</ul>
+<h4 id="_4">第三、五章讲义原题</h4>
+<ul>
+<li><a href="章节合并/第03章_稳态误差与提高精度_课件补充.html">第三章第 81、82、91、92–95 页题解</a>。重点是终值定理的极点条件、I 型系统跟踪斜坡、扰动注入位置和增益变化。</li>
+<li><a href="章节合并/第05章_控制系统的频域分析_课件笔记.html">第五章第 7、33、41–42、57–58 页题解</a>。分别练习正弦稳态、Bode 渐近作图、Nyquist 临界增益、相位和幅值裕度。第 57–58 页保留图解近似和精确计算两套数值。</li>
+</ul>
+<h4 id="_5">十一月课堂例题与作图</h4>
+<ul>
+<li><a href="回放笔记/2026-11-02_第13讲_稳态误差型别与扰动补偿.html">负阶跃与斜坡同时输入、双路扰动完全抵消、输入量补偿</a></li>
+<li><a href="回放笔记/2026-11-09_第14讲_复合控制设计与频率响应.html">混合给定的两种算法与纯积分变式；超调量 25%、峰值时间 2 秒的设计</a></li>
+<li><a href="回放笔记/2026-11-11_第15讲_奈奎斯特图与二阶谐振.html">由奈奎斯特轨迹判断两个时间常数，实轴交点的精确计算</a></li>
+<li><a href="回放笔记/2026-11-16_第16讲_开环幅相曲线与典型伯德图.html">手画开环 Bode 幅频渐近线、从低频及转角反读系统</a></li>
+<li><a href="回放笔记/2026-11-23_第17讲_开环伯德图与频率辨识.html">给模型画 Bode 图；由实验图估阻尼与延迟</a></li>
+<li><a href="回放笔记/2026-11-25_第18讲_Nyquist稳定判据与穿越法.html">正频段穿越计数及含积分系统的辅助圆弧</a></li>
+</ul>
+<h3 id="12-1">12 月 1 日更新</h3>
+<p><strong>稳定裕量读图。</strong> 相角在增益交界频率读取，开环幅值在相位交界频率读取。练习给出了两种裕量的计算和不同单位的换算。</p>
+<ul>
+<li>2026-11-30 · <a href="回放笔记/2026-11-30_第19讲_含积分环节的频域判稳与稳定裕量.html">含积分环节的频域判稳与稳定裕量</a> · 第五章讲义 PDF p.48–56（每页两张投影片）</li>
+</ul></main></body></html>

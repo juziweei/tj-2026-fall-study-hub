@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-25_第18讲_Nyquist稳定判据与穿越法 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-25_第18讲_Nyquist稳定判据与穿越法.md" download>下载本篇 Markdown</a></div><h3 id="18">第 18 讲 · 从开环频率曲线判别闭环稳定性</h3>
+<p>2026 年 11 月 25 日，第 7–8 节。第五章 p38–48。开场回到上一讲的模型辨识，然后用幅角原理把闭环特征根的计数转成开环曲线的绕点问题，最后处理只画正频段和开环含积分环节这两种情况。</p>
+<h3 id="_1">课前回顾 · 怎样从三段信息反推出模型</h3>
+<p><strong>00:11–11:55，对照第五章 p34–39。</strong> 老师先请大家说出最低频直线的两个特征：斜率为 <span class="math-source">$-20\nu$</span>，它或它的延长线经过 <span class="math-source">$(1,20\lg K)$</span>。再回忆每过一个拐点，哪些环节让斜率改变 <span class="math-source">$\pm20$</span> 或 <span class="math-source">$\pm40$</span>。开场投影是 p38 的反求传递函数例题。在约 05:00 的复习中，老师特地补问二阶环节的阻尼怎么认：对标准二阶低通且 <span class="math-source">$0&lt;\zeta&lt;1/\sqrt{2}$</span>，从拐点取得 <span class="math-source">$\omega_n$</span>，再用谐振峰所在频率 <span class="math-source">$\omega_r=\omega_n\sqrt{1-2\zeta^2}$</span> 估算阻尼比。对叠加了其他环节的实测曲线，要先分辨二阶环节的贡献。</p>
+<p>06:20 回到 p39 的相位修正。实验相位比估计值多滞后 <span class="math-source">$115^\circ$</span>，在 <span class="math-source">$\omega=10$</span> rad/s 处得到 <span class="math-source">$\tau\approx0.2$</span> s。老师在约 08:00 追问为什么要一直观察高频：纯延迟造成的展开相位差 <span class="math-source">$\omega\tau$</span> 会持续增长；稳定有理模型中将一个实零点镜像到右半平面，额外相位差 <span class="math-source">$2\arctan(\omega T)$</span> 最终趋于 <span class="math-source">$180^\circ$</span>。11:55 开始转入几何稳定性。<a href="../原始课件/第五章讲义.pdf#page=38">第五章 p38–39</a></p>
+<h3 id="_2">怎么从开环图读出闭环的不稳定极点数</h3>
+<p>记负反馈系统的开环传递函数为 <span class="math-source">$L(s)=G(s)H(s)=N_o(s)/D_o(s)$</span>。闭环特征方程为 <span class="math-source">$1+L(s)=0$</span>。设</p>
+<p><span class="math-source">$$
+F(s)=1+L(s)=\frac{D_o(s)+N_o(s)}{D_o(s)}.
+$$</span></p>
+<p>在课堂假设下，<span class="math-source">$F$</span> 的极点来自开环分母，<span class="math-source">$F$</span> 的零点就是闭环特征根。向量 <span class="math-source">$F(j\omega)$</span> 绕原点一圈，等价于向量 <span class="math-source">$L(j\omega)$</span> 绕 <span class="math-source">$(-1,0)$</span> 一圈，因为二者在复平面上相差一个向右的平移。这样才解释了为什么每道题都盯着开环图上的 <span class="math-source">$-1$</span>。<a href="../原始课件/第五章讲义.pdf#page=40">第五章 p40–41</a></p>
+<p>老师拿第三章的劳斯表作对照：劳斯表第一列的符号变化可以数出不稳定根；当需要判断系统离失稳还多远，频率曲线还可以显示它离临界点的位置。约 25–44 分钟的板书将推导拆开。让 <span class="math-source">$s$</span> 沿闭合围线顺时针走一圈，围线内每个零点让 <span class="math-source">$\arg F$</span> 减少 <span class="math-source">$2\pi$</span>，每个极点由于在分母，让 <span class="math-source">$\arg F$</span> 增加 <span class="math-source">$2\pi$</span>，围线外的点贡献的总变化为零。将围线扩展至整个右半平面，得到 <span class="math-source">$\Delta\arg F=2\pi(P-Z)$</span>。</p>
+<p>课间后老师换了一种算法。对本例中分子分母同为 <span class="math-source">$n$</span> 阶的 <span class="math-source">$F$</span>，沿虚轴从下往上走，左侧每个因子的向量角增加 <span class="math-source">$\pi$</span>，右侧的减少 <span class="math-source">$\pi$</span>。分子总变化为 <span class="math-source">$(n-2Z)\pi$</span>，分母为 <span class="math-source">$(n-2P)\pi$</span>，相减仍得 <span class="math-source">$2\pi(P-Z)$</span>。约 57–59 分钟老师说明推导用来理解，首先要记住并会用判据，尤其要分清 <span class="math-source">$P$</span> 和 <span class="math-source">$Z$</span> 分别对应谁的极点。</p>
+<p><a href="../配图/第18讲_幅角原理.jpg" target="_blank" rel="noopener"><img alt="回放 23:20，幅角原理与右半平面围线" src="../配图/第18讲_幅角原理.jpg" /></a></p>
+<p>沿课堂使用的 Nyquist 围线方向，记 <span class="math-source">$P$</span> 为开环<strong>右半平面</strong>极点数，<span class="math-source">$Z$</span> 为闭环右半平面极点数。若画 <span class="math-source">$\omega=-\infty$</span> 到 <span class="math-source">$+\infty$</span> 的完整曲线，令 <span class="math-source">$N_\mathrm{全}$</span> 为对 <span class="math-source">$(-1,0)$</span> 的净逆时针绕数，则 <span class="math-source">$Z=P-N_\mathrm{全}$</span>。若只看正频率一半，课堂的计数 <span class="math-source">$N_+$</span> 对应 <span class="math-source">$Z=P-2N_+$</span>。当曲线恰好通过 <span class="math-source">$(-1,0)$</span>，闭环有虚轴特征根，应单独讨论临界情况。</p>
+<h3 id="p4142">p41–42 例 · 三个惯性环节允许多大的正增益</h3>
+<p>单位负反馈，开环为 <span class="math-source">$L(s)=K/[(1+0.1s)(1+0.05s)(1+0.01s)]$</span>。三个开环极点均在左半平面，故 <span class="math-source">$P=0$</span>。对 <span class="math-source">$K&gt;0$</span>，增大 <span class="math-source">$K$</span> 会把开环曲线从原点按比例放大。求曲线首次碰到 <span class="math-source">$-1$</span> 的边界即可。</p>
+<ol>
+<li>展开开环分母，<span class="math-source">$D(j\omega)=1-0.0065\omega^2+j(0.16\omega-0.00005\omega^3)$</span>。</li>
+<li>令虚部为零并取非零频率，<span class="math-source">$\omega_g^2=3200$</span>，所以 <span class="math-source">$\omega_g\approx56.57\ \mathrm{rad/s}$</span>。此时 <span class="math-source">$D(j\omega_g)=-19.8$</span>。</li>
+<li>负实轴交点为 <span class="math-source">$L(j\omega_g)=-K/19.8$</span>。<span class="math-source">$0&lt;K&lt;19.8$</span> 时闭环稳定；<span class="math-source">$K=19.8$</span> 时曲线过 <span class="math-source">$-1$</span>；<span class="math-source">$K&gt;19.8$</span> 时闭环不稳定。<a href="../原始课件/第五章讲义.pdf#page=41">第五章 p41–42 原题</a></li>
+</ol>
+<h3 id="p4244">p42–44 例 · 开环有右极点、纯延迟和两次绕点</h3>
+<ul>
+<li><strong>一个开环右极点。</strong> <span class="math-source">$L(s)=K/(Ts-1)$</span>，<span class="math-source">$K,T&gt;0$</span>，所以 <span class="math-source">$P=1$</span>。正频率轨迹从 <span class="math-source">$-K$</span> 出发，<span class="math-source">$\operatorname{Im}L(j\omega)=-K T\omega/[1+(T\omega)^2]&lt;0$</span>。<span class="math-source">$K&gt;1$</span> 时从 <span class="math-source">$-1$</span> 左侧朝下出发，按 p44 的穿越约定记正半次，<span class="math-source">$Z=1-2(1/2)=0$</span>；<span class="math-source">$K=1$</span> 时闭环极点位于原点；<span class="math-source">$0&lt;K&lt;1$</span> 时不稳定。用 <span class="math-source">$1+L(s)=0$</span> 验算得 <span class="math-source">$s=(1-K)/T$</span>。本题还解释了老师在 67–69 分钟问的增益问题：同样是增大 <span class="math-source">$K$</span>，上面的三惯性例会越过稳定上限，本例却需要 <span class="math-source">$K&gt;1$</span> 才能使闭环极点进入左半平面。</li>
+<li><strong>纯延迟的影响。</strong> <span class="math-source">$L(s)=e^{-Ts}/[s(s+1)]$</span>。固定 <span class="math-source">$\omega$</span> 比较不同 <span class="math-source">$T$</span>，点到原点的距离不变，相角多出 <span class="math-source">$-\omega T$</span>。课堂比较了 <span class="math-source">$T=0,\ 0.5,\ 1$</span> s 的轨迹。<span class="math-source">$T=0$</span> 时闭环分母为 <span class="math-source">$s^2+s+1$</span>；继续增大延迟，一旦正频段出现一次净负穿越，就有 <span class="math-source">$Z=0-2(-1)=2$</span>。<a href="../原始课件/第五章讲义.pdf#page=43">第五章 p43</a></li>
+<li><strong>两个开环右极点。</strong> 若正频率半图的净逆时针计数为 1，代入 <span class="math-source">$Z=2-2\cdot1=0$</span>，闭环稳定。从开环不稳定不能单独断言闭环不稳定。p44 的另一条曲线读得 <span class="math-source">$P=0$</span>，相应轨迹绕数为零，同样得到闭环稳定。</li>
+</ul>
+<p>73–77 分钟老师临时在黑板上补了两道教材例题，说明同学用的教材版本不一。第一道是 <span class="math-source">$K,T_1,T_2&gt;0$</span> 的两个一阶惯性串联、单位负反馈。其闭环特征多项式 <span class="math-source">$T_1T_2s^2+(T_1+T_2)s+1+K$</span> 各项系数为正，两个根实部都小于零；正频率曲线的相角从 <span class="math-source">$0^\circ$</span> 趋近 <span class="math-source">$-180^\circ$</span>。第二道把四张带方向的曲线并列：前两张 <span class="math-source">$P=0,N_+=0$</span>，均稳定；第三张 <span class="math-source">$P=0,N_+=-1$</span>，有两个闭环右极点；第四张开环有两个右极点，净正绕数却恰能抵消它们。老师在 77 分钟提醒，画曲线一定要加频率增加方向的箭头。</p>
+<p><a href="../配图/第18讲_教材四图板书.png" target="_blank" rel="noopener"><img alt="76:42 课堂板书，两惯性环节与教材四张开环曲线" src="../配图/第18讲_教材四图板书.png" /></a></p>
+<h3 id="-1">穿越法 · 只数 <span class="math-source">$-1$</span> 左侧的负实轴</h3>
+<p>在正频率半图上沿 <span class="math-source">$\omega$</span> 增大的箭头走，只观察负实轴上的区间 <span class="math-source">$(-\infty,-1)$</span>。从上往下穿过记 <span class="math-source">$+1$</span>，从下往上记 <span class="math-source">$-1$</span>。若曲线起点或终点就在该区间，按出发或到达方向计 <span class="math-source">$\pm\tfrac12$</span>。相切后原路返回不构成净穿越；通过临界点 <span class="math-source">$-1$</span> 时直接检查虚轴根。把所有带符号的计数相加得到 <span class="math-source">$N_+$</span>，再用 <span class="math-source">$Z=P-2N_+$</span>。<a href="../原始课件/第五章讲义.pdf#page=44">第五章 p44–47</a></p>
+<p>课堂还提前把这一点翻译到 Bode 图上：在 <span class="math-source">$-1$</span> 左边，开环模大于 1，对数幅值大于 0 dB。相位经过 <span class="math-source">$-180^\circ$</span>（及其相差整周的等价角）才会穿过这条轴。展开相位从小于 <span class="math-source">$-180^\circ$</span> 升到大于 <span class="math-source">$-180^\circ$</span> 是正穿越，反向为负。幅值、相位和变化方向要在同一频率读。</p>
+<p><a href="../配图/第18讲_穿越计数.jpg" target="_blank" rel="noopener"><img alt="回放 85:30，正频率穿越计数例图" src="../配图/第18讲_穿越计数.jpg" /></a></p>
+<h3 id="p4748">p47–48 · 原点有极点时怎样补图</h3>
+<p>当开环含积分环节，<span class="math-source">$\omega\to0^+$</span> 时频率曲线起端在无穷远。按讲义约定在 <span class="math-source">$s$</span> 平面绕开原点，把轴上极点排除在右半平面围线之外。映射到开环平面后需连上对应的辅助圆弧，再判断是否包围 <span class="math-source">$-1$</span>。例如单位负反馈开环 <span class="math-source">$L(s)=K/[s(Ts+1)]$</span>，<span class="math-source">$K,T&gt;0$</span>。一个原点极点和一个左半平面极点给出 <span class="math-source">$P=0$</span>；补全轨迹后净绕数为零，闭环稳定。特征多项式 <span class="math-source">$Ts^2+s+K$</span> 的各项系数为正，可用二阶稳定条件独立核对。<a href="../原始课件/第五章讲义.pdf#page=47">第五章 p47–48 原题</a></p>
+<p><strong>考试要求，90:17–90:37。</strong> 老师明确说，题目要画最小相位、含积分环节的 Nyquist 图时，必须把无穷远的辅助圆弧画在卷面上。写上频率增加的箭头，从正实轴无穷远端沿顺时针接到正频曲线的起点。课堂的 II 型、III 型示意图说明，漏补这一段可能改变净绕数，得出相反的稳定结论。</p>
+<h3 id="_3">收课板书 · 非最小相位系统的反例，以及第三章作业</h3>
+<p>91:48 起老师另写了单位负反馈的反例。94:10 的板书可辨出开环式及 <span class="math-source">$K&gt;1$</span> 条件：</p>
+<p><span class="math-source">$$
+L(s)=\frac{K(s+3)}{s(s-1)},\qquad
+D_c(s)=s(s-1)+K(s+3)=s^2+(K-1)s+3K.
+$$</span></p>
+<p><span class="math-source">$K&gt;1$</span> 时，这个二阶闭环多项式的根均在左半平面。虽然开环只有一个积分，低频却是 <span class="math-source">$L(s)\sim-3K/s$</span>，所以 <span class="math-source">$L(j\omega)$</span> 的起始方向为正虚轴。若照搬前一题从正实轴出发的补线，就会把绕数数错。老师用闭环多项式指出矛盾，在 94:14–94:18 留下“任意系统怎样补辅助线”的问题。复习时可以从 <span class="math-source">$s$</span> 平面上实际绕开原点的小半圆作映射：令 <span class="math-source">$s=\varepsilon e^{j\theta}$</span>，看 <span class="math-source">$L(s)$</span> 的首项怎样转动，就能确定方向。</p>
+<p><a href="../配图/第18讲_非最小相位辅助线板书.png" target="_blank" rel="noopener"><img alt="94:10 课堂板书，右侧为非最小相位反例，中间为闭环特征多项式" src="../配图/第18讲_非最小相位辅助线板书.png" /></a></p>
+<p><strong>作业提醒，94:39–94:50。</strong> 下课后有同学问第三章作业的截止时间。老师答复作业已发课程群，截至本次课还没有通知截止时间。</p>
+<h3 id="_4">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951787.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951787.txt">全文转写</a></p>
+<ul>
+<li>00:00–00:11　片头，投影停在上次的辨识题</li>
+<li>00:11–04:58　课前回顾：最低频线、(1, 20 lg K)、转折斜率、最小相位与扫频辨识</li>
+<li>04:58–08:00　由谐振频率估阻尼比，对照测得相位求纯延迟时间（第五章 p38–39）</li>
+<li>08:00–11:55　相位差为什么可能趋于常数，也可能随频率持续增大</li>
+<li>11:55–17:40　从系统的稳、准、快引出几何判稳，比较劳斯表与稳定边界</li>
+<li>17:40–23:20　F=1+GH 的分子是闭环特征多项式，分母是开环分母</li>
+<li>23:20–32:00　引入完整频段的 N=P−Z，以顺时针围线里的零点和极点解释绕数</li>
+<li>32:00–44:16　围线扩展至右半平面、平移临界点，板书归纳四步推导（p40–41）</li>
+<li>44:16–49:38　课间，49:38 恢复讲解</li>
+<li>49:38–59:20　第二种推导：沿虚轴累加各零点、极点的幅角变化；需记住并会用判据</li>
+<li>59:20–62:45　完整轨迹与正频率半图，共轭对称、两倍绕数和开环原点极点的处理</li>
+<li>62:45–67:25　三惯性环节：由负实轴交点确定 K 的稳定范围（p41–42）</li>
+<li>67:25–70:20　K/(Ts−1) 有右半平面开环极点，K&gt;1 可使闭环稳定</li>
+<li>70:20–73:06　纯延迟增加相位滞后，比较 T=0、0.5、1 s 的图线（p43）</li>
+<li>73:06–77:40　补画教材例题：两惯性环节与四张开环图，比较开环、闭环稳定性</li>
+<li>77:40–80:55　复杂绕线的 P=2 例、含积分的一型四阶系统，注意曲线箭头</li>
+<li>80:55–87:05　穿越法：只数 −1 左方，辨正负穿越、半次穿越与对应的幅相条件（p44–47）</li>
+<li>87:05–90:17　含积分时补画辅助圆弧，比较 I、II、III 型图（p47–48）</li>
+<li>90:17–91:48　考试要把辅助圆弧画在卷面上；K/[s(Ts+1)] 的正频率轨迹和稳定性</li>
+<li>91:48–94:21　板书 K(s+3)/[s(s−1)]：由闭环分母验算，引出非最小相位系统的补线问题</li>
+<li>94:21–94:51　下课后提问，第三章作业已发群，当时尚未通知截止时间</li>
+</ul></main></body></html>

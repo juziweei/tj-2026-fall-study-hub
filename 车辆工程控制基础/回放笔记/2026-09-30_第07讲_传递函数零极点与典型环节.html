@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-30_第07讲_传递函数零极点与典型环节 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-30_第07讲_传递函数零极点与典型环节.md" download>下载本篇 Markdown</a></div><h3 id="07">第07讲：传递函数、零极点与典型环节</h3>
+<p><strong>授课时间：2026年9月30日，第7–8节，约95分钟。</strong> 对应《2-2传递函数》PDF第1–12页；课末另列复杂机械机构的建模题，下一讲继续。</p>
+<h3 id="_1">课前回顾 · 反变换怎样读出衰减和振荡</h3>
+<p><strong>00:28–16:13，《2-1 控制系统的数学模型》PDF 第 16–25 页，接《2-2 传递函数》第 1 页。</strong> 从卷积在复频域变成乘积，老师回到终值定理的使用条件，再复习部分分式反变换。把分母因式分解后，极点实部决定相应指数包络衰减还是增长，虚部决定该模态有没有振荡。13:25 起把完整求解过程串起来：列微分方程，带初值作拉氏变换，解出输出的象函数，再反变换得到时域响应。核对终值时，须检查 <span class="math-source">$sF(s)$</span> 的全部极点均在开左半平面。</p>
+<h3 id="_2">课程关键事项</h3>
+<p><strong>【老师强调】有运算放大器的有源电路，也要求能够写出微分方程或传递函数，核心是“虚短、虚断”。</strong></p>
+<h3 id="1">1. 从极点位置理解时间响应</h3>
+<p>拉氏反变换把响应写成指数模态的组合。对简单极点<span class="math-source">$p=\sigma+j\omega$</span>，基本因子是</p>
+<p><span class="math-source">$$
+e^{pt}=e^{\sigma t}e^{j\omega t}.
+$$</span></p>
+<p>实部决定包络衰减还是增长，虚部决定振荡频率。对实系数模型，非实极点成共轭对，组合后得到实值的正弦、余弦响应。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>极点或共轭极点位置</th>
+<th>对应模态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负实轴</td>
+<td>指数衰减</td>
+</tr>
+<tr>
+<td>开左半平面的共轭对</td>
+<td>衰减振荡</td>
+</tr>
+<tr>
+<td>正实轴</td>
+<td>指数增长</td>
+</tr>
+<tr>
+<td>开右半平面的共轭对</td>
+<td>幅值增长的振荡</td>
+</tr>
+<tr>
+<td>非零虚轴上的简单共轭对</td>
+<td>等幅振荡</td>
+</tr>
+<tr>
+<td>简单原点极点</td>
+<td>常值分量</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些模态是终值条件和后续稳定性判断的基础。上表描述单个模态；多个模态按各自系数叠加形成总响应。重极点还会带<span class="math-source">$t$</span>的多项式，原点重极点对应的项也会随时间变化。</p>
+<h3 id="2">2. 传递函数定义：零初始条件不可省</h3>
+<p>对线性定常系统</p>
+<p><span class="math-source">$$
+\sum_{i=0}^{n}a_i y^{(i)}(t)=\sum_{j=0}^{m}b_j x^{(j)}(t),
+$$</span></p>
+<p>在<strong>零初始条件</strong>下作拉氏变换：</p>
+<p><span class="math-source">$$
+G(s)=\frac{Y(s)}{X(s)}
+=\frac{b_ms^m+\cdots+b_1s+b_0}{a_ns^n+\cdots+a_1s+a_0}.
+$$</span></p>
+<p>传递函数描述给定输入与输出之间的关系，取决于系统结构、参数和变量选择，不取决于这次施加了哪一条具体输入信号。</p>
+<p><strong>有非零初始状态时，总输出为零状态响应与零输入响应之和。</strong> 其中零状态响应满足<span class="math-source">$Y_{zs}=GX$</span>，零输入响应由初始状态决定。</p>
+<h4 id="_3">同一传递函数可以对应多种物理结构</h4>
+<p>质量—弹簧—阻尼系统和RLC电路，可以分别得到</p>
+<p><span class="math-source">$$
+\frac{X_o(s)}{F_i(s)}=\frac1{ms^2+fs+k},
+\qquad
+\frac{U_o(s)}{U_i(s)}=\frac1{LCs^2+RCs+1}.
+$$</span></p>
+<p>它们具有相同类型的二阶数学形式，通过参数对应可讨论相似系统。同一种输入输出关系可以由不同物理结构实现。</p>
+<p>通常讨论的物理可实现有理传递函数满足分母阶次不低于分子阶次，即<span class="math-source">$n\ge m$</span>；严格真分式满足<span class="math-source">$n&gt;m$</span>。比例环节对应<span class="math-source">$n=m=0$</span>。讨论系统阶次时，需说明所用传递函数是否已约去公共因子，以及原系统是否还有被约去的内部状态。</p>
+<h3 id="3">3. 零点、极点与特征方程</h3>
+<p><span class="math-source">$$
+G(s)=K\frac{\prod_{i=1}^{m}(s-z_i)}{\prod_{j=1}^{n}(s-p_j)}.
+$$</span></p>
+<p>在约去分子、分母的公共因子后，分子为零的根是零点<span class="math-source">$z_i$</span>，分母为零的根是极点<span class="math-source">$p_j$</span>。对应分母方程称为特征方程，其根也称特征根。在复平面画图时，通常用圆圈表示零点，用叉号表示极点。</p>
+<p><a href="../配图/第02章_传函_课件p2.png" target="_blank" rel="noopener"><img alt="零极点定义与说明，传函课件PDF第2页" src="../配图/第02章_传函_课件p2.png" /></a></p>
+<p><strong>【复习考点】先分清自己看的是系统<span class="math-source">$G(s)$</span>还是某个输入下的输出<span class="math-source">$Y(s)$</span>。</strong> 输入信号也可能引入额外极点；它们不能全算成系统自身极点。</p>
+<h4 id="_4">极点决定模态，零点影响模态的权重</h4>
+<p>单位冲激输入满足<span class="math-source">$X(s)=1$</span>，所以<span class="math-source">$Y(s)=G(s)$</span>。若极点互异：</p>
+<p><span class="math-source">$$
+h(t)=\sum_i k_i e^{p_it},\qquad
+k_i=\left[(s-p_i)G(s)\right]_{s=p_i}.
+$$</span></p>
+<p><span class="math-source">$p_i$</span>决定该分量是衰减、增长还是振荡，分子零点和增益影响<span class="math-source">$k_i$</span>。零点靠近某个极点时，对应模态在外部响应中的权重可能较小；完全重合时，代数式可出现约消。</p>
+<p>课堂用这一点预览零极点配置与校正。分析含不稳定零极点抵消的模型时，还需检查被约去的内部模态及参数误差对抵消效果的影响。</p>
+<h3 id="4">4. 典型环节总表：同样的因子在分子、分母含义不同</h3>
+<p><a href="../配图/第02章_传函_课件p3.png" target="_blank" rel="noopener"><img alt="基本环节的因式表示，传函课件PDF第3页" src="../配图/第02章_传函_课件p3.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>常见传递函数</th>
+<th>主要特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比例</td>
+<td><span class="math-source">$K$</span></td>
+<td>输出即时按比例变化，静态关系</td>
+</tr>
+<tr>
+<td>一阶惯性</td>
+<td><span class="math-source">$K/(Ts+1)$</span></td>
+<td>储能造成渐变，时间常数<span class="math-source">$T$</span>决定快慢</td>
+</tr>
+<tr>
+<td>纯微分</td>
+<td><span class="math-source">$K_ds$</span></td>
+<td>输出反映输入变化率，理想高频增益无限</td>
+</tr>
+<tr>
+<td>积分</td>
+<td><span class="math-source">$K_i/s$</span>，也可记<span class="math-source">$1/(Ts)$</span></td>
+<td>累积输入，原点有极点</td>
+</tr>
+<tr>
+<td>二阶环节</td>
+<td><span class="math-source">$K\omega_n^2/(s^2+2\zeta\omega_ns+\omega_n^2)$</span></td>
+<td><span class="math-source">$\omega_n$</span>为无阻尼固有角频率，<span class="math-source">$\zeta$</span>为阻尼比</td>
+</tr>
+<tr>
+<td>一阶比例微分</td>
+<td><span class="math-source">$K(\tau s+1)$</span></td>
+<td>分子一阶因子，包含比例和微分作用</td>
+</tr>
+<tr>
+<td>二阶微分</td>
+<td><span class="math-source">$K(\tau^2s^2+2\zeta\tau s+1)$</span></td>
+<td>分子二阶因子</td>
+</tr>
+<tr>
+<td>纯延迟</td>
+<td><span class="math-source">$e^{-\tau s}$</span></td>
+<td>整个信号延后，形状不变</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5">5. 一阶惯性环节：时间常数与储能</h3>
+<p><span class="math-source">$$
+T\dot y+y=Kx,\qquad G(s)=\frac{K}{Ts+1}.
+$$</span></p>
+<p>零初始状态下输入单位阶跃，输出为</p>
+<p><span class="math-source">$$
+y(t)=K(1-e^{-t/T}),\qquad T&gt;0.
+$$</span></p>
+<p><span class="math-source">$T$</span>越大，指数衰减越慢，响应越慢；最终值由<span class="math-source">$K$</span>决定。输入变化后，输出即开始逐渐响应。</p>
+<p>RC电路以电容电压为输出时，<span class="math-source">$G=1/(RCs+1)$</span>，时间常数为<span class="math-source">$T=RC$</span>。课件第5页的机械例子是忽略活塞惯性的液压缸—弹簧—阻尼系统：压力<span class="math-source">$p$</span>作用在面积<span class="math-source">$A$</span>上，输出为活塞位移<span class="math-source">$y$</span>，满足</p>
+<p><span class="math-source">$$
+Ap=f\dot y+ky,\qquad
+\frac{Y(s)}{P(s)}=\frac{A}{fs+k}
+=\frac{A/k}{(f/k)s+1}.
+$$</span></p>
+<p>因此增益为<span class="math-source">$A/k$</span>、时间常数为<span class="math-source">$f/k$</span>；该例的独立储能元件是弹簧。</p>
+<p><strong>【老师解释应用】惯性环节可用于平滑高频抖动和噪声。</strong> 较大的时间常数增强平滑作用，同时带来更慢的响应和更大的相位滞后；闭环稳定性仍由完整闭环模型决定。</p>
+<h3 id="6">6. 微分：趋势信息与实际实现</h3>
+<p>纯微分满足<span class="math-source">$y=K_d\dot x$</span>。测速发电机若把转角视为输入、输出电压与转速成正比，也体现微分关系；若把转速选作输入，则它又是比例关系。<strong>环节类型要与选定的输入、输出一起说。</strong></p>
+<p>阶跃的理想微分是冲激，高频输入也会被强烈放大，所以理想纯微分难以在无限频带内实现。常用带滤波的形式：</p>
+<p><span class="math-source">$$
+G_d(s)=\frac{K_ds}{1+T_fs}.
+$$</span></p>
+<p>在<span class="math-source">$|sT_f|\ll1$</span>的频段内近似<span class="math-source">$K_ds$</span>，高频增益趋于<span class="math-source">$K_d/T_f$</span>。课件第6页写作<span class="math-source">$KTs/(Ts+1)$</span>，与此式对应的参数为<span class="math-source">$T_f=T,K_d=KT$</span>。较小的<span class="math-source">$T_f$</span>扩大近似微分频段，也会提高高频增益和噪声敏感性。</p>
+<h3 id="7">7. 积分与运放电路：必须会建模</h3>
+<p>理想积分满足<span class="math-source">$\dot y=K_ix$</span>。输入为常值时，输出线性增长；撤去输入后，积分停止，输出保持在已有值，体现出记忆作用。</p>
+<p>电容以电流为输入、端电压为输出，零初值下：</p>
+<p><span class="math-source">$$
+i=C\dot u_C,\qquad \frac{U_C(s)}{I(s)}=\frac1{Cs}.
+$$</span></p>
+<p>在复频域，可用<span class="math-source">$Z_R=R,Z_L=sL,Z_C=1/(sC)$</span>分析零初值电路。这些运算阻抗已经包含电感、电容的储能动态。</p>
+<h4 id="_5">有源积分器完整步骤</h4>
+<p>理想运放在线性负反馈工作区，使用：<strong>虚短，<span class="math-source">$u_-=u_+$</span>；虚断，输入端电流为零。</strong> 图中同相端接地，因此反相端为虚地，输入电阻电流全部进入反馈电容：</p>
+<p><span class="math-source">$$
+\frac{u_i}{R}=-C\frac{du_o}{dt},\qquad
+\frac{U_o(s)}{U_i(s)}=-\frac1{RCs}.
+$$</span></p>
+<p><a href="../配图/第02章_传函_课件p8.png" target="_blank" rel="noopener"><img alt="反相积分器的虚地、电流关系和传递函数，传函课件PDF第8页上半" src="../配图/第02章_传函_课件p8.png" /></a></p>
+<p><strong>【老师强调】这类有源电路要求掌握。</strong> 易错点是漏掉反相负号，或把“虚断”理解成反馈支路没有电流。</p>
+<h3 id="8">8. 二阶环节：固有角频率与阻尼比</h3>
+<p>两个独立储能状态之间交换能量，耗能环节决定振荡衰减。标准形式为</p>
+<p><span class="math-source">$$
+G(s)=\frac{K\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}.
+$$</span></p>
+<p>机械系统<span class="math-source">$1/(ms^2+Bs+k)$</span>的参数为</p>
+<p><span class="math-source">$$
+K=\frac1k,\qquad \omega_n=\sqrt{\frac{k}{m}},\qquad
+\zeta=\frac{B}{2\sqrt{mk}}.
+$$</span></p>
+<p>RLC电路<span class="math-source">$1/(LCs^2+RCs+1)$</span>的参数为</p>
+<p><span class="math-source">$$
+K=1,\qquad \omega_n=\frac1{\sqrt{LC}},\qquad
+\zeta=\frac R2\sqrt{\frac CL}.
+$$</span></p>
+<p><a href="../配图/第02章_传函_课件p9.png" target="_blank" rel="noopener"><img alt="机械与电气二阶模型的标准化，传函课件PDF第9页" src="../配图/第02章_传函_课件p9.png" /></a></p>
+<p><span class="math-source">$\omega_n$</span>是无阻尼固有角频率，单位为rad/s，反映储能交换的固有时间尺度；<span class="math-source">$\zeta$</span>为无量纲阻尼比。对标准无零点二阶系统，<span class="math-source">$0&lt;\zeta&lt;1$</span>时有衰减振荡，<span class="math-source">$\zeta=1$</span>时为两个重合负实极点，<span class="math-source">$\zeta&gt;1$</span>时为两个互异负实极点。详细响应指标留在第三章。</p>
+<h3 id="9">9. 延迟与惯性必须分清</h3>
+<p>纯延迟：<span class="math-source">$y(t)=x(t-\tau)$</span>，<span class="math-source">$G=e^{-\tau s}$</span>。输入从零时刻开始时，<span class="math-source">$0\le t&lt;\tau$</span>没有该输入造成的输出，之后原样延后。</p>
+<p>一阶惯性：输入变化后立即开始逐渐响应，经过一段过渡过程才接近终值。两者都有“跟不上”的现象，但数学机制不同。</p>
+<p><span class="math-source">$e^{-\tau s}$</span>是超越函数，纯延迟本身是线性时不变环节。课件第11页用泰勒展开给出<span class="math-source">$e^{-\tau s}\approx1-\tau s$</span>或<span class="math-source">$1/(1+\tau s)$</span>；这些是<span class="math-source">$|\tau s|\ll1$</span>时的低阶有理近似，主要用于低频分析。</p>
+<h3 id="_6">本讲易错与复习检查</h3>
+<ul>
+<li>忘记零初始条件，直接把带初值的总响应写成<span class="math-source">$GX$</span>。</li>
+<li>用输出<span class="math-source">$Y(s)$</span>中的输入极点冒充系统极点。</li>
+<li>因为极点都是实数，就断言总响应必单调。</li>
+<li>混淆分子的一阶微分因子与分母的一阶惯性因子。</li>
+<li>机械二阶标准化时，漏掉静态增益<span class="math-source">$1/k$</span>。</li>
+<li>运放题漏反相号；忽略虚短成立的线性负反馈工作条件。</li>
+<li>将积分的持续累积、惯性的渐近变化和纯延迟的整体平移混为一谈。</li>
+</ul>
+<p>微分反映变化趋势，积分累积输入；课堂分别将其与动态性能、稳态性能联系起来。选取控制器参数时，要联合检查闭环稳定性与动态、稳态指标。</p>
+<h3 id="_7">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951783.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951783.txt">全文转写</a></p>
+<ul>
+<li>00:00-16:13：前课复习与极点模态</li>
+<li>16:13-21:10：传递函数的定义与零初始条件</li>
+<li>21:10-29:06：相似系统及物理结构说明</li>
+<li>29:06-36:49：零点极点与特征方程</li>
+<li>36:49-42:18：零点极点与特征方程</li>
+<li>42:18-51:20：典型环节的因式表示</li>
+<li>51:20-61:56：比例与一阶惯性环节</li>
+<li>61:56-66:59：微分、噪声与实际实现</li>
+<li>66:59-76:01：积分、电容和运放</li>
+<li>76:01-83:08：二阶储能与阻尼</li>
+<li>83:08-86:22：比例微分与二阶微分</li>
+<li>86:22-90:18：纯延迟与惯性区别</li>
+<li>90:18-94:29：复杂机构建模题引入</li>
+</ul></main></body></html>

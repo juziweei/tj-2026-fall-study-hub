@@ -1,0 +1,605 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03章_时域分析_截至10月28日 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="第03章_时域分析_截至10月28日.md" download>下载本篇 Markdown</a></div><h3 id="_1">第三章：控制系统的时域分析</h3>
+<p>授课范围：10月14日后半段至10月28日。内容包括时间响应、一阶与二阶指标、主导极点、代数稳定判据和稳态误差入门。</p>
+<p><strong><a href="../课程关键事项.html">课程成绩、交作业日期与老师说明的要求</a></strong></p>
+<h4 id="_2">各讲开头的知识衔接</h4>
+<ul>
+<li><a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲 · 为什么要指定输入再谈响应</a>。00:03–03:44，第三章讲义 PDF 第 3–15 页。</li>
+<li><a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲 · 从一条阶跃曲线反求两个二阶参数</a>。00:00–10:06，第三章讲义 PDF 第 14–36 页。</li>
+<li><a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲 · 哪个极点真正主导输出</a>。00:07–05:03，第三章讲义 PDF 第 39–49 页。</li>
+</ul>
+<h3 id="_3">章节目录</h3>
+<ul>
+<li><a href="#module-1">1. 时间响应、典型输入与性能指标</a></li>
+<li><a href="#module-2">2. 一阶系统的响应与参数计算</a></li>
+<li><a href="#module-3">3. 二阶系统、阻尼与性能公式</a></li>
+<li><a href="#module-4">4. 二阶计算、反求模型与参数设计例题</a></li>
+<li><a href="#module-5">5. 高阶系统与主导极点降阶</a></li>
+<li><a href="#module-6">6. 稳定性、劳斯判据及特殊情况</a></li>
+<li><a href="#module-7">7. 偏差、物理误差与稳态误差计算</a></li>
+</ul>
+<p><a id="module-1"></a></p>
+<h3 id="1">1. 时间响应、典型输入与性能指标</h3>
+<h4 id="11">1.1 第三章开始：从模型求响应，再判断性能</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<p>时域分析借助微分方程或传递函数，求系统在指定输入下随时间变化的输出，据此评价稳、准、快。优点是直观，横轴就是时间。</p>
+<p>第三章的内容顺序为：时间响应与指标；一阶、二阶及高阶响应；稳定性；稳态误差。<strong>本课程后续典型响应主要按零初始状态分析</strong>，即施加输入前，各状态相对于平衡工作点的增量为零。</p>
+<h5 id="_4">用一个方程区分输入作用与初始状态作用</h5>
+<p>课堂沿用二阶例子，将输入记为<span class="math-source">$r(t)$</span>：</p>
+<p><span class="math-source">$$
+\ddot y+5\dot y+6y=r(t),\qquad r(t)=6u(t).
+$$</span></p>
+<p>由输入<span class="math-source">$r$</span>到输出<span class="math-source">$y$</span>的传递函数为<span class="math-source">$G(s)=Y(s)/R(s)=1/[(s+2)(s+3)]$</span>，本题施加幅值为6的阶跃，所以<span class="math-source">$R(s)=6/s$</span>。初值记<span class="math-source">$y_0=y(0^-),y_1=\dot y(0^-)$</span>，则</p>
+<p><span class="math-source">$$
+Y(s)=\underbrace{\frac6{s(s+2)(s+3)}}_{Y_{zs}(s)}
++\underbrace{\frac{(s+5)y_0+y_1}{(s+2)(s+3)}}_{Y_{zi}(s)}.
+$$</span></p>
+<p>前项是零状态响应，后项是零输入响应。若<span class="math-source">$y_0=2,y_1=2$</span>，反变换为</p>
+<p><span class="math-source">$$
+y(t)=1+5e^{-2t}-4e^{-3t}.
+$$</span></p>
+<p>初值为2、初始斜率为2，终值为1；系统极点<span class="math-source">$-2,-3$</span>出现在暂态指数中，输入阶跃的原点极点对应常值项。老师用它解释响应组成，后续主要采用零状态条件。</p>
+<h4 id="12">1.2 暂态、稳态与典型输入</h4>
+<p>回放：<a href="../回放笔记/2026-10-14_第09讲_框图化简扰动与时域分析入门.html">第09讲</a>。</p>
+<p>暂态响应反映从初始状态向长期行为过渡的动态过程；稳态响应是暂态衰减后持续存在的部分。阶跃输入对应的稳态响应常为常值，斜坡与正弦输入则可对应持续变化的稳态响应。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>典型输入</th>
+<th>时间表达式</th>
+<th>拉氏变换</th>
+<th>用于模拟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单位阶跃</td>
+<td><span class="math-source">$u(t)$</span></td>
+<td><span class="math-source">$1/s$</span></td>
+<td>指令突然改变</td>
+</tr>
+<tr>
+<td>单位斜坡／速度信号</td>
+<td><span class="math-source">$tu(t)$</span></td>
+<td><span class="math-source">$1/s^2$</span></td>
+<td>指令等速度变化</td>
+</tr>
+<tr>
+<td>单位抛物线／加速度信号</td>
+<td><span class="math-source">$t^2u(t)/2$</span></td>
+<td><span class="math-source">$1/s^3$</span></td>
+<td>指令等加速度变化</td>
+</tr>
+<tr>
+<td>单位冲激</td>
+<td><span class="math-source">$\delta(t)$</span></td>
+<td><span class="math-source">$1$</span></td>
+<td>短时冲击</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师强调】单位抛物线前面的<span class="math-source">$1/2$</span>不能漏。</strong> 正弦信号将在第五章频域分析中使用。典型信号应数学简单、能反映工况，并能检验系统在较不利情况下的性能。</p>
+<h4 id="13">1.3 五个动态性能指标：先记定义，再用公式</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p>通常在零初始状态、单位阶跃输入下比较性能。由模型求得输出终值，记为<span class="math-source">$c_\infty$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>常见失误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>延迟时间<span class="math-source">$t_d$</span></td>
+<td>第一次到达终值50%的时间</td>
+<td>与纯延迟环节的延迟量混淆</td>
+</tr>
+<tr>
+<td>上升时间<span class="math-source">$t_r$</span></td>
+<td>单调响应按10%到90%；振荡响应按从0第一次到终值</td>
+<td>两种定义混用</td>
+</tr>
+<tr>
+<td>峰值时间<span class="math-source">$t_p$</span></td>
+<td>第一次超过终值并到达峰值的时间</td>
+<td>把一整个振荡周期当成<span class="math-source">$t_p$</span></td>
+</tr>
+<tr>
+<td>调节时间<span class="math-source">$t_s$</span></td>
+<td>进入并从此保持在规定误差带内的最早时间</td>
+<td>只看第一次进入，后面又跑出误差带</td>
+</tr>
+<tr>
+<td>超调量<span class="math-source">$M_p$</span></td>
+<td><span class="math-source">$(c_{max}-c_\infty)/c_\infty$</span></td>
+<td>小数与百分数混淆，或分母误用峰值</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p14.png" target="_blank" rel="noopener"><img alt="动态性能指标与响应曲线，第三章讲义PDF第14页" src="../配图/第03章_课件p14.png" /></a></p>
+<p><strong>【老师强调】时间指标反映快慢，超调反映平稳程度与相对稳定性。</strong> 绝对稳定性由系统特征根等条件判断；稳态误差衡量长期精度，属于稳态性能指标。</p>
+<p><a id="module-2"></a></p>
+<h3 id="2">2. 一阶系统的响应与参数计算</h3>
+<h4 id="21">2.1 标准一阶系统：所有计算先看清归一化条件</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p>以下响应针对</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac1{Ts+1},\qquad T&gt;0.
+$$</span></p>
+<p>若它由单位反馈闭环构成，对应环路传递函数为<span class="math-source">$L(s)=1/(Ts)$</span>。闭环极点为<span class="math-source">$-1/T$</span>，其指数模态衰减。</p>
+<p><strong>这里闭环直流增益为1。</strong> 一般的<span class="math-source">$K/(Ts+1)$</span>在单位阶跃下终值为<span class="math-source">$K$</span>，相对于单位给定的跟踪误差为<span class="math-source">$1-K$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>输出响应<span class="math-source">$c(t)$</span>，<span class="math-source">$t\ge0$</span></th>
+<th>长期跟踪情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单位阶跃</td>
+<td><span class="math-source">$1-e^{-t/T}$</span></td>
+<td>终值1，误差趋零</td>
+</tr>
+<tr>
+<td>单位冲激</td>
+<td><span class="math-source">$e^{-t/T}/T$</span></td>
+<td>输出最终衰减到0</td>
+</tr>
+<tr>
+<td>单位斜坡</td>
+<td><span class="math-source">$t-T+Te^{-t/T}$</span></td>
+<td><span class="math-source">$c(t)\to t-T$</span>，误差趋于<span class="math-source">$T$</span></td>
+</tr>
+<tr>
+<td>单位抛物线<span class="math-source">$t^2/2$</span></td>
+<td><span class="math-source">$t^2/2-Tt+T^2(1-e^{-t/T})$</span></td>
+<td>误差<span class="math-source">$Tt-T^2(1-e^{-t/T})$</span>无界增长</td>
+</tr>
+</tbody>
+</table></div>
+<p>对单位冲激输入，这里的“误差趋零”指冲激结束后输入和输出都趋于零。</p>
+<h5 id="_5">阶跃响应必须会的几个数</h5>
+<p><span class="math-source">$$
+c(T)=1-e^{-1}\approx0.632,\quad
+c(3T)\approx0.950,\quad c(4T)\approx0.982.
+$$</span></p>
+<p>初始斜率为<span class="math-source">$\dot c(0^+)=1/T$</span>。时间常数越大，初始变化越慢，整个响应也越慢。</p>
+<p><span class="math-source">$$
+t_d=T\ln2\approx0.693T,\qquad
+t_r=T\ln9\approx2.197T.
+$$</span></p>
+<p>按相对误差带<span class="math-source">$\Delta$</span>，精确调节时间是</p>
+<p><span class="math-source">$$
+t_s=-T\ln\Delta\approx
+\begin{cases}3T,&amp;\Delta=5\%,\\4T,&amp;\Delta=2\%.\end{cases}
+$$</span></p>
+<p><a href="../配图/第03章_课件p19.png" target="_blank" rel="noopener"><img alt="一阶阶跃响应的时间常数与指标，第三章讲义PDF第19页" src="../配图/第03章_课件p19.png" /></a></p>
+<p>单位冲激响应的初始值是<span class="math-source">$1/T$</span>，其在<span class="math-source">$T$</span>时为<span class="math-source">$0.368/T$</span>，读归一化曲线时保留幅值比例<span class="math-source">$1/T$</span>。</p>
+<h4 id="22">2.2 由一个响应推出另一个响应</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p>零初始状态下，线性时不变系统满足输入求导、输出相应求导的关系。例如：</p>
+<p><span class="math-source">$$
+\frac d{dt}c_{ramp}(t)=c_{step}(t),\qquad
+\frac d{dt}c_{step}(t)=h(t).
+$$</span></p>
+<p>在拉氏域，这是<span class="math-source">$Y=GR$</span>与<span class="math-source">$G(s)sR(s)=sY(s)$</span>的对应。<strong>该关系用于零初始状态的LTI系统，并按因果信号处理起始处的冲激项。</strong></p>
+<p>课堂根据一阶系统先预览了跟踪能力与环路积分因子的联系。<strong>系统阶数看动态模型的阶次，型别看环路传递函数中的净积分因子。</strong> 跟踪误差由输入形式和具体闭环结构共同决定。</p>
+<h4 id="23-31">2.3 例3.1：通过反馈系数改变调节时间</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p><a href="../配图/第03章_课件p24.png" target="_blank" rel="noopener"><img alt="一阶反馈参数设计完整例题，第三章讲义PDF第24页" src="../配图/第03章_课件p24.png" /></a></p>
+<p>前向通道为<span class="math-source">$100/s$</span>，反馈系数为<span class="math-source">$K_h$</span>：</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{100}{s+100K_h}
+=\frac{1/K_h}{1+s/(100K_h)}.
+$$</span></p>
+<p>所以<span class="math-source">$T=1/(100K_h)$</span>，直流增益为<span class="math-source">$1/K_h$</span>。初始<span class="math-source">$K_h=0.1$</span>时，<span class="math-source">$T=0.1$</span>秒，5%带调节时间约为0.3秒。若要求<span class="math-source">$t_s=0.1$</span>秒：</p>
+<p><span class="math-source">$$
+\frac3{100K_h}=0.1\quad\Rightarrow\quad K_h=0.3.
+$$</span></p>
+<p>上述计算采用课堂的<span class="math-source">$t_s\approx3T$</span>工程近似。用精确关系<span class="math-source">$t_s=-T\ln0.05$</span>计算，则<span class="math-source">$K_h\approx0.2996$</span>，与课堂取值0.3一致。</p>
+<p><strong>【复习考点】先化成标准形式，分清时间常数和增益。</strong> 本例增大<span class="math-source">$K_h$</span>使时间常数减小、响应变快，同时使输入到输出的静态增益<span class="math-source">$1/K_h$</span>减小。</p>
+<p><a id="module-3"></a></p>
+<h3 id="3">3. 二阶系统、阻尼与性能公式</h3>
+<h4 id="31">3.1 标准二阶系统与四种阻尼状态</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad
+p_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.
+$$</span></p>
+<p><span class="math-source">$\omega_n&gt;0$</span>为无阻尼固有角频率，<span class="math-source">$\zeta$</span>为无量纲阻尼比。机械模型<span class="math-source">$1/(ms^2+fs+k)$</span>带静态增益<span class="math-source">$1/k$</span>；当<span class="math-source">$m,k&gt;0$</span>时，<span class="math-source">$\omega_n=\sqrt{k/m}$</span>、<span class="math-source">$\zeta=f/(2\sqrt{mk})$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阻尼状态</th>
+<th>极点</th>
+<th>标准单位阶跃响应特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\zeta=0$</span>，无阻尼</td>
+<td><span class="math-source">$\pm j\omega_n$</span></td>
+<td><span class="math-source">$c=1-\cos\omega_nt$</span>，持续振荡，无通常终值</td>
+</tr>
+<tr>
+<td><span class="math-source">$0&lt;\zeta&lt;1$</span>，欠阻尼</td>
+<td>左半平面共轭对</td>
+<td>衰减振荡，最终到1</td>
+</tr>
+<tr>
+<td><span class="math-source">$\zeta=1$</span>，临界阻尼</td>
+<td>两个<span class="math-source">$-\omega_n$</span>重极点</td>
+<td><span class="math-source">$c=1-(1+\omega_nt)e^{-\omega_nt}$</span>，无超调</td>
+</tr>
+<tr>
+<td><span class="math-source">$\zeta&gt;1$</span>，过阻尼</td>
+<td>两个不同负实极点</td>
+<td>标准无零点响应单调趋于1，可能较慢</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p32.png" target="_blank" rel="noopener"><img alt="阻尼比不同导致的阶跃曲线，第三章讲义PDF第32页" src="../配图/第03章_课件p32.png" /></a></p>
+<h4 id="32">3.2 欠阻尼阶跃响应：指标从这里推导</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p>令</p>
+<p><span class="math-source">$$
+\omega_d=\omega_n\sqrt{1-\zeta^2},\quad
+\beta=\arccos\zeta,\quad \sigma=\zeta\omega_n.
+$$</span></p>
+<p><span class="math-source">$$
+c(t)=1-\frac{e^{-\sigma t}}{\sqrt{1-\zeta^2}}
+\sin(\omega_dt+\beta).
+$$</span></p>
+<p>包络由<span class="math-source">$\sigma$</span>控制，实际振荡角频率为<span class="math-source">$\omega_d$</span>；<span class="math-source">$\omega_n$</span>是无阻尼固有角频率，<span class="math-source">$\beta$</span>是极点与负实轴夹角。</p>
+<p><a href="../配图/第03章_课件p29.png" target="_blank" rel="noopener"><img alt="欠阻尼响应及极点几何关系，第三章讲义PDF第29页" src="../配图/第03章_课件p29.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>公式及求法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上升时间</td>
+<td><span class="math-source">$t_r=(\pi-\beta)/\omega_d$</span>，令响应第一次等于1</td>
+</tr>
+<tr>
+<td>峰值时间</td>
+<td><span class="math-source">$t_p=\pi/\omega_d$</span>，对响应求导取首个峰值</td>
+</tr>
+<tr>
+<td>超调比</td>
+<td><span class="math-source">$M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$</span>，把<span class="math-source">$t_p$</span>代回响应</td>
+</tr>
+<tr>
+<td>5%调节时间</td>
+<td><span class="math-source">$t_s\approx3/(\zeta\omega_n)$</span></td>
+</tr>
+<tr>
+<td>2%调节时间</td>
+<td><span class="math-source">$t_s\approx4/(\zeta\omega_n)$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p35.png" target="_blank" rel="noopener"><img alt="超调与调节时间的定义、包络估算，第三章讲义PDF第35页" src="../配图/第03章_课件p35.png" /></a></p>
+<p><strong>【老师强调】这些性能计算必须掌握。</strong> 调节时间后两式是工程近似，课堂主要用于常见的<span class="math-source">$0&lt;\zeta&lt;1$</span>欠阻尼范围。临界阻尼与过阻尼时，由各自实际响应按误差带定义求调节时间。</p>
+<p>若用包络保守估计，可由<span class="math-source">$e^{-\sigma t}/\sqrt{1-\zeta^2}\le\Delta$</span>得到</p>
+<p><span class="math-source">$$
+t_{env}=\frac{-\ln(\Delta\sqrt{1-\zeta^2})}{\zeta\omega_n}.
+$$</span></p>
+<p>真正的调节时间依据“进入后不再离开误差带”定义，可能与包络估算不同。</p>
+<h4 id="33">3.3 参数设计顺序与适用边界</h4>
+<p>回放：<a href="../回放笔记/2026-10-19_第10讲_一阶响应与二阶性能指标.html">第10讲</a>。</p>
+<p><strong>【老师强调】先根据超调定<span class="math-source">$\zeta$</span>，再根据时间指标定<span class="math-source">$\omega_n$</span>。</strong></p>
+<p>固定<span class="math-source">$\zeta$</span>时，增大<span class="math-source">$\omega_n$</span>会按比例压缩时间尺度，不改变标准二阶系统的超调比。固定<span class="math-source">$\omega_n$</span>时，增大阻尼通常降低超调，但阻尼过大也可能使响应迟缓。</p>
+<p>课堂建议常用折中范围<span class="math-source">$0.4\sim0.8$</span>，并称<span class="math-source">$\zeta\approx0.707$</span>为“最佳阻尼比”：标准系统超调约4.3%，平稳性与速度较均衡。这一常用取值体现了本节标准模型下对快速性和平稳性的折中。</p>
+<p><strong>本讲指标公式用于零初始状态、单位阶跃输入下的标准二阶系统，分子为常数。</strong> 对含额外零点或高阶环节的系统，应由实际闭环传递函数求响应，再按指标定义计算。</p>
+<p><a id="module-4"></a></p>
+<h3 id="4">4. 二阶计算、反求模型与参数设计例题</h3>
+<h4 id="41-32">4.1 例3.2：已知开环，求闭环动态指标</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>单位反馈，开环为<span class="math-source">$G(s)=K/[s(T_ms+1)]$</span>，<span class="math-source">$T_m=0.2$</span>、<span class="math-source">$K=5$</span>：</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{K/T_m}{s^2+s/T_m+K/T_m}
+=\frac{25}{s^2+5s+25}.
+$$</span></p>
+<p>比较标准形式得<span class="math-source">$\omega_n=5$</span>、<span class="math-source">$\zeta=0.5$</span>，进而</p>
+<p><span class="math-source">$$
+M_p\approx16.3\%,\quad t_s\approx1.2\text{ s}\ (5\%),\quad
+t_p\approx0.726\text{ s},\quad t_r\approx0.484\text{ s}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p37.png" target="_blank" rel="noopener"><img alt="例3.2的完整标准化与计算，第三章讲义PDF第37页" src="../配图/第03章_课件p37.png" /></a></p>
+<p>按精确角度代入得<span class="math-source">$t_r\approx0.48368$</span>秒，课件近似写0.486秒，均约为0.48秒。本题以闭环分母<span class="math-source">$s^2+5s+25$</span>确定<span class="math-source">$\zeta$</span>与<span class="math-source">$\omega_n$</span>。</p>
+<h4 id="42-33">4.2 例3.3：从响应曲线反求开环传递函数</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>已知标准单位反馈二阶系统，阶跃终值1、峰值1.3、峰值时间0.1秒。于是<span class="math-source">$M_p=0.3$</span>：</p>
+<p><span class="math-source">$$
+\zeta=\frac{-\ln M_p}{\sqrt{\pi^2+(\ln M_p)^2}}
+\approx0.3579,
+$$</span></p>
+<p><span class="math-source">$$
+\omega_n=\frac\pi{t_p\sqrt{1-\zeta^2}}\approx33.64.
+$$</span></p>
+<p>先写闭环：</p>
+<p><span class="math-source">$$
+\Phi(s)\approx\frac{1131.9}{s^2+24.08s+1131.9}.
+$$</span></p>
+<p>再用单位反馈关系<span class="math-source">$G=\Phi/(1-\Phi)$</span>：</p>
+<p><span class="math-source">$$
+\boxed{G(s)\approx\frac{1131.9}{s(s+24.08)}}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p38.png" target="_blank" rel="noopener"><img alt="由超调、峰值时间反求参数的例3.3，第三章讲义PDF第38页" src="../配图/第03章_课件p38.png" /></a></p>
+<p>课件使用较早舍入，写作约<span class="math-source">$\zeta=0.36,\omega_n=33.6$</span>及约<span class="math-source">$1.13\times10^3$</span>的系数。计算时统一保留精度。<strong>本题所求是开环<span class="math-source">$G(s)$</span>，求得闭环<span class="math-source">$\Phi(s)$</span>后还需用单位反馈关系换算。</strong></p>
+<h4 id="43">4.3 有零点的二阶系统：由实际响应求性能指标</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>课堂比较了有一阶零点与无零点的二阶系统。闭环分子含<span class="math-source">$s$</span>项时，零点参与决定响应形状，指标应按实际响应计算。</p>
+<p>计算路线是：求实际<span class="math-source">$\Phi(s)$</span>；写<span class="math-source">$C(s)=\Phi(s)/s$</span>；反变换；按第一次到终值、首个峰值等定义求<span class="math-source">$t_r,t_p,M_p$</span>。</p>
+<p>若<span class="math-source">$\Phi(s)=(1+\tau_zs)\Phi_0(s)$</span>，零状态阶跃响应满足</p>
+<p><span class="math-source">$$
+c(t)=c_0(t)+\tau_z\dot c_0(t),
+$$</span></p>
+<p>分子零点由此改变各模态的权重和响应形状。</p>
+<h5 id="_6">板书例题：闭环极点相同，零点改变响应</h5>
+<p>课堂有零点系统的闭环为</p>
+<p><span class="math-source">$$
+\Phi_z(s)=\frac{0.4s+1}{s^2+s+1}.
+$$</span></p>
+<p>单位阶跃响应为</p>
+<p><span class="math-source">$$
+c_z(t)=1-e^{-t/2}\left[
+\cos\frac{\sqrt3t}{2}+\frac1{5\sqrt3}\sin\frac{\sqrt3t}{2}
+\right].
+$$</span></p>
+<p>由<span class="math-source">$c_z(t_r)=1$</span>取第一次到达终值的时刻，得<span class="math-source">$t_r\approx1.9465$</span>秒；由<span class="math-source">$\dot c_z(t_p)=0$</span>取首峰，得<span class="math-source">$t_p\approx3.1557$</span>秒、<span class="math-source">$M_p\approx18.0\%$</span>。</p>
+<p>与其闭环极点相同的无零点系统为<span class="math-source">$\Phi_0(s)=1/(s^2+s+1)$</span>，其<span class="math-source">$\zeta=0.5,\omega_n=1$</span>，所以<span class="math-source">$t_r\approx2.4184$</span>秒、<span class="math-source">$M_p\approx16.3\%$</span>。本例中零点使上升变快，同时使超调增大。</p>
+<p><a href="../配图/回放_1951796_00-23-00.jpg" target="_blank" rel="noopener"><img alt="有零点与无零点的课堂比较，回放23:00" src="../配图/回放_1951796_00-23-00.jpg" /></a></p>
+<p>已有阶跃响应后，零状态LTI条件下可直接求导得到单位冲激响应。本例为</p>
+<p><span class="math-source">$$
+h_z(t)=e^{-t/2}\left[
+\frac25\cos\frac{\sqrt3t}{2}+\frac8{5\sqrt3}\sin\frac{\sqrt3t}{2}
+\right],\qquad t\ge0.
+$$</span></p>
+<h4 id="44">4.4 机械参数辨识：还要用终值确定静态增益</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>质量—弹簧—阻尼模型：</p>
+<p><span class="math-source">$$
+G(s)=\frac{X(s)}{F(s)}=\frac1{ms^2+bs+k}
+=\frac1k\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}.
+$$</span></p>
+<p>课堂给出约8.9牛顿的阶跃力，位移终值0.03米、峰值0.0329米、峰值时间2秒。</p>
+<p><a href="../配图/回放_1951796_00-30-00.jpg" target="_blank" rel="noopener"><img alt="机械参数辨识的机构与响应读数，回放30:00" src="../配图/回放_1951796_00-30-00.jpg" /></a></p>
+<p><span class="math-source">$$
+M_p=\frac{0.0329-0.03}{0.03}\approx0.09667,
+\quad \zeta\approx0.5968,
+\quad \omega_n\approx1.9576.
+$$</span></p>
+<p>终值定理或静力平衡给<span class="math-source">$k=F_0/x_\infty$</span>，再由<span class="math-source">$\omega_n^2=k/m$</span>和<span class="math-source">$2\zeta\omega_n=b/m$</span>求其余参数：</p>
+<p><span class="math-source">$$
+k\approx296.7\text{ N/m},\quad
+m\approx77.4\text{ kg},\quad
+b\approx180.9\text{ N s/m}.
+$$</span></p>
+<p><strong>【复习考点】超调和峰值时间给出两个关系；第三个关系来自输入幅值与输出终值。</strong> 本题静态增益为<span class="math-source">$x_\infty/F_0=0.03/8.9=1/k$</span>。</p>
+<h4 id="45">4.5 用指标设计控制器参数</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>课堂补充系统先化简内部速度反馈，闭环整理为</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{10K_1}{s^2+(1+10K_2)s+10K_1}.
+$$</span></p>
+<p>要求超调16.3%、2%带调节时间1秒。前者给<span class="math-source">$\zeta\approx0.5$</span>，后者给<span class="math-source">$\zeta\omega_n\approx4$</span>，故<span class="math-source">$\omega_n\approx8$</span>。</p>
+<p><span class="math-source">$$
+10K_1=\omega_n^2=64,\qquad
+1+10K_2=2\zeta\omega_n=8.
+$$</span></p>
+<p><span class="math-source">$$
+K_1\approx6.4,\qquad K_2\approx0.7.
+$$</span></p>
+<p><a href="../配图/回放_1951796_00-36-00.jpg" target="_blank" rel="noopener"><img alt="带内部反馈的参数设计题，回放36:00" src="../配图/回放_1951796_00-36-00.jpg" /></a></p>
+<p>题目若改为5%带，调节时间系数就从4换成3，结果也随之改变。<strong>误差带必须写清。</strong></p>
+<h4 id="46">4.6 根据指数项识别极点，比反复展开更快</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>板书给单位反馈系统<span class="math-source">$G(s)=K/[s(Ts+1)]$</span>，其阶跃响应为</p>
+<p><span class="math-source">$$
+c(t)=1-\frac43e^{-2t}+\frac13e^{-8t}.
+$$</span></p>
+<p>由指数项直接识别闭环极点<span class="math-source">$-2,-8$</span>，分母为<span class="math-source">$(s+2)(s+8)=s^2+10s+16$</span>。又闭环标准化分母为<span class="math-source">$s^2+s/T+K/T$</span>，比较得</p>
+<p><span class="math-source">$$
+T=0.1,\qquad K=1.6.
+$$</span></p>
+<p>单位冲激响应为<span class="math-source">$h(t)=\dfrac83(e^{-2t}-e^{-8t})$</span>。</p>
+<p><a href="../配图/回放_1951796_00-52-00.jpg" target="_blank" rel="noopener"><img alt="利用响应中的极点求参数，回放52:00" src="../配图/回放_1951796_00-52-00.jpg" /></a></p>
+<p>本题模型结构已给定，两个指数项显示闭环极点，由此可通过分母系数求出<span class="math-source">$K,T$</span>。</p>
+<p><a id="module-5"></a></p>
+<h3 id="5">5. 高阶系统与主导极点降阶</h3>
+<h4 id="51">5.1 高阶系统与主导极点</h4>
+<p>回放：<a href="../回放笔记/2026-10-26_第11讲_二阶例题主导极点与稳定性.html">第11讲</a>。</p>
+<p>高阶响应可分解成多个实指数与共轭振荡模态的组合。极点位置决定模态形态，留数决定权重。近零极点对可能使某模态权重很小；较远的左半平面极点对应较快衰减的模态。</p>
+<p><strong>【老师强调】主导极点一般需满足：附近无零点，且最靠近虚轴；其他极点到虚轴距离约为其5倍以上。</strong> 降阶时同时检查模态权重，并在所关注的时间范围内评价近似效果。</p>
+<h5 id="_7">降阶例题：保留增益，去掉标准快环节</h5>
+<p><span class="math-source">$$
+\Phi(s)=\frac{10}{(s+5)(s^2+1.5s+2)}
+=\frac1{1+s/5}\frac2{s^2+1.5s+2}.
+$$</span></p>
+<p>极点<span class="math-source">$-5$</span>离虚轴距离为5；另两个极点约为<span class="math-source">$-0.75\pm j1.199$</span>，距离为0.75，快慢比约6.67。无零点抵消主导模态，可近似为</p>
+<p><span class="math-source">$$
+\Phi_{red}(s)=\frac2{s^2+1.5s+2}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p42.png" target="_blank" rel="noopener"><img alt="主导极点降阶及响应对比，第三章讲义PDF第42页" src="../配图/第03章_课件p42.png" /></a></p>
+<p><strong>【老师反复强调】将快环节归一化为<span class="math-source">$1/(1+s/5)$</span>后，以1近似它。</strong> 这样原系统与降阶系统的直流增益都为1。若直接删去<span class="math-source">$(s+5)$</span>而保留分子10，静态增益会误变为5。去掉快惯性后，近似曲线通常更快，初始阶段存在一定近似误差。</p>
+<p><a id="module-6"></a></p>
+<h3 id="6">6. 稳定性、劳斯判据及特殊情况</h3>
+<h4 id="61">6.1 稳定的充要条件：全部闭环特征根在开左半平面</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>在初始平衡状态下给系统一个单位冲激，冲激结束后，输出增量应逐渐衰减到零。对这里研究的有限维连续LTI模型，渐近稳定要求</p>
+<p><span class="math-source">$$
+\operatorname{Re}(p_i)&lt;0\quad\text{for all }i.
+$$</span></p>
+<p><a href="../配图/第03章_课件p52.png" target="_blank" rel="noopener"><img alt="稳定条件与不同极点位置，第三章讲义PDF第52页" src="../配图/第03章_课件p52.png" /></a></p>
+<ul>
+<li>左半平面模态衰减；右半平面模态增长。</li>
+<li>简单虚轴极点可能产生持续振荡；简单原点极点可能留下常值，均不满足这里的渐近稳定要求。</li>
+<li>虚轴或原点重极点会在相应模态中产生<span class="math-source">$t$</span>的多项式因子，响应可能无界增长。</li>
+</ul>
+<p><strong>【老师强调】闭环稳定性由闭环特征方程判断。</strong> 稳定的一阶标准模型要求时间常数为正，稳定的二阶标准模型要求<span class="math-source">$\omega_n&gt;0,\zeta&gt;0$</span>。</p>
+<p>给定闭环特征方程后，闭环零点不改变这些特征根。<strong>调整控制器零点会改变闭环特征方程，因而可能改变稳定性</strong>，后面的PI例题体现了这一点。若模型存在不稳定零极点约消，还需检查被约消模态对应的内部稳定性。</p>
+<h4 id="62">6.2 系数同号、无缺项只是必要条件</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>写成</p>
+<p><span class="math-source">$$
+D(s)=a_0s^n+a_1s^{n-1}+\cdots+a_n,
+\qquad a_0&gt;0.
+$$</span></p>
+<p>渐近稳定要求各项系数全正且无缺项。若有负系数或缺项，可直接排除严格稳定；<strong>全部正仍不保证高阶系统稳定</strong>。是否有右半平面根还需劳斯等方法判断。</p>
+<h4 id="63">6.3 劳斯阵列：首列变号次数等于右半平面根数</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>前两行交错取多项式系数，不足处补零：</p>
+<p><span class="math-source">$$
+\begin{array}{c|cccc}
+s^n&amp;a_0&amp;a_2&amp;a_4&amp;\cdots\\
+s^{n-1}&amp;a_1&amp;a_3&amp;a_5&amp;\cdots\\
+s^{n-2}&amp;b_1&amp;b_2&amp;b_3&amp;\cdots\\
+s^{n-3}&amp;c_1&amp;c_2&amp;c_3&amp;\cdots
+\end{array}
+$$</span></p>
+<p><span class="math-source">$$
+b_1=\frac{a_1a_2-a_0a_3}{a_1},\qquad
+b_2=\frac{a_1a_4-a_0a_5}{a_1},\qquad
+c_1=\frac{b_1a_3-a_1b_2}{b_1}.
+$$</span></p>
+<p>后续每行由前两行计算，分母是上一行首元素。<strong>【老师强调】首列符号改变几次，就有几个实部为正的根；不是数“正实数根”，复根也计入。</strong></p>
+<p>首系数取正、并正确处理特殊情况后，严格稳定要求首列均正且无虚轴根。整行可同除一个正数以简化计算，保持第一列符号不变。</p>
+<h5 id="_8">普通例题：系数全正仍可能不稳定</h5>
+<p><span class="math-source">$$
+D(s)=s^4+2s^3+3s^2+4s+5.
+$$</span></p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;5\\s^3&amp;2&amp;4&amp;0\\s^2&amp;1&amp;5&amp;0\\s^1&amp;-6&amp;0&amp;0\\s^0&amp;5&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>首列<span class="math-source">$1,2,1,-6,5$</span>变号两次，有两个右半平面根，故不稳定。</p>
+<h4 id="64">6.4 参数范围例题：边界一般不能算作稳定区间</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>单位反馈开环</p>
+<p><span class="math-source">$$
+G(s)=\frac K{s(s+2)(s^2+s+1)}
+$$</span></p>
+<p>对应闭环特征多项式</p>
+<p><span class="math-source">$$
+D(s)=s^4+3s^3+3s^2+2s+K.
+$$</span></p>
+<p>劳斯阵列：</p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;K\\s^3&amp;3&amp;2&amp;0\\s^2&amp;7/3&amp;K&amp;0\\
+s^1&amp;2-9K/7&amp;0&amp;0\\s^0&amp;K&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>首列均正要求<span class="math-source">$K&gt;0$</span>且<span class="math-source">$2-9K/7&gt;0$</span>：</p>
+<p><span class="math-source">$$
+\boxed{0&lt;K&lt;\frac{14}{9}}.
+$$</span></p>
+<p><a href="../配图/第03章_课件p60.png" target="_blank" rel="noopener"><img alt="参数稳定范围例题，第三章讲义PDF第60页" src="../配图/第03章_课件p60.png" /></a></p>
+<p><span class="math-source">$K=14/9$</span>时出现虚轴根，属于稳定边界，不包括在严格稳定区间内。由辅助二次式可得该处振荡角频率<span class="math-source">$\sqrt{2/3}$</span>。将<span class="math-source">$(s+2)$</span>归一化为<span class="math-source">$2(1+s/2)$</span>后，标准因式形式中的开环增益系数为<span class="math-source">$K/2$</span>。</p>
+<h4 id="65">6.5 相对稳定性：平移变量后仍用劳斯</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>若要判断多少根在<span class="math-source">$\operatorname{Re}(s)=-a$</span>右侧，令</p>
+<p><span class="math-source">$$
+s=z-a.
+$$</span></p>
+<p>原问题变成判断新多项式<span class="math-source">$D(z-a)$</span>有多少根位于<span class="math-source">$z$</span>右半平面。若要所有闭环根比<span class="math-source">$-a$</span>更靠左，则要求新多项式严格稳定。这可用于分析衰减速度或相对稳定程度，但高阶参数不等式可能难以手算。</p>
+<h5 id="61_1">课件第61页的计算校正</h5>
+<p>页首给出的原式为</p>
+<p><span class="math-source">$$
+D(s)=s^3+7s^2+14s+8=(s+1)(s+2)(s+4).
+$$</span></p>
+<p>按此式作<span class="math-source">$s=z-1$</span>替换，<strong>正确结果是</strong></p>
+<p><span class="math-source">$$
+D(z-1)=z^3+4z^2+3z=z(z+1)(z+3),
+$$</span></p>
+<p>并不是该页后续写的<span class="math-source">$z^3+4z^2+3z+14$</span>。按页首题目，原根为<span class="math-source">$-1,-2,-4$</span>，<strong>严格在<span class="math-source">$-1$</span>右侧的根为0个，另有1根恰在边界上。</strong></p>
+<p><a href="../配图/第03章_课件p61.png" target="_blank" rel="noopener"><img alt="原式与替换后常数项存在不一致的课件页，第三章讲义PDF第61页" src="../配图/第03章_课件p61.png" /></a></p>
+<p>若使用该页后面的<span class="math-source">$+14$</span>阵列，确实会得到两个右半平面根，但那对应原多项式常数项22，不能与页首的8混用。<strong>做题以实际题面为准，并自行展开核对。</strong></p>
+<h4 id="66-00">6.6 特殊情况一：首元素为0，但整行不全为0</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>用<span class="math-source">$\varepsilon&gt;0$</span>代替这个0，继续计算，最后考察<span class="math-source">$\varepsilon\to0^+$</span>时的首列符号。</p>
+<p>例：<span class="math-source">$D=s^4+s^3+3s^2+3s+2$</span>。</p>
+<p><span class="math-source">$$
+\begin{array}{c|ccc}
+s^4&amp;1&amp;3&amp;2\\s^3&amp;1&amp;3&amp;0\\s^2&amp;\varepsilon&amp;2&amp;0\\
+s^1&amp;3-2/\varepsilon&amp;0&amp;0\\s^0&amp;2&amp;0&amp;0
+\end{array}
+$$</span></p>
+<p>当<span class="math-source">$\varepsilon\to0^+$</span>时，<span class="math-source">$3-2/\varepsilon&lt;0$</span>，首列两次变号，有两个右半平面根。<strong>用极限确定首列符号，尤其要保留含参数项的符号条件。</strong></p>
+<h4 id="67-0">6.7 特殊情况二：某一行全为0</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>用上一行构造辅助多项式<span class="math-source">$A(s)$</span>，求导<span class="math-source">$A'(s)$</span>，将导数系数填入全零行，再继续列阵。还必须分析辅助多项式的根，检查虚轴根等情况。</p>
+<p>课堂例子：</p>
+<p><span class="math-source">$$
+D=s^5+s^4+5s^3+5s^2+6s+6.
+$$</span></p>
+<p>第三行全零，上一行对应<span class="math-source">$A=s^4+5s^2+6$</span>。求导<span class="math-source">$A'=4s^3+10s$</span>，以4、10替代全零行。</p>
+<p><a href="../配图/第03章_课件p64.png" target="_blank" rel="noopener"><img alt="全零行、辅助多项式与虚轴根，第三章讲义PDF第64页" src="../配图/第03章_课件p64.png" /></a></p>
+<p>虽然续算首列均正，但</p>
+<p><span class="math-source">$$
+D=(s+1)(s^2+2)(s^2+3),
+$$</span></p>
+<p>存在<span class="math-source">$\pm j\sqrt2,\pm j\sqrt3$</span>，故为临界稳定而非渐近稳定。<strong>【老师强调】全零行意味着存在关于原点对称的一组根；辅助方程用于进一步确定这些根的位置。</strong> 辅助根若含右半平面根则不稳定；若为简单虚轴根，则结合其余根判断临界情况。</p>
+<h4 id="68-pi">6.8 PI与纯积分对比：增加积分不保证稳定</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>课堂被控对象<span class="math-source">$G_p=10/[s(s+5)]$</span>，比较<span class="math-source">$G_{c1}=0.5+1/s$</span>与<span class="math-source">$G_{c2}=1/s$</span>。</p>
+<p>PI控制时：</p>
+<p><span class="math-source">$$
+L_1=\frac{5s+10}{s^2(s+5)},\qquad
+D_1=s^3+5s^2+5s+10.
+$$</span></p>
+<p>三阶劳斯条件<span class="math-source">$5\times5&gt;10$</span>成立，首列为<span class="math-source">$1,5,3,10$</span>，系统稳定。</p>
+<p>纯积分时：</p>
+<p><span class="math-source">$$
+L_2=\frac{10}{s^2(s+5)},\qquad
+D_2=s^3+5s^2+10.
+$$</span></p>
+<p>缺少<span class="math-source">$s$</span>项，已不满足稳定必要条件；劳斯首列<span class="math-source">$1,5,-2,10$</span>有两次变号。</p>
+<p><a href="../配图/回放_1951785_01-08-20.jpg" target="_blank" rel="noopener"><img alt="PI与纯积分的课堂对比，回放68:20" src="../配图/回放_1951785_01-08-20.jpg" /></a></p>
+<p><strong>【老师希望记住的例子】将PI写成<span class="math-source">$(0.5s+1)/s$</span>，可直接读出积分极点0和零点<span class="math-source">$-2$</span>。</strong> 本例中该PI控制使闭环稳定；纯积分控制下闭环有两个右半平面根。积分用于改善稳态性能，控制器参数的选取同时受闭环稳定性约束。</p>
+<p><a id="module-7"></a></p>
+<h3 id="7">7. 偏差、物理误差与稳态误差计算</h3>
+<h4 id="71">7.1 误差与偏差：量纲和标定关系必须说清</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>恒温箱中，给定电压减反馈电压是<strong>偏差</strong>，单位为伏；希望温度减实际温度是<strong>物理误差</strong>，单位为摄氏度。两者通过传感器的标定关系换算。</p>
+<p>一般框图的比较点偏差为</p>
+<p><span class="math-source">$$
+E=R-HC.
+$$</span></p>
+<p>若参考采用相同反馈标定<span class="math-source">$R=HC_r$</span>，则</p>
+<p><span class="math-source">$$
+E=H(C_r-C),\qquad E_{phys}=C_r-C=E/H.
+$$</span></p>
+<p><strong>【老师说明】后续课堂所说的误差信号，通常按比较点偏差<span class="math-source">$E$</span>分析。</strong> 单位反馈时两者可重合；非单位反馈时要保留换算关系。</p>
+<h4 id="72">7.2 稳态误差计算的起点：叠加与终值定理</h4>
+<p>回放：<a href="../回放笔记/2026-10-28_第12讲_劳斯判据与稳态误差.html">第12讲</a>。</p>
+<p>若扰动在<span class="math-source">$G_1$</span>之后、<span class="math-source">$G_2$</span>之前相加，外层反馈为<span class="math-source">$H$</span>：</p>
+<p><span class="math-source">$$
+C=G_2(G_1E+N),\qquad E=R-HC,
+$$</span></p>
+<p><span class="math-source">$$
+E=\frac{R}{1+G_1G_2H}-\frac{HG_2N}{1+G_1G_2H}
+=E_R+E_N.
+$$</span></p>
+<p>参考作用和扰动作用分别求：算<span class="math-source">$E_R$</span>时令<span class="math-source">$N=0$</span>，算<span class="math-source">$E_N$</span>时令<span class="math-source">$R=0$</span>。<strong>后一种情况下比较点为“0减反馈”，因此扰动项带负号。</strong></p>
+<p>当<span class="math-source">$sE(s)$</span>的全部极点都位于开左半平面、终值存在时，可用终值定理：</p>
+<p><span class="math-source">$$
+e_{ss}=\lim_{s\to0}sE(s)
+=\lim_{s\to0}sE_R(s)+\lim_{s\to0}sE_N(s).
+$$</span></p>
+<p><a href="../配图/第03章_课件p76.png" target="_blank" rel="noopener"><img alt="扰动作用下的偏差与稳态误差，第三章讲义PDF第76页" src="../配图/第03章_课件p76.png" /></a></p>
+<p>课件第76页的扰动传递函数和下方终值式都带负号。扰动在 <span class="math-source">$G_2$</span> 前以正号接入，反馈从比较点的负端进入，故 <span class="math-source">$R=0$</span> 时 <span class="math-source">$E=-HC$</span>。若题目要求误差大小，最后取绝对值。</p>
+<p><strong>【老师强调】参考引起的偏差主要由输入及环路传递函数<span class="math-source">$L=G_1G_2H$</span>决定。</strong> 扰动误差还与扰动注入位置有关。系统结构参数、输入及扰动的大小、参数变化都会影响精度。</p>
+<p>稳态误差分析以闭环稳定、相关终值存在为前提。误差计算前应先判稳定性，再核对终值定理的极点条件；增益设计同时考虑精度与稳定性。本讲内容到这一计算框架为止。</p></main></body></html>

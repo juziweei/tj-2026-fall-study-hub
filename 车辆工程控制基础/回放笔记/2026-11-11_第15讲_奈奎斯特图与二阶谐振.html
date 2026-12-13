@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-11_第15讲_奈奎斯特图与二阶谐振 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-11_第15讲_奈奎斯特图与二阶谐振.md" download>下载本篇 Markdown</a></div><h3 id="15-nyquist">第 15 讲 · Nyquist 图、典型环节与谐振</h3>
+<p>2026 年 11 月 11 日，第 7–8 节。第五章 PDF p6–18。从正弦稳态输出的求法出发，逐个画典型环节的复平面轨迹，最后组合成开环曲线。Look 讲次 98278_1951786。</p>
+<h3 id="_1">课前回顾 · 为什么同一系统还要做傅里叶分析</h3>
+<p><strong>00:00–约 03:30。</strong> 老师从上节正弦稳态响应接起：测输出与输入的幅比和相位差，改变频率就得到频率特性。<span class="math-source">$G(j\omega)$</span> 取自传递函数在虚轴上的值。随后接着回答 11 月 9 日留下的问题，说明用拉普拉斯变换分析极点、零点的作用和用傅里叶分析不同频率信号的作用，这两个观察角度怎样联系。<a href="../原始课件/第五章讲义.pdf#page=6">第五章 p6</a></p>
+<p><strong>03:30–17:50，板书推导。</strong> 当收敛域包括虚轴时可取 <span class="math-source">$s=j\omega$</span>。稳定 LTI 系统的冲激响应为 <span class="math-source">$g(t)$</span>，复指数 <span class="math-source">$e^{j\omega t}$</span> 通过系统后乘上 <span class="math-source">$G(j\omega)$</span>。任意可作傅里叶分解的输入按频率分解，对各分量分别乘 <span class="math-source">$G(j\omega)$</span> 再相加，即 <span class="math-source">$Y(j\omega)=G(j\omega)F(j\omega)$</span>。卷积、拉普拉斯、傅里叶三种思路都利用线性叠加。老师约 16:08 说明这段底层推导不影响考试，后面的计算仍要会做。</p>
+<h3 id="_2">正弦输出的幅值、频率与初相位</h3>
+<p>17:50 的 p7 原题为 <span class="math-source">$G(s)=7/(3s+2)$</span>，输入 <span class="math-source">$r(t)=\tfrac17\sin(2t/3+45^\circ)$</span>。代 <span class="math-source">$\omega=2/3$</span>，得 <span class="math-source">$G(j\omega)=7/(2+2j)$</span>，幅比 <span class="math-source">$7/(2\sqrt2)$</span>、相移 <span class="math-source">$-45^\circ$</span>。输出幅值 <span class="math-source">$1/(2\sqrt2)$</span>，初相位 <span class="math-source">$0^\circ$</span>，频率仍为 <span class="math-source">$2/3$</span> rad/s，于是 <span class="math-source">$c_{ss}(t)=\tfrac{\sqrt2}{4}\sin(2t/3)$</span>。这一步仅给暂态衰减后的响应。<a href="../原始课件/第五章讲义.pdf#page=7">第五章 p7</a></p>
+<p>老师用以往作答提醒：正弦的稳态输出仍是随时间振荡的函数，<span class="math-source">$t\to\infty$</span> 时没有常数极限。题目要求这条正弦函数，不能用终值定理给出一个常数。</p>
+<h3 id="nyquist">Nyquist 曲线怎样从解析式画出来</h3>
+<p>取 <span class="math-source">$G(j\omega)=U(\omega)+jV(\omega)$</span>。每个 <span class="math-source">$\omega$</span> 对应平面上的一个点，顺着频率增大的方向连接并画箭头。曲线没有单独的频率轴，须标明起点、终点和关键频点。25:30 的例题为 <span class="math-source">$112/[s(1+0.02s)]$</span>；乘以共轭、分离实虚部，</p>
+<p><span class="math-source">$$
+U=-\frac{2.24}{1+0.0004\omega^2},\qquad
+V=-\frac{112}{\omega(1+0.0004\omega^2)}.
+$$</span></p>
+<p><span class="math-source">$\omega\to0^+$</span> 时 <span class="math-source">$U\to-2.24$</span>、<span class="math-source">$V\to-\infty$</span>，所以从实部 <span class="math-source">$-2.24$</span> 附近的下方无限远出发。<span class="math-source">$\omega=40$</span> 时约为 <span class="math-source">$(-1.37,-1.71)$</span>，<span class="math-source">$\omega\to\infty$</span> 时从第三象限趋近原点。起始相位 <span class="math-source">$-90^\circ$</span> 不能解读成“实部一定是零”。<a href="../原始课件/第五章讲义.pdf#page=8">第五章 p8</a></p>
+<h3 id="_3">典型环节各记一个决定形状的量</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>课堂起点</th>
+<th>环节、轨迹与检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29:40，比例</td>
+<td><span class="math-source">$G=K&gt;0$</span> 时，整条曲线缩成正实轴上的一个点。</td>
+</tr>
+<tr>
+<td>31:05、33:30，积分和微分</td>
+<td><span class="math-source">$1/(j\omega)=-j/\omega$</span>，沿负虚轴从无限远走向原点；<span class="math-source">$j\omega$</span> 沿正虚轴从原点走向无限远。</td>
+</tr>
+<tr>
+<td>35:55，惯性</td>
+<td>对 <span class="math-source">$1/(1+j\omega T)$</span>，<span class="math-source">$U=1/(1+x^2)$</span>，<span class="math-source">$V=-x/(1+x^2)$</span>，<span class="math-source">$x=\omega T$</span>。消去 <span class="math-source">$x$</span> 有 <span class="math-source">$(U-1/2)^2+V^2=1/4$</span>。正频率走下半圆，<span class="math-source">$\omega=1/T$</span> 对应 <span class="math-source">$(1/2,-1/2)$</span>。</td>
+</tr>
+<tr>
+<td>43:00，一阶微分</td>
+<td><span class="math-source">$1+j\omega T$</span> 的实部恒为 1，虚部随频率上升。</td>
+</tr>
+<tr>
+<td>44:10，振荡环节</td>
+<td>对标准二阶低通，<span class="math-source">$\omega_n=1/T$</span> 处实部为零、相位为 <span class="math-source">$-90^\circ$</span>，交点是 <span class="math-source">$-j/(2\zeta)$</span>。阻尼越小，在此频率的幅值越大。</td>
+</tr>
+<tr>
+<td>01:00:30，二阶微分</td>
+<td>归一化模型 <span class="math-source">$1+2\zeta Ts+T^2s^2$</span> 是前述二阶低通的倒数，幅值取倒数，相位变号。</td>
+</tr>
+<tr>
+<td>01:01:30，纯延迟</td>
+<td><span class="math-source">$e^{-j\omega\tau}$</span> 幅值恒为 1、相位为 <span class="math-source">$-\omega\tau$</span> rad，随频率增加沿单位圆顺时针转；01:06:10 对照惯性环节的下半圆，低频局部相近，高频明显不同。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_4">固有频率、谐振频率为什么不等</h3>
+<p>令 <span class="math-source">$r=\omega/\omega_n$</span>。标准二阶低通的幅值 <span class="math-source">$A=1/\sqrt{(1-r^2)^2+4\zeta^2r^2}$</span>。52:55 的课件从求导寻找最大值。把分母平方展开并对 <span class="math-source">$r$</span> 求导，除直流 <span class="math-source">$r=0$</span> 外，驻点满足 <span class="math-source">$r^2=1-2\zeta^2$</span>。当 <span class="math-source">$0&lt;\zeta&lt;1/\sqrt2$</span> 时，有正频谐振峰，</p>
+<p><span class="math-source">$$
+\omega_r=\omega_n\sqrt{1-2\zeta^2},\qquad
+M_r=\frac1{2\zeta\sqrt{1-\zeta^2}}.
+$$</span></p>
+<p>在临界值 <span class="math-source">$\zeta=1/\sqrt2$</span>，峰值频率落到 0，没有独立的正频率峰；<span class="math-source">$\zeta&lt;1$</span> 只保证标准二阶系统的极点欠阻尼。代 <span class="math-source">$\omega_n$</span> 求得的是相角 <span class="math-source">$-90^\circ$</span> 的点，其幅值一般不等于 <span class="math-source">$M_r$</span>。<a href="../原始课件/第五章讲义.pdf#page=13">第五章 p12–14</a></p>
+<h3 id="_5">组合环节后，找实轴交点要令虚部为零</h3>
+<p><strong>01:15–01:22，零、极点向量板书。</strong> 对 <span class="math-source">$G=(1+T_1s)/(1+T_2s)$</span>，在复平面上分别从零点 <span class="math-source">$-1/T_1$</span> 和极点 <span class="math-source">$-1/T_2$</span> 指向 <span class="math-source">$j\omega$</span>。幅值为两向量的长度之比再乘 <span class="math-source">$T_1/T_2$</span>，相角为零点向量角减极点向量角。当 <span class="math-source">$T_1&gt;T_2$</span> 时分子角更大，产生超前；当 <span class="math-source">$T_1&lt;T_2$</span> 时产生滞后。比较向量的办法随后直接用于判读课件 p18 的两条轨迹。</p>
+<p><a href="../配图/回放_1951786_板书80-00.jpg" target="_blank" rel="noopener"><img alt="11月11日01:20，零、极点指向同一频点的板书" src="../配图/回放_1951786_板书80-00.jpg" /></a></p>
+<p>01:07:45 后转入系统开环图。串联时幅值相乘、相位相加。先根据归一化因子定低频起点与高频终向，再用实、虚部计算必要交点。三惯性串联可达到 <span class="math-source">$-270^\circ$</span> 的高频相位，图形会跨越负实轴。01:27:35 的课件给出可精确计算的例子：</p>
+<p><span class="math-source">$$
+L(s)=\frac{10}{s(1+0.5s)(1+0.2s)}.
+$$</span></p>
+<p>将分母代 <span class="math-source">$s=j\omega$</span> 后化为 <span class="math-source">$-0.7\omega^2+j\omega(1-0.1\omega^2)$</span>。在有限非零实轴交点令虚部为 0，得 <span class="math-source">$\omega=\sqrt{10}\approx3.16$</span> rad/s。此时实轴坐标 <span class="math-source">$10/(-0.7\times10)=-10/7\approx-1.43$</span>。向 <span class="math-source">$\omega\to0^+$</span> 展开可得实部趋于 <span class="math-source">$-7$</span>、虚部趋于 <span class="math-source">$-\infty$</span>。</p>
+<p><a href="../配图/回放_1951786_01-27-35.jpg" target="_blank" rel="noopener"><img alt="11月11日01:27:35，含一积分和两惯性环节的实轴交点；第五章p18" src="../配图/回放_1951786_01-27-35.jpg" /></a></p>
+<p>01:29:00 的第二个图为 <span class="math-source">$K(1+T_1s)/[s^2(1+T_2s)]$</span>。其相角 <span class="math-source">$-180^\circ+\arctan(T_1\omega)-\arctan(T_2\omega)$</span>。<span class="math-source">$T_1&lt;T_2$</span> 时相角小于 <span class="math-source">$-180^\circ$</span>，连续相位对应负实轴上方的曲线；反之走下方。不要只看横轴正负就猜曲线方向。<a href="../原始课件/第五章讲义.pdf#page=18">第五章 p17–18</a></p>
+<p><strong>课堂强调。</strong> 01:29:48 老师用这个例子说明，给出图和传函，可以考查从轨迹判断 <span class="math-source">$T_1,T_2$</span> 的大小。01:34 正课结束后有相角符号答疑。01:36:15 的个别交件问题，老师答复可联系群内助教、电子版也可以；录音没有指明是哪项材料。</p>
+<h3 id="_6">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951786.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951786.txt">全文转写</a></p>
+<ul>
+<li>00:00–03:30　上节回顾：频率特性、幅比和相位差，虚轴上的传递函数</li>
+<li>03:30–17:50　板书：冲激响应、复指数和信号分解，回答为什么还要研究傅里叶变换</li>
+<li>17:50–25:30　正弦稳态输出例题，终值定理的限制；复平面的描点和方向，p7–8</li>
+<li>25:30–35:55　I 型二阶系统的奈奎斯特例题；比例、积分与微分，电容和电感，p8–10</li>
+<li>35:55–44:10　一阶惯性下半圆、转角点与一阶微分因子，p11</li>
+<li>44:10–01:00:30　二阶低通、自然频率、谐振峰及其与时域超调的联系；中间课间，p12–14</li>
+<li>01:00:30–01:07:45　二阶微分、纯延迟的整圆与一阶惯性比较，p14–15</li>
+<li>01:07:45–01:24:05　开环轨迹合成法、板书零极点向量与超前滞后，p16–17</li>
+<li>01:24:05–01:34:04　三例比较：三惯性、积分加两惯性、II 型加零点；据轨迹判 T₁、T₂，p17–18</li>
+<li>01:34:04–01:36:24　课后问题：相位符号，联系助教交个别材料</li>
+</ul></main></body></html>

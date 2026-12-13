@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-02_第13讲_稳态误差型别与扰动补偿 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-02_第13讲_稳态误差型别与扰动补偿.md" download>下载本篇 Markdown</a></div><h3 id="13">第 13 讲 · 稳态误差、系统型别与提高精度</h3>
+<p>2026 年 11 月 2 日，第 7–8 节。第三章讲义 p75–101；10 月 28 日留下的误差传递函数从这里接上。Look 讲次 98278_1951797。</p>
+<h3 id="_1">课前回顾 · 从劳斯判据接到扰动误差</h3>
+<p><strong>00:00–05:27。</strong> 老师先问怎样在不解高阶方程时检验稳定性。闭环特征根都在左半平面才满足本课的稳定要求。劳斯表首列变号次数给出右半平面根数；首列单个零可用小正数取极限，全零行要由上一行构造辅助多项式并求导。再回顾 <span class="math-source">$E=R-HC$</span>，令另一输入为零即可分别得到给定和扰动引起的偏差。05:27 后由一般扰动传函转入恒值扰动的新内容。<a href="../原始课件/第三章讲义%281%29.pdf#page=52">第三章 p52–76</a></p>
+<h3 id="_2">从比较点列式，分别算给定误差和扰动误差</h3>
+<p>取负反馈偏差 <span class="math-source">$E=R-HC$</span>，扰动 <span class="math-source">$N$</span> 加在控制器 <span class="math-source">$G_1$</span> 与对象 <span class="math-source">$G_2$</span> 之间。由 <span class="math-source">$C=G_2(G_1E+N)$</span> 得</p>
+<p><span class="math-source">$$
+E=\frac{R}{1+G_1G_2H}-\frac{G_2H}{1+G_1G_2H}N .
+$$</span></p>
+<p>第一项是在扰动置零时由给定造成的偏差，第二项是在给定置零时由扰动造成的偏差。确定偏差方向后才可代入终值定理。在终值存在且低频环路增益很大的条件下，阶跃扰动 <span class="math-source">$N=A/s$</span> 产生的偏差约为 <span class="math-source">$-A/G_1(0)$</span>。这解释了 p77 所说的“增加扰动作用点以前的前向通道增益”。扰动位置改变时分子会改变，不能把所有框图都套成 <span class="math-source">$-1/(1+L)$</span>。<a href="../原始课件/第三章讲义%281%29.pdf#page=75">第三章 p75–78</a></p>
+<p><strong>09:45–14:35，板书题一。</strong> 图上是单位负反馈，<span class="math-source">$r(t)=t$</span>，<span class="math-source">$f(t)=-1(t)$</span>。给定的扰动本身带负号，汇合点又对 <span class="math-source">$F$</span> 取负。由 <span class="math-source">$C=G_2(G_1E-F)$</span>、<span class="math-source">$E=R-C$</span> 得 <span class="math-source">$E=(R+G_2F)/(1+G_1G_2)$</span>。老师要求会变换框图，最后的数值留作计算。沿用板书 <span class="math-source">$G_1(0)=0.5$</span>、<span class="math-source">$G_2=2/[s(s+1)]$</span>，有 <span class="math-source">$K_v=1$</span>，斜坡项偏差为 <span class="math-source">$1$</span>；阶跃扰动项为 <span class="math-source">$-1/G_1(0)=-2$</span>。故总稳态偏差为 <span class="math-source">$-1$</span>。若把两条支路相消前的负号漏掉，最后的符号也会错。</p>
+<p><a href="../配图/回放_1951797_板书14-05.png" target="_blank" rel="noopener"><img alt="11月2日14:05，斜坡与负阶跃同时作用的实际板书" src="../配图/回放_1951797_板书14-05.png" /></a></p>
+<p><strong>16:00–23:45，板书题二。</strong> 外环为单位负反馈，内环 <span class="math-source">$H$</span> 取自 <span class="math-source">$G_2$</span> 后、末端加法点前。同一个 <span class="math-source">$N$</span> 分两路，经过 <span class="math-source">$G_3$</span> 在 <span class="math-source">$G_2$</span> 前相加，另一路在输出端相减。令 <span class="math-source">$X$</span> 为 <span class="math-source">$G_2$</span> 的输出，则 <span class="math-source">$C=X-N$</span>，<span class="math-source">$X=G_2[G_1(R-C-HX)+G_3N]$</span>。令 <span class="math-source">$D=1+G_1G_2(1+H)$</span>，整理得</p>
+<p><span class="math-source">$$
+\frac{C}{R}\bigg|_{N=0}=\frac{G_1G_2}{D},\qquad
+\frac{C}{N}\bigg|_{R=0}=\frac{G_2G_3-1-G_1G_2H}{D}.
+$$</span></p>
+<p>要使扰动对输出的作用恒为零，令第二式分子为零，解得 <span class="math-source">$G_3=1/G_2+G_1H$</span>。老师在此处要求掌握叠加法；把两次出现的同一个 <span class="math-source">$N$</span> 分成两路计算，也是核对直接列式的办法。</p>
+<p><a href="../配图/回放_1951797_板书23-05.png" target="_blank" rel="noopener"><img alt="11月2日23:05，双扰动通道与内外反馈的实际板书" src="../配图/回放_1951797_板书23-05.png" /></a></p>
+<h3 id="_3">参数变化时，反馈系数为什么要准</h3>
+<p>25:50 回放上的 p79 把对象、传感器的小变化分开。给定阶跃幅值为 <span class="math-source">$r$</span>，记环路直流增益 <span class="math-source">$L_0=G(0)H(0)$</span>，稳态输出 <span class="math-source">$c_{ss}=rG(0)/(1+L_0)$</span>。分别对 <span class="math-source">$G(0)$</span>、<span class="math-source">$H(0)$</span> 求偏导，除以原输出，得到</p>
+<p><span class="math-source">$$
+\frac{\Delta c_{ss}}{c_{ss}}\simeq
+\frac{1}{1+L_0}\frac{\Delta G(0)}{G(0)}
+-\frac{L_0}{1+L_0}\frac{\Delta H(0)}{H(0)}.
+$$</span></p>
+<p>在 <span class="math-source">$L_0\gg1$</span> 时，前向增益的相对误差被压小，反馈系数的相对误差会以接近相同的大小、相反的符号反映到输出。直观上，传感器若把反馈多报，控制器就会把实际输出往回减。<a href="../原始课件/第三章讲义%281%29.pdf#page=79">第三章 p79–80</a></p>
+<h3 id="_4">两道例题先判断“求的是哪种误差”</h3>
+<ul>
+<li><strong>35:35，p81，单位反馈。</strong> 开环 <span class="math-source">$L=20/[(0.5s+1)(0.04s+1)]$</span>。单位阶跃偏差为 <span class="math-source">$1/(1+20)=1/21$</span>；单位斜坡的偏差不收敛到有限值。35:43 老师明确本讲只看第一问。<strong>课件第二问补算：</strong> 用 <span class="math-source">$e'=e/H$</span> 将比较点偏差折算到输出端。若仍给定同一环路 <span class="math-source">$L(0)=20$</span>，取 <span class="math-source">$H=2$</span>，阶跃的输出端误差是 <span class="math-source">$1/42$</span>。若题意是保持原前向 <span class="math-source">$G(0)=20$</span> 再把传感器增益从 1 改为 2，则环路变为 40，须重算偏差，输出端误差变为 <span class="math-source">$1/[2(1+40)]=1/82$</span>。作答时写明保持哪一个量。</li>
+<li><strong>39:50，p82，正弦给定。</strong> 环路 <span class="math-source">$L=1/(Ts)$</span>，偏差传函 <span class="math-source">$E/R=Ts/(1+Ts)$</span>。输入 <span class="math-source">$\sin\omega t$</span> 后，<span class="math-source">$sE(s)$</span> 仍有虚轴极点 <span class="math-source">$\pm j\omega$</span>，不能用代入 <span class="math-source">$s=0$</span> 的办法声称常数稳态误差为零。稳定后的偏差是周期信号。对应的幅值为 <span class="math-source">$T\omega/\sqrt{1+(T\omega)^2}$</span>。<a href="../原始课件/第三章讲义%281%29.pdf#page=81">第三章 p81–82</a></li>
+</ul>
+<h3 id="_5">型别与三个静态误差系数</h3>
+<p>42:20 的 p84 把同一个误差传函分别与阶跃、斜坡、抛物线输入相乘。在闭环稳定、相应终值存在时，定义 <span class="math-source">$K_p=\lim_{s\to0}L(s)$</span>，<span class="math-source">$K_v=\lim_{s\to0}sL(s)$</span>，<span class="math-source">$K_a=\lim_{s\to0}s^2L(s)$</span>。阶跃的公式含 <span class="math-source">$1+K_p$</span>，另两种是 <span class="math-source">$1/K_v$</span>、<span class="math-source">$1/K_a$</span>。输入幅值或斜率不是 1 时要按比例乘回去。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>归一化低频形式</th>
+<th>单位阶跃</th>
+<th>单位斜坡</th>
+<th>单位抛物线 <span class="math-source">$t^2/2$</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 型，<span class="math-source">$L\simeq K$</span></td>
+<td><span class="math-source">$1/(1+K)$</span></td>
+<td>无界</td>
+<td>无界</td>
+</tr>
+<tr>
+<td>I 型，<span class="math-source">$L\simeq K/s$</span></td>
+<td>0</td>
+<td><span class="math-source">$1/K$</span></td>
+<td>无界</td>
+</tr>
+<tr>
+<td>II 型，<span class="math-source">$L\simeq K/s^2$</span></td>
+<td>0</td>
+<td>0</td>
+<td><span class="math-source">$1/K$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>约 56:00 的板书有三个开环极点，其中一个在原点，因此是三阶、I 型。判断型别只数约分后开环传函在原点的净极点；求静态速度误差系数可直接算 <span class="math-source">$\lim_{s\to0}sL(s)$</span>。各个非零极点因子中的常数必须保留，不能把分子前的系数直接当作 <span class="math-source">$K_v$</span>。</p>
+<p>01:07:40 的速度跟踪原题给出 I 型单位反馈系统 <span class="math-source">$K_v=600\,\mathrm{s}^{-1}$</span>，最大跟踪速度为 <span class="math-source">$24^\circ/\mathrm{s}$</span>。参考位置是斜坡，故最大稳态<strong>位置滞后</strong> <span class="math-source">$24/600=0.04^\circ$</span>。输出可以以同一速度前进，同时保持这个固定的位置差。<a href="../原始课件/第三章讲义%281%29.pdf#page=84">第三章 p84–91</a></p>
+<p><a href="../配图/回放_1951797_01-02-50.jpg" target="_blank" rel="noopener"><img alt="11月2日01:02:50，误差系数与型别汇总；对应第三章p89" src="../配图/回放_1951797_01-02-50.jpg" /></a></p>
+<h3 id="_6">相同扰动加在哪里，决定传到偏差的分子</h3>
+<p>01:08:30，p92–93 比较两处单位阶跃扰动，令另一路输入为零，有</p>
+<p><span class="math-source">$$
+e_{D1}=\frac{-F(0)}{1+G(0)F(0)},\qquad
+e_{D2}=\frac{-1}{1+G(0)F(0)} .
+$$</span></p>
+<p>01:11:25，p94–95 比较开环标称匹配 <span class="math-source">$K_cK=1$</span> 与闭环 <span class="math-source">$K_pK=100$</span>。当控制器固定、对象增益提高 10%，对单位阶跃，开环误差由 0 变为 <span class="math-source">$-0.1$</span>，闭环由 <span class="math-source">$1/101$</span> 变为 <span class="math-source">$1/111\approx0.00901$</span>。课件以小变化的全微分估算给出约 0.0089；直接代入新参数可检查近似误差。<a href="../原始课件/第三章讲义%281%29.pdf#page=92">第三章 p92–95</a></p>
+<p>01:18:55 以后比较提高增益、PI、闭环和补偿。把积分放在阶跃扰动<strong>之前</strong>，若闭环仍稳定，低频增益足以消除其稳态贡献。但同时改变闭环特征方程，应再用劳斯判据检验。章末再次比较开环参数匹配和闭环抗参数变化的能力。<a href="../原始课件/第三章讲义%281%29.pdf#page=96">第三章 p96–101</a></p>
+<p><strong>01:30–01:34:34，课件之外的输入前馈。</strong> 单位负反馈中，前向通道为 <span class="math-source">$G_1G_2$</span>，另将 <span class="math-source">$R$</span> 经 <span class="math-source">$G_c$</span> 加到 <span class="math-source">$G_2$</span> 前。直接列 <span class="math-source">$C=G_2[G_1(R-C)+G_cR]$</span>，得 <span class="math-source">$E/R=(1-G_cG_2)/(1+G_1G_2)$</span>。若名义模型精确且 <span class="math-source">$G_c=1/G_2$</span> 可以实现，误差传函恒等于零，结论适用于任意参考输入。老师最后追问可实现性：当 <span class="math-source">$G_2$</span> 严格真有理时，原样取倒数会要求理想微分，不能直接实现。</p>
+<p><strong>课堂事项。</strong> 44:48 课间老师请同学把作业放到桌上，对应 10 月 28 日通知的 11 月 2 日课堂收取。</p>
+<h3 id="_7">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951797.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951797.txt">全文转写</a></p>
+<ul>
+<li>00:00–05:27　闭环特征根、劳斯表两个特例与给定、扰动误差传函</li>
+<li>05:27–09:45　恒值扰动的低频近似，增加扰动点之前的增益与叠加原理，第三章 p77–78</li>
+<li>09:45–24:00　两道板书题：斜坡与负阶跃同时输入；内外反馈与双路扰动完全抵消</li>
+<li>24:00–35:35　内部参数变化，传感器与前向通道精度、运放跟随器，p79–80</li>
+<li>35:35–42:20　阶跃、斜坡与正弦给定，终值定理适用条件，p81–82</li>
+<li>42:20–01:07:40　误差系数、型别、归一化开环增益与三类典型给定，p84–90；44:48 课间收作业</li>
+<li>01:07:40–01:18:55　速度跟踪数值题；干扰作用位置与参数变化，开、闭环比较，p91–95</li>
+<li>01:18:55–01:30:00　提高精度的途径、积分前移与稳定性代价，p96–101</li>
+<li>01:30:00–01:34:34　板书输入量补偿：任意给定理想无差跟踪的条件与可实现性</li>
+</ul></main></body></html>

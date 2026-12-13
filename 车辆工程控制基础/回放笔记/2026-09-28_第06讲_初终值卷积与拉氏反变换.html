@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-28_第06讲_初终值卷积与拉氏反变换 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-28_第06讲_初终值卷积与拉氏反变换.md" download>下载本篇 Markdown</a></div><h3 id="06">第06讲：含初值求解、终值条件、卷积与拉氏反变换</h3>
+<p><strong>授课时间：2026年9月28日，第7–8节，约95分钟。</strong> 对应《2-1控制系统的数学模型》PDF第14–25页。</p>
+<h3 id="_1">课前回顾 · 从典型信号接到含初值求解</h3>
+<p><strong>00:02–04:46，《2-1 控制系统的数学模型》PDF 第 11–15 页。</strong> 老师从物理模型和求响应的困难，回到四个可直接使用的变换。指数信号是以后反变换的基础；单位斜坡、阶跃、冲激逐次求导，对应的象函数依次是 <span class="math-source">$1/s^2$</span>、<span class="math-source">$1/s$</span>、<span class="math-source">$1$</span>。02:24 起复习线性、延迟、复频移、尺度变换，约 03:52 落到微分定理：一般信号求导的拉氏变换还要计入初值。接下来的课堂例题正用这一条把含初值的微分方程化成代数方程。</p>
+<h3 id="_2">课程关键事项</h3>
+<ul>
+<li><strong>【老师强调】终值定理必须掌握，尤其是适用条件，后续会用来求稳态误差。</strong></li>
+<li><strong>【老师明确说明】考试不会要求用拉氏反变换的复积分定义直接计算；常用方法是部分分式展开后查表。</strong></li>
+<li>课堂进一步讲了“把信号分解成基本信号，再叠加响应”的理解。老师表示这一层抽象解释不作为本次课程的考试要求；公式应用和计算仍需掌握。</li>
+<li>老师当堂建立课程群，说明前面的PPT、后续PPT和拍照作业会发到群里。</li>
+</ul>
+<h3 id="1">1. 含初值的微分方程：初值项必须逐项带入</h3>
+<p>基本流程是“微分方程—拉氏变换—代数求解—反变换”。求出<span class="math-source">$Y(s)$</span>还没有完成，题目要时间响应时仍需还原为<span class="math-source">$y(t)$</span>。</p>
+<p>课堂板书例题为</p>
+<p><span class="math-source">$$
+\ddot y+5\dot y+6y=\dot x+x,\qquad x(t)=e^{-4t}u(t).
+$$</span></p>
+<p>对导数使用微分定理，设相同起始约定下的初值为<span class="math-source">$y_0,y_1,x_0$</span>：</p>
+<p><span class="math-source">$$
+(s^2+5s+6)Y(s)
+=(s+5)y_0+y_1+(s+1)X(s)-x_0,
+\qquad X(s)=\frac1{s+4}.
+$$</span></p>
+<p><strong>【复习考点】输入、输出导数的初值项都要带入。</strong> 按题目给定的<span class="math-source">$0^-$</span>或<span class="math-source">$0^+$</span>统一处理，并说明是否计入起始跳变产生的冲激。</p>
+<p>板书写出<span class="math-source">$y(0^+)=2,\dot y(0^+)=1$</span>。按这组题面初值、对<span class="math-source">$t&gt;0$</span>的普通导数求解，应取<span class="math-source">$x(0^+)=1$</span>，得到</p>
+<p><span class="math-source">$$
+Y(s)=\frac{11/2}{s+2}-\frac2{s+3}-\frac{3/2}{s+4},
+$$</span></p>
+<p><span class="math-source">$$
+y(t)=\frac{11}{2}e^{-2t}-2e^{-3t}-\frac32e^{-4t},\qquad t&gt;0.
+$$</span></p>
+<p>代入原微分方程并求右极限，分别得到<span class="math-source">$y(0^+)=2,\dot y(0^+)=1$</span>。</p>
+<p><a href="../配图/回放_1951792_00-12-20.jpg" target="_blank" rel="noopener"><img alt="含初值求解的课堂板书，回放12:20" src="../配图/回放_1951792_00-12-20.jpg" /></a></p>
+<p><strong>【板书校正】</strong>原板书部分分式写成<span class="math-source">$Y(s)=\dfrac{13/2}{s+2}-\dfrac3{s+3}-\dfrac{3/2}{s+4}$</span>，其反变换满足<span class="math-source">$\dot y(0^+)=2$</span>，与题面写出的<span class="math-source">$\dot y(0^+)=1$</span>不一致。若把给定导数1解释为<span class="math-source">$0^-$</span>的值，并把<span class="math-source">$x(t)$</span>的单位阶跃跳变所产生的冲激计入，则<span class="math-source">$\dot y$</span>在零时刻增加1，原板书结果才相容。<strong>按截图所列<span class="math-source">$0^+$</span>初值复习时，采用上面的<span class="math-source">$11/2,-2,-3/2$</span>这组系数。</strong></p>
+<h3 id="2">2. 积分定理与初值定理</h3>
+<p>在零积分初值下：</p>
+<p><span class="math-source">$$
+\mathcal L\left\{\int_0^t f(\tau)\,d\tau\right\}=\frac{F(s)}s.
+$$</span></p>
+<p>若积分状态<span class="math-source">$z$</span>满足<span class="math-source">$\dot z=f$</span>且<span class="math-source">$z(0^+)\ne0$</span>，则<span class="math-source">$Z(s)=F(s)/s+z(0^+)/s$</span>。所以“微分乘<span class="math-source">$s$</span>、积分除<span class="math-source">$s$</span>”都要与初值条件一起使用。</p>
+<p>初值定理在相应存在条件下给出</p>
+<p><span class="math-source">$$
+f(0^+)=\lim_{s\to\infty}sF(s).
+$$</span></p>
+<p>它可用来快速核对普通响应的有限右初值；含起始冲激的信号需将冲激项单独处理。</p>
+<h3 id="3">3. 终值定理：先查极点，再取极限</h3>
+<p><span class="math-source">$$
+f(\infty)=\lim_{s\to0}sF(s).
+$$</span></p>
+<p>对本课程常见的普通因果时间响应及其有理象函数，检查方式是：<strong>约去可消因子后，<span class="math-source">$sF(s)$</span>的所有极点都应位于开左半平面。</strong> 等价地，<span class="math-source">$F(s)$</span>可有一个简单原点极点，其余极点都在开左半平面。原点重极点、其他虚轴极点和右半平面极点都不满足这一条件。</p>
+<p>课件用“<span class="math-source">$F(s)$</span>极点在左半平面”作简述，课堂补充了允许简单原点极点这一情形。</p>
+<h4 id="_3">两个必须会解释的反例</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>信号或象函数</th>
+<th>如果硬套会怎样</th>
+<th>为什么不能用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\sin\omega t$</span>、<span class="math-source">$\cos\omega t$</span>，<span class="math-source">$\omega&gt;0$</span></td>
+<td>可能算出0</td>
+<td>极点在<span class="math-source">$\pm j\omega$</span>，信号持续振荡，没有通常意义的终值</td>
+</tr>
+<tr>
+<td><span class="math-source">$Y(s)=3/[s(s-2)]$</span></td>
+<td>形式极限为<span class="math-source">$-3/2$</span></td>
+<td>存在右半平面极点2；实际<span class="math-source">$y(t)=-3/2+(3/2)e^{2t}$</span>发散</td>
+</tr>
+</tbody>
+</table></div>
+<p>正例：<span class="math-source">$F(s)=1/[s(s+2)]$</span>，<span class="math-source">$sF(s)=1/(s+2)$</span>只剩左半平面极点，终值为<span class="math-source">$1/2$</span>。</p>
+<p><strong>【老师强调】证明过程的重要性低于适用条件与正确使用。</strong> 求稳态值时，先检查稳定与收敛条件。</p>
+<h3 id="4">4. 象函数的微分、积分性质：区分运算所在的域</h3>
+<p><span class="math-source">$$
+\mathcal L\{tf(t)\}=-\frac{dF(s)}{ds},
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\left\{\frac{f(t)}t\right\}=\int_s^\infty F(\xi)\,d\xi,
+$$</span></p>
+<p>第二式要求<span class="math-source">$f(t)/t$</span>在零附近可积，且对应变换与复频域积分收敛；例如<span class="math-source">$f(t)$</span>在零附近趋于非零常数时，不能直接套用。<strong>课件第17页把右端积分下限印为0，应改为<span class="math-source">$s$</span>。</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>操作发生在哪里</th>
+<th>对应到另一域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间域对<span class="math-source">$t$</span>微分</td>
+<td>复频域乘<span class="math-source">$s$</span>，并处理初值</td>
+</tr>
+<tr>
+<td>时间域积分</td>
+<td>复频域除<span class="math-source">$s$</span>，并处理积分状态初值</td>
+</tr>
+<tr>
+<td>复频域对<span class="math-source">$s$</span>微分</td>
+<td>时间域乘<span class="math-source">$-t$</span></td>
+</tr>
+<tr>
+<td>复频域积分</td>
+<td>时间域涉及除以<span class="math-source">$t$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂借此说明时域与复频域之间的对偶关系。做题时应明确是对<span class="math-source">$t$</span>求导，还是对<span class="math-source">$s$</span>求导。</p>
+<h3 id="5">5. 卷积定理：时域积分对应复频域相乘</h3>
+<p>对因果信号：</p>
+<p><span class="math-source">$$
+(f*g)(t)=\int_0^t f(t-\tau)g(\tau)\,d\tau,
+$$</span></p>
+<p><span class="math-source">$$
+\mathcal L\{f*g\}=F(s)G(s),\qquad f*g=g*f.
+$$</span></p>
+<p>卷积对翻转、平移后的信号乘积作积分，变量为<span class="math-source">$\tau$</span>，积分上限随<span class="math-source">$t$</span>变化。交换次序可通过<span class="math-source">$t-\tau$</span>的换元说明。</p>
+<h4 id="_4">为什么卷积能表示线性时不变系统的输出</h4>
+<p>设系统零状态下对单位冲激<span class="math-source">$\delta(t)$</span>的响应为<span class="math-source">$h(t)$</span>。</p>
+<ol>
+<li>时不变性使<span class="math-source">$\delta(t-\tau)$</span>的响应成为<span class="math-source">$h(t-\tau)$</span>。</li>
+<li>线性使<span class="math-source">$f(\tau)\delta(t-\tau)$</span>的响应按同样系数缩放。</li>
+<li>任意输入可分解成这些加权冲激；把各分量响应叠加，得到</li>
+</ol>
+<p><span class="math-source">$$
+y(t)=\int_0^t f(\tau)h(t-\tau)\,d\tau=f*h.
+$$</span></p>
+<p>拉氏变换后：</p>
+<p><span class="math-source">$$
+Y(s)=F(s)H(s).
+$$</span></p>
+<p>因此<strong>系统传递函数就是其单位冲激响应的拉普拉斯变换</strong>。这里说的是零状态响应；有非零初始状态时还要加上零输入响应。</p>
+<p>卷积把时域分析与传递函数分析连接起来：时域中对各个冲激分量的响应求和，复频域中则直接将输入变换与传递函数相乘。</p>
+<h3 id="6">6. 拉氏反变换：理解定义，计算用部分分式</h3>
+<p>形式上：</p>
+<p><span class="math-source">$$
+f(t)=\frac1{2\pi j}\int_{r-j\infty}^{r+j\infty}F(s)e^{st}\,ds.
+$$</span></p>
+<p>积分路线平行于虚轴，<span class="math-source">$r$</span>取在相应奇点右侧。课堂用它解释“把信号分解为指数信号，再叠加各分量响应”的思路。<strong>考试计算不要求直接求这个复积分。</strong></p>
+<p>实际常把有理函数<span class="math-source">$F(s)=B(s)/A(s)$</span>分解成标准项，再逐项查表。分子次数不低于分母时，先作多项式除法，将多项式部分与真分式部分分别处理。</p>
+<h4 id="_5">情形一：互异单极点</h4>
+<p><span class="math-source">$$
+F(s)=\sum_i\frac{k_i}{s-p_i},\qquad
+k_i=\left[(s-p_i)F(s)\right]_{s=p_i}
+=\frac{B(p_i)}{A'(p_i)}.
+$$</span></p>
+<p><span class="math-source">$$
+f(t)=\sum_i k_i e^{p_it}.
+$$</span></p>
+<p><span class="math-source">$B(p_i)/A'(p_i)$</span>适用于单极点，不能不加区分地用于重极点。</p>
+<h4 id="_6">情形二：共轭复极点</h4>
+<p>可分别按复数单极点算，也可把一对共轭极点合成实系数二次项，配方后对应衰减正弦、余弦。</p>
+<p>课件例子整理为</p>
+<p><span class="math-source">$$
+F(s)=\frac{s+1}{s(s^2+s+1)}=\frac1s-\frac{s}{s^2+s+1}
+=\frac1s-\frac{s+1/2}{(s+1/2)^2+3/4}
++\frac{1/2}{(s+1/2)^2+3/4}.
+$$</span></p>
+<p><span class="math-source">$$
+f(t)=1-e^{-t/2}\cos\frac{\sqrt3t}{2}
++\frac1{\sqrt3}e^{-t/2}\sin\frac{\sqrt3t}{2}.
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p23.png" target="_blank" rel="noopener"><img alt="共轭复极点例子：配方后对应标准变换，建模课件PDF第23页上半" src="../配图/第02章_建模_课件p23.png" /></a></p>
+<p><strong>易错：</strong>分子需要改写成<span class="math-source">$s+1/2$</span>及常数的组合；正弦标准项的分子应对应<span class="math-source">$\omega$</span>，多出的系数要保留。</p>
+<h4 id="_7">情形三：重极点，所有幂次都要写全</h4>
+<p>若<span class="math-source">$p$</span>为<span class="math-source">$m$</span>重极点，部分分式中必须包含</p>
+<p><span class="math-source">$$
+\frac{C_1}{s-p}+\frac{C_2}{(s-p)^2}+\cdots+\frac{C_m}{(s-p)^m}.
+$$</span></p>
+<p><span class="math-source">$$
+C_k=\frac1{(m-k)!}\left[\frac{d^{m-k}}{ds^{m-k}}
+\big((s-p)^mF(s)\big)\right]_{s=p}.
+$$</span></p>
+<p>反变换对应</p>
+<p><span class="math-source">$$
+\mathcal L^{-1}\left\{\frac1{(s-p)^k}\right\}
+=\frac{t^{k-1}}{(k-1)!}e^{pt}.
+$$</span></p>
+<p><strong>【复习考点】重极点的时域项含<span class="math-source">$t$</span>的多项式，不能全部写成常数乘指数。</strong></p>
+<h3 id="7">7. 重极点完整例题</h3>
+<p><span class="math-source">$$
+F(s)=\frac1{s(s+2)^3(s+3)}.
+$$</span></p>
+<p>极点为0、<span class="math-source">$-3$</span>，以及三重极点<span class="math-source">$-2$</span>。分解为</p>
+<p><span class="math-source">$$
+F(s)=-\frac{1/2}{(s+2)^3}+\frac{1/4}{(s+2)^2}
+-\frac{3/8}{s+2}+\frac{1/24}{s}+\frac{1/3}{s+3}.
+$$</span></p>
+<p>简单极点系数通过乘因子后代入得到；<span class="math-source">$-2$</span>处先计算<span class="math-source">$Q(s)=(s+2)^3F(s)=1/[s(s+3)]$</span>，再取<span class="math-source">$Q(-2)$</span>、<span class="math-source">$Q'(-2)$</span>、<span class="math-source">$Q''(-2)/2!$</span>。</p>
+<p>于是</p>
+<p><span class="math-source">$$
+f(t)=-\frac14t^2e^{-2t}+\frac14te^{-2t}
+-\frac38e^{-2t}+\frac1{24}+\frac13e^{-3t}.
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p25.png" target="_blank" rel="noopener"><img alt="三重极点分解后的反变换，建模课件PDF第25页" src="../配图/第02章_建模_课件p25.png" /></a></p>
+<p>课件第25页求最低次项系数的二阶求导中间式，将<span class="math-source">$s(s+3)$</span>误印成<span class="math-source">$s(s-3)$</span>。按第24页题式，始终应使用<span class="math-source">$Q(s)=1/[s(s+3)]$</span>；最终系数<span class="math-source">$-3/8$</span>与上面的反变换一致。</p>
+<p>自检：<span class="math-source">$f(0^+)=0$</span>，与<span class="math-source">$\lim_{s\to\infty}sF(s)=0$</span>一致；<span class="math-source">$sF(s)$</span>极点都在左半平面，终值为<span class="math-source">$1/24$</span>，也与时间表达式一致。</p>
+<h3 id="_8">复习顺序</h3>
+<p>优先练“带初值的微分方程变换、终值条件判断、三类部分分式计算”。卷积要会写公式并解释为何与冲激响应有关；复积分定义及信号分解的抽象解释以理解为主，按老师说明不安排为直接积分计算题。</p>
+<h3 id="_9">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951792.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951792.txt">全文转写</a></p>
+<ul>
+<li>00:00-04:46：变换性质复习</li>
+<li>04:46-13:52：含初值微分方程例题</li>
+<li>13:52-18:52：积分定理</li>
+<li>18:52-26:30：初值定理</li>
+<li>26:30-35:54：终值条件与振荡、发散反例</li>
+<li>35:54-40:42：象函数微分与积分性质</li>
+<li>40:42-53:26：卷积定理与交换律</li>
+<li>53:26-64:58：冲激分解与系统响应</li>
+<li>64:58-80:49：拉氏反变换的定义和含义</li>
+<li>80:49-82:17：部分分式反变换方法</li>
+<li>82:17-85:00：互异单极点与留数计算</li>
+<li>85:00-90:51：共轭复极点与配方</li>
+<li>90:51-94:17：重极点与完整反变换例题</li>
+</ul></main></body></html>

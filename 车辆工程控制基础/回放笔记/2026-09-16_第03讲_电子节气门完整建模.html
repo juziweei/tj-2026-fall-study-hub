@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-16_第03讲_电子节气门完整建模 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-16_第03讲_电子节气门完整建模.md" download>下载本篇 Markdown</a></div><h3 id="03">第03讲：电子节气门的微分方程模型</h3>
+<p><strong>授课时间：2026年9月16日补录，约32分35秒。</strong> 对应《2-1控制系统的数学模型》PDF第1–8页上半部分，延续当天主录像最后的建模内容。</p>
+<h3 id="_1">补录开头 · 接回电子节气门的建模问题</h3>
+<p><strong>01:03–03:40，《2-1 控制系统的数学模型》PDF 第 1–2 页。</strong> 这段补录接着当天主录像建模。老师先问系统输入、输出各是什么：输入是表征踏板位置的给定电压，输出是节气门活瓣的转角。最终要得到这两者之间的微分方程。约 02:20 起把任务拆成逐个元件列方程、再联立消去中间量，03:25 左右从最简单的反馈元件开始。转角乘传感器系数成为反馈电压，才可以和给定电压比较。</p>
+<h3 id="_2">课程关键事项</h3>
+<p><strong>【老师强调｜回放末尾】考试若要求建立系统微分方程，难度不会比课堂电子节气门例子简单太多。</strong> 复习应能独立完成机械等效、电机机电关系和闭环联立，不能只会教材中最简单的孤立元件。</p>
+<h3 id="1">1. 建模目标和符号</h3>
+<p>系统输入为给定参考电压<span class="math-source">$e_r(t)$</span>，代表希望的节气门开度；输出为节气门活瓣角位移<span class="math-source">$\theta_c(t)$</span>。电机经过两级齿轮减速驱动活瓣，位置检测元件提供负反馈。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$e_c,e,e_a$</span></td>
+<td>反馈电压、偏差电压、放大器输出／电机电枢电压</td>
+</tr>
+<tr>
+<td><span class="math-source">$k_c,k_1$</span></td>
+<td>位置检测转换系数、放大系数</td>
+</tr>
+<tr>
+<td><span class="math-source">$\theta_1,\theta_2,\theta_3$</span></td>
+<td>三根传动轴的角位移，<span class="math-source">$\theta_c=\theta_3$</span></td>
+</tr>
+<tr>
+<td><span class="math-source">$J_i,f_i$</span></td>
+<td>第<span class="math-source">$i$</span>根轴及相关部件的转动惯量、黏性阻尼系数；<span class="math-source">$J_3,f_3$</span>包含输出负载的惯量与黏性摩擦</td>
+</tr>
+<tr>
+<td><span class="math-source">$Z_1,Z_2,Z_3,Z_4$</span></td>
+<td>两级齿轮的齿数</td>
+</tr>
+<tr>
+<td><span class="math-source">$J_m,f_m$</span></td>
+<td>电机转子自身的转动惯量与阻尼</td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂把轴看成绝对刚性，采用固定齿数比的理想齿轮传动和简化的线性机电关系。齿轮转角和转矩正方向沿课件箭头约定取值，各轴的运动关系按这一组方向统一书写。</p>
+<h3 id="2">2. 先写最简单的三个信号关系</h3>
+<p><span class="math-source">$$
+e_c(t)=k_c\theta_c(t),\qquad
+e(t)=e_r(t)-e_c(t),\qquad
+e_a(t)=k_1e(t)
+$$</span></p>
+<p>它们分别对应检测、比较和放大。课件中位置检测系数为</p>
+<p><span class="math-source">$$k_c=\frac{u_b}{\theta_{c\max}},$$</span></p>
+<p>其中<span class="math-source">$u_b$</span>为电位器供电电压，<span class="math-source">$\theta_{c\max}$</span>为活瓣最大转角，<span class="math-source">$k_c$</span>的单位为V/rad。这一表达式采用电位器电压随转角成正比的模型。</p>
+<p>建模的主体是“两级机械减速机构”和“电机的机电耦合”；最后将检测、比较、放大关系代入，就得到整个闭环系统模型。</p>
+<h3 id="3">3. 两级减速机构：把三根轴折算到输入轴</h3>
+<h4 id="31">3.1 分别对三根轴列转矩平衡</h4>
+<p>按课件符号：</p>
+<p><span class="math-source">$$
+\begin{aligned}
+T_m&amp;=J_1\ddot\theta_1+f_1\dot\theta_1+T_1,\\
+T_2&amp;=J_2\ddot\theta_2+f_2\dot\theta_2+T_3,\\
+T_4&amp;=J_3\ddot\theta_3+f_3\dot\theta_3+T_L.
+\end{aligned}
+$$</span></p>
+<p><span class="math-source">$T_m$</span>是电机传给减速机构的输入转矩，<span class="math-source">$T_L$</span>是末端负载转矩。每个式子都体现“输入转矩＝惯性项＋黏性阻尼项＋传给后级或负载的转矩”。</p>
+<h4 id="32">3.2 用齿轮啮合关系消去中间变量</h4>
+<p><span class="math-source">$$
+T_2=\frac{Z_2}{Z_1}T_1,\quad
+T_4=\frac{Z_4}{Z_3}T_3,\quad
+\theta_2=\frac{Z_1}{Z_2}\theta_1,\quad
+\theta_3=\frac{Z_1Z_3}{Z_2Z_4}\theta_1.
+$$</span></p>
+<p>转速、角加速度之间也满足相同的角位移比例，因为齿数比是常数。代入时应从末端向前：先用第三根轴的方程消去<span class="math-source">$T_4$</span>，再消去<span class="math-source">$T_3,T_2,T_1$</span>，最后把<span class="math-source">$\theta_2,\theta_3$</span>统一换成<span class="math-source">$\theta_1$</span>。</p>
+<p><a href="../配图/第02章_建模_课件p3.png" target="_blank" rel="noopener"><img alt="三轴转矩方程、齿轮比例与消元过程，建模课件PDF第3页" src="../配图/第02章_建模_课件p3.png" /></a></p>
+<h4 id="33">3.3 等效量：惯量与阻尼为什么出现传动比的平方</h4>
+<p>令</p>
+<p><span class="math-source">$$
+q=\frac{Z_1}{Z_2},\qquad
+k_m=\frac{\theta_3}{\theta_1}=\frac{Z_1Z_3}{Z_2Z_4}.
+$$</span></p>
+<p>得到折算到输入轴的等效量：</p>
+<p><span class="math-source">$$
+J_{eq}=J_1+q^2J_2+k_m^2J_3,
+$$</span></p>
+<p><span class="math-source">$$
+f_{eq}=f_1+q^2f_2+k_m^2f_3,\qquad
+T_{Leq}=k_mT_L.
+$$</span></p>
+<p>于是三轴机构可写成单轴形式：</p>
+<p><span class="math-source">$$
+T_m=J_{eq}\ddot\theta_1+f_{eq}\dot\theta_1+T_{Leq},\qquad
+\theta_c=k_m\theta_1.
+$$</span></p>
+<p><strong>【复习考点】惯量和黏性阻尼折算使用角位移比的平方；外加负载转矩折算使用一次比。</strong> 消元时，转矩换算带来一次比例，角位移／角速度／角加速度换算又带来一次比例，因此惯性项和阻尼项出现平方。</p>
+<p>也可以从能量与耗散功率理解这一折算。三轴的总动能为<span class="math-source">$\tfrac12J_{eq}\dot\theta_1^2$</span>，总黏性耗散功率为<span class="math-source">$f_{eq}\dot\theta_1^2$</span>；把<span class="math-source">$\dot\theta_2=q\dot\theta_1$</span>、<span class="math-source">$\dot\theta_3=k_m\dot\theta_1$</span>代入，分别得到上面的<span class="math-source">$J_{eq}$</span>与<span class="math-source">$f_{eq}$</span>。外负载功率满足<span class="math-source">$T_L\dot\theta_3=T_{Leq}\dot\theta_1$</span>，因此负载转矩按一次比折算。</p>
+<p><strong>【老师反复说明】先将负载参数等效到第一轴，再用<span class="math-source">$\theta_c=k_m\theta_1$</span>换算活瓣的输出转角。</strong> 课堂后续采用活瓣无外加负载转矩的情形，即<span class="math-source">$T_L=0$</span>。</p>
+<h3 id="4">4. 加入电机：机械部分与电气部分一起建模</h3>
+<p>电机转子本身也有惯量和阻尼。它与减速器输入轴同轴，故</p>
+<p><span class="math-source">$$
+\theta_0=\theta_1,\qquad
+J=J_m+J_{eq},\qquad f=f_m+f_{eq}.
+$$</span></p>
+<p><strong>【老师强调｜约26:02–26:14】区分电机电磁转矩<span class="math-source">$T$</span>与传给减速器的转矩<span class="math-source">$T_m$</span>。</strong> 电磁转矩先承担电机转子自身的惯性与黏性阻力，再驱动减速器；二者满足<span class="math-source">$T=J_m\ddot\theta_0+f_m\dot\theta_0+T_m$</span>。合并同轴机械部分后，<span class="math-source">$T$</span>满足下面的整体机械平衡。</p>
+<p><a href="../配图/第02章_建模_课件p5.png" target="_blank" rel="noopener"><img alt="电机与等效机械负载及参数含义，建模课件PDF第5页" src="../配图/第02章_建模_课件p5.png" /></a></p>
+<h4 id="_3">四个基础关系</h4>
+<p><span class="math-source">$$
+\begin{aligned}
+e_i(t)&amp;=R_ai_a(t)+L_a\dot i_a(t)+e_m(t),\\
+T(t)&amp;=K_Ti_a(t),\\
+e_m(t)&amp;=K_e\dot\theta_0(t),\\
+T(t)&amp;=J\ddot\theta_0(t)+f\dot\theta_0(t).
+\end{aligned}
+$$</span></p>
+<p><span class="math-source">$R_a,L_a$</span>是电枢电阻、电感；<span class="math-source">$K_T$</span>是转矩常数；<span class="math-source">$K_e$</span>是反电动势常数。这里<span class="math-source">$e_i$</span>是电机输入电压，闭环图中也写成<span class="math-source">$e_a$</span>。</p>
+<p>第1式是电枢回路的<strong>基尔霍夫电压定律（KVL）</strong>。电枢电压产生电流，电流产生电磁转矩，转矩驱动机械部分；转速又产生反电动势，影响电枢回路。机械与电气方程通过电流、转矩和转速联立。</p>
+<h4 id="_4">消去电流，得到电压到转角的关系</h4>
+<p>由机械平衡和转矩关系：</p>
+<p><span class="math-source">$$
+i_a=\frac{J}{K_T}\ddot\theta_0+\frac{f}{K_T}\dot\theta_0,
+\qquad
+\dot i_a=\frac{J}{K_T}\theta_0^{(3)}+\frac{f}{K_T}\ddot\theta_0.
+$$</span></p>
+<p>代入电枢回路，再代入反电动势关系，整理得</p>
+<p><span class="math-source">$$
+L_aJ\theta_0^{(3)}+(L_af+R_aJ)\ddot\theta_0
++(R_af+K_TK_e)\dot\theta_0=K_Te_i(t).
+$$</span></p>
+<p><a href="../配图/第02章_建模_课件p6.png" target="_blank" rel="noopener"><img alt="电机的四个关系及消元结果，建模课件PDF第6页" src="../配图/第02章_建模_课件p6.png" /></a></p>
+<p><strong>【复习考点】三阶导数来自电感项<span class="math-source">$L_a\dot i_a$</span>与机械加速度关系的联立。</strong> 保留电感的模型含三阶项；题设若采用忽略电感的近似，才相应令<span class="math-source">$L_a=0$</span>并化为二阶模型。</p>
+<h3 id="5">5. 输出轴变换与闭环联立：得到最终模型</h3>
+<p>利用<span class="math-source">$\theta_c=k_m\theta_0$</span>、<span class="math-source">$e_i=e_a$</span>：</p>
+<p><span class="math-source">$$
+\frac{L_aJ}{k_m}\theta_c^{(3)}
++\frac{L_af+R_aJ}{k_m}\ddot\theta_c
++\frac{R_af+K_TK_e}{k_m}\dot\theta_c
+=K_Te_a(t).
+$$</span></p>
+<p>再代入<span class="math-source">$e_a=k_1(e_r-k_c\theta_c)$</span>，把含输出的项移到左边：</p>
+<p><span class="math-source">$$
+L_aJ\theta_c^{(3)}+(L_af+R_aJ)\ddot\theta_c
++(R_af+K_TK_e)\dot\theta_c
++k_mK_Tk_1k_c\theta_c
+=k_mK_Tk_1e_r(t).
+$$</span></p>
+<p>这就是输入参考信号<span class="math-source">$e_r(t)$</span>与实际节气门转角<span class="math-source">$\theta_c(t)$</span>之间的闭环微分方程。保留<span class="math-source">$L_a&gt;0$</span>、<span class="math-source">$J&gt;0$</span>且各参数为常数时，它是<strong>三阶常系数线性微分方程</strong>，对应三阶线性定常系统。将全式除以<span class="math-source">$k_mK_Tk_1$</span>，即得到课件PDF第8页上半部分以<span class="math-source">$e_r(t)$</span>为右端的形式。</p>
+<p><a href="../配图/第02章_建模_课件p7.png" target="_blank" rel="noopener"><img alt="输出转角变换与反馈、比较、放大关系，建模课件PDF第7页" src="../配图/第02章_建模_课件p7.png" /></a></p>
+<h3 id="_5">建模题的可复用解题顺序</h3>
+<ol>
+<li>确认给定输入、最终输出、各轴转角及正方向，写明简化假设。</li>
+<li>每根轴列转矩平衡，写出齿轮转角比和转矩比。</li>
+<li>统一折算到同一根轴，得到<span class="math-source">$J_{eq},f_{eq},T_{Leq}$</span>。</li>
+<li>合并同轴电机转子的惯量和阻尼，列出电气、磁和机械关系。</li>
+<li>消去电流、转矩等中间变量，完成输入轴到输出轴的变换。</li>
+<li>代入检测、比较、放大关系，整理为输入和输出的微分方程，判断阶次和系统类型。</li>
+</ol>
+<h3 id="_6">易错点与自测</h3>
+<ul>
+<li>等效轴选错：得到输入轴转角后，漏乘到输出轴的角位移比。</li>
+<li>惯量或阻尼折算漏平方；负载转矩却误用平方。</li>
+<li>合并负载时漏掉电机自身的<span class="math-source">$J_m,f_m$</span>。</li>
+<li>反电动势项<span class="math-source">$K_e\dot\theta_0$</span>漏写；使用<span class="math-source">$K_T$</span>、<span class="math-source">$K_e$</span>时混淆力矩常数和反电动势常数的定义与单位。</li>
+<li>给定电压、偏差电压、电枢电压和反馈电压混用。</li>
+<li>闭环代入后移项符号错，或把反馈引入的<span class="math-source">$\theta_c$</span>项遗漏。</li>
+</ul>
+<p>复习时应合上最终公式，沿“逐轴平衡—等效—电机联立—闭环”独立推到最后。只背最终三阶式，遇到齿轮级数或输出量改变就很难迁移。</p>
+<h3 id="_7">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1982264.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1982264.txt">全文转写</a></p>
+<ul>
+<li>00:00-03:40：输入输出目标与反馈、比较、放大关系</li>
+<li>03:40-07:30：两级齿轮减速机构逐轴建模</li>
+<li>07:30-12:00：齿轮转矩比与转角比、代入消元</li>
+<li>12:00-16:40：等效惯量、阻尼、负载与输出轴变换</li>
+<li>16:40-21:00：电机与机械负载同轴合并</li>
+<li>21:00-26:40：电枢、电磁转矩、反电动势和机械方程</li>
+<li>26:40-29:50：电流消元及输出转角关系</li>
+<li>29:50-31:40：闭环联立与三阶线性定常模型</li>
+<li>31:40-32:13：建模题考试难度要求</li>
+</ul></main></body></html>

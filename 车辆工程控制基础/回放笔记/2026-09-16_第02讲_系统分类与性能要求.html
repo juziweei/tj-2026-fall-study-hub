@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-09-16_第02讲_系统分类与性能要求 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-09-16_第02讲_系统分类与性能要求.md" download>下载本篇 Markdown</a></div><h3 id="02">第02讲：系统分类、性能要求与建模起点</h3>
+<p><strong>授课时间：2026年9月16日，第7–8节主录像，约61分钟。</strong> 第一章课件后半部分；约57:00进入第二章。9月16日另有一段补录，接着推导电子节气门模型。</p>
+<h3 id="_1">课前回顾 · 为什么反馈量要能和给定量相减</h3>
+<p><strong>00:00–04:50，第一章 PDF 第 8–10 页。</strong> 老师沿典型闭环图重新走了一遍。给定元件把期望值转成参考信号，检测元件把实际输出转成同量纲的反馈信号，两者相减得到偏差。控制器依据偏差发出命令，放大与执行环节驱动对象。约 02:48 起对照比较点的正负号，随后指出前向通道与反馈通道。带入电机调速例题时，先找实际转速有没有被测回，再判断负载变化后能否自动纠偏。</p>
+<h3 id="1">1. 开环与闭环：用直流电机调速说明反馈的作用</h3>
+<p>开环调速系统由给定电压、放大装置和电动机构成，没有把实际转速送回比较端。在给定条件不变时，负载转矩增大，电动机转速会下降；系统没有检测转速偏离目标并自动补偿的环节。</p>
+<p>闭环系统在电机轴上加测速发电机，把实际转速转换成反馈电压。给定电压代表希望转速，两者相减形成偏差。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>负载变化</th>
+<th>输出与反馈</th>
+<th>偏差及调节动作</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负载转矩增大</td>
+<td>转速下降，反馈电压减小</td>
+<td>偏差增大，放大装置提高电机电压</td>
+<td>抵消转速下降趋势</td>
+</tr>
+<tr>
+<td>负载转矩减小</td>
+<td>转速上升，反馈电压增大</td>
+<td>偏差减小，降低电机电压</td>
+<td>抑制转速继续上升</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第02讲_开闭环调速.jpg" target="_blank" rel="noopener"><img alt="开环和闭环直流电机调速系统，回放04:50" src="../配图/第02讲_开闭环调速.jpg" /></a></p>
+<p><strong>【复习考点】会解释每一环节的变化方向。</strong> “电压增量为正／负”表示相对原工作状态的增加／减少。测速发电机把被控量——电机转速——转换为电压，使反馈信号与给定信号在同一量纲下比较。</p>
+<p>闭环提高抗扰能力需要付出代价。增益过高、环节存在惯性和相位滞后时，调节可能过头并反复振荡，甚至失稳。<strong>负反馈结构本身不能保证系统稳定。</strong> 频域部分会进一步研究增益裕度和相位裕度。</p>
+<h3 id="2">2. 系统有哪些分类：不要把不同分类轴混在一起</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分类依据</th>
+<th>类型</th>
+<th>判断或例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给定量的变化规律</td>
+<td>恒值调节、程序控制、随动／伺服控制</td>
+<td>恒温箱为恒值调节；预先知道目标轨迹为程序控制；司机实时改变踏板指令属于随动控制</td>
+</tr>
+<tr>
+<td>输入输出关系</td>
+<td>线性、非线性</td>
+<td>是否同时满足齐次性和叠加性</td>
+</tr>
+<tr>
+<td>系统参数是否随时间变化</td>
+<td>定常／时不变、时变</td>
+<td>看系统参数，不能只看式子里是否出现字母<span class="math-source">$t$</span></td>
+</tr>
+<tr>
+<td>信号时间形式</td>
+<td>连续、离散</td>
+<td>本课程主要研究连续系统</td>
+</tr>
+<tr>
+<td>输入输出数量</td>
+<td>单输入单输出、多输入多输出</td>
+<td>本课程主要研究单输入单输出系统</td>
+</tr>
+<tr>
+<td>输出对输入的依赖</td>
+<td>静态、动态</td>
+<td>仅依赖当时输入，还是还涉及历史、储能与初始状态</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个系统可以同时属于“线性、定常、连续、单输入单输出、动态系统”，这些不是互斥的几个选项。</p>
+<p><strong>【老师强调｜约14:20–34:00】线性／非线性、时变／定常必须掌握。教材展开较少，课堂专门补充了判别方法和例子。</strong></p>
+<h3 id="3">3. 线性判别：齐次性与叠加性缺一不可</h3>
+<p>把系统记为算子<span class="math-source">$T$</span>，输入为<span class="math-source">$r(t)$</span>，输出为<span class="math-source">$c(t)$</span>。线性要求：</p>
+<p><span class="math-source">$$
+T[a r_1(t)+b r_2(t)]=aT[r_1(t)]+bT[r_2(t)]
+$$</span></p>
+<p>齐次性指输入乘一个常数，输出也乘同一个常数；叠加性指输入相加后的输出等于各输入分别作用产生的输出之和。<strong>检验时，把缩放或叠加后的输入代回原系统关系式，与原输出的相同组合比较。</strong> 对微分方程的输入输出映射，上式通常按零初始状态检验；非零初态引起的零输入响应另行计算。</p>
+<p><a href="../配图/第02讲_线性判据.jpg" target="_blank" rel="noopener"><img alt="线性系统的齐次性与叠加性，回放18:10" src="../配图/第02讲_线性判据.jpg" /></a></p>
+<h4 id="_2">课堂辨析一：有常数项的关系不一定线性</h4>
+<p>课堂板书第一式为<span class="math-source">$c(t)=2r(t)+3$</span>。输入变成<span class="math-source">$ar(t)$</span>时，输出为<span class="math-source">$2ar(t)+3$</span>；原输出乘<span class="math-source">$a$</span>则为<span class="math-source">$2ar(t)+3a$</span>。一般不相等，因此不满足齐次性。按叠加性检验也有</p>
+<p><span class="math-source">$$
+T[r_1+r_2]=2r_1+2r_2+3,\qquad
+T[r_1]+T[r_2]=2r_1+2r_2+6.
+$$</span></p>
+<p>常数偏置使它成为仿射关系；按系统分类，它是<strong>非线性定常静态系统</strong>。</p>
+<p>含<span class="math-source">$r^2(t)$</span>或<span class="math-source">$c^2(t)$</span>的关系通常也不满足叠加性。例如<span class="math-source">$(r_1+r_2)^2$</span>包含交叉项<span class="math-source">$2r_1r_2$</span>，不能拆成<span class="math-source">$r_1^2+r_2^2$</span>。</p>
+<h4 id="_3">课堂辨析二：分清“变量的非线性”与“系数随时间变化”</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>典型形式</th>
+<th>线性判断</th>
+<th>时变判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$a\ddot c+b\dot c+\sin c=r(t)$</span>，<span class="math-source">$a,b$</span>为常数</td>
+<td>非线性：<span class="math-source">$\sin c$</span>不满足对<span class="math-source">$c$</span>的线性关系</td>
+<td>定常：系统参数不显含时间</td>
+</tr>
+<tr>
+<td><span class="math-source">$a\ddot c+b\dot c+\cos(t)c=r(t)$</span>，<span class="math-source">$a,b$</span>为常数</td>
+<td>线性：<span class="math-source">$c$</span>及其导数都为一次，<span class="math-source">$\cos(t)$</span>只是系数</td>
+<td>时变：系数<span class="math-source">$\cos(t)$</span>随时间改变</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【老师强调】第二个形式是容易误判的“陷阱”。</strong> 三角函数出现在哪里才是关键：<span class="math-source">$\sin c(t)$</span>作用于输出，<span class="math-source">$\cos(t)c(t)$</span>中的三角函数只是时间系数。<strong>线性和时不变是两个独立条件。</strong></p>
+<h4 id="_4">六道板书判别题</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>分类</th>
+<th>判别依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <span class="math-source">$c(t)=2r(t)+3$</span></td>
+<td>非线性、定常、静态</td>
+<td>常数偏置破坏齐次性和叠加性；仅依赖当前输入</td>
+</tr>
+<tr>
+<td>② 左端为<span class="math-source">$\ddot c+\dot c+5c$</span>、右端含<span class="math-source">$2r^2(t)$</span>的二阶方程</td>
+<td>非线性、定常、动态</td>
+<td>输入平方项破坏叠加性；系数为常数</td>
+</tr>
+<tr>
+<td>③ <span class="math-source">$\ddot c+2c+c^2=r(t)$</span></td>
+<td>非线性、定常、动态</td>
+<td>输出平方项破坏线性；系统关系不显含时间</td>
+</tr>
+<tr>
+<td>④ <span class="math-source">$\ddot c+\dot c+5c=2r(t)$</span></td>
+<td>线性、定常、动态</td>
+<td>输入、输出及其导数均线性出现，系数为常数</td>
+</tr>
+<tr>
+<td>⑤ <span class="math-source">$a\ddot c+b\dot c+\sin c=r(t)$</span></td>
+<td>非线性、定常、动态</td>
+<td><span class="math-source">$\sin c$</span>是输出的非线性函数，<span class="math-source">$a,b$</span>为常数</td>
+</tr>
+<tr>
+<td>⑥ <span class="math-source">$a\ddot c+b\dot c+\cos(t)c=r(t)$</span></td>
+<td>线性、时变、动态</td>
+<td><span class="math-source">$\cos(t)$</span>是随时间变化的系数，<span class="math-source">$a,b$</span>为常数</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/回放_1951782_00-27-10.jpg" target="_blank" rel="noopener"><img alt="六道系统分类板书与第一题的叠加性检验，回放27:10" src="../配图/回放_1951782_00-27-10.jpg" /></a></p>
+<p><strong>【待核对】</strong> 第二式的线性输入项在现有回放图中不够清晰：可确认系数为3，但<span class="math-source">$r(t)$</span>上方是否有导数点号仍需确认。<span class="math-source">$2r^2(t)$</span>及“非线性定常”的分类均已确认。</p>
+<h3 id="4">4. 时不变判别：延迟输入是否只带来同样的输出延迟</h3>
+<p>若输入<span class="math-source">$r(t)$</span>产生输出<span class="math-source">$c(t)$</span>，把试验起始时刻与输入一起延后<span class="math-source">$t_0$</span>，并保持相同的初始准备状态，输出恰好变为<span class="math-source">$c(t-t_0)$</span>，系统就具有时不变性。</p>
+<p><span class="math-source">$$
+T[r(t-t_0)]=c(t-t_0)
+$$</span></p>
+<p><a href="../配图/第02讲_时不变性.jpg" target="_blank" rel="noopener"><img alt="时不变性：输入、输出整体平移，回放21:40" src="../配图/第02讲_时不变性.jpg" /></a></p>
+<p><strong>【老师强调｜约21:49–22:04】在相同初始条件下比较。</strong> 时不变描述系统特性与试验开始时刻的关系，输入<span class="math-source">$r(t)$</span>和输出<span class="math-source">$c(t)$</span>均可随时间变化。数学检验通常采用零初态的输入输出算子；采用非零初态时，应把初态所对应的起始时刻一同平移。</p>
+<p><strong>【复习考点｜判断步骤】</strong> 对同一个系统分别做两次检查：先检验缩放与叠加，再检验时间平移或参数是否随时间变化，分别给出线性与时变性的判断。</p>
+<h3 id="5">5. 静态系统与动态系统</h3>
+<p>静态系统在某时刻的输出仅由该时刻输入决定，例如瞬时比例关系。动态系统还与输入历史、储能或系统初始状态有关，通常要用微分方程描述。</p>
+<p>惯性、质量、转动惯量、电感、电容等会使系统具有动态过程。对动态系统，即使当前输入相同，初始状态不同，当前或后续输出也可能不同；求解微分方程不能漏掉初始条件。<strong>【老师强调】静态／动态的区别同样需要掌握。</strong></p>
+<h3 id="6">6. 控制性能：稳定、准确、快速</h3>
+<p><a href="../配图/第02讲_性能曲线.jpg" target="_blank" rel="noopener"><img alt="五条典型响应曲线，回放38:30" src="../配图/第02讲_性能曲线.jpg" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>性能</th>
+<th>实际要回答的问题</th>
+<th>图形上的表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稳定性</td>
+<td>扰动或指令变化后，系统能否回到允许的平衡状态</td>
+<td>振荡是否衰减、响应是否发散</td>
+</tr>
+<tr>
+<td>准确性</td>
+<td>过渡过程结束后，输出与目标还差多少</td>
+<td>稳态误差</td>
+</tr>
+<tr>
+<td>快速性</td>
+<td>多久接近目标并稳定下来</td>
+<td>上升、振荡和调整过程的长短</td>
+</tr>
+</tbody>
+</table></div>
+<p>课堂曲线依次对比了持续振荡、响应过慢、超调过大、存在稳态误差，以及较理想的响应。不能只看某一时刻输出离目标近不近，还要看之后是否振荡、最终能否稳定和误差大小。</p>
+<p><strong>【老师强调｜约50:01–50:29】稳定性最重要；只有在稳定的前提下，才谈快和准。</strong></p>
+<p>增大放大系数可能使反应更快、误差更小，也可能削弱稳定性。设计任务是在实际系统中协调这些要求。</p>
+<p>时域分析直接研究给定输入和初始条件下的输出随时间变化；频域分析从另一种表示考察系统性质，两者都服务于性能分析和设计。</p>
+<h3 id="7">7. 第二章起点：什么叫建立数学模型</h3>
+<p>数学模型把系统输入与输出之间的动态关系写成数学表达式，用于分析已有系统和设计满足要求的系统。微分方程是时域模型；传递函数、频率特性是后续分析中使用的表示。本课程以线性定常系统为主。</p>
+<p>电子节气门的建模任务是建立“期望开度的给定信号”与“节气门实际角位移”之间的关系。建模路线是：<strong>写出各元件输入输出关系，利用机械连接和信号传递关系消去中间变量，得到整体方程。</strong> 后一段补录继续完成这个例子。</p>
+<h3 id="_5">复习自测</h3>
+<ol>
+<li>负载转矩增大后，闭环调速系统各环节为什么会产生补偿？</li>
+<li>用齐次性和叠加性说明<span class="math-source">$c=2r+3$</span>为什么不是线性系统。</li>
+<li>为什么<span class="math-source">$\sin c$</span>与<span class="math-source">$\cos(t)c$</span>对应不同的分类？</li>
+<li>时不变性检验为什么要强调初始条件？</li>
+<li>为什么一个很快、误差很小的暂态片段仍不能证明系统性能合格？</li>
+</ol>
+<h3 id="_6">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951782.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951782.txt">全文转写</a></p>
+<ul>
+<li>00:00-04:50：典型闭环结构复习</li>
+<li>04:50-14:20：开环与闭环电机调速、负载扰动</li>
+<li>14:20-18:10：按给定、线性与参数变化分类</li>
+<li>18:10-21:40：齐次性与叠加性</li>
+<li>21:40-23:30：时不变性和相同初始条件</li>
+<li>23:30-34:10：课堂方程分类与三角函数系数陷阱</li>
+<li>34:10-38:30：连续离散、输入输出数及静态动态</li>
+<li>38:30-44:45：稳定性、准确性和快速性</li>
+<li>44:45-57:00：性能协调、分析与设计</li>
+<li>57:00-60:52：第二章数学模型与电子节气门建模起点</li>
+</ul></main></body></html>

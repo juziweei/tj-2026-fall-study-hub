@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-16_第16讲_开环幅相曲线与典型伯德图 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-11-16_第16讲_开环幅相曲线与典型伯德图.md" download>下载本篇 Markdown</a></div><h3 id="16-nyquist-bode">第 16 讲 · 从开环 Nyquist 曲线到典型环节的 Bode 图</h3>
+<p>2026 年 11 月 16 日，第 7–8 节。第五章 PDF p18–32。前半讨论开环曲线的首尾方向，后半把乘积改写成对数幅值的和，建立手画 Bode 图的方法。Look 讲次 98278_1951799。</p>
+<h3 id="_1">课前回顾 · 从三张奈奎斯特图猜出首尾相角</h3>
+<p><strong>00:00–06:18。</strong> 老师按比例点、积分和微分的虚轴、惯性下半圆、二阶和纯延迟逐项回顾。再回看上节课的 0 型三阶、I 型三阶、II 型带零点三个例子，对照它们的初始相角和终止相角。上节由例子提出的两条规律是低频看型别、终向看相对阶次。06:18 起从一般表达式解释这两条规律，并补上起止点的幅值。<a href="../原始课件/第五章讲义.pdf#page=18">第五章 p17–19</a></p>
+<h3 id="_2">低频看型别，高频看相对阶次</h3>
+<p>06:35 起依次比较 0、I、II 型开环系统。设归一化后的低频增益 <span class="math-source">$K&gt;0$</span>、净积分环节数为 <span class="math-source">$\nu$</span>，则 <span class="math-source">$L(j\omega)\sim K/(j\omega)^\nu$</span>。0 型从正实轴的 <span class="math-source">$K$</span> 起始；I 型以 <span class="math-source">$-90^\circ$</span> 从无限远起始；II 型以 <span class="math-source">$-180^\circ$</span> 从无限远起始。仅凭极限相角不能判断轨迹偏离负实轴哪一侧，需看下一阶项或结合相频式。</p>
+<p>若其余零极点均属课堂讨论的稳定最小相位因子，分母阶数 <span class="math-source">$n$</span> 大于分子阶数 <span class="math-source">$m$</span>，则 <span class="math-source">$\omega\to\infty$</span> 时幅值趋于 0，相角趋于 <span class="math-source">$-(n-m)90^\circ$</span>。不能通过“起点和终点”唯一确定整个形状，还须看中间的交轴点和走向。<a href="../原始课件/第五章讲义.pdf#page=19">第五章 p19–23</a></p>
+<p>16:45 后的对比图逐一增加极点。增加原点极点，乘 <span class="math-source">$1/(j\omega)$</span>，全频段相位都减 <span class="math-source">$90^\circ$</span>。增加非零实极点 <span class="math-source">$1/(1+jT\omega)$</span>，低频几乎不改相位，高频额外滞后近 <span class="math-source">$90^\circ$</span>。一个新增因子使图形怎样改变，从它的模与相角就能推出。</p>
+<p>由初始相角还可反推跟踪能力。例如取 <span class="math-source">$K&gt;0$</span> 的最小相位系统，若低频以 <span class="math-source">$-90^\circ$</span> 从无限远开始，可判断是 I 型；若闭环稳定，能无差跟随阶跃、有限误差跟随斜坡。老师约 21 分钟说明，这组认识开环曲线的规律属于课堂补充，能用来复核自行描出的形状。</p>
+<h3 id="bode">Bode 图的横轴和纵轴分别表示什么</h3>
+<p>24:15 的课件将频率轴改为对数刻度，分别画对数幅频与相频。<span class="math-source">$L_{\rm dB}(\omega)=20\log_{10}|G(j\omega)|$</span>。幅值比 1 对应 0 dB，比 10 对应 20 dB；比较幅值线时相减即可得到相对增益。横轴标的数字仍是 <span class="math-source">$\omega$</span>，距离按 <span class="math-source">$\log_{10}\omega$</span> 安排；从 0.1 到 1、从 1 到 10 各占同样一个十倍频程（dec）。频率 0 在对数轴上没有有限位置，图从选定的正频率画起。<a href="../原始课件/第五章讲义.pdf#page=24">第五章 p24</a></p>
+<h3 id="_3">先画基本因子，再把各段斜率相加</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>因子</th>
+<th>幅频图</th>
+<th>相频图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$K&gt;0$</span></td>
+<td>水平直线，高度 <span class="math-source">$20\log_{10}K$</span> dB</td>
+<td><span class="math-source">$0^\circ$</span></td>
+</tr>
+<tr>
+<td>积分 <span class="math-source">$1/s$</span></td>
+<td>从 <span class="math-source">$\omega=1$</span> 时的 0 dB 点通过，斜率 <span class="math-source">$-20$</span> dB/dec</td>
+<td><span class="math-source">$-90^\circ$</span></td>
+</tr>
+<tr>
+<td>微分 <span class="math-source">$s$</span></td>
+<td>通过同一点，斜率 <span class="math-source">$+20$</span> dB/dec</td>
+<td><span class="math-source">$+90^\circ$</span></td>
+</tr>
+<tr>
+<td>一阶惯性 <span class="math-source">$1/(1+Ts)$</span></td>
+<td>低频渐近线 0 dB，过 <span class="math-source">$1/T$</span> 后斜率降 20 dB/dec</td>
+<td>从 <span class="math-source">$0^\circ$</span> 向 <span class="math-source">$-90^\circ$</span>，转角处 <span class="math-source">$-45^\circ$</span></td>
+</tr>
+<tr>
+<td>一阶微分 <span class="math-source">$1+Ts$</span></td>
+<td>与上一行关于 0 dB 对称，转角后斜率增 20 dB/dec</td>
+<td>转角处 <span class="math-source">$+45^\circ$</span>，高频向 <span class="math-source">$+90^\circ$</span></td>
+</tr>
+<tr>
+<td>标准二阶低通</td>
+<td>在 <span class="math-source">$\omega_n$</span> 前近 0 dB，之后为 <span class="math-source">$-40$</span> dB/dec；实际转角形状与阻尼比有关</td>
+<td>从 <span class="math-source">$0^\circ$</span> 到 <span class="math-source">$-180^\circ$</span>，在 <span class="math-source">$\omega_n$</span> 处为 <span class="math-source">$-90^\circ$</span></td>
+</tr>
+<tr>
+<td>纯延迟 <span class="math-source">$e^{-\tau s}$</span></td>
+<td>全频段 0 dB</td>
+<td><span class="math-source">$-\omega\tau$</span> rad，即 <span class="math-source">$-57.3\omega\tau$</span> 度</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math-source">$1/s^q$</span> 给出 <span class="math-source">$-20q$</span> dB/dec 与 <span class="math-source">$-90q^\circ$</span>。纯延迟的相位对 <span class="math-source">$\omega$</span> 线性，但 Bode 横轴是对数频率，故相位图在该坐标纸上呈弯曲形状。<a href="../原始课件/第五章讲义.pdf#page=25">第五章 p25–32</a></p>
+<h3 id="_4">渐近线在转角频率处差多少</h3>
+<p>56:20 开始的一阶惯性环节取 <span class="math-source">$x=\omega T$</span>，其精确幅值为 <span class="math-source">$-10\log_{10}(1+x^2)$</span> dB。低频忽略 <span class="math-source">$x^2$</span>，高频忽略 1。故低频按 0 dB，高频按 <span class="math-source">$-20\log_{10}x$</span> 画，两条直线相交于 <span class="math-source">$x=1$</span>。真实曲线此处是 <span class="math-source">$-10\log_{10}2\approx-3.01$</span> dB。<span class="math-source">$x=0.5$</span> 或 <span class="math-source">$x=2$</span> 时，实际幅值均比相应渐近线低约 0.97 dB。手画渐近线与从传函精确求值应分开报告。<a href="../原始课件/第五章讲义.pdf#page=27">第五章 p27–28</a></p>
+<p><a href="../配图/回放_1951799_01-01-40.jpg" target="_blank" rel="noopener"><img alt="11月16日01:01:40，一阶惯性幅值渐近线的误差；第五章p28" src="../配图/回放_1951799_01-01-40.jpg" /></a></p>
+<p>01:05:40 后看二阶环节。其标准因子的渐近幅值由阶数给出，精确曲线在 <span class="math-source">$\omega_n$</span> 的幅值为 <span class="math-source">$1/(2\zeta)$</span>。例如 <span class="math-source">$\zeta=0.25$</span> 时，转角正好是 <span class="math-source">$20\log_{10}2\approx+6.02$</span> dB；高频斜率仍是 <span class="math-source">$-40$</span> dB/dec。低阻尼时渐近线会隐藏谐振峰，判断实际放大量须算精确模或读修正曲线。<a href="../原始课件/第五章讲义.pdf#page=29">第五章 p29–30</a></p>
+<h3 id="_5">多个环节串联后怎样复核</h3>
+<p>01:14:55 出现典型环节的幅相对照；01:20:05 出现系统开环 Bode 图的合成式。若 <span class="math-source">$G=\prod_iG_i$</span>，则 <span class="math-source">$20\log_{10}|G|=\sum_i 20\log_{10}|G_i|$</span>，<span class="math-source">$\arg G=\sum_i\arg G_i$</span>。操作顺序是先把所有因子归一化，按频率大小排列各转角，再从低频的初始高度与斜率开始折线。在每个转角只加上该因子带来的<strong>斜率变化</strong>。最后检查极限相角、最终斜率是否与相对阶次一致。<a href="../原始课件/第五章讲义.pdf#page=32">第五章 p31–32</a></p>
+<p><strong>01:22–01:28，实际板书。</strong> 取 <span class="math-source">$G=K/[s(1+Ts)]$</span>，图中取 <span class="math-source">$T&lt;1,K&gt;1$</span>。先画比例环节的水平线，再画积分线，最后加上在 <span class="math-source">$1/T$</span> 处转折的一阶惯性环节。低频渐近线 <span class="math-source">$20\log_{10}K-20\log_{10}\omega$</span> 经过 <span class="math-source">$(1,20\log_{10}K)$</span>，斜率为 <span class="math-source">$-20$</span> dB/dec。在 <span class="math-source">$1/T$</span> 处接着画 <span class="math-source">$-40$</span> dB/dec。精确相位 <span class="math-source">$-90^\circ-\arctan(T\omega)$</span> 从 <span class="math-source">$-90^\circ$</span> 降至 <span class="math-source">$-180^\circ$</span>，转角处为 <span class="math-source">$-135^\circ$</span>。</p>
+<p><a href="../配图/回放_1951799_板书86-44.jpg" target="_blank" rel="noopener"><img alt="11月16日01:26:44，教师把比例、积分与惯性三条线相加" src="../配图/回放_1951799_板书86-44.jpg" /></a></p>
+<p><strong>反向读图。</strong> 01:28–01:34 老师要求抓三处。① 最低频渐近线斜率 <span class="math-source">$-20\nu$</span> dB/dec，定型别 <span class="math-source">$\nu$</span>。② 将该直线延长至 <span class="math-source">$\omega=1$</span>，读纵坐标 <span class="math-source">$20\log_{10}K$</span>，定归一化开环增益。③ 记下各转角和斜率改变量，对应因子的时间常数与重数。仅凭幅值的反求依赖最小相位等结构假设；纯延迟的幅值恒为 1，无法从幅值线单独读出。</p>
+<p><strong>考试说明。</strong> 01:19:10 老师明确本课程考试画 Bode 幅频图时画渐近线即可。01:32:38 又要求记熟课件总图中的七个基本环节，特别是每次遇到一个一阶分母或分子因子时怎样更新斜率。</p>
+<h3 id="_6">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951799.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951799.txt">全文转写</a></p>
+<ul>
+<li>00:00–06:18　复习典型环节与三例开环奈奎斯特图，回到起始、终止相角的猜想</li>
+<li>06:18–16:45　一般幅相表达式，0、I、II 型首尾特性与跟踪能力，p19–20</li>
+<li>16:45–24:15　原点/非原点极点对曲线的影响；Nyquist 图的读频率和描点局限，p21–23</li>
+<li>24:15–37:50　Bode 幅频和相频的坐标、dB、十倍频程、对数刻度和频域分解，p24</li>
+<li>37:50–56:20　比例、积分、微分与多重积分的斜率和基准点；中间课间，p25–26</li>
+<li>56:20–01:05:40　一阶惯性与一阶微分，转角处实际幅值较渐近线的误差，p27–28</li>
+<li>01:05:40–01:14:55　二阶低通与微分、阻尼对谐振峰的影响、纯延迟相位，p29–31</li>
+<li>01:14:55–01:22:00　七个典型环节图与串联相加；01:19:10 考试手画渐近线，p31–32</li>
+<li>01:22:00–01:34:20　板书三因子组合的整系统 Bode 图；由低频斜率、单位频率截距和转角反求传函</li>
+</ul></main></body></html>

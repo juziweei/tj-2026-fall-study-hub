@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-10-19_第10讲_一阶响应与二阶性能指标 · 车辆工程控制基础</title>
+<link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css">
+<script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="2026-10-19_第10讲_一阶响应与二阶性能指标.md" download>下载本篇 Markdown</a></div><h3 id="10">第10讲：一阶时间响应与二阶系统性能指标</h3>
+<p><strong>授课时间：2026年10月19日，第7–8节，约95分钟。</strong> 对应第三章讲义PDF第14–36页。</p>
+<h3 id="_1">课前回顾 · 为什么要指定输入再谈响应</h3>
+<p><strong>00:03–03:44，第三章讲义 PDF 第 3–15 页。</strong> 开头提醒带作业，并说按自己的真实进度完成。00:42 起复习时域分析：对给定输入求输出，稳定系统的瞬态过程反映快慢，稳态部分可用来比较跟踪误差。典型输入由等加速度、斜坡、阶跃到冲激有逐次求导关系。选择测试输入要考虑实际工作信号；课堂用单位阶跃比较单调收敛与衰减振荡两种曲线，03:44 转入动态性能指标。</p>
+<h3 id="1">1. 五个动态性能指标：先记定义，再用公式</h3>
+<p>通常在零初始状态、单位阶跃输入下比较性能。由模型求得输出终值，记为<span class="math-source">$c_\infty$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>常见失误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>延迟时间<span class="math-source">$t_d$</span></td>
+<td>第一次到达终值50%的时间</td>
+<td>与纯延迟环节的延迟量混淆</td>
+</tr>
+<tr>
+<td>上升时间<span class="math-source">$t_r$</span></td>
+<td>单调响应按10%到90%；振荡响应按从0第一次到终值</td>
+<td>两种定义混用</td>
+</tr>
+<tr>
+<td>峰值时间<span class="math-source">$t_p$</span></td>
+<td>第一次超过终值并到达峰值的时间</td>
+<td>把一整个振荡周期当成<span class="math-source">$t_p$</span></td>
+</tr>
+<tr>
+<td>调节时间<span class="math-source">$t_s$</span></td>
+<td>进入并从此保持在规定误差带内的最早时间</td>
+<td>只看第一次进入，后面又跑出误差带</td>
+</tr>
+<tr>
+<td>超调量<span class="math-source">$M_p$</span></td>
+<td><span class="math-source">$(c_{max}-c_\infty)/c_\infty$</span></td>
+<td>小数与百分数混淆，或分母误用峰值</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p14.png" target="_blank" rel="noopener"><img alt="动态性能指标与响应曲线，第三章讲义PDF第14页" src="../配图/第03章_课件p14.png" /></a></p>
+<p><strong>【老师强调】时间指标反映快慢，超调反映平稳程度与相对稳定性。</strong> 绝对稳定性由系统特征根等条件判断；稳态误差衡量长期精度，属于稳态性能指标。</p>
+<h3 id="2">2. 标准一阶系统：所有计算先看清归一化条件</h3>
+<p>以下响应针对</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac1{Ts+1},\qquad T&gt;0.
+$$</span></p>
+<p>若它由单位反馈闭环构成，对应环路传递函数为<span class="math-source">$L(s)=1/(Ts)$</span>。闭环极点为<span class="math-source">$-1/T$</span>，其指数模态衰减。</p>
+<p><strong>这里闭环直流增益为1。</strong> 一般的<span class="math-source">$K/(Ts+1)$</span>在单位阶跃下终值为<span class="math-source">$K$</span>，相对于单位给定的跟踪误差为<span class="math-source">$1-K$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>输出响应<span class="math-source">$c(t)$</span>，<span class="math-source">$t\ge0$</span></th>
+<th>长期跟踪情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单位阶跃</td>
+<td><span class="math-source">$1-e^{-t/T}$</span></td>
+<td>终值1，误差趋零</td>
+</tr>
+<tr>
+<td>单位冲激</td>
+<td><span class="math-source">$e^{-t/T}/T$</span></td>
+<td>输出最终衰减到0</td>
+</tr>
+<tr>
+<td>单位斜坡</td>
+<td><span class="math-source">$t-T+Te^{-t/T}$</span></td>
+<td><span class="math-source">$c(t)\to t-T$</span>，误差趋于<span class="math-source">$T$</span></td>
+</tr>
+<tr>
+<td>单位抛物线<span class="math-source">$t^2/2$</span></td>
+<td><span class="math-source">$t^2/2-Tt+T^2(1-e^{-t/T})$</span></td>
+<td>误差<span class="math-source">$Tt-T^2(1-e^{-t/T})$</span>无界增长</td>
+</tr>
+</tbody>
+</table></div>
+<p>对单位冲激输入，这里的“误差趋零”指冲激结束后输入和输出都趋于零。</p>
+<h4 id="_2">阶跃响应必须会的几个数</h4>
+<p><span class="math-source">$$
+c(T)=1-e^{-1}\approx0.632,\quad
+c(3T)\approx0.950,\quad c(4T)\approx0.982.
+$$</span></p>
+<p>初始斜率为<span class="math-source">$\dot c(0^+)=1/T$</span>。时间常数越大，初始变化越慢，整个响应也越慢。</p>
+<p><span class="math-source">$$
+t_d=T\ln2\approx0.693T,\qquad
+t_r=T\ln9\approx2.197T.
+$$</span></p>
+<p>按相对误差带<span class="math-source">$\Delta$</span>，精确调节时间是</p>
+<p><span class="math-source">$$
+t_s=-T\ln\Delta\approx
+\begin{cases}3T,&amp;\Delta=5\%,\\4T,&amp;\Delta=2\%.\end{cases}
+$$</span></p>
+<p><a href="../配图/第03章_课件p19.png" target="_blank" rel="noopener"><img alt="一阶阶跃响应的时间常数与指标，第三章讲义PDF第19页" src="../配图/第03章_课件p19.png" /></a></p>
+<p>单位冲激响应的初始值是<span class="math-source">$1/T$</span>，其在<span class="math-source">$T$</span>时为<span class="math-source">$0.368/T$</span>，读归一化曲线时保留幅值比例<span class="math-source">$1/T$</span>。</p>
+<h3 id="3">3. 由一个响应推出另一个响应</h3>
+<p>零初始状态下，线性时不变系统满足输入求导、输出相应求导的关系。例如：</p>
+<p><span class="math-source">$$
+\frac d{dt}c_{ramp}(t)=c_{step}(t),\qquad
+\frac d{dt}c_{step}(t)=h(t).
+$$</span></p>
+<p>在拉氏域，这是<span class="math-source">$Y=GR$</span>与<span class="math-source">$G(s)sR(s)=sY(s)$</span>的对应。<strong>该关系用于零初始状态的LTI系统，并按因果信号处理起始处的冲激项。</strong></p>
+<p>课堂根据一阶系统先预览了跟踪能力与环路积分因子的联系。<strong>系统阶数看动态模型的阶次，型别看环路传递函数中的净积分因子。</strong> 跟踪误差由输入形式和具体闭环结构共同决定。</p>
+<h3 id="4-31">4. 例3.1：通过反馈系数改变调节时间</h3>
+<p><a href="../配图/第03章_课件p24.png" target="_blank" rel="noopener"><img alt="一阶反馈参数设计完整例题，第三章讲义PDF第24页" src="../配图/第03章_课件p24.png" /></a></p>
+<p>前向通道为<span class="math-source">$100/s$</span>，反馈系数为<span class="math-source">$K_h$</span>：</p>
+<p><span class="math-source">$$
+\Phi(s)=\frac{100}{s+100K_h}
+=\frac{1/K_h}{1+s/(100K_h)}.
+$$</span></p>
+<p>所以<span class="math-source">$T=1/(100K_h)$</span>，直流增益为<span class="math-source">$1/K_h$</span>。初始<span class="math-source">$K_h=0.1$</span>时，<span class="math-source">$T=0.1$</span>秒，5%带调节时间约为0.3秒。若要求<span class="math-source">$t_s=0.1$</span>秒：</p>
+<p><span class="math-source">$$
+\frac3{100K_h}=0.1\quad\Rightarrow\quad K_h=0.3.
+$$</span></p>
+<p>上述计算采用课堂的<span class="math-source">$t_s\approx3T$</span>工程近似。用精确关系<span class="math-source">$t_s=-T\ln0.05$</span>计算，则<span class="math-source">$K_h\approx0.2996$</span>，与课堂取值0.3一致。</p>
+<p><strong>【复习考点】先化成标准形式，分清时间常数和增益。</strong> 本例增大<span class="math-source">$K_h$</span>使时间常数减小、响应变快，同时使输入到输出的静态增益<span class="math-source">$1/K_h$</span>减小。</p>
+<h3 id="5">5. 标准二阶系统与四种阻尼状态</h3>
+<p><span class="math-source">$$
+\Phi(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad
+p_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.
+$$</span></p>
+<p><span class="math-source">$\omega_n&gt;0$</span>为无阻尼固有角频率，<span class="math-source">$\zeta$</span>为无量纲阻尼比。机械模型<span class="math-source">$1/(ms^2+fs+k)$</span>带静态增益<span class="math-source">$1/k$</span>；当<span class="math-source">$m,k&gt;0$</span>时，<span class="math-source">$\omega_n=\sqrt{k/m}$</span>、<span class="math-source">$\zeta=f/(2\sqrt{mk})$</span>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阻尼状态</th>
+<th>极点</th>
+<th>标准单位阶跃响应特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-source">$\zeta=0$</span>，无阻尼</td>
+<td><span class="math-source">$\pm j\omega_n$</span></td>
+<td><span class="math-source">$c=1-\cos\omega_nt$</span>，持续振荡，无通常终值</td>
+</tr>
+<tr>
+<td><span class="math-source">$0&lt;\zeta&lt;1$</span>，欠阻尼</td>
+<td>左半平面共轭对</td>
+<td>衰减振荡，最终到1</td>
+</tr>
+<tr>
+<td><span class="math-source">$\zeta=1$</span>，临界阻尼</td>
+<td>两个<span class="math-source">$-\omega_n$</span>重极点</td>
+<td><span class="math-source">$c=1-(1+\omega_nt)e^{-\omega_nt}$</span>，无超调</td>
+</tr>
+<tr>
+<td><span class="math-source">$\zeta&gt;1$</span>，过阻尼</td>
+<td>两个不同负实极点</td>
+<td>标准无零点响应单调趋于1，可能较慢</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p32.png" target="_blank" rel="noopener"><img alt="阻尼比不同导致的阶跃曲线，第三章讲义PDF第32页" src="../配图/第03章_课件p32.png" /></a></p>
+<h3 id="6">6. 欠阻尼阶跃响应：指标从这里推导</h3>
+<p>令</p>
+<p><span class="math-source">$$
+\omega_d=\omega_n\sqrt{1-\zeta^2},\quad
+\beta=\arccos\zeta,\quad \sigma=\zeta\omega_n.
+$$</span></p>
+<p><span class="math-source">$$
+c(t)=1-\frac{e^{-\sigma t}}{\sqrt{1-\zeta^2}}
+\sin(\omega_dt+\beta).
+$$</span></p>
+<p>包络由<span class="math-source">$\sigma$</span>控制，实际振荡角频率为<span class="math-source">$\omega_d$</span>；<span class="math-source">$\omega_n$</span>是无阻尼固有角频率，<span class="math-source">$\beta$</span>是极点与负实轴夹角。</p>
+<p><a href="../配图/第03章_课件p29.png" target="_blank" rel="noopener"><img alt="欠阻尼响应及极点几何关系，第三章讲义PDF第29页" src="../配图/第03章_课件p29.png" /></a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>公式及求法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上升时间</td>
+<td><span class="math-source">$t_r=(\pi-\beta)/\omega_d$</span>，令响应第一次等于1</td>
+</tr>
+<tr>
+<td>峰值时间</td>
+<td><span class="math-source">$t_p=\pi/\omega_d$</span>，对响应求导取首个峰值</td>
+</tr>
+<tr>
+<td>超调比</td>
+<td><span class="math-source">$M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}$</span>，把<span class="math-source">$t_p$</span>代回响应</td>
+</tr>
+<tr>
+<td>5%调节时间</td>
+<td><span class="math-source">$t_s\approx3/(\zeta\omega_n)$</span></td>
+</tr>
+<tr>
+<td>2%调节时间</td>
+<td><span class="math-source">$t_s\approx4/(\zeta\omega_n)$</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../配图/第03章_课件p35.png" target="_blank" rel="noopener"><img alt="超调与调节时间的定义、包络估算，第三章讲义PDF第35页" src="../配图/第03章_课件p35.png" /></a></p>
+<p><strong>【老师强调】这些性能计算必须掌握。</strong> 调节时间后两式是工程近似，课堂主要用于常见的<span class="math-source">$0&lt;\zeta&lt;1$</span>欠阻尼范围。临界阻尼与过阻尼时，由各自实际响应按误差带定义求调节时间。</p>
+<p>若用包络保守估计，可由<span class="math-source">$e^{-\sigma t}/\sqrt{1-\zeta^2}\le\Delta$</span>得到</p>
+<p><span class="math-source">$$
+t_{env}=\frac{-\ln(\Delta\sqrt{1-\zeta^2})}{\zeta\omega_n}.
+$$</span></p>
+<p>真正的调节时间依据“进入后不再离开误差带”定义，可能与包络估算不同。</p>
+<h3 id="7">7. 参数设计顺序与适用边界</h3>
+<p><strong>【老师强调】先根据超调定<span class="math-source">$\zeta$</span>，再根据时间指标定<span class="math-source">$\omega_n$</span>。</strong></p>
+<p>固定<span class="math-source">$\zeta$</span>时，增大<span class="math-source">$\omega_n$</span>会按比例压缩时间尺度，不改变标准二阶系统的超调比。固定<span class="math-source">$\omega_n$</span>时，增大阻尼通常降低超调，但阻尼过大也可能使响应迟缓。</p>
+<p>课堂建议常用折中范围<span class="math-source">$0.4\sim0.8$</span>，并称<span class="math-source">$\zeta\approx0.707$</span>为“最佳阻尼比”：标准系统超调约4.3%，平稳性与速度较均衡。这一常用取值体现了本节标准模型下对快速性和平稳性的折中。</p>
+<p><strong>本讲指标公式用于零初始状态、单位阶跃输入下的标准二阶系统，分子为常数。</strong> 对含额外零点或高阶环节的系统，应由实际闭环传递函数求响应，再按指标定义计算。</p>
+<h3 id="_3">本讲时间轴与字幕</h3>
+<p><a href="../原始字幕/98278_1951795.srt">带时间码字幕</a> · <a href="../原始字幕/98278_1951795.txt">全文转写</a></p>
+<ul>
+<li>00:00-03:44：作业提醒与典型输入复习</li>
+<li>03:44-09:55：五个动态性能指标</li>
+<li>09:55-20:24：标准一阶模型、阶跃响应与时间常数</li>
+<li>20:24-23:29：一阶单位冲激响应</li>
+<li>23:29-26:25：一阶单位斜坡响应</li>
+<li>26:25-33:26：一阶抛物线响应与跟踪能力</li>
+<li>33:26-36:13：输入输出求导关系与反馈设计例题</li>
+<li>36:13-51:18：反馈系数、调节时间与标准化</li>
+<li>51:18-59:47：二阶模型与储能机理</li>
+<li>59:47-64:37：阻尼分类与极点分布</li>
+<li>64:37-78:39：欠阻尼二阶响应</li>
+<li>78:39-82:40：上升时间和峰值时间</li>
+<li>82:40-86:07：超调量推导</li>
+<li>86:07-91:47：调节时间与包络近似</li>
+<li>91:47-94:28：参数影响及设计顺序</li>
+</ul></main></body></html>
