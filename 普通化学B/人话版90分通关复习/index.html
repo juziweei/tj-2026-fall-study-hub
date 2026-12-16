@@ -3,55 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>普通化学 B · 人话版 90+ 期末通关指南（全学期第2–4章）</title>
+  <title>普通化学 B · 期末 90+ 冲刺与 74 题自测</title>
   <link rel="stylesheet" href="../阅读资源/katex/katex.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-  <div class="app-shell">
+  <div class="shell" id="app-shell">
     <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <span class="brand-badge">同济大学 · 伏露露老师</span>
-        <h1>普通化学 B<br />人话版 90+ 通关</h1>
-        <p>开学至今全套（第 2–4 章）· 老师原话考点 · 拿分套路 · 真题课后题自测</p>
-      </div>
-      <div class="progress-box">
-        <a href="../PPT逐页人话复习版/index.html" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#eaf4f1;color:#184e43;border:1px solid #a7d7ca;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;margin-bottom:10px;">📽️ 切到 PPT 逐页伴读版（全 698 页原图）↗</a>
-        <div class="progress-row">
-          <span>掌握进度</span>
-          <span id="progress-label">0 / 0</span>
+      <div class="sidebar-head">
+        <div class="course-title">普通化学 B · 冲刺自测</div>
+        <div class="course-meta">伏露露 · 2027-01-07 13:30 博楼B316</div>
+        <div class="search-box">
+          <input id="search-input" type="search" placeholder="搜索考点、公式或真题" autocomplete="off" />
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
+        <div class="sidebar-stats">
+          <span id="progress-label">考点 0 / 0</span>
+          <span id="quiz-progress-label">刷题 0 / 0</span>
         </div>
-        <div style="font-size:11.5px;color:#64748b;margin-top:6px;" id="quiz-progress-label">刷题进度加载中…</div>
       </div>
-      <nav class="nav-scroll" id="sidebar-nav"></nav>
+      <nav class="nav-list" id="sidebar-nav" aria-label="专题目录"></nav>
     </aside>
 
-    <div class="main-area">
+    <div class="main">
       <header class="topbar">
-        <button class="menu-btn" id="menu-btn">☰ 目录</button>
-        <div class="mode-tabs">
-          <button class="mode-tab active" data-mode="all">📘 全部精讲</button>
-          <button class="mode-tab" data-mode="must">🔥 老师必考冲刺</button>
-          <button class="mode-tab" data-mode="traps">⚠️ 考前排雷</button>
-          <button class="mode-tab" data-mode="formulas">🧮 公式速查</button>
-          <button class="mode-tab" data-mode="quizzes">📝 刷题自测</button>
+        <button class="btn-ghost" id="toggle-sidebar-btn" type="button">目录</button>
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" type="button" data-mode="all">全部精讲</button>
+          <button class="mode-tab" type="button" data-mode="must">仅看重点</button>
+          <button class="mode-tab" type="button" data-mode="traps">易错与勘误</button>
+          <button class="mode-tab" type="button" data-mode="formulas">公式速查</button>
+          <button class="mode-tab" type="button" data-mode="quizzes">74 题自测</button>
         </div>
-        <div class="search-wrap">
-          <input class="search-input" id="search-input" type="text" placeholder="搜考点/公式/踩坑（如：极化、能斯特、盐桥…）" />
-          <button class="search-clear" id="search-clear" title="清除">×</button>
+        <div class="topbar-right">
+          <a href="../PPT逐页人话复习版/index.html">逐页原图伴读</a>
         </div>
       </header>
 
-      <main class="content-wrap" id="content-wrap"></main>
+      <main class="reader" id="content-wrap"></main>
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close" title="关闭">×</button>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" title="关闭">×</button>
     <img id="lightbox-img" src="" alt="" />
     <div class="lightbox-cap" id="lightbox-cap"></div>
   </div>
