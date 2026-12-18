@@ -26,7 +26,7 @@
           pdfPage: 2,
           src: "assets/slides_hd/w01_p002.jpg",
           title: "课程引入：视觉智能的三大基本框架",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>开篇第一页就给出了贯穿整学期的核心地图。人工智能正从纯语言和内容生成走向对真实物理世界的感知与理解，而<strong>视觉</strong>是机器认识现实世界最核心的入口。</p>
           <p>无论后续学的是传统算法还是深度学习，视觉智能的基本框架始终可以概括为一条三段式主线：<strong>图像表示 → 特征提取 → 模式识别</strong>。后面几周学的像素、颜色空间属于“图像表示”，边缘、滤波、角点和卷积网络属于“特征提取”，而分类、检测、分割就属于“模式识别”。</p>`,
           noteHtml: R`<p><strong>考点/易错：</strong>记住<strong>图像表示 + 特征提取 + 模式识别</strong>这三环框架。遇到简答题问视觉系统怎么搭，按这三步展开永远不会偏题。</p>`,
@@ -78,7 +78,7 @@
           pdfPage: 6,
           src: "assets/slides_hd/w01_p006.jpg",
           title: "核心概念：什么是计算机视觉（Computer Vision）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>正式给出<strong>计算机视觉（CV）</strong>的定义：研究计算机如何从数字图像或视频中获取高层次语义信息、实现对视觉内容理解的跨学科领域。用工程人话说，就是让机器自动完成人眼和大脑的视觉工作——不仅“看见”像素矩阵，还要“理解”画面里有什么、在哪里、正在干什么。</p>`,
           teacher: [
             {
@@ -94,7 +94,7 @@
           pdfPage: 7,
           src: "assets/slides_hd/w01_p007.jpg",
           title: "核心概念：什么是模式识别（Pattern Recognition）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>紧接着与上一页对比，给出<strong>模式识别（PR）</strong>的定义：研究如何利用计算机算法自动发现数据中的统计或结构规律，并依据这些规律作出决策判断（最典型的就是把样本分到不同类别中）。</p>
           <p>把这两页合起来看就能分清二者分工：<strong>计算机视觉偏重“从图像中看懂视觉信息”，模式识别偏重“从特征数据中发现规律并分类决策”</strong>，两者在视觉识别任务中深度交织。</p>`,
           noteHtml: R`<p><strong>考点/易错：</strong>实际视觉任务按输出形式分得非常细——<strong>分类</strong>输出类别标签，<strong>目标检测</strong>输出类别加位置框，<strong>语义分割</strong>给每个像素贴类别，<strong>实例分割</strong>还要区分同类的不同个体，<strong>图像变换/生成</strong>则输出一张新图。答题或做大作业时不要把不同任务混为一谈。</p>`
@@ -219,7 +219,7 @@
           pdfPage: 19,
           src: "assets/slides_hd/w01_p019.jpg",
           title: "核心挑战（1）：光照变化",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>看完应用前景后，接下来连续 5 页集中回答一个简答题高频问题：<strong>“人眼一眼就能认出的东西，为什么对计算机来说这么难？”</strong></p>
           <p>第一大挑战是<strong>光照变化</strong>：白天与黑夜、顺光与逆光、局部阴影与强反光，会让同一个物体在图像里的像素亮度剧烈漂移。如果算法死板地只看原始 RGB 像素值，一旦变天或进隧道就会彻底失效。</p>`
         },
@@ -229,7 +229,7 @@
           pdfPage: 20,
           src: "assets/slides_hd/w01_p020.jpg",
           title: "核心挑战（2）：姿态与拍摄视角变化",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>第二大挑战是<strong>姿态与视角变化</strong>。同一个物体（比如人体或动物），只是转个身、弯个腰或者相机换个俯仰角度，它在二维图像上投影出来的轮廓和局部相对位置就会面目全非。优秀的视觉特征必须对一定程度的视角、旋转和形变保持稳定。</p>`
         },
         {
@@ -238,7 +238,7 @@
           pdfPage: 21,
           src: "assets/slides_hd/w01_p021.jpg",
           title: "核心挑战（3）：杂乱背景与遮挡",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>第三大挑战是<strong>杂乱背景与局部遮挡</strong>。图中既展示了动物保护色（前景与背景纹理颜色高度融为一体，极难分割），也展示了目标被树枝或其他物体遮住一半的情况（部分关键特征直接缺失）。自动驾驶里前车遮挡行人、树影混入车道线，正是这类难题的典型再现。</p>`
         },
         {
@@ -247,7 +247,7 @@
           pdfPage: 22,
           src: "assets/slides_hd/w01_p022.jpg",
           title: "核心挑战（4）：类内差异大与类间相似性",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>第四大挑战是模式识别里最经典的本质矛盾——看图中的横向与纵向对比：</p>
           <ul>
             <li><strong>同一类别不同变化（类内差异大）</strong>：同一品种的海鸥，起飞、站立、幼鸟、成鸟的外观差异极大；</li>
@@ -416,7 +416,7 @@
           pdfPage: 35,
           src: "assets/slides_hd/w01_p035.jpg",
           title: "数字图像的基本单元：像素（Pixel）与空间分辨率",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>光像经传感器离散化为数字图像包含两步：第一步是<strong>空间采样</strong>，即把连续画面切分成二维网格。每个最小网格单元叫做<strong>像素（pixel）</strong>，整张图像包含的像素总数（常记作宽 $\times$ 高，即 $W \times H$）就是<strong>图像分辨率</strong>。</p>
           <p>分辨率越高，单位面积内的像素格子越密，图像能呈现的空间细节越丰富；但相对应地，存储容量和后续视觉算法的计算量也会成倍上升。</p>`
         },
@@ -426,7 +426,7 @@
           pdfPage: 36,
           src: "assets/slides_hd/w01_p036.jpg",
           title: "灰度量化与位深：1-bit 二值图 vs 8-bit 灰度图",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>离散化的第二步是<strong>灰度量化</strong>：每个像素用多少个二进制位（bit，称为<strong>位深</strong>）来记录亮度。位深为 $b$ 时，单通道最多能表示 $2^b$ 个离散亮度等级：</p>
           <ul>
             <li><strong>1-bit 二值图</strong>：仅 $2^1 = 2$ 种取值（纯黑或纯白），丢失了全部明暗过渡；</li>
@@ -473,7 +473,7 @@
           pdfPage: 39,
           src: "assets/slides_hd/w01_p039.jpg",
           title: "彩色图像表示与存储量计算（24-bit RGB）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把上一页的灰度存储计算扩展到彩色图：日常显示用的彩色图像为每个像素记录<strong>红（R）、绿（G）、蓝（B）</strong>三个颜色通道（$C=3$），若每通道 8 bit，则每像素共占 $24\ \text{bits}$（3 字节），也就是常说的“24 位真彩色”。</p>
           <p>同样以 $4000 \times 3000$ 分辨率计算未压缩大小：</p>
           $$4000 \times 3000 \times 8\ \text{bit} \times 3 = 288\ \text{Mbits} = 36\ \text{MBytes}$$
@@ -485,7 +485,7 @@
           pdfPage: 40,
           src: "assets/slides_hd/w01_p040.jpg",
           title: "颜色模型与颜色空间的应用分工",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>不同工程任务对颜色的关注点不同，因此演化出了四类主流颜色空间，务必记住它们的<strong>一对一适用场景</strong>（选择题高频）：</p>
           <ul>
             <li><strong>RGB 颜色模型</strong>：面向<strong>图像显示与相机采集</strong>（屏幕发光加色混合）；</li>
@@ -809,8 +809,8 @@
           pageLabel: "p.18",
           pdfPage: 18,
           src: "assets/slides_hd/w04_p018.jpg",
-          title: "【核心公式】毫米波雷达双天线相位差测角原理",
-          level: "key",
+          title: "毫米波雷达双天线相位差测角原理",
+          level: "brief",
           explainHtml: R`<p>本页攻克毫米波雷达第三大核心能力——<strong>测方位角 $a_{AZ}$（记作 $\theta$）</strong>。单靠一根接收天线只能知道目标离我多远，却不知道它在左前方还是右前方；因此需要至少两根间距为 $d$ 的接收天线 RX1 和 RX2。</p>
           <p>当远方同一目标反射回来的平面电磁波以入射角 $\theta$ 斜射到两根天线上时，波到达 RX2 比到达 RX1 多走了一段几何路径差 $b = d\sin\theta$。每走一个波长 $\lambda$ 相位就变化 $2\pi$，因此两根天线收到的回波相位差 $\Delta\phi$ 满足：</p>
           $$\Delta\phi = \frac{2\pi b}{\lambda} = \frac{2\pi d\sin\theta}{\lambda} \implies \theta = \arcsin\left(\frac{\lambda\,\Delta\phi}{2\pi d}\right)$$
@@ -870,8 +870,8 @@
           pageLabel: "p.23",
           pdfPage: 23,
           src: "assets/slides_hd/w04_p023.jpg",
-          title: "【高频考点】毫米波雷达优缺点总结",
-          level: "key",
+          title: "毫米波雷达优缺点总结",
+          level: "normal",
           explainHtml: R`<p>毫米波雷达小节的满分收官总结，简答题直接对应得分点：</p>
           <ul>
             <li><strong>核心优点</strong>：距离与速度分辨率高、探测距离远、抗电磁与环境干扰强、<strong>全天候工作（强穿透雨、雪、大雾、沙尘）</strong>、车规成熟且成本较低；</li>
@@ -936,8 +936,8 @@
           pageLabel: "p.29",
           pdfPage: 29,
           src: "assets/slides_hd/w04_p029.jpg",
-          title: "【核心原理】激光雷达飞行时间（TOF）测距链路",
-          level: "key",
+          title: "激光雷达飞行时间（TOF）测距链路",
+          level: "normal",
           explainHtml: R`<p>拆解单个激光发射-接收通道的 <strong>TOF（Time of Flight，飞行时间）</strong> 测距全过程：</p>
           <ol>
             <li>微控制器同时触发激光控制电路与<strong>时间数字转换器（TDC）</strong>开始计时；</li>
@@ -971,8 +971,8 @@
           pageLabel: "p.32",
           pdfPage: 32,
           src: "assets/slides_hd/w04_p032.jpg",
-          title: "【核心数据结构】激光雷达点云格式与三维坐标换算",
-          level: "key",
+          title: "激光雷达点云格式与三维坐标换算",
+          level: "normal",
           explainHtml: R`<p>编程和考试都常问“激光雷达输出的到底是什么数据？”答案非常清晰：每一圈（一帧）扫描结果在程序里就是一个结构体数组，每个激光点包含四个核心字段——<strong><code>(x, y, z, intensity)</code></strong>，即三维空间坐标加反射强度（整帧数据还会附带时间戳）。</p>
           <p>雷达硬件直接测出来的是极坐标（测距值 $R$、通道固定俯仰角 $\omega$、当前旋转水平角 $\alpha$），驱动芯片按左侧立体几何将其转换为车体直角坐标：</p>
           $$x = R\cos\omega\sin\alpha,\qquad y = R\cos\omega\cos\alpha,\qquad z = R\sin\omega$$`,
@@ -1008,8 +1008,8 @@
           pageLabel: "p.35",
           pdfPage: 35,
           src: "assets/slides_hd/w04_p035.jpg",
-          title: "【核心几何】多线激光雷达的车周近距几何盲区",
-          level: "key",
+          title: "多线激光雷达的车周近距几何盲区",
+          level: "brief",
           explainHtml: R`<p>为什么装了昂贵的车顶激光雷达，车周围还得再配补盲雷达或超声波？看这张简洁的侧视几何图就懂了：</p>
           <p>设激光雷达安装在车顶高度 $H$ 处，最向下的那一条激光束相对水平面的最大下俯角为 $\alpha$，那么这束激光打到平坦地面上的最近落点距离车身约为：</p>
           $$d_{\text{盲区}} \approx \frac{H}{\tan\alpha}$$
@@ -1020,8 +1020,8 @@
           pageLabel: "p.36",
           pdfPage: 36,
           src: "assets/slides_hd/w04_p036.jpg",
-          title: "【核心计算】激光雷达远距离点云间隔 Δs ≈ RΔθ",
-          level: "key",
+          title: "激光雷达远距离点云间隔 Δs ≈ RΔθ",
+          level: "brief",
           explainHtml: R`<p>前面刚说了近处有盲区，这一页接着用一道极经典的定量计算揭示激光雷达在<strong>远处的稀疏瓶颈</strong>！</p>
           <p>设激光雷达相邻两束光的垂直角间隔（角分辨率）为 $\Delta\theta$，当探测距离达到 $R$ 时，两束光在目标位置处张开的物理空间间隔约为（小角度近似下 $\tan\Delta\theta \approx \Delta\theta$，其中 $\Delta\theta$ 必须取<strong>弧度</strong>）：</p>
           $$\Delta s \approx R\,\Delta\theta \quad \text{（精确形式：}R\tan\Delta\theta\text{）}$$
@@ -1092,8 +1092,8 @@
           pageLabel: "p.42",
           pdfPage: 42,
           src: "assets/slides_hd/w04_p042.jpg",
-          title: "【高频考点】激光雷达优缺点总结",
-          level: "key",
+          title: "激光雷达优缺点总结",
+          level: "normal",
           explainHtml: R`<p>激光雷达小节收官总结，建议与 p.23 毫米波雷达直接并排背诵：</p>
           <ul>
             <li><strong>核心优点</strong>：空间分辨率高、测距精度极高（厘米级）、直接提供三维点云几何信息量丰富、主动发射近红外激光可昼夜<strong>全天时</strong>工作；</li>
@@ -1106,8 +1106,8 @@
           pageLabel: "p.43",
           pdfPage: 43,
           src: "assets/slides_hd/w04_p043.jpg",
-          title: "【核心概念】超声波雷达定义与 20 kHz 频率界限",
-          level: "key",
+          title: "超声波雷达定义与 20 kHz 频率界限",
+          level: "brief",
           explainHtml: R`<p>进入第三种主动测距雷达——<strong>超声波雷达</strong>。与前面两种电磁波雷达不同，超声波是靠介质（空气）传播的<strong>机械弹性波</strong>。按频率分成三段：</p>
           <ul>
             <li><strong>次声波</strong>：$f &lt; 20\ \text{Hz}$（人耳听不到）；</li>
@@ -1137,8 +1137,8 @@
           pageLabel: "p.45",
           pdfPage: 45,
           src: "assets/slides_hd/w04_p045.jpg",
-          title: "【核心原理与计算】超声波测距电路、温度补偿与声速公式",
-          level: "key",
+          title: "超声波测距电路、温度补偿与声速公式",
+          level: "brief",
           explainHtml: R`<p>看懂这张硬件框图就能拿下超声波最核心的两个考点：</p>
           <ol>
             <li><strong>往返飞行时间测距公式</strong>：标准振荡计数电路记录发射脉冲到收回回波的往返时间 $\Delta t$，代入空气声速 $v_s \approx 340\ \text{m/s}$ 计算障碍物单程距离：
@@ -1184,8 +1184,8 @@
           pageLabel: "p.49",
           pdfPage: 49,
           src: "assets/slides_hd/w04_p049.jpg",
-          title: "【高频考点】超声波雷达优缺点总结",
-          level: "key",
+          title: "超声波雷达优缺点总结",
+          level: "normal",
           explainHtml: R`<p>三大雷达优缺点对比的最后一块拼图：</p>
           <ul>
             <li><strong>核心优点</strong>：<strong>成本极低</strong>、对雨雪雾灰尘和漆黑环境穿透适应性好、近距离（厘米级）测距精度高、不怕物体表面颜色或透明玻璃干扰；</li>
@@ -1329,8 +1329,8 @@
           pageLabel: "p.63",
           pdfPage: 63,
           src: "assets/slides_hd/w04_p063.jpg",
-          title: "【重点对比】彩色图、灰度图与二值图的矩阵存储结构",
-          level: "key",
+          title: "彩色图、灰度图与二值图的矩阵存储结构",
+          level: "normal",
           explainHtml: R`<p>这张对比图把计算机内存中三种基本图像的数据结构画得一清二楚：</p>
           <ul>
             <li><strong>彩色图像</strong>：由 3 个同尺寸二维矩阵堆叠成三维张量（$H \times W \times 3$），分别保存 R、G、B 数值；</li>
@@ -1377,8 +1377,8 @@
           pageLabel: "p.67",
           pdfPage: 67,
           src: "assets/slides_hd/w04_p067.jpg",
-          title: "【必考计算】RGB 转换到 HSV 的完整分段公式",
-          level: "key",
+          title: "RGB 转换到 HSV 的完整分段公式",
+          level: "brief",
           explainHtml: R`<p>这是第四周必会手算公式！给定像素颜色先将三通道归一化到 $[0, 1]$ 得到 $(r, g, b)$（若原值为 $0\text{–}255$ 整数，先统一除以 $255$），记 $M = \max(r, g, b)$，$m = \min(r, g, b)$，$\Delta = M - m$：</p>
           $$v = M,\qquad s = \begin{cases} 0, &amp; M = 0 \\ \dfrac{M - m}{M} = 1 - \dfrac{m}{M}, &amp; M &gt; 0 \end{cases}$$
           $$h = \begin{cases} 0^\circ, &amp; M = m \\ 60^\circ \times \dfrac{g - b}{M - m} + 0^\circ, &amp; M = r \text{ 且 } g \ge b \\ 60^\circ \times \dfrac{g - b}{M - m} + 360^\circ, &amp; M = r \text{ 且 } g &lt; b \\ 60^\circ \times \dfrac{b - r}{M - m} + 120^\circ, &amp; M = g \\ 60^\circ \times \dfrac{r - g}{M - m} + 240^\circ, &amp; M = b \end{cases}$$
@@ -1495,8 +1495,8 @@
           pageLabel: "p.77",
           pdfPage: 77,
           src: "assets/slides_hd/w04_p077.jpg",
-          title: "【经典流程】基于传统视觉的车道线检测流水线",
-          level: "key",
+          title: "基于传统视觉的车道线检测流水线",
+          level: "normal",
           explainHtml: R`<p>这是传统模型驱动视觉方法（手工特征 + 启发式规则）的教科书级范例，分为<strong>基于道路特征</strong>和<strong>基于道路模型</strong>两类。记住右侧流程图的核心处理链路：</p>
           <p><strong>获取图像 → 划分并提取感兴趣区域（ROI，先裁掉无关天空只看路面）→ 灰度化与边缘处理（提取标线梯度边缘）→ 二值化 → 几何模型拟合与车道线识别（如 Hough 变换直线/曲线拟合）</strong>。同时引入首帧定位 + 后续帧跟踪 ROI 的思路以提升实时性。</p>`
         },
@@ -1637,8 +1637,8 @@
           pageLabel: "p.5",
           pdfPage: 5,
           src: "assets/slides_hd/w05_p005.jpg",
-          title: "【硬核入门】像素展平、加权求和与数轴激活压缩",
-          level: "key",
+          title: "像素展平、加权求和与数轴激活压缩",
+          level: "normal",
           explainHtml: R`<p>以经典的 $28\times 28$ 手写数字识别为例，把二维灰度图像按行展开拉直，就得到一个 $784$ 维的输入向量 $(a_1, a_2, \dots, a_n)$，每个分量就是对应像素的亮度值。</p>
           <p>下一层中的每一个神经元，都会把上一层所有输入分别乘上各自的连接权重再求和：</p>
           $$z = w_1 a_1 + w_2 a_2 + w_3 a_3 + \dots + w_n a_n$$
@@ -1740,7 +1740,7 @@
           pdfPage: 10,
           src: "assets/slides_hd/w05_p010.jpg",
           title: "手动链式求导的复杂度瓶颈与自动微分的提出",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>有了梯度下降公式，接下来的关键就是<strong>怎么算出损失 $L$ 对每一个参数的偏导数</strong>。对上一页那个只有 4 个参数 $(w_1, b_1, w_2, b_2)$ 的小网络，用微积分<strong>链式法则</strong>手算 $w_2$ 的导数已经要拆成几步：</p>
           $$\frac{\partial L}{\partial w_2} = \frac{\partial L}{\partial x} \cdot \frac{\partial x}{\partial w_2} = 2(x - x_{\text{真实}}) \cdot h$$
           <p>要是再求深处的 $w_1$，链条会更长；而真实视觉深度网络动辄拥有上百万、上亿个权重参数，人工手推既不可能完成又极易漏项出错！为了破解这个瓶颈，深度学习全面引入了<strong>自动微分（Automatic Differentiation）</strong>——借助计算图让计算机自动、精确地完成全部参数的求导。</p>`,
@@ -1757,8 +1757,8 @@
           pageLabel: "p.11",
           pdfPage: 11,
           src: "assets/slides_hd/w05_p011.jpg",
-          title: "【核心例题·步骤1】构建计算图：把 f = (x+y)xy 拆为原子运算",
-          level: "key",
+          title: "构建计算图：把 f = (x+y)xy 拆为原子运算",
+          level: "normal",
           explainHtml: R`<p>从这一页到第 13 页，是全周考试命中率最高的一道<strong>自动微分标准例题</strong>！函数看起来很短却极具代表性（因为输入 $x$ 和 $y$ 同时喂给了两条不同分支）：</p>
           $$f(x, y) = (x + y)(x \times y)$$
           <p>自动微分第一步就是把复合表达式拆成基本原子算子（加、乘等），引入中间变量画出有向<strong>计算图（Computational Graph）</strong>：</p>
@@ -1770,8 +1770,8 @@
           pageLabel: "p.12",
           pdfPage: 12,
           src: "assets/slides_hd/w05_p012.jpg",
-          title: "【核心例题·步骤2】计算图前向传播与中间变量缓存",
-          level: "key",
+          title: "计算图前向传播与中间变量缓存",
+          level: "normal",
           explainHtml: R`<p>建好计算图后，第二步按箭头方向从左到右执行<strong>前向传播（Forward Pass）</strong>，代入具体输入数值 $x = 2,\; y = 3$ 依次算出每个节点的值：</p>
           <ol>
             <li>输入节点：$x = 2,\; y = 3$；</li>
@@ -1814,8 +1814,8 @@
           pageLabel: "p.14",
           pdfPage: 14,
           src: "assets/slides_hd/w05_p014.jpg",
-          title: "【高频概念对比】符号微分 vs 自动微分（及反向模式优势）",
-          level: "key",
+          title: "符号微分 vs 自动微分（及反向模式优势）",
+          level: "normal",
           explainHtml: R`<p>把刚才两种算导数的方法拉出来正面对比，这是简答题与选择题的绝佳素材：</p>
           <ul>
             <li><strong>符号微分（Symbolic Differentiation）</strong>：对表达式做纯代数展开求导，得到精确解析式（如 $2xy+y^2$），不需要给定具体输入点；但面对多层嵌套的复杂函数，会发生灾难性的<strong>表达式膨胀</strong>，完全不适合深度学习大模型；</li>
@@ -1852,7 +1852,7 @@
           pdfPage: 16,
           src: "assets/slides_hd/w05_p016.jpg",
           title: "BP 神经网络前向传播与带 1/2 系数的平方损失展开",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>承接上一页的 3-3-2 网络，输入样本 $(x_1, x_2, x_3)$ 经前向计算得到输出层两个预测值 $a_1^{(3)}, a_2^{(3)}$，与真实标签 $(y_1, y_2)$ 比较，定义平方误差损失函数：</p>
           $$\text{loss} = \frac{1}{2}\sum_{k=1}^{2}\bigl(y_k - a_k^{(3)}\bigr)^2 = \frac{1}{2}\Bigl[\bigl(y_1 - a_1^{(3)}\bigr)^2 + \bigl(y_2 - a_2^{(3)}\bigr)^2\Bigr]$$
           <p>把输出激活进一步展开（例如 $a_1^{(3)} = \sigma\bigl(w_{11}^{(3)}a_1^{(2)} + w_{12}^{(3)}a_2^{(2)} + w_{13}^{(3)}a_3^{(2)} + b_1^{(3)}\bigr)$）可以清楚看到：一旦训练数据固定，损失值完全由各层权重 $w_{ij}^{(l)}$ 和偏置 $b_i^{(l)}$ 决定，调节这些参数就能驱动 $\text{loss}$ 逐步下降。</p>`,

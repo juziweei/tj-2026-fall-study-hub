@@ -294,7 +294,7 @@
           pdfPage: 18,
           src: "assets/slides_hd/w12_p018.jpg",
           title: "FCN 的边界局限与多尺度跳跃融合（FCN-32s / 16s / 8s）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>虽然 FCN 解决了速度问题，但只从最深层 <code>pool5</code> 一步拉大 32 倍（<strong>FCN-32s</strong>）会暴露一个明显短板——<strong>编码下采样丢失了太多细节，物体边界非常糊</strong>（看右下最左图，骑车人和自行车糊成两团圆润色块）。</p>
           <ul>
             <li><strong>FCN 的补救方案（左下结构图）</strong>：把深层强语义的粗预测先 2 倍上采样，然后与较浅层（<code>pool4</code>、<code>pool3</code>）经 $1\times 1$ 卷积降维得到的预测图做<strong>逐元素相加（$\Sigma$）</strong>，再上采样还原：
@@ -426,7 +426,7 @@
           pdfPage: 29,
           src: "assets/slides_hd/w12_p029.jpg",
           title: "U-Net 动机直觉：为什么单靠上采样救不回丢失的细节？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>右侧的 $4\times 4$ 数字方阵用最朴素的例子把“信息不可逆丢失”讲得明明白白：</p>
           <ul>
             <li><strong>下采样丢信息</strong>：原图 $4\times 4$ 有 16 个不同像素，经过 $2\times 2$ 步幅 2 的最大池化后，每个区块只留下 1 个最大值，压缩成 $2\times 2$ 的 <code>[[12, 5], [7, 8]]</code>——其余 12 个精细数值（如 <code>6, 9, 3, 6</code>）被彻底扔掉；</li>
@@ -479,7 +479,7 @@
           pdfPage: 33,
           src: "assets/slides_hd/w12_p033.jpg",
           title: "极端类别不平衡与多类别交叉熵损失（L_CCE）的局限",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>在医学病灶分割和车载远距离小目标（如远方锥桶、小行人、细车道线）分割中，常常面临极其悬殊的<strong>前景/背景类别不平衡</strong>。看顶部的真实统计表：</p>
           <ul>
             <li><code>BUS2017</code>（乳腺病灶）：前景仅占 <strong>4.8%</strong>，背景占 95.2%；</li>
@@ -777,7 +777,7 @@
           pdfPage: 54,
           src: "assets/slides_hd/w12_p054.jpg",
           title: "SAM 训练数据引擎三阶段闭环与 SA-1B 数据集",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>聚焦三联图右块 <strong>(c) Data</strong>。互联网上没有现成的十亿级分割标注库，Meta 团队于是打造了一个<strong>“模型标数据 → 数据训更强模型”滚雪球式的数据引擎（Data Engine）</strong>，分三阶段完成：</p>
           <ol>
             <li><strong>第一阶段 · 模型辅助人工标注</strong>：标注员在浏览器里点选目标，早期版 SAM 实时辅助生成粗掩码供人快速微调修正，大幅提速并积累第一桶高质量数据；</li>
@@ -805,7 +805,7 @@
           pdfPage: 56,
           src: "assets/slides_hd/w12_p056.jpg",
           title: "SAM 端到端推理流水线与“剪刀”多粒度歧义输出",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>本页用一张非常经典的<strong>剪刀图</strong>把 SAM 的完整前向流与<strong>多掩码歧义消解</strong>可视化出来：</p>
           <ul>
             <li><strong>前向数据流</strong>：原图送入 <code>image encoder</code> 生成 <code>image embedding</code>；若有密集 <code>mask</code> 提示，经 <code>conv</code> 后直接与图像嵌入做逐元素相加（$\oplus$）；稀疏提示（<code>points</code> / <code>box</code> / <code>text</code>）经 <code>prompt encoder</code> 编码，一同送入 <code>mask decoder</code>。</li>
@@ -881,7 +881,7 @@
           pdfPage: 62,
           src: "assets/slides_hd/w12_p062.jpg",
           title: "轻量级掩码解码器内部：两层双向交叉注意力与双头输出",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>把橙色框里的<strong>轻量级掩码解码器（Mask Decoder）</strong>彻底拆开看透——它虽然只有 <strong>2 层（图中央 <code>×2</code>）</strong>，设计却极为精巧：</p>
           <ol>
             <li><strong>两路输入</strong>：上方是 $256\times 64\times 64$ 的图像嵌入；下方是提示词元（<code>prompt tokens</code>）拼接上几个可学习的输出词元（<code>output tokens</code>，包含用于生成多粒度掩码的词元和用于预测 IoU 分数的词元）。</li>

@@ -419,7 +419,7 @@
           pdfPage: 27,
           src: "assets/slides_hd/w09_p027.jpg",
           title: "LeNet-5 经典架构与逐层尺寸读取",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>1998 年 Yann LeCun 提出的 <strong>LeNet-5</strong> 奠定了现代 CNN“卷积 → 池化 → 卷积 → 池化 → 全连接”的黄金范式，在手写数字识别（MNIST / 银行支票邮编识别）中大获成功。学会从左到右准确读出每一层的 <code>通道数 @ 高×宽</code>：</p>
           <ol>
             <li><strong>INPUT</strong>：$32\times 32$ 单通道灰度手写字符图；</li>
@@ -486,7 +486,7 @@
           pdfPage: 32,
           src: "assets/slides_hd/w09_p032.jpg",
           title: "AlexNet 三大关键技术要点：ReLU、Dropout 与重叠池化",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>除了使用 GPU 训练与海量数据，AlexNet 在网络工程上做出的<strong>三大标志性改进</strong>是考试简答题的高频答案：</p>
           <ol>
             <li><strong>用 ReLU 替代 Tanh/Sigmoid 激活函数</strong>：消除正半轴梯度饱和问题，在达到相同训练准确率时，<strong>收敛速度提高了 6 倍</strong>；</li>
@@ -591,7 +591,7 @@
           pdfPage: 39,
           src: "assets/slides_hd/w09_p039.jpg",
           title: "构造性反证：为什么深网“存在等效解”却训不出来？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>怎么严格证明 56 层变差不是因为“表达能力不够”？研究者给出了一个极其漂亮的<strong>构造性反证</strong>（图以 18 层浅网和 34 层深网为例）：</p>
           <ol>
             <li><strong>复制原有层</strong>：把已经训好的 18 层浅网参数原封不动复制到 34 层深网对应的层里；</li>
@@ -607,7 +607,7 @@
           pdfPage: 40,
           src: "assets/slides_hd/w09_p040.jpg",
           title: "深度残差学习（上）：普通双层卷积直接拟合 $H(x)$",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>为了解决上一页的优化难题，先聚焦网络中任意相邻的两层卷积（普通网络 Plain Net）：输入特征 $x$ 依次经过 <code>weight layer → relu → weight layer → relu</code>，期望这两层直接拟合出目标映射 $H(x)$。</p>
           <p>结合上一页的结论：一旦这两层只需要起“略微调整”或“保持不变（$H(x) \approx x$）”的作用，要求两层带 ReLU 的卷积权重从零凑出一个精确的恒等映射非常困难。</p>
           <p><strong>破局思路（紧接下一页 p.41 完整残差块）：</strong>既然直接学 $H(x)$ 难，那就加一条把输入 $x$ 原样直送末端的恒等捷径（Shortcut），让两层卷积改去学习<strong>残差（差值）</strong> $F(x) = H(x) - x$，在末端相加还原出 $H(x) = x + F(x)$！</p>`,
@@ -877,7 +877,7 @@
           pdfPage: 56,
           src: "assets/slides_hd/w09_p056.jpg",
           title: "长短期记忆网络（LSTM）的提出动机：破解长程梯度衰减",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>回到 p.55 留下的难题：标准 RNN 在长序列上因为反复做矩阵乘法和非线性压缩，早期记忆的梯度很快衰减归零。1997 年提出的 <strong>LSTM（Long Short-Term Memory）</strong> 给出了一个与 ResNet 异曲同工的天才方案：</p>
           <ul>
             <li>ResNet 在<strong>网络深度方向</strong>开辟了一条恒等加法捷径；</li>
@@ -953,7 +953,7 @@
           pdfPage: 59,
           src: "assets/slides_hd/w09_p059.jpg",
           title: "RNN 任务范式（1）：一对多（图像描述生成）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>RNN 极其灵活，只需调整输入和输出挂接的位置，就能支持三类截然不同的序列任务（p.59–61 常出“给应用场景判断属于哪类 RNN 结构”的题）。</p>
           <p><strong>一对多（One-to-Many）</strong>：输入只有一个静态对象 $x$，输出是一整段变长序列 $\hat{y}^{\langle 1\rangle}, \hat{y}^{\langle 2\rangle}, \dots, \hat{y}^{\langle T_y\rangle}$。典型代表就是右侧的<strong>图像描述生成（Image Captioning）</strong>——输入 1 张小狗跃起接球的照片（通常先由 CNN 提取成图像特征向量），RNN 逐词吐出完整英文描述 <code>"A Dog catching a ball in mid air"</code>。</p>`
         },
@@ -963,7 +963,7 @@
           pdfPage: 60,
           src: "assets/slides_hd/w09_p060.jpg",
           title: "RNN 任务范式（2）：多对一（文本情感分类）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>多对一（Many-to-One）</strong>：逐词读入一整段变长输入序列 $x^{\langle 1\rangle}, x^{\langle 2\rangle}, \dots, x^{\langle T_x\rangle}$，中间步只更新隐藏状态不输出，直到读完最后一个词才由最终隐藏状态给出<strong>单个类别判断 $\hat{y}$</strong>。</p>
           <p>右侧展示经典案例<strong>情感分类（Sentiment Classification）</strong>：逐词读完一条英文推文/评论，最终输出 <code>Positive</code>（正面）或 <code>Negative</code>（负面）。前面提过的“输入连续视频帧 → 判别一个动作类别”同样属于多对一。</p>`
         },
@@ -1004,7 +1004,7 @@
           pdfPage: 64,
           src: "assets/slides_hd/w09_p064.jpg",
           title: "自注意力机制（上）：点积相似度与全局加权汇聚",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>自注意力机制（又称<strong>缩放点积注意力</strong>）的核心直觉极其通透：一句话里有 $6$ 个输入词向量 $x_1, x_2, \dots, x_6$，怎么给第 $i$ 个词算出一个融合了全句语境的新向量 $y_i$？</p>
           $$y_i = \sum_{j} w_{ij} x_j \quad \Longrightarrow \quad y_1 = w_{11}x_1 + w_{12}x_2 + w_{13}x_3 + w_{14}x_4 + w_{15}x_5 + w_{16}x_6$$
           <ul>
@@ -1131,7 +1131,7 @@
           pdfPage: 70,
           src: "assets/slides_hd/w09_p070.jpg",
           title: "ViT vs ResNet 的算力效率规律：同预算下的迁移精度",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>上一页比的是“数据量”，这一页比的是<strong>“计算预算（算力效率）”</strong>。左右两图分别统计了 5 个下游任务的平均迁移精度（<code>Average-5</code>）和 <code>ImageNet</code> 精度，横轴是对数刻度的预训练总计算量 <code>Total pre-training compute [exaFLOPs]</code>，纵轴是迁移准确率：</p>
           <ul>
             <li><strong>同算力下 ViT 全面领先 ResNet</strong>：在横轴相同的计算量处，蓝色圆点（<code>Transformer (ViT)</code>）几乎始终稳居灰色方块（<code>ResNet (BiT)</code>）上方——换言之，<strong>达到相同的准确率，ViT 所需的预训练算力比 ResNet 更省</strong>（往往只需 1/4 到 1/2 的计算预算）；</li>

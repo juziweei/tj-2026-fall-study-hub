@@ -58,7 +58,7 @@
           pdfPage: 4,
           src: "assets/slides_hd/w07_p004.jpg",
           title: "1. 局部二值模式（LBP）：基本定义与编码公式",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>LBP（Local Binary Pattern，1994 年提出）</strong>是一种极其轻巧高效的局部纹理算子，核心想法简单到用口算就能完成：<strong>不管像素绝对亮度是多少，只看周围邻居比中心亮还是暗</strong>。</p>
           <p>看图中的四步演示（以中心像素 $g_c = 65$ 为例）：</p>
           <ol>
@@ -139,7 +139,7 @@
           pdfPage: 10,
           src: "assets/slides_hd/w07_p010.jpg",
           title: "2. 视觉词袋模型（BoW）：把一幅图像当作一篇文档",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>BoW（Bag of Words，视觉词袋）</strong>直接借用了自然语言处理里判断文章主题的绝妙点子：判断一篇文章讲的是体育还是财经，根本不需要分析复杂语法，只要把所有词语倒进一个“袋子”里，数一数“进球、裁判”和“股票、利率”各出现了多少次就八九不离十。</p>
           <p>搬到计算机视觉里：<strong>把图像局部块（特征）看作“视觉词”，把一整幅图像看作一篇“文档”</strong>。就像图中把蒙娜丽莎的眼睛、鼻子、嘴唇、脸颊一块块剪下来装进纸袋里，只要数袋子里各种视觉局部块出现的频率，就能表征这张图是什么物体。</p>`,
           noteHtml: R`<p><strong>顺手记住优缺点：</strong>丢掉词序（不计较局部块在图里的绝对位置），让表示对物体平移、轻微形变和遮挡更稳健；但代价是<strong>损失了空间结构信息</strong>——把五官乱摆拼成一张怪脸，它的词袋直方图和正常人脸几乎一模一样。</p>`
@@ -233,7 +233,7 @@
           pdfPage: 19,
           src: "assets/slides_hd/w07_p019.jpg",
           title: "构建视觉词典（码本）：汇聚训练集所有局部描述子",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>进入 BoW 的灵魂环节——<strong>构建视觉词典（码本，Codebook）</strong>。第一步是把<strong>整个训练集所有图像</strong>提取出来的局部特征描述子全部汇总到一起，当作待聚类的原始样本池。</p>
           <p><strong>为什么必须用训练集统一建一本“公共词典”，而不能每张图各建各的？</strong>道理和查字典一样：只有大家共用同一本编号完全一致的词典，图 A 的第 2 维频次和图 B 的第 2 维频次代表的才是同一种局部纹理模式；如果每张图各自聚类，各图的“第 2 个词”风马牛不相及，得到的直方图根本没法比较距离或喂给分类器。</p>`
         },
@@ -253,7 +253,7 @@
           pdfPage: 21,
           src: "assets/slides_hd/w07_p021.jpg",
           title: "聚类后的图像块：同一簇代表同一种局部纹理模式",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把落入同一个聚类中心里的真实图像块排出来看，就能直观验证 VQ 的效果：同一簇的图像块往往具有高度相似的边缘朝向、亮暗跳变或纹理结构。也就是说，<strong>视觉词不是靠人工定义出来的“车轮”或“眼睛”语义部件，而是数据驱动聚出来的典型局部纹理原型</strong>。</p>`,
           noteHtml: R`<p><strong>概念防踩坑：</strong>不要把视觉词一概理解成具有明确人类语义的物体零件（如“左眼”“车灯”）；更多时候它只是某种斜边、格子或条纹的局部统计模式。</p>`
         },
@@ -374,7 +374,7 @@
           pdfPage: 31,
           src: "assets/slides_hd/w07_p031.jpg",
           title: "PCA 数据预处理：均值、中心化与总散布矩阵 ST",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>设我们有 $N$ 个 $D$ 维列向量样本 $X = \{x_n \in \mathbb{R}^D \mid n=1,\dots,N\}$（例如每张 $H\times W$ 图像按行拉成 $D = H\times W$ 维列向量），计算 PCA 前必须先走三步预处理：</p>
           <ol>
             <li><strong>求样本均值向量</strong>：$E(X) = \frac{1}{N}\sum_{n=1}^{N} x_n$（维度 $D\times 1$）。</li>
@@ -391,7 +391,7 @@
           pdfPage: 32,
           src: "assets/slides_hd/w07_p032.jpg",
           title: "PCA 投影矩阵 M 与低维坐标表达式",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>设投影矩阵 $M = [m_1, m_2, \dots, m_P] \in \mathbb{R}^{D\times P}$（目标维度 $P &lt; D$），它的 $P$ 个列向量 $m_1, \dots, m_P$ 就是我们要找的 $P$ 个投影方向。把 $D\times 1$ 的中心化样本 $\tilde x_n$ 映射到 $P\times 1$ 的低维坐标 $y_n$：</p>
           <p>$$y_n = M^T \tilde x_n \qquad (\text{维度校验：}(P\times D)(D\times 1) = P\times 1)$$</p>
           <p>拆开看第 $p$ 个分量，就是中心化样本向量与第 $p$ 个投影方向的内积：$y_{np} = m_p^T \tilde x_n$（$p=1,2,\dots,P$）。</p>`,
@@ -403,7 +403,7 @@
           pdfPage: 33,
           src: "assets/slides_hd/w07_p033.jpg",
           title: "PCA 正交约束与向特征值问题的转化",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>顺着刚才的内积公式 $y_{np} = m_p^T \tilde x_n$，我们可以把所有样本在第 $p$ 个方向上投影后的平方变化（正比于投影方差）写出来：</p>
           <p>$$\sum_{n=1}^{N} y_{np}^2 = \sum_{n=1}^{N} (m_p^T \tilde x_n)(\tilde x_n^T m_p) = m_p^T \left(\sum_{n=1}^{N}\tilde x_n \tilde x_n^T\right) m_p = m_p^T S_T m_p$$</p>
           <p>PCA 要求各投影方向满足两个条件：① 均为<strong>单位向量</strong>（$\|m_p\|=1$，避免靠拉长向量作弊放大数值）；② 彼此<strong>正交</strong>（$m_i^T m_j = 0, i\neq j$），从而保证得到的主成分彼此线性不相关。按最大方差依次挑方向，这个问题就自然转化为求<strong>总散布矩阵 $S_T$ 的特征值与特征向量</strong>。</p>`
@@ -471,7 +471,7 @@
           pdfPage: 38,
           src: "assets/slides_hd/w07_p038.jpg",
           title: "PCA 经典应用：特征脸（Eigenfaces）与 SVD 流程",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把 PCA 用到人脸识别上，就诞生了计算机视觉史上大名鼎鼎的<strong>特征脸（Eigenfaces）</strong>方法。给定 $N$ 幅尺寸为 $H\times W$ 的对齐灰度人脸图，完整五步走如下：</p>
           <ol>
             <li><strong>展平拼矩阵</strong>：把每张脸按列拉成 $M = H\times W$ 维列向量，排成 $M\times N$ 的数据矩阵。</li>
@@ -519,7 +519,7 @@
           pdfPage: 41,
           src: "assets/slides_hd/w07_p041.jpg",
           title: "LDA 核心矩阵定义：类内散布 Sw 与类间散布 Sb",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>怎么把“同类捏紧、异类推远”翻译成矩阵公式？假设共有 $C$ 个类别，第 $i$ 类有 $N_i$ 个样本，类均值为 $E(X_i) = \frac{1}{N_i}\sum_{n=1}^{N_i} x_{in}$，每类样本各自减去<strong>本类均值</strong>得到类内中心化向量 $\tilde x_{in} = x_{in} - E(X_i)$。定义两个 $D\times D$ 散布矩阵：</p>
           <ul>
             <li><strong>类内散布矩阵 $S_w$（Within-class scatter）</strong>：把每一类内部各样本偏离本类均值的散布全加起来，衡量“同类有多松散”：
@@ -546,7 +546,7 @@
           pdfPage: 43,
           src: "assets/slides_hd/w07_p043.jpg",
           title: "LDA 广义特征值求解与投影分类流程",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>令分母 $m_p^T S_w m_p = 1$ 后，最大化分子等价于最小化 $-m_p^T S_b m_p$，写出拉格朗日函数 $L(m_p,\lambda) = -m_p^T S_b m_p + \lambda(m_p^T S_w m_p - 1)$，由极值条件（KKT 条件）求导即得<strong>广义特征向量问题</strong>：</p>
           <p>$$S_b m_p = \lambda S_w m_p \quad \Longrightarrow \quad S_w^{-1} S_b\, m_p = \lambda m_p \;\; (\text{当 } S_w \text{ 可逆时})$$</p>
           <p>同样选最大的几个特征值对应的特征向量组成投影矩阵。投影到新坐标系后，把所有训练样本和各类均值也投过去，来新样本时就能直接用距离度量（或接分类器）判别所属类别。</p>`,
@@ -569,7 +569,7 @@
           pdfPage: 44,
           src: "assets/slides_hd/w07_p044.jpg",
           title: "高维少样本痛点：Sw 奇异时的 PCA + LDA 两步法",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>上面把广义特征问题写成 $S_w^{-1}S_b m_p = \lambda m_p$ 时藏着一个致命前提：<strong>类内散布矩阵 $S_w$ 必须是非奇异（可逆）的</strong>！</p>
           <p>可在人脸识别等图像任务中，像素维度 $D$ 动辄几千上万，而训练样本总数 $N$ 往往只有几百（$N \ll D$），导致 $S_w$ 的秩最多只有 $N - C$，远远小于维度 $D$——矩阵必奇异，根本求不了逆！</p>
           <p><strong>经典工程破局——两步串行投影（PCA + LDA，即著名的 Fisherfaces 思路）：</strong></p>
@@ -727,7 +727,7 @@
           pdfPage: 8,
           src: "assets/slides_hd/w08_p008.jpg",
           title: "身份识别（Identification，1:N）：我是谁？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>身份识别（辨认）</strong>回答的是开放式问题——<strong>“我是谁？”</strong>（一对多，$1:N$）。系统事先不知道来者身份，只能拿这张脸的特征去和数据库里登记的 $N$ 个人的模板逐个比对，挑最匹配的那个输出。</p>
           <ul>
             <li><strong>计算开销特点</strong>：数据库规模 $N$ 越大，需要比对的次数越多，<strong>计算负荷随数据库规模同步增大</strong>；</li>
@@ -740,7 +740,7 @@
           pdfPage: 9,
           src: "assets/slides_hd/w08_p009.jpg",
           title: "身份验证（Verification，1:1）：我是 Pok 吗？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>身份验证（确认）</strong>回答的是是非题——<strong>“我是 Pok 吗？”</strong>（一对一，$1:1$）。比如手机刷脸解锁、机场刷护照过闸机，你已经声称了自己是谁，系统只需要调出 Pok 这一份模板做 <strong>1 次比对</strong>，看相似度是否超过阈值，决定接受还是拒绝。</p>
           <ul>
             <li><strong>计算开销特点</strong>：只比对一次，<strong>计算负荷与数据库大小完全无关</strong>；</li>
@@ -903,7 +903,7 @@
           pdfPage: 18,
           src: "assets/slides_hd/w08_p018.jpg",
           title: "k-NN 数学形式化定义与标签监督属性",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把 k-NN 写成规范的数学判别式：设带类别标签的训练样本为 $(x_{1j}, y_1), \dots, (x_{nj}, y_n)$，距离函数为 $d(X, x_{ij})$（例如欧氏距离 $\|X - x_{ij}\|_2$）：</p>
           <ul>
             <li><strong>当 $k = 1$ 时</strong>：若待测样本 $X$ 到样本 $x_{ij}$ 的距离严格小于到其他任意类别样本 $x_{ik}$ 的距离，即 $d(X, x_{ij}) &lt; d(X, x_{ik})$（$j \neq k$），则直接将 $X$ 分入类别 $y_j$；</li>
@@ -917,7 +917,7 @@
           pdfPage: 19,
           src: "assets/slides_hd/w08_p019.jpg",
           title: "k-NN 算法标准七步执行流程",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>简答题若让写 k-NN 算法流程，直接按课件这七步走，条理滴水不漏：</p>
           <ol>
             <li>加载全部带标签的训练数据；</li>
@@ -935,7 +935,7 @@
           pdfPage: 20,
           src: "assets/slides_hd/w08_p020.jpg",
           title: "k-NN 的三大优点与三大缺点",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>k-NN 是典型的“<strong>惰性学习（Lazy Learning）</strong>”——训练阶段几乎什么都不干、只把样本存下来，把所有算力全拖到预测阶段现算，由此形成了鲜明的优缺点对照：</p>
           <ul>
             <li><strong>三大优点</strong>：① 算法思想极简、易于编程实现；② 可灵活更换任意特征表示和距离度量函数（数值、图像直方图、二进制串都能用）；③ 当训练数据充足时，实际分类表现相当出色。</li>
@@ -948,7 +948,7 @@
           pdfPage: 21,
           src: "assets/slides_hd/w08_p021.jpg",
           title: "有效距离函数（度量 Metric）的三大公理",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>k-NN 离不开“算距离”，那什么样的函数 $d: X \times X \to [0, \infty)$ 才配叫数学上合法的距离度量？必须同时满足三条公理（对任意 $x, y, z \in X$）：</p>
           <ol>
             <li><strong>同一性</strong>：$d(x, y) = 0$ 当且仅当 $x = y$（且非负，自己到自己距离为 0，不同两点距离严格大于 0）；</li>
@@ -962,7 +962,7 @@
           pdfPage: 22,
           src: "assets/slides_hd/w08_p022.jpg",
           title: "连续向量常用距离：欧氏距离与曼哈顿距离",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>针对连续实数特征向量 $p = (p_1, p_2)$ 与 $q = (q_1, q_2)$，最常用的两种距离函数：</p>
           <ul>
             <li><strong>欧氏距离（$L_2$ 距离）</strong>：最直观的平面直线距离（右图直角三角形的斜边长）：
@@ -978,7 +978,7 @@
           pdfPage: 23,
           src: "assets/slides_hd/w08_p023.jpg",
           title: "离散度量（Discrete Metric）：非黑即白的相等判定",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>遇到非连续数值的离散符号或二进制数据时，最简单的距离定义叫<strong>离散度量（Discrete Metric）</strong>：</p>
           <p>$$d(p,q) = \begin{cases} 1, &amp; \text{if } p \neq q \\ 0, &amp; \text{if } p = q \end{cases}$$</p>
           <p>它只关心两个对象是不是完全一模一样：相等就记 <code>0</code>，只要有任何不同就一刀切记 <code>1</code>。缺点显而易见——对于较长的二进制码串，错 1 位和错 100 位都只输出 <code>1</code>，丢失了相似程度信息。下一页的汉明距离正是为此而来！</p>`
@@ -1023,7 +1023,7 @@
           pdfPage: 26,
           src: "assets/slides_hd/w08_p026.jpg",
           title: "2. 朴素贝叶斯分类器：概率视角与条件独立假设",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>第二个经典传统分类器换了一条完全不同的思路——不再数邻居，而是用<strong>概率</strong>说话。<strong>朴素贝叶斯分类器（Naive Bayes Classifier）</strong>的两块基石非常清晰：</p>
           <ol>
             <li><strong>贝叶斯定理</strong>：$P(A\mid B) = \frac{P(A)P(B\mid A)}{P(B)}$，用训练数据反推出新样本属于各类别的后验概率；</li>
@@ -1037,7 +1037,7 @@
           pdfPage: 27,
           src: "assets/slides_hd/w08_p027.jpg",
           title: "如何构建类条件概率密度函数：同人与异人匹配分数分布",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>公式里的似然 $p(y\mid \omega)$ 怎么从真实数据里估出来？其实和画<strong>图像直方图</strong>一模一样！课件以生物特征验证为例：</p>
           <ul>
             <li>收集大量<strong>不同人（Different-pair / Impostor）</strong>的比对得分，统计各分数段出现频率并平滑成曲线，得到左侧红峰 $p(y\mid \omega = I)$（不同人相似度普遍偏低）；</li>
@@ -1051,7 +1051,7 @@
           pdfPage: 28,
           src: "assets/slides_hd/w08_p028.jpg",
           title: "贝叶斯定理的基本推导：联合概率的对称写法",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>不要死记硬背贝叶斯公式，从最基本的<strong>联合概率乘法法则</strong>一行就能推出：</p>
           <p>$$P(A \cap B) = P(A\mid B)\,P(B) = P(B\mid A)\,P(A)$$</p>
           <p>两边同除以 $P(B)$（只要 $P(B) &gt; 0$），立刻得到：</p>
@@ -1081,7 +1081,7 @@
           pdfPage: 30,
           src: "assets/slides_hd/w08_p030.jpg",
           title: "朴素贝叶斯多属性后验概率公式",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把上面的抽象事件换成具体的模式识别符号：令类别变量为 $Y \in \{y_1, y_2, \dots, y_k\}$，一个样本对应 $n$ 维属性向量 $X = (X_1, X_2, \dots, X_n)$。分类目标就是计算并比较每个类别 $y_i$ 的后验概率：</p>
           <p>$$P(Y = y_i \mid X_1 = x_1 \land X_2 = x_2 \land \dots \land X_n = x_n) = \frac{P(X \mid Y = y_i)\cdot P(Y = y_i)}{\sum_{m=1}^{k} P(X \mid Y = y_m)\cdot P(Y = y_m)}$$</p>
           <p>哪个类别算出来的后验概率最大，就把样本分到哪一类。</p>`
@@ -1107,7 +1107,7 @@
           pdfPage: 32,
           src: "assets/slides_hd/w08_p032.jpg",
           title: "朴素贝叶斯完整分类决策算法",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把上一页的公式落地成可直接写代码/手算的四步判别算法：</p>
           <ol>
             <li>已知 $k$ 个互斥完备类别 $Y = \{y_1, \dots, y_k\}$ 各自的先验概率 $P(y_1), \dots, P(y_k)$（可直接用训练集中各类样本占比估计）；</li>
@@ -1123,7 +1123,7 @@
           pdfPage: 33,
           src: "assets/slides_hd/w08_p033.jpg",
           title: "条件独立假设的链式法则数学拆解",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>从严格概率链式法则出发，联合概率 $p(C_k, x_1, \dots, x_n)$ 本来必须层层嵌套展开：</p>
           <p>$$p(C_k, x_1, \dots, x_n) = p(x_1\mid x_2,\dots,x_n, C_k)\,p(x_2\mid x_3,\dots,x_n, C_k)\cdots p(x_n\mid C_k)\,p(C_k)$$</p>
           <p>而“给定类别 $C_k$ 后各特征条件独立”意味着 $p(x_1\mid x_2,\dots,x_n, C_k) = p(x_1\mid C_k)$——知道类别以后，其他特征对当前特征不再提供额外信息！把条件竖线右侧多余的 $x$ 全部删掉，上式就优雅地塌缩成极简连乘 $p(C_k)\prod_{j=1}^{n} p(x_j\mid C_k)$。</p>`
@@ -1169,7 +1169,7 @@
           pdfPage: 36,
           src: "assets/slides_hd/w08_p036.jpg",
           title: "3. 支持向量机（SVM）：发展背景与线性超平面",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>第三个也是传统机器学习时代战斗力最强的分类器——<strong>支持向量机（Support Vector Machine, SVM）</strong>，由 Vladimir Vapnik 于 1995 年提出（最早用于手写数字识别）。和关注全量分布的贝叶斯不同，SVM 的独门绝技是<strong>只死盯不同类别交界处的“边界数据”</strong>。</p>
           <p>先从最基础的<strong>线性分类器</strong>看起：</p>
           <p>$$f(x, w, b) = \operatorname{sign}(w \cdot x + b)$$</p>
@@ -1186,7 +1186,7 @@
           pdfPage: 37,
           src: "assets/slides_hd/w08_p037.jpg",
           title: "线性 SVM 的几何直觉：哪条分界线最稳妥？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把橙色圆点和蓝色方块在平面上分开的直线有无穷多条，哪怕把直线歪歪扭扭贴着某个橙点画过去，训练集准确率也是 100%。但那样画极其脆弱——新测试样本只要稍微带一点测量噪声，立刻跨线判错！</p>
           <p>因此线性 SVM 提出一条极具工程美感的准则：<strong>决策边界应该尽可能同时远离两个类别的边界样本</strong>，留出最宽的安全缓冲余量。</p>`
         },
@@ -1196,7 +1196,7 @@
           pdfPage: 38,
           src: "assets/slides_hd/w08_p038.jpg",
           title: "撑出最大“安全通道”：两侧平行支持平面",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>承接上一页的几何直觉：把中间那条分类实线 $w^T x + b = 0$ 同时向左下和右上平行外推，画出一对平行虚线，直到刚好顶住两类各自最靠前的样本点为止。这对虚线之间夹出来的空白走廊，就是两类之间的“安全通道”。谁画出的分界线能让这条走廊最宽，谁就是最优分类器！</p>`
         },
         {
@@ -1205,7 +1205,7 @@
           pdfPage: 39,
           src: "assets/slides_hd/w08_p039.jpg",
           title: "规范化两条支持平面与间隔 m 的定义",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>给中间的决策超平面以及两侧顶住边界样本的虚线写上规范方程：因为把 $w$ 和 $b$ 同时乘以任意正数根本不改变分界线 $w^T x + b = 0$ 的位置，所以我们总能适当缩放 $(w, b)$，让两条平行虚线恰好分别落在 $+1$ 和 $-1$ 上：</p>
           <ul>
             <li>正样本侧支持平面：$w^T x + b = +1$；</li>
@@ -1265,7 +1265,7 @@
           pdfPage: 42,
           src: "assets/slides_hd/w08_p042.jpg",
           title: "硬间隔线性 SVM 标准约束优化问题",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>刚推出间隔宽度 $m = \dfrac{2}{\|w\|}$，想让 $m$ <strong>最大化</strong>，就等价于让分母 $\|w\|$ <strong>最小化</strong>。为了去掉开根号方便数学求导（平方单调递增且 $\frac{1}{2}$ 刚好在求导时约掉系数 2），<strong>硬间隔线性 SVM</strong> 的最终标准优化问题写成：</p>
           <p>$$\min_{w, b}\; \frac{1}{2}\|w\|^2 \qquad \text{subject to}\quad y_i(w^T x_i + b) \ge 1,\quad \forall i$$</p>
           <p>这是一个漂亮的凸二次规划问题，只要样本线性可分，就存在唯一的全局最优解 $(w^*, b^*)$。（括号中提到的“附录详细数学推导”即后文标了仅供参考的 p.57–61 对偶推导，期末不考证明，牢记本页标准式即可。）</p>`
@@ -1305,7 +1305,7 @@
           pdfPage: 44,
           src: "assets/slides_hd/w08_p044.jpg",
           title: "线性 SVM 的局限性：遇到非线性可分数据怎么办？",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>对比左右两幅图：左图两类各占一边（Linearly Separable），一条直线搞定；右图绿色点被红色点围成了一个严严实实的<strong>同心圆环</strong>（Not Linearly Separable）。面对这种本质上的非线性分布，哪怕调遍软间隔惩罚参数 $C$，二维平面里无论怎么摆直线都分不开！这就逼出了 SVM 的第二大法宝——<strong>核方法</strong>。</p>`
         },
         {
@@ -1325,7 +1325,7 @@
           pdfPage: 46,
           src: "assets/slides_hd/w08_p046.jpg",
           title: "三大常用核函数与正定核条件",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>工程和考试中最常出现的三种标准核函数，请记住名字和表达式特点：</p>
           <ul>
             <li><strong>线性核（Linear Kernel）</strong>：$k(x_j, x_k) = x_j^T x_k$ —— 本质上就是不做升维的原始线性 SVM，适合高维本身近似线性可分的数据（如文本分类）；</li>
@@ -1340,7 +1340,7 @@
           pdfPage: 47,
           src: "assets/slides_hd/w08_p047.jpg",
           title: "多项式核次数 d 对决策边界弯曲程度的影响",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>用三张图对照看多项式核 $k(x_j, x_k) = (1 + x_j^T x_k)^d$ 中次数 $d$ 的效果：左图 A 为线性核（等价 $d=1$），只能画出硬邦邦的直线；中图 B 取 $d=2$，边界弯成顺滑的二次曲线，恰到好处地贴合两类分界趋势；右图 C 取 $d=5$，曲线弯曲自由度大增，拟合能力更强，但次数一味拉高也更容易贴着局部噪声拐弯而导致过拟合。</p>`
         },
         {
@@ -1349,7 +1349,7 @@
           pdfPage: 48,
           src: "assets/slides_hd/w08_p048.jpg",
           title: "RBF 核参数 γ 对边界复杂度与过拟合的影响",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>工程库（如 scikit-learn）习惯把高斯核里的 $\dfrac{1}{2\sigma^2}$ 合并成一个超参数 $\gamma$，写作 $k(x_j, x_k) = \exp(-\gamma \|x_j - x_k\|^2)$。观察右侧 $3\times 3$ 对比图，记住 $\gamma$ 大小的变化铁律：</p>
           <ul>
             <li><strong>$\gamma$ 过小（等价 $\sigma$ 很大，如第一行 $\gamma = 0.005$）</strong>：高斯 bell 曲线摊得很扁很宽，边界僵硬平缓接近直线，容易<strong>欠拟合</strong>（图中精度仅 63.7%）；</li>
@@ -1414,7 +1414,7 @@
           pdfPage: 53,
           src: "assets/slides_hd/w08_p053.jpg",
           title: "数据级融合：在原始信号层面先行混合",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>数据级融合（早期融合）</strong>发生在特征提取之前。看图中的示例：把原始指纹信息（连续相位）与虹膜细节点在最底层直接混合（MIXING），生成一份合成数据 <code>IrisPrint</code>，然后再把这份混合数据送进<strong>唯一一套</strong>特征提取、匹配和决策模块。</p>
           <p><strong>优缺点速记</strong>：优点是保留了最完整、无损的底层原始信息；缺点是对不同传感器的时空同步、分辨率对齐和数据兼容性要求极高，跨模态（如图像+语音）通常很难直接做数据级融合。</p>`
         },
@@ -1424,7 +1424,7 @@
           pdfPage: 54,
           src: "assets/slides_hd/w08_p054.jpg",
           title: "特征级融合：多路提特征后合并再送入同一分类器",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>特征级融合（中期融合）</strong>是先让各通道/各模态各自提取特征向量，再把它们合成一个联合特征向量，最后交给<strong>同一个分类器</strong>做决定。</p>
           <p>看图里的 RGB 人脸实例：把彩色人脸拆成 R、G、B 三个单通道图，分别做 LDA 提取特征——R 通道提 18 个特征、G 通道提 32 个特征、B 通道提 40 个特征；接着合并成一个 <strong>43 维的特征融合向量</strong>，送入分类器输出最终身份。</p>`,
           noteHtml: R`<p><strong>细看原图数字里的隐藏考点（11/13 课堂强调）：</strong>三路原特征加起来是 $18 + 32 + 40 = 90$ 维，可融合后的特征向量只有 <strong>43 维</strong>！这说明特征级融合<strong>并不是盲目把向量首尾直接拼接</strong>，往往还需要做归一化、特征选择或再次降维，剔除跨通道间的高度冗余特征，防止维度灾难。</p>`
@@ -1435,7 +1435,7 @@
           pdfPage: 55,
           src: "assets/slides_hd/w08_p055.jpg",
           title: "分数级融合：各路独立匹配打分后再汇总决策",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>分数级融合（晚期融合）</strong>把融合放到匹配打分之后：如图中人脸、指纹、虹膜三路完全独立运行——各自采集、各自提特征、各自和数据库模板比对，分别输出一个相似度匹配分数（<code>0.93</code>、<code>0.99</code>、<code>0.94</code>），最后把这三个标量分数送入融合模块（例如加权求和、均值、最大值/最小值规则）合并，做出最终“通过”或“拒绝”决策。</p>
           <p><strong>为什么分数级融合在工业界最受欢迎？</strong>因为它<strong>完全解耦</strong>！不同模态的底层数据结构、特征维数、分类算法哪怕天差地别，只要把各自吐出来的匹配分统一归一化到相同区间（如 $[0,1]$），就能即插即用地融合，而且某一路传感器临时失效时系统也能平滑降级。</p>`,
           noteHtml: R`<p><strong>三大传统分类器终极速选对照（配合本周复习）：</strong></p>

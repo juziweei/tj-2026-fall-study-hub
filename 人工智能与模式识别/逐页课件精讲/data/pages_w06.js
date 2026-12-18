@@ -128,7 +128,7 @@
         pdfPage: 9,
         src: "assets/slides_hd/w06_p009.jpg",
         title: "平滑滤波的归一化常数与直方图变化",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>这一页只有两条短句，却是考试最爱挖坑的两个细节：</p>
         <ol>
           <li><strong>为什么必须乘归一化常数？并且到底除以什么？</strong>
@@ -157,7 +157,7 @@
         pdfPage: 10,
         src: "assets/slides_hd/w06_p010.jpg",
         title: "一维高斯掩模：钟形权重分布与课件公式勘误",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>上一页看到“离中心越近权重越大”能缓解均值滤波生硬的模糊感。那权重按什么数学规律向外衰减最自然、最平滑？标准答案就是<strong>高斯函数（正态分布钟形曲线）</strong>——中心最高，向两侧对称、平滑地单调衰减到趋近于 $0$。</p>
         <p>以零均值（中心在 $0$ 处）为例，正确的<strong>一维标准高斯函数</strong>应当写为：</p>
         $$h(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\frac{x^2}{2\sigma^2}\right)$$
@@ -270,29 +270,17 @@
         pdfPage: 17,
         src: "assets/slides_hd/w06_p017.jpg",
         title: "Sobel 算子：中心加权抗噪与梯度—边界垂直关系",
-        level: "key",
-        explainHtml: R`<p>Prewitt 在平滑方向上给上、中、下三行的权重一样都是 $[1,1,1]$，既然前面学高斯滤波时已经知道“离中心越近应该权重越大”，把平滑向量从 $[1,1,1]$ 升级成类似高斯的中心加权 $[1,2,1]$，就得到了全章最必考的 <strong>Sobel 算子</strong>：</p>
+        level: "normal",
+        explainHtml: R`<p>Prewitt 在平滑方向上给上、中、下三行的权重一样都是 $[1,1,1]$，既然前面学高斯滤波时已经知道“离中心越近应该权重越大”，把平滑向量从 $[1,1,1]$ 升级成类似高斯的中心加权 $[1,2,1]$，就得到了经典的 <strong>Sobel 算子</strong>：</p>
         $$K_x = \begin{bmatrix}-1 &amp; 0 &amp; 1\\ -2 &amp; 0 &amp; 2\\ -1 &amp; 0 &amp; 1\end{bmatrix} = \begin{bmatrix}1\\ 2\\ 1\end{bmatrix}\begin{bmatrix}-1 &amp; 0 &amp; 1\end{bmatrix},\qquad K_y = \begin{bmatrix}-1 &amp; -2 &amp; -1\\ 0 &amp; 0 &amp; 0\\ 1 &amp; 2 &amp; 1\end{bmatrix} = \begin{bmatrix}-1\\ 0\\ 1\end{bmatrix}\begin{bmatrix}1 &amp; 2 &amp; 1\end{bmatrix}$$
-        <p>用 $K_x, K_y$ 分别对邻域做乘积求和得到两个方向梯度响应 $G_x, G_y$ 后，立刻算出该像素处的<strong>梯度幅值</strong>（边缘有多强）和<strong>梯度方向</strong>（亮度增长最快的方向）：</p>
-        $$G = \sqrt{G_x^2 + G_y^2} \quad(\text{工程近似常用 } |G_x|+|G_y|),\qquad \theta = \operatorname{atan2}(G_y,\, G_x)$$
-        <p><strong>核心高频考点：梯度方向永远垂直于边缘（边界）方向！</strong><br>
-        千万不要望文生义把“$x$ 方向梯度 $G_x$”当成“检测水平边缘”！想清楚物理含义：</p>
-        <ul>
-          <li><strong>$K_x$（右列减左列）</strong>：检测的是灰度沿<strong>水平 $x$ 方向</strong>的跳变（左暗右亮或左亮右暗），而左右分界的那条线是<strong>竖直边缘</strong>！</li>
-          <li><strong>$K_y$（下行减上行）</strong>：检测的是灰度沿<strong>竖直 $y$ 方向</strong>的跳变（上暗下亮或上亮下暗），而上下分界的那条线是<strong>水平边缘</strong>！</li>
-        </ul>`,
-        noteHtml: R`<p><strong>【配套演算】亲手算一次 Sobel 响应：</strong><br>
-        设 $3\times 3$ 图像块为 $\begin{bmatrix}0 &amp; 0 &amp; 1\\ 0 &amp; 0 &amp; 1\\ 0 &amp; 0 &amp; 1\end{bmatrix}$（左侧两列全黑 $0$，最右列全白 $1$，显然是一条<strong>竖直边界</strong>）。直接按掩模对应相乘求和：</p>
-        <ul>
-          <li>$G_x = (-1\cdot 0 + 0\cdot 0 + 1\cdot 1) + (-2\cdot 0 + 0\cdot 0 + 2\cdot 1) + (-1\cdot 0 + 0\cdot 0 + 1\cdot 1) = 1 + 2 + 1 = \mathbf{4}$</li>
-          <li>$G_y = (-1\cdot 0 - 2\cdot 0 - 1\cdot 1) + 0 + (1\cdot 0 + 2\cdot 0 + 1\cdot 1) = -1 + 1 = \mathbf{0}$</li>
-          <li>梯度幅值 $G = \sqrt{4^2+0^2} = 4$，梯度方向 $\theta = \operatorname{atan2}(0, 4) = 0^\circ$（水平向右，因为亮度沿右方骤增），而对应的边界走向正是垂直于它的<strong>竖直方向（$90^\circ$）</strong>。</li>
-        </ul>
-        <p>顺带记一句实现细节：课堂上常简写为 $\arctan(G_y/G_x)$，编程时统一用 $\operatorname{atan2}(G_y, G_x)$，既不会在 $G_x=0$ 时除零报错，又能区分四个象限。如果把两个核同时取反号，幅值 $G$ 不变，梯度方向翻转 $180^\circ$。</p>`,
+        <p><strong>核心理解（记这两句就够）</strong>：Sobel 相比 Prewitt 在中间行/列把权重加倍成了 $-2, 0, 2$，相当于多了一层中心加权平滑，因此<strong>噪声抑制能力更强</strong>。如果遇到给核手算，直接套用 p.5 的“对应位置相乘求和”即可。</p>
+        <p><strong>防混淆提醒</strong>：$K_x$（右列减左列）测的是灰度沿<strong>水平 $x$ 方向</strong>的跳变，对应的黑白分界线其实是<strong>竖直边缘</strong>；$K_y$（下行减上行）测的是沿<strong>竖直 $y$ 方向</strong>的跳变，对应<strong>水平边缘</strong>（两者互相垂直）。</p>`,
+        noteHtml: R`<p><strong>【配套练习（非课堂原题，可选练手）】</strong>设 $3\times 3$ 图像块为 $\begin{bmatrix}0 &amp; 0 &amp; 1\\ 0 &amp; 0 &amp; 1\\ 0 &amp; 0 &amp; 1\end{bmatrix}$（左侧全 0、最右列全 1，一条竖直边界），按掩模对应相乘求和得 $G_x = 1+2+1 = 4$、$G_y = -1+1 = 0$，幅值 $G = \sqrt{G_x^2+G_y^2} = 4$（幅值与方向角公式在后面 p.60 HoG 中正式出现）。</p>`,
         teacher: [
           {
             time: "10/23 40:40–44:45",
-            text: R`老师重点对比了 Prewitt 与 Sobel 的中心加权抗噪优势，并提醒梯度方向垂直于局部等灰度线（边界切线），绝对不要把 $x$ 方向梯度误当成水平边缘。`
+            tag: "录播实况",
+            text: R`老师用约 1 分钟快速串过 Roberts（2×2 抗噪差）→ Prewitt（3×3）→ Sobel（中间行/列加倍权重、更关注中心、抗噪更好），未在现场带算具体数值例题。`
           }
         ],
         quizIds: ["q-w06-sobel"]
@@ -311,32 +299,15 @@
         pageLabel: "p.19",
         pdfPage: 19,
         src: "assets/slides_hd/w06_p019.jpg",
-        title: "Canny 边缘检测器：三大最优准则与四步完整流程",
-        level: "key",
-        explainHtml: R`<p>单纯用 Sobel 算完梯度再设一个死阈值，往往会遇到三大毛病：噪点混成假边缘、一条边粗得像宽带（多个像素宽）、阈值定高了边缘断裂而定低了满屏杂讯。John Canny 在 1986 年把“好边缘检测器”形式化为<strong>三大最优准则</strong>（页内重点）：</p>
-        <ol>
-          <li><strong>良好的检测能力（低错误率）</strong>：真边缘尽量别漏，假边缘（噪声）尽量别报；</li>
-          <li><strong>良好的定位能力</strong>：算出来的边缘像素位置要尽量紧贴真实边缘中心；</li>
-          <li><strong>最小响应（单边缘单响应）</strong>：同一条真实边缘只输出<strong>单像素宽</strong>的一条细线，不能重复响应成一条粗带。</li>
-        </ol>
-        <p>为了同时满足这三条标准，Canny 把前面学过的工具串成了一套经典的<strong>四步工程流水线（必考流程，一步都不能漏）</strong>：</p>
-        <ol>
-          <li><strong>第一步：高斯平滑滤波</strong>——先滤掉高频随机噪声，防止后面求导产生满屏伪梯度（尺度 $\sigma$ 不能太大，否则细边缘会被抹平）。</li>
-          <li><strong>第二步：计算梯度幅值与方向</strong>——通常用 Sobel 算子算出每个像素的 $G$ 和 $\theta$，得到候选边缘强度与法向。</li>
-          <li><strong>第三步：非极大值抑制（NMS, Non-Maximum Suppression）</strong>——这是把“粗边缘变细线”的关键！沿着每个像素的<strong>梯度方向</strong>（垂直于边缘走向），比较当前像素与前后两个邻居的梯度幅值：只有自己是局部最大值才保留，否则直接置 $0$。这样就把宽带边缘精准削成单像素脊线，直接对应“最小响应 + 精准定位”。</li>
-          <li><strong>第四步：双阈值检测与滞后边缘连接（Hysteresis Thresholding）</strong>——设一个高阈值 $T_{\text{high}}$ 和一个低阈值 $T_{\text{low}}$：
-            <ul>
-              <li>$G &gt; T_{\text{high}}$：确认为<strong>强边缘</strong>，直接保留；</li>
-              <li>$G &lt; T_{\text{low}}$：直接判为噪声丢弃；</li>
-              <li>$T_{\text{low}} \le G \le T_{\text{high}}$：判为<strong>弱边缘</strong>——<strong>只有当它与强边缘相连通时才保留，孤立的弱边缘全部剔除</strong>。这一步同时解决了“高阈值断边”和“低阈值进噪”的两难！</li>
-            </ul>
-          </li>
-        </ol>`,
-        noteHtml: R`<p><strong>常见误区：</strong>千万别把“双阈值”理解成“只要大于低阈值就全留下来”！中间档的弱边缘是靠“能不能顺着连到强边缘上”决定去留的。另外，工程中常把高低阈值比例设在约 $2:1$ 到 $3:1$ 作为起步经验，但没有放之四海皆准的唯一固定阈值，必须随图像对比度调整。</p>`,
+        title: "Canny 边缘检测器（课堂约 50 秒带过，了解即可）",
+        level: "brief",
+        explainHtml: R`<p><strong>复习定位：了解级，无需当简答题死背。</strong>PPT 只列了 Canny 的三条设计目标：<strong>良好的检测能力</strong>（少漏真边、少报假边）、<strong>良好的定位能力</strong>（边缘贴近真实中心）、<strong>最小响应</strong>（同一条边只输出单像素细线）。</p>
+        <p><em>（拓展背景，仅作了解）</em>Canny 标准实现大致包含：高斯平滑去噪 → 计算梯度幅值与方向 → 非极大值抑制把粗边削成细线 → 用高低双阈值筛选并连接边缘。</p>`,
         teacher: [
           {
-            time: "10/23 44:45、49:00–50:30",
-            text: R`老师在课间后系统梳理了 Canny 的四步处理链，特别指出高低阈值常按一定比例设置（只是经验示例，不存在适用所有图像的唯一固定值）。`
+            time: "10/23 49:52–50:53",
+            tag: "录播实况",
+            text: R`老师课间回来提示“后面讲快一点”，这一页仅约 50 秒一带而过，提到算完梯度方向后通过阈值范围筛选边缘即切去讲下一节米粒阈值分割。`
           }
         ]
       },
@@ -364,7 +335,7 @@
         pdfPage: 22,
         src: "assets/slides_hd/w06_p022.jpg",
         title: "全局阈值分割：二值化公式与直方图谷底选阈值",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>如果目标物体和背景的明暗反差非常清晰（比如白纸黑字、黑底白米粒），最省事的分割就是<strong>全局阈值分割（Global Thresholding）</strong>——给整张图定一个统一门槛 $T$，逐像素切分成前景 $1$ 和背景 $0$：</p>
         $$g(x,y) = \begin{cases} 1, &amp; f(x,y) &gt; T \\ 0, &amp; f(x,y) \le T \end{cases}$$
         <p><strong>怎么选最优阈值 $T$？</strong>看页右侧的灰度直方图：当背景暗、目标亮且光照均匀时，直方图会清晰呈现<strong>双峰（Bimodal）</strong>形态——左边高耸的峰是背景像素，右边标注 $A$ 的峰是目标像素。把阈值选在两座峰之间的<strong>谷底区间（$T_1$ 到 $T_2$ 之间）</strong>，就能以最少误分把前景和背景一刀切开（经典自动求谷底的算法如 Otsu 大津法，就是找让类间方差最大的那个 $T$）。</p>`,
@@ -388,7 +359,7 @@
         pdfPage: 24,
         src: "assets/slides_hd/w06_p024.jpg",
         title: "局部自适应阈值分割：基于邻域均值/中值动态定阈",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>把“不同区域用不同阈值”推到极致，就是每个像素自己算自己的专属阈值——<strong>局部自适应阈值分割（Local Adaptive Thresholding）</strong>。</p>
         <p>做法非常干净：对于图像里的每一个像素 $(x,y)$，以它为中心框出一个 $n\times n$ 的局部邻域，计算这个小窗口内的亮度基准（<strong>均值</strong>或抗噪更好的<strong>中值</strong>），再减去一个微调常数 $C$，作为该像素的专属局部阈值 $T_L(x,y)$：</p>
         $$T_L(x,y) = \{\text{局部 } n\times n \text{ 邻域的均值或中值}\} - C$$
@@ -430,7 +401,7 @@
         pdfPage: 27,
         src: "assets/slides_hd/w06_p027.jpg",
         title: "区域生长（Region Growing）：种子、相似准则与 4/8 邻域",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>基于区域的最经典算法叫<strong>区域生长（Region Growing）</strong>，过程就像滴在宣纸上的一滴墨水顺着纤维向外晕开，拆成三个核心要素：</p>
         <ol>
           <li><strong>选定种子（Seed）像素</strong>：在目标区域内部人工点选或自动定位一个（或多个）起始像素作为“火种”。</li>
@@ -512,7 +483,7 @@
         pdfPage: 32,
         src: "assets/slides_hd/w06_p032.jpg",
         title: "K-means 聚类：基本思想与二维散点收敛示意",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>前面三种分割要么靠人工选阈值、要么靠点种子、要么靠连边缘。有没有一种不需要任何标注标签、让数据自己按相似度分成 $K$ 堆的<strong>无监督方法</strong>？这就是第三大传统分割路线——<strong>K-means 聚类（K 均值聚类）</strong>。</p>
         <p>它的核心思想只有两句话：先定好要分几类（超参数 $K$），用 <strong>$K$ 个聚类中心（质心 Centroid）</strong>代表这 $K$ 个簇；每个数据点只认<strong>离自己最近的那个聚类中心</strong>，归入对应类别。</p>
         <p>对照右侧 (a)–(f) 六格漫画看 $K=2$ 怎么自己收敛的：</p>
@@ -564,7 +535,7 @@
         pdfPage: 34,
         src: "assets/slides_hd/w06_p034.jpg",
         title: "K-means 用于图像分割：灰度/RGB 特征、K 值粒度与局限",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>把 K-means 搬到图像分割上非常直接：把图像里的<strong>每一个像素</strong>都看成一个数据点，提取它的特征向量扔进 K-means 聚类即可：</p>
         <ul>
           <li><strong>用灰度值做特征（1 维）</strong>：像左下中间图，只能按亮暗把像素分成几档，红色番茄和同亮度的绿色蔬菜容易混进同一簇；</li>
@@ -618,7 +589,7 @@
         pdfPage: 38,
         src: "assets/slides_hd/w06_p038.jpg",
         title: "Viola-Jones 人脸检测器总框架：四大核心支柱",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>2001 年提出的 <strong>Viola-Jones 检测器</strong>是计算机视觉史上第一个能在普通 CPU 上实现实时人脸检测的经典算法（注意它解决的是<strong>“图里哪块区域是人脸”的定位问题，不是识别这是谁</strong>）。面对全图成千上万个不同位置、不同大小的<strong>滑动窗口</strong>，它是靠环环相扣的<strong>四大支柱</strong>把“准”和“快”同时做到的：</p>
         <ol>
           <li><strong>Haar 矩形特征（页内拼作 Harr，标准拼写 Haar）</strong>：用简单黑白矩形的像素差刻画人脸的明暗结构特征；</li>
@@ -650,7 +621,7 @@
         pdfPage: 40,
         src: "assets/slides_hd/w06_p040.jpg",
         title: "Haar 特征计算、符号约定与 O(N²) 复杂度瓶颈",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>这一页顺着演示了一个 $4\times 4$ 垂直两矩形 Haar 特征的数值计算，并直接引出第一个致命痛点——<strong>速度太慢</strong>。</p>
         <p>看右上两张 $4\times 4$ 网格：左侧是理想黑白阶跃（白区全 $0$、黑区全 $1$，均值差 $\Delta = 1 - 0 = 1$）；右侧是真实图像像素值，黑区 8 个像素平均值为 $(0.6+0.8+0.8+0.6+0.6+0.8+0.8+0.9)/8 = 5.9/8 \approx 0.74$，白区 8 个像素平均值为 $(0.1+0.2+0.2+0.3+0.2+0.1+0.2+0.1)/8 = 1.4/8 \approx 0.18$，二者相减得 $\Delta = 0.74 - 0.18 = 0.56$。</p>
         <p><strong>痛点在哪？</strong>为了在整张图上找到不同大小、不同位置的五官，需要把右下角展示的各种形状（两矩形边缘、三矩形线、四矩形对角、中心环绕等）缩放到不同尺寸滑遍全图。如果每次算一个 $N\times N$ 矩形里的像素和都老老实实地逐个像素相加，单次计算时间复杂度就是 $O(N^2)$；更糟的是，相邻滑窗大量重叠，<strong>同一块区域的像素和会被重复算成千上万遍</strong>，在实时检测里根本跑不动！</p>`,
@@ -679,7 +650,7 @@
         pdfPage: 42,
         src: "assets/slides_hd/w06_p042.jpg",
         title: "积分图（Integral Image）：左上累加和与建表规则",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>第二大支柱：<strong>积分图（Integral Image / Summed-Area Table）</strong>。定义简单到只需一句话——积分图上任意位置 $(x,y)$ 存的数值 $S(x,y)$，等于原图里<strong>该位置本身及其正上方、正左侧围成的整个矩形内所有像素值之和</strong>：</p>
         $$S(x,y) = \sum_{u \le x,\, v \le y} I(u,v)$$
         <p>对照右侧 $5\times 6$ 表格验算红框里的 $1.2$（第 3 行、第 2 列）：对应原图左上角被涂成黄色的 $3\times 2$ 区域，六个数字加起来正好是：</p>
@@ -882,7 +853,7 @@
         pdfPage: 56,
         src: "assets/slides_hd/w06_p056.jpg",
         title: "级联分类器性能连乘公式：用 10 级实现极低误检率",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>为什么把一群看似不怎么厉害（单级误检率高达 $30\%$！）的分类器串在一起，最终竟能变成误检率百万分之几的“超级分类器”？因为只有<strong>同时通过全部 $n$ 级</strong>才算正样本，在各阶段近似独立假设下，整条级联的<strong>总检测率 $\text{DR}(H)$</strong> 和<strong>总误检率 $\text{FPR}(H)$</strong> 都是各单级指标的<strong>连乘</strong>：</p>
         $$\text{DR}(H) = \prod_{i=1}^{n} \text{DR}(h_i),\qquad \text{FPR}(H) = \prod_{i=1}^{n} \text{FPR}(h_i)$$
         <p>代进本页经典数值算一遍，感受指数衰减的威力：假设串起一个 <strong>$n = 10$ 级</strong>的级联分类器，每一级只需做到比较宽松的指标——检测率 $\text{DR}(h_i) = 99\%$、误检率 $\text{FPR}(h_i) = 30\%$，那么 10 级连乘之后：</p>
@@ -929,7 +900,7 @@
         pdfPage: 60,
         src: "assets/slides_hd/w06_p060.jpg",
         title: "方向梯度直方图（HOG）：思想与一维差分梯度计算",
-        level: "key",
+        level: "brief",
         explainHtml: R`<p>如果检测的对象不再是明暗布局很固定的人脸，而是穿着五颜六色衣服、背景千变万化的<strong>行人或车辆</strong>，Haar 这种明暗块特征就不够稳了——衣服颜色变了，明暗关系全乱了，但<strong>人体的外轮廓形状（梯度的方向分布）是不变的</strong>！于是本讲最后一个核心方法登场：<strong>方向梯度直方图（HOG, Histogram of Oriented Gradients）</strong>。</p>
         <p>它的本质是一种<strong>特征描述子（Feature Descriptor）</strong>，核心思想是：<strong>统计图像局部小区域内，各个方向上的梯度出现了多少（按梯度强度加权）</strong>，以此精准刻画物体的局部形状与轮廓（见右侧公交车、货车、轿车原图与下方轮廓分明的 HOG 梯度图）。</p>
         <p><strong>第一步：计算每个像素的梯度</strong>——使用最简洁的一维中心差分模板 $[-1,\; 0,\; 1]$ 与 $[-1,\; 0,\; 1]^T$ 算出水平与竖直梯度 $g_x, g_y$，再用前半节课熟悉的公式算出梯度幅值与方向：</p>
@@ -956,7 +927,7 @@
         pdfPage: 62,
         src: "assets/slides_hd/w06_p062.jpg",
         title: "HOG 的 9-bin 方向投票与 L2 归一化抗光照变化",
-        level: "key",
+        level: "brief",
         explainHtml: R`<p>拿到每个 $8\times 8$ Cell 里的 64 对（幅值、方向）之后，HOG 用两步完成特征压缩与抗光照处理：</p>
         <ol>
           <li><strong>统计 9 维方向直方图（9-bin Histogram）</strong>：将无符号梯度方向 $[0^\circ, 180^\circ)$ 每隔 $20^\circ$ 均分为 <strong>9 个桶</strong>（中心角度 $0^\circ, 20^\circ, 40^\circ, \dots, 160^\circ$）。Cell 内每个像素按自身方向往桶里投票，<strong>票数权重等于它的梯度幅值</strong>（轮廓越强说话越响，平坦处幅值小几乎不干扰）：

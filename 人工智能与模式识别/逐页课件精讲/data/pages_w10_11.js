@@ -151,7 +151,7 @@
           pdfPage: 11,
           src: "assets/slides_hd/w10_11_p011.jpg",
           title: "选择性搜索（Selective Search）目标与高召回率要求",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>选择性搜索是两阶段检测的第一道关卡，它用约 2000 个高质量候选框取代几十万个暴力滑窗，设计目标只有两个字：<strong>快</strong>和<strong>召回率高</strong>：</p>
           $$\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}$$
           <p><strong>为什么候选生成阶段最看重召回率（宁可多提，绝少漏提）？</strong>因为后续的 CNN 和 SVM 只会在候选框内部做识别。哪怕分类器再强，<strong>只要某个真实物体在这一步没有任何一个高重合度的候选框盖住它，它在后面就彻底没机会被找回来了</strong>。</p>
@@ -186,7 +186,7 @@
           pdfPage: 13,
           src: "assets/slides_hd/w10_11_p013.jpg",
           title: "选择性搜索步骤 2：贪婪递归合并",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>步骤 2</strong>：以步骤 1 的细碎区域集合为起点，用<strong>贪婪算法（Greedy Algorithm）</strong>自底向上反复合并相邻区域：</p>
           <ol>
             <li>计算集合中所有<strong>相邻</strong>区域对的综合相似度，挑出<strong>最相似</strong>的一对 $(r_i, r_j)$；</li>
@@ -201,7 +201,7 @@
           pdfPage: 14,
           src: "assets/slides_hd/w10_11_p014.jpg",
           title: "选择性搜索步骤 3：全层次提取候选物体位置",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>步骤 3</strong>：把步骤 2 在<strong>每一轮合并过程中出现过的所有区域</strong>（而不仅仅是最后剩下的几个大块）全部取其最小外接矩形，汇总输出为候选物体边界框集合。</p>
           <p>对照上下两排示意图：左侧早期迭代产出大量局部小框，中间迭代框出电视机、人物主体，右侧后期迭代产出涵盖大片场景的大框——如此天然得到覆盖小、中、大多种尺度的约 2000 个候选框。</p>`
         },
@@ -211,7 +211,7 @@
           pdfPage: 15,
           src: "assets/slides_hd/w10_11_p015.jpg",
           title: "相似性度量（1）：颜色相似度（75 维直方图交集）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>如何量化两个相邻区域“有多像”？第一个维度是<strong>颜色相似性</strong>：</p>
           <ul>
             <li>对每个区域分别在 R、G、B 三个颜色通道上统计直方图，每通道划分 <strong>25 个区间（bin）</strong>，拼接得到 $25 \times 3 = 75$ 维颜色特征向量（$n=75$）；</li>
@@ -227,7 +227,7 @@
           pdfPage: 16,
           src: "assets/slides_hd/w10_11_p016.jpg",
           title: "相似性度量（2）：纹理相似度（240 维高斯导数直方图）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>颜色相近未必是同一个物体（比如灰色水泥墙和灰色柏油路），因此引入第二个维度——<strong>纹理相似性</strong>：</p>
           <ul>
             <li>对图像在 <strong>8 个方向</strong>上计算高斯导数响应（捕捉边缘与局部纹路，类似右下角浮雕状梯度图）；</li>
@@ -243,7 +243,7 @@
           pdfPage: 17,
           src: "assets/slides_hd/w10_11_p017.jpg",
           title: "相似性度量（3）：大小相似度（防止大区域滚雪球吞并）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>第三个维度是<strong>大小相似性</strong>，公式定义为：</p>
           $$S_{\text{size}}(r_i, r_j) = 1 - \frac{\text{size}(r_i) + \text{size}(r_j)}{\text{size}(\text{Img})}$$
           <p>其中 $\text{size}(r_i)$、$\text{size}(r_j)$ 和 $\text{size}(\text{Img})$ 分别是两区域及整幅图像的像素面积。</p>
@@ -255,12 +255,12 @@
           pdfPage: 18,
           src: "assets/slides_hd/w10_11_p018.jpg",
           title: "相似性度量（4）：填充相似度（衡量两块拼得有多严实）",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>第四个维度是<strong>填充相似性（契合度）</strong>，公式定义为：</p>
           $$\text{fill}(r_i, r_j) = 1 - \frac{\text{size}(\text{BB}_{ij}) - \text{size}(r_i) - \text{size}(r_j)}{\text{size}(\text{Img})}$$
           <p>其中 $\text{BB}_{ij}$ 是同时包住 $r_i$ 与 $r_j$ 的最小外接边界框。分子 $\text{size}(\text{BB}_{ij}) - \text{size}(r_i) - \text{size}(r_j)$ 正是<strong>共同外接矩形内未被两区域占满的“空隙面积”</strong>。</p>
           <p>对照右下两张图瞬间理解：左图 $r_1$ 和 $r_2$ 彼此分离，红色外框中间空出大片空白，分子大 → 得分低（不该合并）；右图蓝色弧形 $r_1$ 紧紧包住黄色 $r_2$，几乎把红框塞得严丝合缝，空隙极小 → 得分高（强烈鼓励合并）。</p>`,
-          noteHtml: R`<p><strong>四大相似度易混点辨析（必背）：</strong></p>
+          noteHtml: R`<p><strong>四大相似度速览（了解区分即可）：</strong></p>
           <table>
             <thead><tr><th>相似度</th><th>计算核心</th><th>直觉倾向</th></tr></thead>
             <tbody>
@@ -290,7 +290,7 @@
           title: "R-CNN：CNN 特征提取与边界框定位提问",
           level: "normal",
           explainHtml: R`<p>裁剪缩放后的小图送入任意在 ImageNet 上预训练好的分类 CNN（如 AlexNet、VGGNet），用检测数据微调后抽取高维语义特征向量。</p>
-          <p>页底顺势引出关键衔接问题：<strong>分类标签只能教会网络“框里是什么”，但选择性搜索粗略圈出来的候选框往往偏了几个像素或偏大偏小，怎么把边框调准？</strong>答案就是下一页必考的<strong>边界框回归</strong>。</p>`
+          <p>页底顺势引出关键衔接问题：<strong>分类标签只能教会网络“框里是什么”，但选择性搜索粗略圈出来的候选框往往偏了几个像素或偏大偏小，怎么把边框调准？</strong>答案就是下一页的<strong>边界框回归</strong>。</p>`
         },
         {
           id: "w10_11-p021",
@@ -401,7 +401,7 @@
           pdfPage: 28,
           src: "assets/slides_hd/w10_11_p028.jpg",
           title: "R-CNN 局限定位图：死穴藏在哪两步",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把上一页的痛点直接标回 R-CNN 四步流程图上，进化方向一目了然：</p>
           <ul>
             <li><strong>卡点一（第 2–3 步逐框过 CNN）</strong>：约 2000 个重叠候选框重复做卷积 → <strong>难以实时运行、训练时间极长</strong>；</li>
@@ -451,7 +451,7 @@
           pdfPage: 32,
           src: "assets/slides_hd/w10_11_p032.jpg",
           title: "RoI 池化层：位置与定长输出机制",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>结合示意图把 RoI 池化层放进网络拓扑里看清楚：</p>
           <ol>
             <li>高分辨率原图（如 $3\times 800\times 600$）连同候选框一起进来，原图先经过骨干的卷积与池化，输出整图特征图（$C\times H\times W$）；</li>
@@ -551,7 +551,7 @@
           pdfPage: 39,
           src: "assets/slides_hd/w10_11_p039.jpg",
           title: "Faster R-CNN 数据流与锚框尺寸提问",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>沿着流程图看透 Faster R-CNN 的完整两阶段协同：</p>
           <ol>
             <li><strong>共享特征提取</strong>：输入图像过 VGG 等骨干 CNN，产出共享特征图；</li>
@@ -588,7 +588,7 @@
           pdfPage: 41,
           src: "assets/slides_hd/w10_11_p041.jpg",
           title: "Faster R-CNN 的四项联合损失",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把 RPN 插入共享骨干之后，整个 Faster R-CNN 可以用<strong>四项损失联合端到端训练</strong>，记忆逻辑非常对称——<strong>「两阶段 × 两任务 = 4 项损失」</strong>：</p>
           <ol>
             <li><strong>RPN 分类损失</strong>：监督 RPN 把每个锚框正确判为前景或背景（二分类）；</li>
@@ -636,7 +636,7 @@
           pdfPage: 45,
           src: "assets/slides_hd/w10_11_p045.jpg",
           title: "RPN 的全卷积实现：$3\times 3$ 卷积接双 $1\times 1$ 卷积",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>RPN 之所以快到飞起，秘密在于它是一个<strong>纯全卷积子网</strong>（见左上立体张量图）：</p>
           <ul>
             <li>先用一个 <strong>$3\times 3$ 卷积</strong>（如 512 通道）滑过整张共享特征图，把每个位置周围局部上下文汇集成一个特征向量；</li>
@@ -673,7 +673,7 @@
           pdfPage: 48,
           src: "assets/slides_hd/w10_11_p048.jpg",
           title: "三代两阶段检测架构同屏对比",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把三行架构图纵向对齐，只盯住「候选生成模块」和「CNN 位置」两次大搬家，就能彻底吃透进化逻辑：</p>
           <ol>
             <li><strong>R-CNN（上）</strong>：外部候选生成在前 → 裁出 2000 块小图各自跑 CNN → 独立 SVM 分类 + 独立回归；</li>
@@ -894,7 +894,7 @@
           pdfPage: 64,
           src: "assets/slides_hd/w10_11_p064.jpg",
           title: "YOLOv2 关键改进：BN、高分辨率预训练、去全连接加锚框",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>针对 YOLOv1 定位误差大、召回率偏低的问题，YOLOv2 祭出三招立竿见影的组合拳：</p>
           <ol>
             <li><strong>全卷积层加批归一化（Batch Normalization）</strong>：给所有卷积层加上 BN，大幅加速收敛并自带正则化防过拟合，甚至直接移除了 Dropout，<strong>mAP +2%</strong>；</li>
@@ -929,7 +929,7 @@
           pdfPage: 66,
           src: "assets/slides_hd/w10_11_p066.jpg",
           title: "YOLOv2 细粒度特征：直通层（Passthrough Layer）救小物体",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>YOLOv2 最终在 $13\times 13$ 的深层特征图上做预测：深层语义很强，但经过多次下采样，小物体的精细位置信息早已被抹得所剩无几。为此 YOLOv2 加入了一条跨层捷径——<strong>直通层（Passthrough Layer）</strong>（见图中橙色 <code>reorg</code> 与绿色 <code>route</code> 支路）：</p>
           <ol>
             <li>从较浅层截取高分辨率特征图（尺寸 <strong>$26 \times 26 \times 512$</strong>，保留了丰富边缘与小物体细节）；</li>
@@ -988,7 +988,7 @@
           pdfPage: 70,
           src: "assets/slides_hd/w10_11_p070.jpg",
           title: "YOLO-World [CVPR24]：封闭词表痛点与实时开放词表目标",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>看页底 (a)(b) 两张对比简图，瞬间抓准 YOLO-World 要解决的夹缝难题：</p>
           <ul>
             <li><strong>(a) 传统 YOLO（封闭词表）</strong>：类别维度在训练时就焊死在分类头里（如 COCO 的固定 80 类，图中用户和词表之间画着红叉）。一旦实际业务想多检一个新类别（比如“工程锥桶”“未戴安全帽”），就得重新采数据、标注并重训或微调；</li>
@@ -1022,7 +1022,7 @@
           pdfPage: 72,
           src: "assets/slides_hd/w10_11_p072.jpg",
           title: "YOLO-World 双模式架构图：在线词表训练 vs 离线词表部署",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>顺着架构图从左到右，把训练与部署两条路径彻底看清：</p>
           <ol>
             <li><strong>训练阶段（左上绿框 Online Vocabulary）</strong>：从大规模图文对中抽取名词（如 <code>man / woman / dog</code>），送入冻结的文本编码器生成词表嵌入；同时输入图像经 YOLO Backbone 提取多尺度视觉特征；</li>
@@ -1037,7 +1037,7 @@
           pdfPage: 73,
           src: "assets/slides_hd/w10_11_p073.jpg",
           title: "YOLO-World 核心技术：可重参数化 RepVL-PAN 与跨模态融合",
-          level: "key",
+          level: "brief",
           explainHtml: R`<p>本页浓缩了 YOLO-World 跑得又快又准的四个关键模块（常考名词与原理简答）：</p>
           <ul>
             <li><strong>可重参数化技术（Re-parameterization）</strong>：将离线预计算好的词表文本嵌入直接等效转化为普通<strong>卷积层或线性层的静态权重</strong>，彻底简化推理计算图，实现近乎零额外开销的高速部署；</li>
@@ -1134,7 +1134,7 @@
           pdfPage: 81,
           src: "assets/slides_hd/w10_11_p081.jpg",
           title: "DETR 编解码完整架构与目标查询（Object Queries）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>顺着架构图中的四个虚线模块，完整走一遍 DETR 的数据流：</p>
           <ol>
             <li><strong>Backbone（CNN + 位置编码）</strong>：先用传统 CNN 提取图像特征图并展平为序列，<strong>叠加上二维空间位置编码（Positional Encoding）</strong>（否则置换不变的自注意力会丢掉像素的上下左右方位信息）；</li>
@@ -1196,8 +1196,8 @@
           pageLabel: "p.85",
           pdfPage: 85,
           src: "assets/slides_hd/w10_11_p085.jpg",
-          title: "DETR 的主要局限（与优点成对必背）",
-          level: "key",
+          title: "DETR 的主要局限",
+          level: "normal",
           explainHtml: R`<p>去掉锚框和 NMS 并非没有代价，原始 DETR 暴露出四条明显局限（也是后续 Deformable DETR、RT-DETR 等改进工作的出发点）：</p>
           <ol>
             <li><strong>计算复杂度高（训练与推理开销大、收敛极慢）</strong>：Transformer 自注意力复杂度随特征图像素数呈平方级增长 $O((HW)^2)$，且动态一对一匹配初期不稳定，训练周期极长；</li>

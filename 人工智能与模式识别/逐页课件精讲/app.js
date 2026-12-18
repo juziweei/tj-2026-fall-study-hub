@@ -186,9 +186,9 @@
     const level = s.level || "normal";
     const levelBadge =
       level === "key"
-        ? `<span class="level-tag level-key">重点必考</span>`
+        ? `<span class="level-tag level-key">核心重点</span>`
         : level === "brief"
-        ? `<span class="level-tag level-brief">了解 / 推导略看</span>`
+        ? `<span class="level-tag level-brief">了解 / 一带而过</span>`
         : level === "skip"
         ? `<span class="level-tag level-skip">不考 / 可跳过</span>`
         : "";
@@ -266,7 +266,7 @@
         <div class="filter-row">
           <button class="filter-btn ${state.filterMode === "all" ? "active" : ""}" type="button" data-filter-mode="all">全部页面（${allSlides.length} 页）</button>
           <button class="filter-btn ${state.filterMode === "core" ? "active" : ""}" type="button" data-filter-mode="core">隐藏不考与略看（核心 ${coreCount} 页）</button>
-          <button class="filter-btn ${state.filterMode === "key" ? "active" : ""}" type="button" data-filter-mode="key">仅看重点必考（${keyCount} 页）</button>
+          <button class="filter-btn ${state.filterMode === "key" ? "active" : ""}" type="button" data-filter-mode="key">仅看核心重点（${keyCount} 页）</button>
         </div>
         <div class="page-meta" style="margin-top:0;">本节可跳过/略看：${skipOrBriefCount} 页</div>
       </div>
@@ -343,11 +343,11 @@
 
     return `<div class="page-header">
       <h1>人工智能与模式识别 · 考前总览与不考清单</h1>
-      <div class="page-meta">授课教师：${esc(meta.teacher || "张元建")} · 已收录全部 7 份原版 PPT + 第 4–5 周合授投影 + 2 道课堂分组原题，共 ${totalSlides} 页（其中重点必考 ${totalKey} 页，可跳过/略看 ${totalSkip} 页）</div>
+      <div class="page-meta">授课教师：${esc(meta.teacher || "张元建")} · 已收录全部 7 份原版 PPT + 第 4–5 周合授投影 + 2 道课堂分组原题，共 ${totalSlides} 页（按 11 场真实录播讲课时长与期末划重点严格校准：核心重点 ${totalKey} 页，略看/可跳过 ${totalSkip} 页）</div>
     </div>
 
     <div class="callout-box">
-      <p><strong>高效刷完这 559 页的正确姿势：</strong>点进任意一节后，直接按顶部的 <strong>「隐藏不考与略看」</strong> 或 <strong>「仅看重点必考」</strong> 按钮，马上把封面、目录、视频占位页、老师口头跳过的复杂证明全滤掉，只看能拿分的核心页。</p>
+      <p><strong>高效刷完这 559 页的正确姿势：</strong>全学期 <strong>${totalKey} 页「核心重点」</strong>已按原始录播时长、11/20 &amp; 12/11 老师亲口划重点与第 12 周随堂测试严格瘦身校准（删掉了老师 1 分钟一带而过的扩展页）。点进任意一节后，直接按顶部的 <strong>「仅看核心重点」</strong> 或 <strong>「隐藏不考与略看」</strong>，把时间 100% 花在真正能拿分的页面上。</p>
       <p style="margin-top:8px;">快捷入口：<a href="#week12test" data-jump-view="week12test"><strong>第 12 周随堂测试（100分原卷+解析）</strong></a> ｜ <a href="../简答题操作过程核心清单.html" target="_blank" rel="noopener"><strong>简答题 20 个操作过程清单 ↗</strong></a> ｜ <a href="#formulas" data-jump-view="formulas"><strong>常用公式与维度速查</strong></a></p>
     </div>
 
