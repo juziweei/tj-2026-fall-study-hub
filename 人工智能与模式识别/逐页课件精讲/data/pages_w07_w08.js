@@ -78,6 +78,7 @@
           src: "assets/slides_hd/w07_p005.jpg",
           title: "LBP 五步完整编码流程与圆形邻域 (P,R) 扩展",
           level: "key",
+          reviewBasis: "10/30 19:45–54:15：LBP 与词袋公共词典、频数统计。",
           explainHtml: R`<p>上一页只算出了<strong>单个像素</strong>的一个数字，那整张图或一个目标窗口怎么变成特征向量？按这五步走：</p>
           <ol>
             <li><strong>划分单元格（Cell）</strong>：把待分析窗口切成若干小格子（比如每个单元格 $16\times 16$ 像素）。</li>
@@ -87,7 +88,7 @@
             <li><strong>归一化并拼接</strong>：将每个单元格的直方图归一化后首尾串联起来，得到整个窗口的最终特征向量。</li>
           </ol>
           <p><strong>圆形邻域扩展 $(P,R)$</strong>：原始 $3\times 3$ 邻域太局促，因此推广为在半径为 $R$ 的圆周上均匀采样 $P$ 个点（右下角图展示了 $\operatorname{LBP}_{8,1}$、$\operatorname{LBP}_{16,2}$、$\operatorname{LBP}_{8,2}$），从而捕捉不同粗细尺度的纹理。</p>`,
-          noteHtml: R`<p><strong>手算必考提醒：</strong>① 遍历起点、顺/逆时针方向以及 $2^0$ 对应哪一位必须提前固定（例如约定左上起顺时针为 $p=0,\dots,7$，中心 10、邻居 <code>[12, 8, 11, 9, 15, 10, 7, 13]</code>，得比较位 <code>[1, 0, 1, 0, 1, 1, 0, 1]</code>，对应 $1+4+16+32+128 = 181$，注意等于中心的 <code>10</code> 记 <code>1</code>！）；② 单个像素的 LBP 数只是纹理编码，<strong>各单元格直方图拼接起来</strong>才是最终特征向量。</p>`,
+          noteHtml: R`<p><strong>LBP 手算步骤：</strong>① 遍历起点、顺/逆时针方向以及 $2^0$ 对应哪一位必须提前固定（例如约定左上起顺时针为 $p=0,\dots,7$，中心 10、邻居 <code>[12, 8, 11, 9, 15, 10, 7, 13]</code>，得比较位 <code>[1, 0, 1, 0, 1, 1, 0, 1]</code>，对应 $1+4+16+32+128 = 181$，注意等于中心的 <code>10</code> 记 <code>1</code>！）；② 单个像素的 LBP 数只是纹理编码，<strong>各单元格直方图拼接起来</strong>才是最终特征向量。</p>`,
           teacher: [
             {
               time: "10/30 回放 19:45–31:45",
@@ -160,6 +161,7 @@
           src: "assets/slides_hd/w07_p012.jpg",
           title: "BoW 两大核心步骤总览",
           level: "key",
+          reviewBasis: "10/30 19:45–54:15：LBP 与词袋公共词典、频数统计。",
           explainHtml: R`<p>把图像变成词频直方图必须跨越一个大障碍：文本里天然有字典（每个汉字/单词固定），可图像里切出来的局部小块千奇百怪，连两只眼睛的像素都不可能完全相等，怎么数“词频”？</p>
           <p>BoW 用两大步解决这个难题：</p>
           <ol>
@@ -243,7 +245,7 @@
           pdfPage: 20,
           src: "assets/slides_hd/w07_p020.jpg",
           title: "向量量化（VQ）：通过聚类把连续描述子离散成视觉词",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把汇集起来的描述子投射到高维特征空间（右图中的黑点群），然后执行<strong>聚类（最常用 K-means）</strong>，把靠得近的相似描述子归为同一簇，算出每个簇的中心向量——这个“用有限个聚类中心代表连续空间里无数特征点”的过程就叫<strong>向量量化（Vector Quantization, VQ）</strong>。</p>
           <p>看左图：原来密密麻麻的黑点被分成了红、绿、青三组，每个聚类中心就是一个<strong>视觉词（码字，Codeword）</strong>。如果聚类设 $K=500$，我们就得到了一本含 500 个词的公共视觉词典。</p>`
         },
@@ -264,6 +266,7 @@
           src: "assets/slides_hd/w07_p022.jpg",
           title: "基于视觉词典（码本）的图像表示：生成 K 维词频直方图",
           level: "key",
+          reviewBasis: "10/30 19:45–54:15：LBP 与词袋公共词典、频数统计。",
           explainHtml: R`<p>公共词典建好并固定下来以后，来任意一张训练图或测试图（如右上角小汽车），按三步就能生成固定维度的 <strong>BoW 特征向量</strong>：</p>
           <ol>
             <li>用<strong>与建词典完全相同</strong>的方法检测图像块并计算局部描述子；</li>
@@ -358,6 +361,7 @@
           src: "assets/slides_hd/w07_p030.jpg",
           title: "PCA 核心定义与最大方差投影思想",
           level: "key",
+          reviewBasis: "10/30 54:15–85:30：PCA 最大方差、贡献率和 LDA 区分类别；69:05 的详细推导属参考页。",
           explainHtml: R`<p><strong>主成分分析（Principal Component Analysis, PCA）</strong>的四个核心标签必须烂熟于心：</p>
           <ul>
             <li><strong>无监督</strong>：全程只用样本特征 $x$，不需要类别标签。</li>
@@ -444,6 +448,7 @@
           src: "assets/slides_hd/w07_p036.jpg",
           title: "PCA 求解核心结论：按特征值从大到小选主成分",
           level: "key",
+          reviewBasis: "10/30 54:15–85:30：PCA 最大方差、贡献率和 LDA 区分类别；69:05 的详细推导属参考页。",
           explainHtml: R`<p>这就是 PCA 最核心、最必须背牢的最终结论：对中心化样本构造出总散布矩阵 $S_T$ 并做特征分解后，把特征值从大到小排成 $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_D \ge 0$：</p>
           <ul>
             <li>第一主成分方向 $m_1$ = $S_T$ <strong>最大特征值</strong> $\lambda_1$ 对应的单位特征向量；</li>
@@ -459,6 +464,7 @@
           src: "assets/slides_hd/w07_p037.jpg",
           title: "PCA 降维维数 k 的选择：累计方差贡献率",
           level: "key",
+          reviewBasis: "10/30 54:15–85:30：PCA 最大方差、贡献率和 LDA 区分类别；69:05 的详细推导属参考页。",
           explainHtml: R`<p>实际工程里，到底该保留前 $k$ 个主成分（即目标维度 $k$ 设多大）？最常用的工具是看<strong>累计方差贡献率</strong>：</p>
           <p>$$r_k = \frac{\sum_{i=1}^{k}\lambda_i}{\sum_{i=1}^{D}\lambda_i}$$</p>
           <p>分子是前 $k$ 个最大特征值之和（保留下来的方差），分母是全部特征值之和（原始总方差）。看右侧曲线图：横轴是主成分个数 $k$，纵轴是累计方差贡献率。前十几个主成分时曲线陡峭爬升、迅速逼近 90%–95%，之后进入长长的平缓平台期——此时多加维度收益极小，拐点附近就是性价比最高的降维维数。</p>`,
@@ -494,7 +500,7 @@
           pdfPage: 39,
           src: "assets/slides_hd/w07_p039.jpg",
           title: "PCA 的核心局限性：方差大不等于好分类",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>学完 PCA 和特征脸，立刻转折提出一个直击要害的问题：<strong>PCA 降维后用来分类，效果一定好吗？不一定！</strong></p>
           <p>症结就在两点：第一，PCA 是<strong>无监督方法</strong>，全程无视样本的类别标签；第二，它只认“总方差最大”的方向。如果一个数据集里不同拍摄角度、光照强弱造成的像素方差远远大于不同人脸五官的差异，PCA 选出来的前几个主成分就会把大部分精力拿去记录光线明暗，反而丢掉了真正区分身份的判别信息。</p>`
         },
@@ -505,6 +511,7 @@
           src: "assets/slides_hd/w07_p040.jpg",
           title: "线性判别分析（LDA）：有监督降维与 PCA 直观对比",
           level: "key",
+          reviewBasis: "10/30 54:15–85:30：PCA 最大方差、贡献率和 LDA 区分类别；69:05 的详细推导属参考页。",
           explainHtml: R`<p>为了弥补 PCA 不看标签的短板，引出<strong>线性判别分析（Linear Discriminant Analysis, LDA）</strong>：</p>
           <ul>
             <li>是一种<strong>有监督</strong>降维方法（训练阶段必须使用类别标签）；</li>
@@ -535,7 +542,7 @@
           pdfPage: 42,
           src: "assets/slides_hd/w07_p042.jpg",
           title: "LDA Fisher 判别准则：最大化类间与类内散布之比",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>数据沿方向 $m_p$ 投影后，类间散布变成标量 $m_p^T S_b m_p$，类内散布变成标量 $m_p^T S_w m_p$。想要“异类离得最远（分子大），同类挤得最紧（分母小）”，目标函数就是经典的 <strong>Fisher 判别比（广义瑞利商）</strong>：</p>
           <p>$$\arg\max_{m_p}\; \frac{m_p^T S_b m_p}{m_p^T S_w m_p}$$</p>
           <p>注意一个巧妙性质：把 $m_p$ 放大或缩小任意非零倍数 $c$，分子分母都会同时乘出 $c^2$ 并约掉，比值完全不变！为了固定唯一的解，我们总可以按比例缩放 $m_p$，强制令分母满足约束 $m_p^T S_w m_p = 1$。</p>`
@@ -700,6 +707,7 @@
           src: "assets/slides_hd/w08_p006.jpg",
           title: "分类与回归的核心对比",
           level: "key",
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
           explainHtml: R`<p>监督学习最基本的二分法，看<strong>输出结果的数据类型</strong>就能一秒分清：</p>
           <ul>
             <li><strong>分类（Classification）</strong>：预测的是<strong>离散的类别标签</strong>（如识别这张脸是谁、判断前方物体是行人/车辆/交通锥），侧重把对象划归不同类别（模式识别视角）。</li>
@@ -755,6 +763,7 @@
           src: "assets/slides_hd/w08_p010.jpg",
           title: "二分类混淆矩阵（TP / FN / FP / TN）与两类错误",
           level: "key",
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
           explainHtml: R`<p>把二分类的所有判断结果按“<strong>实际类别（行）</strong> $\times$ <strong>预测类别（列）</strong>”排成 $2\times 2$ 四格表，就是整个机器学习最基础的<strong>混淆矩阵</strong>：</p>
           <ul>
             <li><strong>TP（True Positive，真阳性）</strong>：实际是正类，也判成了正类 → <strong>正确命中</strong>；</li>
@@ -771,7 +780,8 @@
           src: "assets/slides_hd/w08_p011.jpg",
           title: "混淆矩阵六大评价指标与公式全表",
           level: "key",
-          explainHtml: R`<p>期末计算题和概念题的绝对高频页！基于混淆矩阵四个格子，务必背熟以下全部指标及其别名（记住医疗与信息检索领域的对应叫法）：</p>
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
+          explainHtml: R`<p>根据混淆矩阵的四个格子，练习计算下面的指标，并辨认不同资料中的对应名称：</p>
           <table class="nice-table">
             <thead><tr><th>指标与别名</th><th>公式</th><th>人话含义</th></tr></thead>
             <tbody>
@@ -782,7 +792,7 @@
               <tr><td><strong>F1 值（F1 Score）</strong></td><td>$\dfrac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \dfrac{2TP}{2TP + FP + FN}$</td><td>精确率与召回率的<strong>调和平均值</strong>（兼顾查全与查准）</td></tr>
             </tbody>
           </table>`,
-          noteHtml: R`<p><strong>分母速记法：</strong>① <strong>Recall（召回率）分母看第一行</strong>（$TP+FN$，全部真实正类）；② <strong>Specificity（特异度）分母看第二行</strong>（$TN+FP$，全部真实负类）；③ <strong>Precision（精确率）分母看第一列</strong>（$TP+FP$，全部预测正类）。<br><strong>为什么不能只看 Accuracy？</strong>如果 1000 个样本里只有 5 个故障/癌细胞（极度不平衡），一个无脑全猜“正常”的废模型准确率高达 $99.5\%$，但它的 Recall 却是惨不忍睹的 $0\%$！</p>`,
+          noteHtml: R`<p><strong>分母速记法：</strong>① <strong>Recall（召回率）分母看第一行</strong>（$TP+FN$，全部真实正类）；② <strong>Specificity（特异度）分母看第二行</strong>（$TN+FP$，全部真实负类）；③ <strong>Precision（精确率）分母看第一列</strong>（$TP+FP$，全部预测正类）。<br><strong>为什么不能只看 Accuracy？</strong>如果 1000 个样本里只有 5 个故障/癌细胞（极度不平衡），一个将所有样本都判为正常的分类器准确率可达到 $99.5\%$，但它的 Recall 却是$0\%$！</p>`,
           quizIds: ["q-w08-cm"]
         },
         {
@@ -792,6 +802,7 @@
           src: "assets/slides_hd/w08_p012.jpg",
           title: "受试者工作特征曲线（ROC）与 AUC 判别能力",
           level: "key",
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
           explainHtml: R`<p>前面的指标都依赖某一个固定判定阈值；如果想全面评价一个输出连续打分的分类器在<strong>所有阈值</strong>下的综合本事，就要画 <strong>ROC 曲线（Receiver Operating Characteristic）</strong>：</p>
           <ul>
             <li><strong>两根坐标轴</strong>：横轴是<strong>假阳性率 $\text{FPR} = \frac{FP}{TN+FP} = 1 - \text{Specificity}$</strong>（误报代价，越左越小越好）；纵轴是<strong>真阳性率 $\text{TPR} = \frac{TP}{TP+FN} = \text{Recall}$</strong>（命中收益，越上越高越好）。</li>
@@ -813,6 +824,7 @@
           src: "assets/slides_hd/w08_p013.jpg",
           title: "训练误差与预测误差：偏差、方差、欠拟合与过拟合",
           level: "key",
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
           explainHtml: R`<p>把预测误差拆解成两股核心来源——<strong>偏差（Bias）</strong>和<strong>方差（Variance）</strong>，就能一眼诊断模型到底生了什么病：</p>
           <ul>
             <li><strong>偏差（Bias）</strong>：模型为了简化学习所做假设太死板，导致平均预测结果系统性地偏离真实规律；</li>
@@ -822,7 +834,7 @@
           <ul>
             <li><strong>欠拟合（Underfitting，高偏差、低方差）</strong>：模型过于简单（比如拿一次直线硬套弯曲散点），连数据的基本变化趋势都抓不住；</li>
             <li><strong>合适拟合（Appropriate-fitting）</strong>：曲线或分类边界平滑贴合真实规律，忽略零星噪声；</li>
-            <li><strong>过拟合（Overfitting，低偏差、高方差）</strong>：模型过于复杂（如高次多项式或把每个孤立点强行圈起来的扭曲边界），把训练数据里的随机噪声也当真规律死背下来，一旦换新数据立刻崩盘。</li>
+            <li><strong>过拟合（Overfitting，低偏差、高方差）</strong>：模型过于复杂（如高次多项式或把每个孤立点强行圈起来的扭曲边界），把训练数据里的随机噪声也当真规律记忆下来，一旦换新数据立刻崩盘。</li>
           </ul>`
         },
         {
@@ -832,6 +844,7 @@
           src: "assets/slides_hd/w08_p014.jpg",
           title: "理想分类器与泛化能力诊断表",
           level: "key",
+          reviewBasis: "11/06 07:50–41:50：分类任务、混淆矩阵、ROC、泛化曲线。",
           explainHtml: R`<p>真正评判分类器行不行，看的不是它在训练集上背题背得多好，而是<strong>泛化能力</strong>——对<strong>从未见过的新数据（测试集）</strong>能分多准！看懂这张课堂原表就能秒答误差诊断题：</p>
           <table class="nice-table">
             <thead><tr><th>评价指标</th><th>分类器 1</th><th>分类器 2</th><th>分类器 3</th><th>理想分类器</th></tr></thead>
@@ -842,7 +855,7 @@
               <tr><td>诊断结论</td><td><strong>欠拟合</strong></td><td><strong>良好（实战首选）</strong></td><td><strong>过拟合</strong></td><td>完美（理论参照）</td></tr>
             </tbody>
           </table>
-          <p><strong>读表核心逻辑</strong>：先看训练误差——如果连训练集都错很多（10%），大概率没学透（欠拟合）；如果训练集几乎满分（0%），但一到测试集误差暴涨（10%），说明背题太死（过拟合）。分类器 2 虽然训练误差不如分类器 3，但测试误差最低且没有泛化落差，才是三者中最好的模型！</p>`,
+          <p><strong>读表核心逻辑</strong>：先看训练误差——如果连训练集都错很多（10%），大概率没学透（欠拟合）；如果训练误差为0%、测试误差为10%，说明泛化能力有待改善，可能出现过拟合。分类器 2 虽然训练误差不如分类器 3，但测试误差最低且没有泛化落差，才是三者中最好的模型！</p>`,
           teacher: [
             {
               time: "11/06 回放 37:30–41:50",
@@ -866,6 +879,7 @@
           src: "assets/slides_hd/w08_p016.jpg",
           title: "1. K 近邻（k-NN）：多数投票思想与绿点原题",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p><strong>k 近邻（k-Nearest Neighbors, k-NN）</strong>是最直白、“近朱者赤、近墨者黑”的传统分类器：想知道一个新对象属于哪一类，只需在训练集里找出离它最近的 $k$ 个邻居，让它们<strong>相对多数投票</strong>，票数最多的类别胜出！（如果 $k=1$，就直接照抄离它最近的那个唯一邻居的类别。）</p>
           <p><strong>必须掌握的课堂绿点原题（看右图）：</strong>正中间带问号的<strong>绿点</strong>是待分类样本，周围散落着红色三角形和蓝色正方形两类已知样本：</p>
           <ul>
@@ -876,7 +890,7 @@
           teacher: [
             {
               time: "11/06 回放 42:00–44:35 & 11/13 回放 02:40",
-              tag: "高频原题",
+              tag: "课堂原题",
               text: R`老师连续两周都重点讲了这张绿点图！记住分工：<strong>距离</strong>决定哪 $k$ 个邻居有投票权，<strong>类别标签</strong>决定每一票投给谁；$k$ 选得不同，结果可能完全翻转。`
             }
           ],
@@ -889,6 +903,7 @@
           src: "assets/slides_hd/w08_p017.jpg",
           title: "k 值大小对决策边界平滑度的影响（k=1 vs k=5）",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>这三幅图直观展示了超参数 $k$ 如何左右 k-NN 的过拟合与欠拟合：</p>
           <ul>
             <li><strong>左图</strong>：原始红、蓝、绿三类二维散点分布，交界处有零星穿插的噪声点；</li>
@@ -990,8 +1005,9 @@
           src: "assets/slides_hd/w08_p024.jpg",
           title: "汉明距离（Hamming Distance）与按位异或原题",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p><strong>汉明距离</strong>专门用来衡量<strong>长度相同的两个二进制串</strong>（或等长符号串）之间有多少个对应位置取值不同。核心运算就是<strong>按位异或（XOR，$\oplus$）</strong>——同位相同得 <code>0</code>、不同得 <code>1</code>，然后<strong>数结果里 <code>1</code> 的个数</strong>！</p>
-          <p><strong>课堂必考原题演算：</strong>给定 $p = 1011$，$q = 1100$，逐位异或：</p>
+          <p><strong>课堂图例演算：</strong>给定 $p = 1011$，$q = 1100$，逐位异或：</p>
           <ul>
             <li>第 1 位：$1 \oplus 1 = 0$（相同）</li>
             <li>第 2 位：$0 \oplus 1 = 1$（不同）</li>
@@ -1065,6 +1081,7 @@
           src: "assets/slides_hd/w08_p029.jpg",
           title: "多事件贝叶斯公式：先验、似然、全概率与后验四要素",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>设 $E_1, E_2, \dots, E_n$ 是随机试验中<strong>互斥且完备</strong>的 $n$ 个事件（即分类里的 $n$ 个互不重叠、覆盖全体的类别），观测到事件 $A$ 后，类别 $E_i$ 的后验概率为：</p>
           <p>$$P(E_i \mid A) = \frac{P(E_i) \cdot P(A \mid E_i)}{\sum_{j=1}^{n} P(E_j) \cdot P(A \mid E_j)}$$</p>
           <p>务必把四个专业名称与公式位置一一绑定：</p>
@@ -1093,6 +1110,7 @@
           src: "assets/slides_hd/w08_p031.jpg",
           title: "破解组合爆炸：为什么要做条件独立性假设？",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>这一页回答朴素贝叶斯最核心的两个“为什么”：</p>
           <ol>
             <li><strong>为什么比较大小时可以扔掉分母 $P(X)$？</strong>因为对于给定的同一个待测样本 $X=x$，无论你拿它去算猫、狗还是鸟的后验，分母 $P(X=x)$ 完全相同（公共正因子），所以 $P(Y\mid X) \propto P(X\mid Y)\cdot P(Y)$，只需比分子大小！</li>
@@ -1135,6 +1153,7 @@
           src: "assets/slides_hd/w08_p034.jpg",
           title: "朴素贝叶斯的优缺点、零概率平滑与数值下溢",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>概念辨析与简答题常考本页全部要点，尤其要分清下面两个极容易混淆的工程缺陷及其对策：</p>
           <ul>
             <li><strong>三大优点</strong>：① 条件独立假设近似成立时分类准确率非常高；② 逻辑简洁易实现，只需统计概率，训练和预测速度飞快；③ 面对高维稀疏特征（如垃圾邮件文本词袋）表现依然出色。</li>
@@ -1222,6 +1241,7 @@
           src: "assets/slides_hd/w08_p040.jpg",
           title: "统一约束不等式与支持向量的定义",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>怎么把正、负样本的两条不等式合二为一？妙招是给类别标签赋值为 <strong>$y_i \in \{+1, -1\}$</strong>：</p>
           <ul>
             <li>对于正样本（$y_i = +1$），要求 $w^T x_i + b \ge +1$，乘上 $+1$ 还是 $y_i(w^T x_i + b) \ge 1$；</li>
@@ -1240,6 +1260,7 @@
           src: "assets/slides_hd/w08_p041.jpg",
           title: "线性 SVM 核心推导：最大间隔 m = 2 / ||w||",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>这一页的四行几何推导<strong>期末极可能要求手写或直接套算</strong>，跟着右图一步步看，其实高中向量投影就能推出来：</p>
           <ol>
             <li>在正支持平面（$w^T x + b = 1$）上任取一个支持向量 $x_+$，有 $x_+ \cdot w = 1 - b$；</li>
@@ -1268,7 +1289,7 @@
           level: "normal",
           explainHtml: R`<p>刚推出间隔宽度 $m = \dfrac{2}{\|w\|}$，想让 $m$ <strong>最大化</strong>，就等价于让分母 $\|w\|$ <strong>最小化</strong>。为了去掉开根号方便数学求导（平方单调递增且 $\frac{1}{2}$ 刚好在求导时约掉系数 2），<strong>硬间隔线性 SVM</strong> 的最终标准优化问题写成：</p>
           <p>$$\min_{w, b}\; \frac{1}{2}\|w\|^2 \qquad \text{subject to}\quad y_i(w^T x_i + b) \ge 1,\quad \forall i$$</p>
-          <p>这是一个漂亮的凸二次规划问题，只要样本线性可分，就存在唯一的全局最优解 $(w^*, b^*)$。（括号中提到的“附录详细数学推导”即后文标了仅供参考的 p.57–61 对偶推导，期末不考证明，牢记本页标准式即可。）</p>`
+          <p>这是一个漂亮的凸二次规划问题，只要样本线性可分，就可以求得全局最优间隔解。（括号中提到的“附录详细数学推导”即后文标了仅供参考的 p.57–61 对偶推导，复习时先掌握本页的标准约束式和间隔目标。）</p>`
         },
         {
           id: "w08-p043",
@@ -1277,11 +1298,12 @@
           src: "assets/slides_hd/w08_p043.jpg",
           title: "软间隔 SVM：松弛变量 ξi 与惩罚系数 C",
           level: "key",
+          reviewBasis: "11/06 41:50–94:20、11/13 02:40–08:15：三类分类器讲解；11/20 94:30 点名分类算法。",
           explainHtml: R`<p>硬间隔要求训练集中<strong>每一个点</strong>都严丝合缝满足 $y_i(w^T x_i + b) \ge 1$，现实中只要混进一个标错标签的噪声点或者两类边界稍微有一丁点重叠，硬间隔立刻崩溃无解！</p>
           <p>解决办法是改用<strong>软间隔（Soft-Margin）SVM</strong>：允许每个样本 $i$ 拥有一个非负的“容错额度”——<strong>松弛变量 $\xi_i \ge 0$</strong>（见右图越过虚线跑进走廊里带 $\xi_j$ 的蓝方块），同时在目标函数里对总违规量施加权重为 $C &gt; 0$ 的惩罚：</p>
           <p>$$\min_{w, b, \xi}\; \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n} \xi_i \qquad \text{subject to}\quad y_i(w^T x_i + b) \ge 1 - \xi_i,\quad \xi_i \ge 0$$</p>
           <ul>
-            <li><strong>读懂松弛变量 $\xi_i$ 的四个区间</strong>（必背概念！）：
+            <li><strong>读懂松弛变量 $\xi_i$ 的四个区间</strong>（理解约束的含义）：
               <ul>
                 <li>$\xi_i = 0$：守规矩待在正确一侧的间隔外或支持平面上；</li>
                 <li>$0 &lt; \xi_i &lt; 1$：越过本侧虚线跑进了间隔通道里，但<strong>仍在正确一侧、分类判对</strong>，只是产生了间隔损失；</li>
@@ -1314,7 +1336,7 @@
           pdfPage: 45,
           src: "assets/slides_hd/w08_p045.jpg",
           title: "核方法与核技巧：映射到高维空间化曲为直",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>面对二维平面里弯弯曲曲（甚至包成圈）的分界线，<strong>核方法（Kernel Method）</strong>给出了“降维打击”的逆向思路——<strong>升维</strong>！</p>
           <p>通过一个非线性映射 $\Phi(x)$，把原始低维数据搬到更高维的特征空间里（例如把平面点 $(x_1, x_2)$ 加上第三维 $x_1^2 + x_2^2$ 抬成三维抛物面，内圈绿点沉在碗底、外圈红点浮在碗沿），原本纠缠的数据在高维空间瞬间变成<strong>线性可分</strong>，拿一块平平的超平面 $w^T \Phi(x) + b = 0$ 一刀切开！</p>
           <p>而<strong>核技巧（Kernel Trick）</strong>的精髓在于：高维甚至无限维的 $\Phi(x)$ 直接算出来会炸内存，但借助<strong>核函数 $k(x_j, x_k) = \Phi(x_j)^T \Phi(x_k)$</strong>，只需要在原低维空间直接代公式算两两相似度，就能<strong>不显式计算高维坐标却得到等价的高维线性分类结果</strong>！</p>`
@@ -1394,7 +1416,7 @@
           pdfPage: 52,
           src: "assets/slides_hd/w08_p052.jpg",
           title: "多模态融合的三个核心层级总览",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>按照把多路信息拧成一股绳的<strong>时机早晚</strong>（对应识别流水线的三个阶段），融合技术明确分为三个层级——接下来三页逐一拆解，概念辨析题务必一眼认出各自处在流水线哪一环：</p>
           <ol>
             <li><strong>数据级融合（Data-level Fusion）</strong>：最早，在提特征之前就把原始观测数据混在一起；</li>
@@ -1464,7 +1486,7 @@
           src: "assets/slides_hd/w08_p057.jpg",
           title: "[仅供参考] 线性 SVM 原始问题与对偶形式引入",
           level: "skip",
-          explainHtml: R`<p><strong>课件明确标注仅供参考，期末不考对偶证明，可直接跳过！</strong>本页仅作数学背景补充：原始问题直接优化权重向量 $w$；对偶形式把分类函数改写成训练样本内积的加权和 $f(x) = \sum_{i=1}^{N}\alpha_i y_i (x_i^T x) + b$，且只有支持向量对应的 $\alpha_i &gt; 0$。</p>`
+          explainHtml: R`<p><strong>课件标注此页仅供参考，优先理解对偶形式的作用。</strong>本页仅作数学背景补充：原始问题直接优化权重向量 $w$；对偶形式把分类函数改写成训练样本内积的加权和 $f(x) = \sum_{i=1}^{N}\alpha_i y_i (x_i^T x) + b$，且只有支持向量对应的 $\alpha_i &gt; 0$。</p>`
         },
         {
           id: "w08-p058",
@@ -1473,7 +1495,7 @@
           src: "assets/slides_hd/w08_p058.jpg",
           title: "[仅供参考] 表示定理与对偶代入（一）",
           level: "skip",
-          explainHtml: R`<p><strong>课件明确标注仅供参考，期末不考对偶证明，可直接跳过！</strong>利用表示定理把 $w = \sum_{j=1}^{N}\alpha_j y_j x_j$ 代入 $f(x) = w^T x + b$，将预测式全写成样本两两内积的形式。</p>`
+          explainHtml: R`<p><strong>课件标注此页仅供参考，优先理解对偶形式的作用。</strong>利用表示定理把 $w = \sum_{j=1}^{N}\alpha_j y_j x_j$ 代入 $f(x) = w^T x + b$，将预测式全写成样本两两内积的形式。</p>`
         },
         {
           id: "w08-p059",
@@ -1482,7 +1504,7 @@
           src: "assets/slides_hd/w08_p059.jpg",
           title: "[仅供参考] 表示定理与对偶展开（二）",
           level: "skip",
-          explainHtml: R`<p><strong>课件明确标注仅供参考，期末不考对偶证明，可直接跳过！</strong>承接上一页的动画展开，将目标函数 $\|w\|^2$ 和约束条件也展开为只含样本内积 $x_j^T x_k$ 的形式。</p>`
+          explainHtml: R`<p><strong>课件标注此页仅供参考，优先理解对偶形式的作用。</strong>承接上一页的动画展开，将目标函数 $\|w\|^2$ 和约束条件也展开为只含样本内积 $x_j^T x_k$ 的形式。</p>`
         },
         {
           id: "w08-p060",
@@ -1491,7 +1513,7 @@
           src: "assets/slides_hd/w08_p060.jpg",
           title: "[仅供参考] 非线性 SVM 对偶形式与内积优势",
           level: "skip",
-          explainHtml: R`<p><strong>课件明确标注仅供参考，期末不考对偶证明，可直接跳过！</strong>若只想知道对偶形式为何重要，记一句话就够：对偶目标里训练样本<strong>只以两两内积 $x_j^T x_k$ 的形式出现</strong>，这正是后面能无缝替换成核函数 $k(x_j, x_k) = \Phi(x_j)^T\Phi(x_k)$ 的数学前提。</p>`
+          explainHtml: R`<p><strong>课件标注此页仅供参考，优先理解对偶形式的作用。</strong>若只想知道对偶形式为何重要，记一句话就够：对偶目标里训练样本<strong>只以两两内积 $x_j^T x_k$ 的形式出现</strong>，这正是后面能无缝替换成核函数 $k(x_j, x_k) = \Phi(x_j)^T\Phi(x_k)$ 的数学前提。</p>`
         },
         {
           id: "w08-p061",
@@ -1500,7 +1522,7 @@
           src: "assets/slides_hd/w08_p061.jpg",
           title: "[仅供参考] 将对偶内积直接替换为核函数",
           level: "skip",
-          explainHtml: R`<p><strong>课件明确标注仅供参考，期末不考对偶证明，可直接跳过！</strong>把上一页对偶式中的所有 $x_j^T x_k$ 一键换成核函数 $k(x_j, x_k)$，即得非线性核 SVM 的完整优化式与判别式。</p>`
+          explainHtml: R`<p><strong>课件标注此页仅供参考，优先理解对偶形式的作用。</strong>把上一页对偶式中的所有 $x_j^T x_k$ 一键换成核函数 $k(x_j, x_k)$，即得非线性核 SVM 的完整优化式与判别式。</p>`
         },
         {
           id: "w08-p062",

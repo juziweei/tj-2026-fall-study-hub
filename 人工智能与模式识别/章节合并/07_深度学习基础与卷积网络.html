@@ -1,16 +1,21 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>07_深度学习基础与卷积网络 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="07_深度学习基础与卷积网络.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="07">07 · 深度学习基础与卷积网络</h3>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>07 · 深度学习基础与卷积网络 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="../%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="../%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="../%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="../%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="../%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="../%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="../%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="../%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="../%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="07_%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%8D%B7%E7%A7%AF%E7%BD%91%E7%BB%9C.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h3 id="07">07 · 深度学习基础与卷积网络</h3>
+<!-- review-1219 -->
+<p><strong>第9周上复习目标。</strong> 七种架构的关系、损失与激活、卷积核与池化、CNN 结构尺寸。
+<a href="../期末考点与每周复习路线.html">本周的课堂依据与考点顺序</a> · <a href="../简答题操作过程核心清单.html">解答题与计算操作</a></p>
+<!-- /review-1219 -->
+
 <p>11 月 13 日的两份课件在 12:50 交接。前一份回看分类器怎样使用特征，后一份问这些特征能否由数据学出来。<a href="../回放笔记/2026-11-13_从传统分类到深度学习与卷积网络.html">本讲笔记与时间轴</a></p>
 <h4 id="_1">给定同一份特征，分类器如何做决定</h4>
-<p>假设训练集中每辆车已有特征向量和类别。k 近邻（k-NN）计算待测样本到各训练样本的距离，在最近的 <span class="math-source">$k$</span> 个样本中投票。课图里的绿点取 <span class="math-source">$k=3$</span> 时邻域内有 2 个三角形、1 个方形，判为三角形。取 <span class="math-source">$k=5$</span> 时变为 2 个三角形、3 个方形，于是判断翻转。计算欧氏距离前要留意各维的量纲，否则取值范围大的特征会主导“邻近”。<a href="../课堂画面/2026-11-13/0005_t00-02-40_s000160.jpg">02:40 原题图</a></p>
-<p>贝叶斯分类器比较看到特征 <span class="math-source">$x$</span> 后各类别 <span class="math-source">$C_k$</span> 的后验概率。若错分代价相同，选后验最大的类。有</p>
-<p><span class="math-source">$$
+<p>假设训练集中每辆车已有特征向量和类别。k 近邻（k-NN）计算待测样本到各训练样本的距离，在最近的 $k$ 个样本中投票。课图里的绿点取 $k=3$ 时邻域内有 2 个三角形、1 个方形，判为三角形。取 $k=5$ 时变为 2 个三角形、3 个方形，于是判断翻转。计算欧氏距离前要留意各维的量纲，否则取值范围大的特征会主导“邻近”。<a href="../课堂画面/2026-11-13/0005_t00-02-40_s000160.jpg">02:40 原题图</a></p>
+<p>贝叶斯分类器比较看到特征 $x$ 后各类别 $C_k$ 的后验概率。若错分代价相同，选后验最大的类。有</p>
+<p>$$
 P(C_k\mid x)=\frac{p(x\mid C_k)P(C_k)}{\sum_jp(x\mid C_j)P(C_j)}.
-$$</span></p>
-<p>同一个 <span class="math-source">$x$</span> 对应同一个分母，判断时可以只比较“似然 × 先验”。朴素贝叶斯进一步假设，<strong>给定类别后</strong>各个特征条件独立，才可以把联合似然写为各维似然的乘积。线性支持向量机则寻找使两类之间几何间隔尽可能宽的分界面，预测依据是 <span class="math-source">$w^\top x+b$</span> 的正负。原图中间的 <span class="math-source">$w^\top x+b=0$</span> 是决策面，两旁的 <span class="math-source">$\pm1$</span> 面经过贴着间隔的支持向量。<a href="../课堂画面/2026-11-13/0008_t00-05-45_s000345.jpg">05:45 贝叶斯公式</a> · <a href="../课堂画面/2026-11-13/0010_t00-08-05_s000485.jpg">08:05 线性 SVM 图</a></p>
+$$</p>
+<p>同一个 $x$ 对应同一个分母，判断时可以只比较“似然 × 先验”。朴素贝叶斯进一步假设，<strong>给定类别后</strong>各个特征条件独立，才可以把联合似然写为各维似然的乘积。线性支持向量机则寻找使两类之间几何间隔尽可能宽的分界面，预测依据是 $w^\top x+b$ 的正负。原图中间的 $w^\top x+b=0$ 是决策面，两旁的 $\pm1$ 面经过贴着间隔的支持向量。<a href="../课堂画面/2026-11-13/0008_t00-05-45_s000345.jpg">05:45 贝叶斯公式</a> · <a href="../课堂画面/2026-11-13/0010_t00-08-05_s000485.jpg">08:05 线性 SVM 图</a></p>
 <p>同一对象可能有多种观测。先把观测数据合成一份再提取特征，属于<strong>数据级融合</strong>；对各观测分别提取特征，再组成一个向量交给分类器，属于<strong>特征级融合</strong>；各识别器已经给出匹配分数，再组合分数作决定，属于<strong>分数级融合</strong>。题目里即使同时出现多张图，也应看合并发生在哪一步。<a href="../课堂画面/2026-11-13/0013_t00-10-15_s000615.jpg">10:15 数据级</a> · <a href="../课堂画面/2026-11-13/0014_t00-10-40_s000640.jpg">10:40 特征级</a> · <a href="../课堂画面/2026-11-13/0015_t00-12-40_s000760.jpg">12:40 分数级</a></p>
 <h4 id="_2">怎样让网络学出特征</h4>
 <p>车、人或猫在图中都有位置、形状和亮度上的变化。传统方法可以由人先设计描述子，再交给分类器。神经网络把一系列可学习的变换接起来，把目标类别的误差信号传回前面的变换。这样，训练不只调整最后的分类边界，也会调整怎样表示图像。</p>
-<p>一层全连接网络先求 <span class="math-source">$z=W x+b$</span>，再取 <span class="math-source">$h=\phi(z)$</span>。<span class="math-source">$x$</span> 是输入，<span class="math-source">$W$</span> 是权重矩阵，<span class="math-source">$b$</span> 是偏置，<span class="math-source">$\phi$</span> 是逐元素激活函数。多层感知机（MLP）把上层的 <span class="math-source">$h$</span> 作为下层的输入。若每层只做仿射变换，两层就能合写成 <span class="math-source">$W_2W_1x+(W_2b_1+b_2)$</span>；不断增加这种层仍只能得到仿射映射。隐藏层的非线性使网络能形成更复杂的判别区域。课程示意图有两个隐藏层和一个输出层，按该页约定计为三层，输入层不计入。<a href="../课堂画面/2026-11-13/0052_t00-41-50_s002510.jpg">41:50 网络结构</a> · <a href="../课堂画面/2026-11-13/0055_t00-59-35_s003575.jpg">59:35 三层网络</a></p>
+<p>一层全连接网络先求 $z=W x+b$，再取 $h=\phi(z)$。$x$ 是输入，$W$ 是权重矩阵，$b$ 是偏置，$\phi$ 是逐元素激活函数。多层感知机（MLP）把上层的 $h$ 作为下层的输入。若每层只做仿射变换，两层就能合写成 $W_2W_1x+(W_2b_1+b_2)$；不断增加这种层仍只能得到仿射映射。隐藏层的非线性使网络能形成更复杂的判别区域。课程示意图有两个隐藏层和一个输出层，按该页约定计为三层，输入层不计入。<a href="../课堂画面/2026-11-13/0052_t00-41-50_s002510.jpg">41:50 网络结构</a> · <a href="../课堂画面/2026-11-13/0055_t00-59-35_s003575.jpg">59:35 三层网络</a></p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -22,38 +27,38 @@ $$</span></p>
 <tbody>
 <tr>
 <td>ReLU</td>
-<td><span class="math-source">$\max(0,z)$</span></td>
+<td>$\max(0,z)$</td>
 <td>负半轴为零，正半轴原样通过</td>
 </tr>
 <tr>
 <td>Sigmoid</td>
-<td><span class="math-source">$1/(1+e^{-z})$</span></td>
-<td>连续压缩至 <span class="math-source">$(0,1)$</span>，两端趋于饱和</td>
+<td>$1/(1+e^{-z})$</td>
+<td>连续压缩至 $(0,1)$，两端趋于饱和</td>
 </tr>
 <tr>
 <td>Tanh</td>
-<td><span class="math-source">$\tanh z$</span></td>
-<td>输出在 <span class="math-source">$(-1,1)$</span>，<span class="math-source">$\tanh(0)=0$</span></td>
+<td>$\tanh z$</td>
+<td>输出在 $(-1,1)$，$\tanh(0)=0$</td>
 </tr>
 <tr>
 <td>Softplus</td>
-<td><span class="math-source">$\ln(1+e^z)$</span></td>
-<td>对 ReLU 的平滑近似，<span class="math-source">$z=0$</span> 时为 <span class="math-source">$\ln2$</span></td>
+<td>$\ln(1+e^z)$</td>
+<td>对 ReLU 的平滑近似，$z=0$ 时为 $\ln2$</td>
 </tr>
 </tbody>
 </table></div>
 <p>课件中“输出层不使用激活函数”对应所画示意。实际要看输出的含义。预测连续值时可直接用线性输出；多类分类可以先输出分数，再用 softmax 变成类别概率以计算交叉熵。<a href="../课堂画面/2026-11-13/0053_t00-49-40_s002980.jpg">49:40 四种非线性</a> · <a href="../课堂画面/2026-11-13/0055_t00-59-35_s003575.jpg">59:35 原课图</a></p>
-<p><a href="../课堂画面/2026-11-13/0053_t00-49-40_s002980.jpg" target="_blank" rel="noopener"><img alt="49:40 课件原图，可按曲线形状区分四种激活函数" src="../课堂画面/2026-11-13/0053_t00-49-40_s002980.jpg" /></a></p>
+<p><img alt="49:40 课件原图，可按曲线形状区分四种激活函数" src="../课堂画面/2026-11-13/0053_t00-49-40_s002980.jpg"></p>
 <h4 id="_3">先确定要预测什么，再确定怎样训练</h4>
-<p>分类输出离散类别，例如一张图是金鱼还是熊猫；回归输出连续量，老师举的例子是用商场当年的销售额等观测值来估计附近居民当年的平均收入。能从数据中学习预测关系，仍需另有依据才能说明因果关系。可将网络写为 <span class="math-source">$\hat y=F(x;\theta)$</span>，其中 <span class="math-source">$\theta$</span> 汇总可学习参数。定义输入、目标和损失后，训练集用于更新参数，测试集用于检查模型在未参与训练的样本上能否给出正确预测。<a href="../课堂画面/2026-11-13/0054_t00-57-25_s003445.jpg">57:25 任务建模与步骤</a> · <a href="../课堂画面/2026-11-13/0056_t00-59-50_s003590.jpg">59:50 分类与回归例子</a></p>
-<p>对于真实类别为 <span class="math-source">$y$</span> 的单个分类样本，损失可写成 <span class="math-source">$-\log_2 p_y$</span>，<span class="math-source">$p_y$</span> 为模型分配给真实类别的概率。按课图使用以 2 为底的对数，真实类概率从 <span class="math-source">$1/4$</span> 提高到 <span class="math-source">$1/2$</span> 时，损失从 2 降到 1。回归例中的平方误差 <span class="math-source">$\|\hat y-y\|_2^2$</span> 衡量预测数值与真实目标的距离。分类预测标签一样，置信度仍可能不同，交叉熵就能区分两者。<a href="../课堂画面/2026-11-13/0057_t01-01-40_s003700.jpg">61:40 课堂损失公式</a></p>
-<p>单神经元图把正向计算写成 <span class="math-source">$z=wx+b,\ \hat y=\sigma(z),\ L=(\hat y-t)^2/2$</span>。<span class="math-source">$t$</span> 是目标；若 <span class="math-source">$\sigma$</span> 是 Sigmoid，则 <span class="math-source">$\delta=\partial L/\partial z=(\hat y-t)\hat y(1-\hat y)$</span>。沿链式法则有 <span class="math-source">$\partial L/\partial w=\delta x$</span>、<span class="math-source">$\partial L/\partial b=\delta$</span>。获得梯度后，用学习率乘梯度，再从原参数减去这一步。训练依赖标签和损失，预测新样本只需完成正向计算。<a href="../课堂画面/2026-11-13/0060_t01-13-00_s004380.jpg">73:00 课堂计算图</a></p>
+<p>分类输出离散类别，例如一张图是金鱼还是熊猫；回归输出连续量，老师举的例子是用商场当年的销售额等观测值来估计附近居民当年的平均收入。能从数据中学习预测关系，仍需另有依据才能说明因果关系。可将网络写为 $\hat y=F(x;\theta)$，其中 $\theta$ 汇总可学习参数。定义输入、目标和损失后，训练集用于更新参数，测试集用于检查模型在未参与训练的样本上能否给出正确预测。<a href="../课堂画面/2026-11-13/0054_t00-57-25_s003445.jpg">57:25 任务建模与步骤</a> · <a href="../课堂画面/2026-11-13/0056_t00-59-50_s003590.jpg">59:50 分类与回归例子</a></p>
+<p>对于真实类别为 $y$ 的单个分类样本，损失可写成 $-\log_2 p_y$，$p_y$ 为模型分配给真实类别的概率。按课图使用以 2 为底的对数，真实类概率从 $1/4$ 提高到 $1/2$ 时，损失从 2 降到 1。回归例中的平方误差 $\|\hat y-y\|_2^2$ 衡量预测数值与真实目标的距离。分类预测标签一样，置信度仍可能不同，交叉熵就能区分两者。<a href="../课堂画面/2026-11-13/0057_t01-01-40_s003700.jpg">61:40 课堂损失公式</a></p>
+<p>单神经元图把正向计算写成 $z=wx+b,\ \hat y=\sigma(z),\ L=(\hat y-t)^2/2$。$t$ 是目标；若 $\sigma$ 是 Sigmoid，则 $\delta=\partial L/\partial z=(\hat y-t)\hat y(1-\hat y)$。沿链式法则有 $\partial L/\partial w=\delta x$、$\partial L/\partial b=\delta$。获得梯度后，用学习率乘梯度，再从原参数减去这一步。训练依赖标签和损失，预测新样本只需完成正向计算。<a href="../课堂画面/2026-11-13/0060_t01-13-00_s004380.jpg">73:00 课堂计算图</a></p>
 <h4 id="_4">图像为什么使用卷积</h4>
 <p>把图片展平送入 MLP 后，不同位置分别接不同权重。卷积让一个小核只看局部邻域，并在不同位置重复使用同一组权重。这样，同一条边线出现在图像另一处时，仍可能激活同一个滤波器。多层叠加后，深层单元能整合更大区域的局部线索。课件以纹理、边缘和部件到对象的多层表示说明这个过程。<a href="../课堂画面/2026-11-13/0061_t01-15-30_s004530.jpg">75:30 分层表示</a> · <a href="../课堂画面/2026-11-13/0064_t01-20-10_s004810.jpg">80:10 LeNet</a></p>
-<p>设输入为 <span class="math-source">$H\times W\times C_{\mathrm{in}}$</span>，正方形卷积核边长为 <span class="math-source">$K$</span>，空间步长为 <span class="math-source">$S$</span>，四周各填充 <span class="math-source">$P$</span>。普通卷积中，每个核覆盖所有输入通道，并产生一张输出特征图。无空洞扩张时，输出高为 <span class="math-source">$\lfloor(H+2P-K)/S\rfloor+1$</span>，输出宽同理。有 <span class="math-source">$C_{\mathrm{out}}$</span> 个核就有 <span class="math-source">$C_{\mathrm{out}}$</span> 张输出图；每核有一个偏置时，参数总数为 <span class="math-source">$(K^2 C_{\mathrm{in}}+1)C_{\mathrm{out}}$</span>。输出位置数决定计算次数，权重共享使参数个数无需再乘位置数。<a href="../课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">86:05 局部区域、滤波器与步幅</a></p>
-<p><strong>配套演算。</strong> 一张 <span class="math-source">$7\times7\times3$</span> 的图像，经 2 个 <span class="math-source">$3\times3$</span> 核、步长 2、无填充的普通卷积，输出有多大？沿一条边的核起点可以取 0、2、4，得到 3 个位置。两维各有 3 个位置、每核产生 1 个通道，故输出为 <span class="math-source">$3\times3\times2$</span>。每个核要用 <span class="math-source">$3\times3\times3=27$</span> 个权重和 1 个偏置，总计 <span class="math-source">$2(27+1)=56$</span> 个可学习参数。</p>
-<p><a href="../课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg" target="_blank" rel="noopener"><img alt="86:05 课件原图，空间窗口沿输入移动且各核分别产生输出图" src="../课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg" /></a></p>
-<p><strong>池化算的是什么？</strong> 88:39–90:55 老师把 <span class="math-source">$4\times4$</span> 图分成四个 <span class="math-source">$2\times2$</span> 小区，说明最大池化和平均池化。以单个小区数值 <span class="math-source">$1,4,2,1$</span> 为例（配套演算），最大池化输出 <span class="math-source">$4$</span>，平均池化输出 <span class="math-source">$2$</span>。交换这个区内 1 和 4 的位置，两者的输出都不变。若最大值跨到了另一个池化区，两个输出位置都可能改变，所以这是一种局部位置容忍性。用 <span class="math-source">$2\times2$</span>、步长 2 的池化可以使偶数高宽各减半，通道数保持原值。</p>
+<p>设输入为 $H\times W\times C_{\mathrm{in}}$，正方形卷积核边长为 $K$，空间步长为 $S$，四周各填充 $P$。普通卷积中，每个核覆盖所有输入通道，并产生一张输出特征图。无空洞扩张时，输出高为 $\lfloor(H+2P-K)/S\rfloor+1$，输出宽同理。有 $C_{\mathrm{out}}$ 个核就有 $C_{\mathrm{out}}$ 张输出图；每核有一个偏置时，参数总数为 $(K^2 C_{\mathrm{in}}+1)C_{\mathrm{out}}$。输出位置数决定计算次数，权重共享使参数个数无需再乘位置数。<a href="../课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">86:05 局部区域、滤波器与步幅</a></p>
+<p><strong>配套演算。</strong> 一张 $7\times7\times3$ 的图像，经 2 个 $3\times3$ 核、步长 2、无填充的普通卷积，输出有多大？沿一条边的核起点可以取 0、2、4，得到 3 个位置。两维各有 3 个位置、每核产生 1 个通道，故输出为 $3\times3\times2$。每个核要用 $3\times3\times3=27$ 个权重和 1 个偏置，总计 $2(27+1)=56$ 个可学习参数。</p>
+<p><img alt="86:05 课件原图，空间窗口沿输入移动且各核分别产生输出图" src="../课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg"></p>
+<p><strong>池化算的是什么？</strong> 88:39–90:55 老师把 $4\times4$ 图分成四个 $2\times2$ 小区，说明最大池化和平均池化。以单个小区数值 $1,4,2,1$ 为例（配套演算），最大池化输出 $4$，平均池化输出 $2$。交换这个区内 1 和 4 的位置，两者的输出都不变。若最大值跨到了另一个池化区，两个输出位置都可能改变，所以这是一种局部位置容忍性。用 $2\times2$、步长 2 的池化可以使偶数高宽各减半，通道数保持原值。</p>
 <h4 id="lenet-alexnet">LeNet 到 AlexNet 的任务变化</h4>
-<p>LeNet 的数字识别示意先用卷积提取局部模式，经过下采样、进一步卷积和分类得到数字类别。随后老师用 ImageNet 说明自然图像识别的困难。课堂对照页列数字图 <span class="math-source">$28\times28$</span>、10 类、6 万张训练图，自然图像例为 <span class="math-source">$227\times227$</span>、1000 类、约 120 万张训练图。图变大时，局部感受野和权重共享尤其重要；类别与样本增多，也会改变输出维数和训练规模。注意这里的 <span class="math-source">$28\times28$</span> 是任务对照中的数字图尺寸。<a href="../课堂画面/2026-11-13/0066_t01-30-55_s005455.jpg">90:55 LeNet-5 数字演示</a> · <a href="../课堂画面/2026-11-13/0068_t01-32-45_s005565.jpg">92:45 数据规模对照</a> · <a href="../课堂画面/2026-11-13/0069_t01-33-50_s005630.jpg">93:50 AlexNet 结构</a></p>
-<p><strong>怎样读 LeNet-5 原图。</strong> 这张结构图的输入标成 <span class="math-source">$32\times32$</span>。第一组卷积得到 6 张 <span class="math-source">$28\times28$</span> 特征图，再下采样为 6 张 <span class="math-source">$14\times14$</span>；后面的卷积产生 16 张 <span class="math-source">$10\times10$</span> 特征图，下采样成 16 张 <span class="math-source">$5\times5$</span>。向右先看图的张数（通道），再看每张图的高宽（空间分辨率）。最后 10 个输出位置对应 10 个数字类别。<a href="../课堂画面/2026-11-13/0064_t01-20-10_s004810.jpg">80:10 原架构图</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p>LeNet 的数字识别示意先用卷积提取局部模式，经过下采样、进一步卷积和分类得到数字类别。随后老师用 ImageNet 说明自然图像识别的困难。课堂对照页列数字图 $28\times28$、10 类、6 万张训练图，自然图像例为 $227\times227$、1000 类、约 120 万张训练图。图变大时，局部感受野和权重共享尤其重要；类别与样本增多，也会改变输出维数和训练规模。注意这里的 $28\times28$ 是任务对照中的数字图尺寸。<a href="../课堂画面/2026-11-13/0066_t01-30-55_s005455.jpg">90:55 LeNet-5 数字演示</a> · <a href="../课堂画面/2026-11-13/0068_t01-32-45_s005565.jpg">92:45 数据规模对照</a> · <a href="../课堂画面/2026-11-13/0069_t01-33-50_s005630.jpg">93:50 AlexNet 结构</a></p>
+<p><strong>怎样读 LeNet-5 原图。</strong> 这张结构图的输入标成 $32\times32$。第一组卷积得到 6 张 $28\times28$ 特征图，再下采样为 6 张 $14\times14$；后面的卷积产生 16 张 $10\times10$ 特征图，下采样成 16 张 $5\times5$。向右先看图的张数（通道），再看每张图的高宽（空间分辨率）。最后 10 个输出位置对应 10 个数字类别。<a href="../课堂画面/2026-11-13/0064_t01-20-10_s004810.jpg">80:10 原架构图</a></p></main></body></html>

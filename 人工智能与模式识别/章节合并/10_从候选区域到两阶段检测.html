@@ -1,9 +1,14 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10_从候选区域到两阶段检测 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="10_从候选区域到两阶段检测.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="10">10 · 从候选区域到两阶段检测</h3>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 · 从候选区域到两阶段检测 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="../%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="../%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="../%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="../%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="../%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="../%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="../%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="../%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="../%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="10_%E4%BB%8E%E5%80%99%E9%80%89%E5%8C%BA%E5%9F%9F%E5%88%B0%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%A3%80%E6%B5%8B.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h3 id="10">10 · 从候选区域到两阶段检测</h3>
+<!-- review-1219 -->
+<p><strong>第10～11周复习目标。</strong> R-CNN 家族、候选框回归、RoI、RPN 及检测评价。
+<a href="../期末考点与每周复习路线.html">本周的课堂依据与考点顺序</a> · <a href="../简答题操作过程核心清单.html">解答题与计算操作</a></p>
+<!-- /review-1219 -->
+
 <h4 id="_1">分类给整图标签，检测还要回答「在哪里、有几个」</h4>
 <p>同一幅图里有猫、狗和其他物体，分类器可以为整张图打分；检测器要为每个实例输出类别、位置框和分数。传统滑窗枚举位置和尺度，逐窗分类。课堂回顾 DPM 怎样用 HOG 描述局部外形，以及 Viola–Jones 的四个环节：Haar 矩形特征、积分图快速求区域和、Boosting 选择与组合弱分类器、级联尽早排除大量背景窗。可回看<a href="04_滤波分割与目标检测.html">滤波分割与目标检测</a>。（11/27 54:25–60:30）</p>
 <h4 id="r-cnn">R-CNN 先找可能的位置，再逐框识别</h4>
 <p>一张图用选择性搜索得到约 2,000 个候选区域。每框裁出并缩放到分类网络的输入尺寸，各自通过 CNN 提取特征，每个类别的线性 SVM 判断是否属于本类，并用边界框回归细化位置。候选区域是<strong>可能含有物体的位置</strong>，候选框的生成本身不给出具体类别。相邻候选常覆盖相同像素，逐框重新跑 CNN 造成大量重复工作。（66:00、67:25、81:10–87:50）</p>
-<p><a href="../课堂画面/2026-11-27/0034_t01-07-25_s004045.jpg" target="_blank" rel="noopener"><img alt="11/27 67:25，R-CNN 的区域、CNN 特征与分类" src="../课堂画面/2026-11-27/0034_t01-07-25_s004045.jpg" /></a></p>
+<p><img alt="11/27 67:25，R-CNN 的区域、CNN 特征与分类" src="../课堂画面/2026-11-27/0034_t01-07-25_s004045.jpg"></p>
 <p><strong>选择性搜索怎样合并。</strong> 先将图像初分割成许多小区域，每轮选择相似度最高的两个相邻区域合并，更新邻接关系和相似度。保留多轮合并所得区域的外接框，以覆盖不同尺度的物体。候选阶段追求较高召回率：若一个真实物体没有任何合适候选框，后面的分类器很难再找回它。（69:35–75:55）</p>
 <div class="table-scroll"><table>
 <thead>
@@ -26,22 +31,22 @@
 </tr>
 <tr>
 <td>大小</td>
-<td><span class="math-source">$1-(A_i+A_j)/A$</span>，<span class="math-source">$A$</span> 为整图面积</td>
+<td>$1-(A_i+A_j)/A$，$A$ 为整图面积</td>
 <td>面积和小的一对倾向先合并</td>
 </tr>
 <tr>
 <td>填充</td>
-<td><span class="math-source">$1-(B_{ij}-A_i-A_j)/A$</span>，<span class="math-source">$B_{ij}$</span> 为两区共同外接矩形面积</td>
+<td>$1-(B_{ij}-A_i-A_j)/A$，$B_{ij}$ 为两区共同外接矩形面积</td>
 <td>共同外框内空出的面积越小，填充得分越高</td>
 </tr>
 </tbody>
 </table></div>
 <p>原图区域互不重叠时可直接用上表的面积式。区分大小和填充：两个很小的区域可能隔开很大空隙，因此两种得分回答不同问题。贪心还要求候选的两个区域相邻。（75:55、78:00、79:00、80:00）</p>
 <h4 id="_2">预测框怎样学习移动和缩放</h4>
-<p>候选框用中心和宽高 <span class="math-source">$p=(p_x,p_y,p_w,p_h)$</span> 表示，真实框用 <span class="math-source">$g$</span> 表示，宽高须为正。平移按候选框尺寸归一化，缩放用对数编码：</p>
-<p><span class="math-source">$$t_x=(g_x-p_x)/p_w,\quad t_y=(g_y-p_y)/p_h,\quad t_w=\log(g_w/p_w),\quad t_h=\log(g_h/p_h).$$</span></p>
-<p><strong>配套演算。</strong> 设 <span class="math-source">$p=(50,40,20,10)$</span>，<span class="math-source">$g=(54,38,30,10)$</span>。则 <span class="math-source">$t_x=0.2,\ t_y=-0.2,\ t_w=\ln1.5,\ t_h=0$</span>。反解宽为 <span class="math-source">$20e^{\ln1.5}=30$</span>，中心横坐标为 <span class="math-source">$50+20\times0.2=54$</span>。若输入给的是左上/右下坐标，先换成中心和宽高。（82:00 课堂公式）</p>
-<p><a href="../课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg" target="_blank" rel="noopener"><img alt="11/27 82:00，位置回归的坐标与比值" src="../课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg" /></a></p>
+<p>候选框用中心和宽高 $p=(p_x,p_y,p_w,p_h)$ 表示，真实框用 $g$ 表示，宽高须为正。平移按候选框尺寸归一化，缩放用对数编码：</p>
+<p>$$t_x=(g_x-p_x)/p_w,\quad t_y=(g_y-p_y)/p_h,\quad t_w=\log(g_w/p_w),\quad t_h=\log(g_h/p_h).$$</p>
+<p><strong>配套演算。</strong> 设 $p=(50,40,20,10)$，$g=(54,38,30,10)$。则 $t_x=0.2,\ t_y=-0.2,\ t_w=\ln1.5,\ t_h=0$。反解宽为 $20e^{\ln1.5}=30$，中心横坐标为 $50+20\times0.2=54$。若输入给的是左上/右下坐标，先换成中心和宽高。（82:00 课堂公式）</p>
+<p><img alt="11/27 82:00，位置回归的坐标与比值" src="../课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg"></p>
 <p><strong>评价读数。</strong> IoU 是预测框和真实框交集面积除以并集面积，描述定位重叠。按指定 IoU 阈值、类别和匹配规则给预测标记正误，才能计算精确率、召回率。AP 综合一个类别在不同置信度阈值下的精确率–召回率表现；mAP 对各类 AP 取均值。课图给出的 31.4% 与 24.3% 是指定 ILSVRC2013 检测集的 mAP 对比。84:25 的图用 IoU 阈值 0.5 举例，0.3 的框定位未达标，0.7 的框定位达标。不同任务可规定不同阈值。仅知道某一个置信度阈值的精确率无法推出 AP。（86:15）</p>
 <h4 id="_3">三代检测器分别省掉哪一步</h4>
 <div class="table-scroll"><table>
@@ -74,8 +79,8 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>RoI pooling 怎样处理大小不同的框？</strong> 对每个候选在特征图上划出固定 <span class="math-source">$H\times W$</span> 个格，每格、每通道分别取最大值，得到 <span class="math-source">$C\times H\times W$</span> 的固定形状。这里固定的是输出的格数。共享整图卷积以后，不需要对约 2,000 个候选重复跑骨干，但仍要逐个读取 RoI 特征。（88:20–92:10）</p>
-<p><a href="../课堂画面/2026-11-27/0052_t01-28-20_s005300.jpg" target="_blank" rel="noopener"><img alt="11/27 88:20，Fast R-CNN 的共享卷积、RoI 池化与两个输出头" src="../课堂画面/2026-11-27/0052_t01-28-20_s005300.jpg" /></a></p>
-<p><strong>课堂图上的「为什么是 <span class="math-source">$2k$</span> 和 <span class="math-source">$4k$</span>」？</strong> 每个特征位置放 <span class="math-source">$k$</span> 个锚框，每个锚框在图示二分类实现里给前景、背景两个分数，合计 <span class="math-source">$2k$</span>。每框还预测横移、纵移、宽缩放、高缩放四个量，合计 <span class="math-source">$4k$</span>。课图用 3 种尺度配 3 种宽高比，所以 <span class="math-source">$k=9$</span>，对应 18 个分数、36 个回归量。检测头随后给出物体类别。四项训练损失来自 RPN 的二分类与框回归、检测头的类别预测与框回归。（94:30–94:40）</p>
-<p><a href="../课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg" target="_blank" rel="noopener"><img alt="11/27 94:30，锚框、分类与回归输出" src="../课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg" /></a></p>
-<p><a href="../回放笔记/2026-11-27_门控记忆、视觉注意力与目标检测.html">回到 11 月 27 日逐讲笔记</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p><strong>RoI pooling 怎样处理大小不同的框？</strong> 对每个候选在特征图上划出固定 $H\times W$ 个格，每格、每通道分别取最大值，得到 $C\times H\times W$ 的固定形状。这里固定的是输出的格数。共享整图卷积以后，不需要对约 2,000 个候选重复跑骨干，但仍要逐个读取 RoI 特征。（88:20–92:10）</p>
+<p><img alt="11/27 88:20，Fast R-CNN 的共享卷积、RoI 池化与两个输出头" src="../课堂画面/2026-11-27/0052_t01-28-20_s005300.jpg"></p>
+<p><strong>课堂图上的「为什么是 $2k$ 和 $4k$」？</strong> 每个特征位置放 $k$ 个锚框，每个锚框在图示二分类实现里给前景、背景两个分数，合计 $2k$。每框还预测横移、纵移、宽缩放、高缩放四个量，合计 $4k$。课图用 3 种尺度配 3 种宽高比，所以 $k=9$，对应 18 个分数、36 个回归量。检测头随后给出物体类别。四项训练损失来自 RPN 的二分类与框回归、检测头的类别预测与框回归。（94:30–94:40）</p>
+<p><img alt="11/27 94:30，锚框、分类与回归输出" src="../课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg"></p>
+<p><a href="../回放笔记/2026-11-27_门控记忆、视觉注意力与目标检测.html">回到 11 月 27 日逐讲笔记</a></p></main></body></html>

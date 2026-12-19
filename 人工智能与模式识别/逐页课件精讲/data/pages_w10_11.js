@@ -170,6 +170,7 @@
           src: "assets/slides_hd/w10_11_p012.jpg",
           title: "选择性搜索步骤 1：初始细分割（为什么必须先分细？）",
           level: "key",
+          reviewBasis: "11/27 72:25–94:49：选择性搜索、框回归、RoI 池化、RPN 及结构演变。",
           explainHtml: R`<p><strong>步骤 1</strong>：采用 Felzenszwalb 等人提出的基于图的分割算法，把原图过分割（over-segmentation）成密密麻麻的小区域（如图右花花绿绿的超像素块）。</p>
           <p><strong>核心思考（必懂）：为什么一开始非要切得这么碎，而不是直接切成几个大块？</strong></p>
           <p>因为选择性搜索的后续步骤<strong>只做“合并”、绝不做“拆分”</strong>！如果第一步就把人物衣服和身后的背景墙错误地划进了同一块，后面的所有合并迭代都永远无法再沿正确边缘把它们拆开，真实物体轮廓就彻底毁了。只有起点足够细碎，真实边界才会被保留在碎块缝隙里。</p>`,
@@ -299,6 +300,7 @@
           src: "assets/slides_hd/w10_11_p021.jpg",
           title: "R-CNN：边界框回归编解码公式与回归损失",
           level: "key",
+          reviewBasis: "11/27 72:25–94:49：选择性搜索、框回归、RoI 池化、RPN 及结构演变。",
           explainHtml: R`<p>为修正候选框的定位误差，把框统一写成<strong>「中心坐标 + 正宽高」</strong>形式：预测候选框 $p=(p_x,p_y,p_w,p_h)$，真实标注框 $g=(g_x,g_y,g_w,g_h)$。边界框回归并不直接拟合像素坐标，而是学习<strong>相对候选框的归一化偏移与对数缩放</strong>：</p>
           <p><strong>1. 编码（训练时的回归目标 $t$）：</strong></p>
           $$t_x = \frac{g_x - p_x}{p_w},\qquad t_y = \frac{g_y - p_y}{p_h},\qquad t_w = \log\!\left(\frac{g_w}{p_w}\right),\qquad t_h = \log\!\left(\frac{g_h}{p_h}\right)$$
@@ -311,7 +313,7 @@
             <li><strong>尺度不变性</strong>：中心平移量除以自身宽高 $p_w, p_h$，宽高取比值 $g_w/p_w$。大卡车偏 10 像素无关痛痒，远处小行人偏 10 像素就脱框了，归一化后大小目标落在同一数值尺度，网络更好收敛；</li>
             <li><strong>宽高恒正约束</strong>：对宽高比取自然对数后，模型输出的 $d_w(P), d_h(P)$ 可以取任意正负实数，解码时取 $\exp(\cdot)$ <strong>天然保证校正后的宽、高严格大于 0</strong>，不会冒出负宽高！</li>
           </ul>`,
-          noteHtml: R`<p><strong>手算代入演算（考场防错模板）：</strong>设候选框 $p=(50,40,20,10)$，真实框 $g=(54,38,30,10)$。编码目标为：$t_x=(54-50)/20=0.2$，$t_y=(38-40)/10=-0.2$，$t_w=\ln(30/20)=\ln 1.5$，$t_h=\ln(10/10)=0$。推理时若回归器准确输出 $d=t$，解码反解得 $G_x=20\times 0.2+50=54$，$G_y=10\times(-0.2)+40=38$，$G_w=20e^{\ln 1.5}=30$，$G_h=10e^0=10$，精准对齐真实框！<strong>提醒：</strong>做题前务必看清题目给的是「中心+宽高」还是「左上+右下」坐标，若是后者先转换再套公式。</p>`,
+          noteHtml: R`<p><strong>手算代入演算（坐标与计算步骤）：</strong>设候选框 $p=(50,40,20,10)$，真实框 $g=(54,38,30,10)$。编码目标为：$t_x=(54-50)/20=0.2$，$t_y=(38-40)/10=-0.2$，$t_w=\ln(30/20)=\ln 1.5$，$t_h=\ln(10/10)=0$。推理时若回归器准确输出 $d=t$，解码反解得 $G_x=20\times 0.2+50=54$，$G_y=10\times(-0.2)+40=38$，$G_w=20e^{\ln 1.5}=30$，$G_h=10e^0=10$，精准对齐真实框！<strong>提醒：</strong>做题前务必看清题目给的是「中心+宽高」还是「左上+右下」坐标，若是后者先转换再套公式。</p>`,
           teacher: [
             {
               time: "2026-11-27 82:00",
@@ -348,7 +350,7 @@
           title: "R-CNN 性能与检测评价指标（精确率、IoU、mAP）",
           level: "brief",
           explainHtml: R`<p>在 ILSVRC2013 检测测试集上，R-CNN 以 <strong>$31.4\%$ mAP</strong> 显著甩开第二名 OverFeat（$24.3\%$），正式确立深度学习在目标检测中的霸主地位。</p>
-          <p>顺手记住右侧三大高频评价指标：</p>
+          <p>理解右侧三项检测评价指标：</p>
           <ul>
             <li><strong>交并比</strong>：$\text{IoU} = \dfrac{\text{Area of Overlap}}{\text{Area of Union}}$，刻画预测框与真实框的重合程度；</li>
             <li><strong>精确率</strong>：$\text{Precision} = \dfrac{\text{TP}}{\text{TP}+\text{FP}}$，回答“检出来的框里有多少是真的”；</li>
@@ -380,7 +382,7 @@
           pdfPage: 27,
           src: "assets/slides_hd/w10_11_p027.jpg",
           title: "R-CNN 的三大硬伤：割裂训练、训练慢、推理慢",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>R-CNN 虽然拉高了精度，但在工程和架构上存在三个致命硬伤，直接催生了下一代 Fast R-CNN：</p>
           <ol>
             <li><strong>多阶段割裂训练、损失各算各的</strong>：
@@ -467,6 +469,7 @@
           src: "assets/slides_hd/w10_11_p033.jpg",
           title: "RoI 池化层手算图解：$8\times 8$ 特征图投影与分格取最大",
           level: "key",
+          reviewBasis: "11/27 72:25–94:49：选择性搜索、框回归、RoI 池化、RPN 及结构演变。",
           explainHtml: R`<p>盯着图中 $8\times 8$ 单通道特征图，把 RoI 池化的具体操作走一遍：</p>
           <ol>
             <li><strong>坐标投影</strong>：把原图候选框坐标按卷积骨干步幅缩小并取整，映射到特征图上得到一块局部区域（图中右下角被黑框圈出的 $5\times 7$ 彩色子区域）；</li>
@@ -565,9 +568,10 @@
           pageLabel: "p.40",
           pdfPage: 40,
           src: "assets/slides_hd/w10_11_p040.jpg",
-          title: "核心必考：9 个锚框与 RPN 为什么输出 2k 和 4k",
+          title: "重点练习：9 个锚框与 RPN 为什么输出 2k 和 4k",
           level: "key",
-          explainHtml: R`<p>本页两个红色大问号是两阶段检测最高频的必考题，必须脱口而出背后的物理含义：</p>
+          reviewBasis: "11/27 72:25–94:49：选择性搜索、框回归、RoI 池化、RPN 及结构演变。",
+          explainHtml: R`<p>这两个问题对应老师课堂上的 RPN 维度计算，先理解每个锚框要输出哪些数据：</p>
           <ul>
             <li><strong>为什么每个位置设 9 个锚框（$k=9$）？</strong>在特征图每个滑动窗口中心点，预设 <strong>3 种尺度</strong>（对应不同面积）× <strong>3 种宽高比</strong>（如 $1:1$、$1:2$、$2:1$），组合出 $k = 3 \times 3 = 9$ 个默认锚框，用最省事的模板覆盖高瘦行人、扁长汽车、方正标志等各类物体；</li>
             <li><strong>为什么分类支路（<code>cls layer</code>）输出 $2k$ 个分数？</strong>RPN 只做粗筛“框里有没有物体”，不细分猫狗人车——每个锚框只需要做<strong>前景（有物体）/ 背景（无物体）二分类</strong>，用 Softmax 输出 <strong>2 个得分</strong>，因此 $k$ 个锚框共输出 <strong>$2k$ 个得分</strong>（$k=9$ 时为 $2\times 9 = 18$）；</li>
@@ -604,8 +608,8 @@
           pdfPage: 42,
           src: "assets/slides_hd/w10_11_p042.jpg",
           title: "区域建议网络（RPN）核心三步骤",
-          level: "key",
-          explainHtml: R`<p>把 RPN 的工作流浓缩成简答必背的三句话：</p>
+          level: "normal",
+          explainHtml: R`<p>按这三个步骤理解 RPN 如何产生候选框：</p>
           <ol>
             <li><strong>生成锚框</strong>：在共享特征图的每个空间位置预设 $k$ 个不同尺度与宽高比的锚框；</li>
             <li><strong>前/背景二分类</strong>：预测每个锚框属于前景（含物体）还是背景（不含物体）的得分；</li>
@@ -686,8 +690,9 @@
           pageLabel: "p.49",
           pdfPage: 49,
           src: "assets/slides_hd/w10_11_p049.jpg",
-          title: "三代检测器核心对比总表（期末简答必背）",
+          title: "三代检测器核心对比总表（结构关系与作用）",
           level: "key",
+          reviewBasis: "11/27 72:25–94:49：选择性搜索、框回归、RoI 池化、RPN 及结构演变。",
           explainHtml: R`<p>本页表格是 R-CNN 家族的终极考点浓缩，建议把前三大核心差异直接背熟：</p>
           <table>
             <thead>
@@ -701,7 +706,7 @@
               <tr><td><strong>VOC 2012 mAP</strong></td><td>53.3%</td><td>65.7%</td><td><strong>67.0%</strong></td></tr>
             </tbody>
           </table>`,
-          noteHtml: R`<p><strong>考场简答满分框架：</strong>只要题目问“R-CNN、Fast R-CNN、Faster R-CNN 有何区别与演进关系”，按<strong>「① 候选框由谁给、② CNN 卷积算几次、③ 分类回归是否端到端联合训练」</strong>三条答下来，逻辑滴水不漏！</p>`
+          noteHtml: R`<p><strong>结构对比的答题思路：</strong>只要题目问“R-CNN、Fast R-CNN、Faster R-CNN 有何区别与演进关系”，按<strong>「① 候选框由谁给、② CNN 卷积算几次、③ 分类回归是否端到端联合训练」</strong>三条答下来，就能说明各代网络的主要变化。</p>`
         },
         {
           id: "w10_11-p050",
@@ -718,7 +723,7 @@
           pdfPage: 51,
           src: "assets/slides_hd/w10_11_p051.jpg",
           title: "Mask R-CNN：Faster R-CNN + RoI 全卷积掩码分支",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>目标检测只能画粗糙矩形框，若想精确抠出每个目标的像素轮廓（<strong>实例分割</strong>，不仅分出类别，还把同类的不同个体分开），Mask R-CNN 给出了极其简洁优雅的升级方案：</p>
           <p><strong>核心公式：Mask R-CNN = Faster R-CNN + 并行作用于 RoI 的全卷积网络（FCN）</strong></p>
           <ul>
@@ -805,6 +810,7 @@
           src: "assets/slides_hd/w10_11_p058.jpg",
           title: "YOLOv1（You Only Look Once）：把检测变成一次回归",
           level: "key",
+          reviewBasis: "12/04 07:45–34:15、55:25–60:20：YOLO 输出、锚框聚类与 DETR。",
           explainHtml: R`<p>Faster R-CNN 虽提速到 0.2 秒（5 fps），但因为仍保留“先提候选再逐框池化”的两阶段流水线，依旧跑不到实时视频帧率。YOLOv1 给出的破局方案极其果断——<strong>只看一次（You Only Look Once）</strong>：</p>
           <ul>
             <li><strong>核心范式</strong>：彻底删掉候选区域生成步骤，将整个目标检测直接建模为<strong>单一回归问题</strong>——整张图只跑一次神经网络，直接从像素一步输出全部边界框坐标与类别概率；</li>
@@ -817,9 +823,10 @@
           pageLabel: "p.59",
           pdfPage: 59,
           src: "assets/slides_hd/w10_11_p059.jpg",
-          title: "核心必考：YOLOv1 输入输出张量维度 S×S×(5B+C)",
+          title: "重点练习：YOLOv1 输入输出张量维度 S×S×(5B+C)",
           level: "key",
-          explainHtml: R`<p>对着右图蓝、橙、绿彩色向量块，逐维拆懂 YOLOv1 必考的输出张量公式：</p>
+          reviewBasis: "12/04 07:45–34:15、55:25–60:20：YOLO 输出、锚框聚类与 DETR。",
+          explainHtml: R`<p>对着右图蓝、橙、绿彩色向量块，逐维拆懂 YOLOv1 的输出张量公式：</p>
           $$S \times S \times (5B + C)$$
           <ul>
             <li><strong>空间网格 $S \times S$</strong>：输入图像均分为 $S \times S$ 个单元格；</li>
@@ -909,8 +916,9 @@
           src: "assets/slides_hd/w10_11_p065.jpg",
           title: "YOLOv2 尺寸聚类：用 1−IoU 做 K-Means 学出先验锚框",
           level: "key",
+          reviewBasis: "12/04 07:45–34:15、55:25–60:20：YOLO 输出、锚框聚类与 DETR。",
           explainHtml: R`<p>Faster R-CNN 的 9 个锚框尺寸是人工拍脑袋设计的，未必契合当前数据集的真实长宽比分布。YOLOv2 改为<strong>数据驱动的锚框先验</strong>——直接对训练集的全部真实边界框宽高做 <strong>K-Means 聚类</strong>！</p>
-          <p><strong>核心必考：为什么聚类距离定义成 $d(\text{box}, \text{centroid}) = 1 - \text{IoU}(\text{box}, \text{centroid})$，而不用普通的欧氏距离？</strong></p>
+          <p><strong>理解锚框形状聚类为何使用 $d(\text{box}, \text{centroid}) = 1 - \text{IoU}(\text{box}, \text{centroid})$，而不用普通的欧氏距离？</strong></p>
           <ul>
             <li>普通欧氏距离按像素差值平方算误差，大框随便差几十像素就会主导距离，导致聚类中心严重偏向大物体、冷落小物体；</li>
             <li>而 <strong>$1 - \text{IoU}$ 与边界框的绝对尺度无关</strong>，直接反映两个框形状的重叠契合度，确保大小物体都能聚出贴合数据分布的先验模板，让网络起步就更容易收敛出准确预测！</li>
@@ -944,7 +952,7 @@
           pdfPage: 67,
           src: "assets/slides_hd/w10_11_p067.jpg",
           title: "YOLOv3 渐进式三大改进：Darknet-53、多尺度 FPN、逻辑回归",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>YOLOv3 没有另起炉灶，而是精准吸纳当时视觉界最成熟的三大技术，把单阶段检测打磨成了经典工业基线：</p>
           <ol>
             <li><strong>Darknet-53 残差骨干网络</strong>：把 YOLOv2 的 Darknet-19 升级加深为 53 层卷积并引入 ResNet 风格的<strong>残差跳连</strong>，特征提取能力大幅跃升，同时计算效率远高于同档次 ResNet-101/152；</li>
@@ -957,8 +965,8 @@
           pageLabel: "p.68",
           pdfPage: 68,
           src: "assets/slides_hd/w10_11_p068.jpg",
-          title: "YOLOv1 / v2 / v3 三代全面对比总表（期末简答必背）",
-          level: "key",
+          title: "YOLOv1 / v2 / v3 三代全面对比总表（结构关系与作用）",
+          level: "normal",
           explainHtml: R`<p>一表看清经典三代 YOLO 的步步进化，简答对比题直接照此作答：</p>
           <table>
             <thead>
@@ -1002,7 +1010,7 @@
           pdfPage: 71,
           src: "assets/slides_hd/w10_11_p071.jpg",
           title: "YOLO-World 核心思想：将词表与检测器解耦",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>怎么让轻量级 YOLO 也能认识训练时没见过的新词？YOLO-World 做了最关键的一次范式松绑——<strong>将词表（Vocabulary）与检测器彻底解耦</strong>：</p>
           <ul>
             <li><strong>传统分类头</strong>：把区域视觉特征映射到固定 $C$ 个预定义类别槽位；</li>
@@ -1118,6 +1126,7 @@
           src: "assets/slides_hd/w10_11_p080.jpg",
           title: "DETR [ECCV2020] 核心原理：集合预测与二分图一对一匹配",
           level: "key",
+          reviewBasis: "12/04 07:45–34:15、55:25–60:20：YOLO 输出、锚框聚类与 DETR。",
           explainHtml: R`<p>无论是两阶段 Faster R-CNN 还是早期单阶段 YOLO，都离不开两块手工打补丁的“拐杖”：<strong>锚框（Anchor）</strong>（预设框）和 <strong>NMS（非极大值抑制）</strong>（把同一物体周围堆叠的几十个重复框删剩一个）。</p>
           <p><strong>DETR（DEtection TRansformer，ECCV 2020）</strong>把常规 CNN 特征提取与 Transformer 编解码器结合，直接把目标检测重塑为<strong>集合预测问题（Direct Set Prediction）</strong>——让模型一次吐出最终不重复的检测结果集合！</p>
           <p><strong>凭什么不用 NMS 也不会出重复框？靠二分图最小代价一对一匹配（Bipartite Matching）：</strong></p>
@@ -1182,8 +1191,8 @@
           pageLabel: "p.84",
           pdfPage: 84,
           src: "assets/slides_hd/w10_11_p084.jpg",
-          title: "DETR 的三大核心优点（期末简答必背）",
-          level: "key",
+          title: "DETR 的三大核心优点（结构关系与作用）",
+          level: "normal",
           explainHtml: R`<p>相比两阶段 R-CNN 和经典 YOLO，DETR 带来的范式红利浓缩为三条核心优点：</p>
           <ol>
             <li><strong>真正的端到端训练与推理</strong>：彻底摆脱锚框生成、手工正负样本分配以及推理期繁琐的 <strong>NMS 后处理</strong>，从图像输入一步直接得到最终检测集合；</li>
@@ -1205,7 +1214,7 @@
             <li><strong>缺少锚框提供的显式空间先验</strong>：模型仍需依赖前置 CNN 与外加位置编码获取空间结构，从零学习目标定位效率偏低；</li>
             <li><strong>对小物体的检测表现不够好</strong>：受限于自注意力的平方计算开销，原始 DETR 难以直接在高分辨率浅层特征图上运行，导致小目标 $\text{AP}_S$ 明显偏弱。</li>
           </ol>`,
-          noteHtml: R`<p><strong>考场对比速答思路：</strong>把三大检测范式放一起问优缺点时——① <strong>Faster R-CNN</strong>：两阶段精度稳、小目标好，但速度慢且依赖锚框与 NMS；② <strong>YOLO 系列</strong>：单阶段极快实时、工程生态强（且已发展出开放词表 YOLO-World/YOLOE），早期小目标与定位偏弱靠多尺度 FPN 补齐；③ <strong>DETR</strong>：集合预测 + 二分图匹配彻底端到端去锚框去 NMS，大目标全局推理强，但注意力算力大、训练慢、原始小目标偏弱。</p>`
+          noteHtml: R`<p><strong>检测架构的比较维度：</strong>把三大检测范式放一起问优缺点时——① <strong>Faster R-CNN</strong>：两阶段精度稳、小目标好，但速度慢且依赖锚框与 NMS；② <strong>YOLO 系列</strong>：单阶段极快实时、工程生态强（且已发展出开放词表 YOLO-World/YOLOE），早期小目标与定位偏弱靠多尺度 FPN 补齐；③ <strong>DETR</strong>：集合预测 + 二分图匹配彻底端到端去锚框去 NMS，大目标全局推理强，但注意力算力大、训练慢、原始小目标偏弱。</p>`
         },
         {
           id: "w10_11-p086",
@@ -1232,6 +1241,7 @@
           src: "assets/slides_hd/w10_11_extra_yolo10.jpg",
           title: "12/04 课堂 10 分原题：城市路口 YOLO 候选阈值权衡与紧急制动判断",
           level: "key",
+          reviewBasis: "12/04 61:58–95:12：老师说明期末考题风格并组织分组讨论。",
           explainHtml: R`<p><strong>原题场景还原：</strong>智能汽车接近城市路口，下表为 YOLO 尚未按阈值过滤的单帧候选结果。<strong>筛选规则：置信度 $\ge$ 阈值时保留</strong>（仅比较 $0.50$ 与 $0.30$，其余筛选条件不变）：</p>
           <table>
             <thead>
@@ -1244,7 +1254,7 @@
               <tr><td><strong>D</strong></td><td>路边广告牌中的人物图案</td><td>行人</td><td>$0.36$</td><td><strong>非真实行人（背景误报源！）</strong></td></tr>
             </tbody>
           </table>
-          <p><strong>三问满分作答拆解（严格对标 4 分 + 3 分 + 3 分采分点）：</strong></p>
+          <p><strong>三问参考解答（严格对标 4 分 + 3 分 + 3 分采分点）：</strong></p>
           <ol>
             <li><strong>比较检测结果（4 分）</strong>：先明确真实目标为 A、B、C，D 是虚假干扰图案。
               <ul>
@@ -1266,7 +1276,7 @@
               </ul>
             </li>
           </ol>`,
-          noteHtml: R`<p><strong>考场满分答题模板：</strong>遇到同类“表格 + 阈值 + 车辆决策” 10 分大题，务必按三步走：① 先在草稿纸逐行标清每个候选是「真实目标」还是「干扰误报」并盯紧不等号是 $\ge$ 还是 $&gt;$；② 第 2 问一定落回本例的 <strong>C（收益：找回遮挡行人）</strong>与 <strong>D（代价：引入广告误报引发幽灵刹车）</strong>双面作答；③ 第 3 问先给明确结论“不能”，再说清检测与规划决策的边界，并列出至少两项具体物理运动量（相对距离、相对速度、预计轨迹等）。</p>`,
+          noteHtml: R`<p><strong>课堂场景题的答题顺序：</strong>遇到同类“表格 + 阈值 + 车辆决策” 10 分大题，务必按三步走：① 先在草稿纸逐行标清每个候选是「真实目标」还是「干扰误报」并盯紧不等号是 $\ge$ 还是 $&gt;$；② 第 2 问一定落回本例的 <strong>C（收益：找回遮挡行人）</strong>与 <strong>D（代价：引入广告误报引发幽灵刹车）</strong>双面作答；③ 第 3 问先给明确结论“不能”，再说清检测与规划决策的边界，并列出至少两项具体物理运动量（相对距离、相对速度、预计轨迹等）。</p>`,
           teacher: [
             {
               time: "2026-12-04 62:00–95:12",

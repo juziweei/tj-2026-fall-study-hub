@@ -84,7 +84,7 @@ window.AI_DATA.formulas = [
     name: "混淆矩阵四大评价指标（Accuracy / Precision / Recall / $F_1$）",
     math: "$$\\text{Acc} = \\frac{TP+TN}{TP+TN+FP+FN}, \\quad P = \\frac{TP}{TP+FP}, \\quad R = \\frac{TP}{TP+FN}, \\quad F_1 = \\frac{2PR}{P+R}$$",
     symbols: "$TP$ 真正例（预测正、实际正），$FP$ 假正例（误报），$FN$ 假负例（漏检），$TN$ 真负例。",
-    condition: "分类器与目标检测性能评测必考计算题，常结合自动驾驶行人检测场景考取舍。",
+    condition: "分类和目标检测中的指标计算，可结合课堂的行人检测场景分析阈值取舍。",
     trap: "精准率 $P$ 分母是“预测为正的总数”（防误报）；召回率 $R$ 分母是“实际为正的总数”（防漏检）。自动驾驶行人检测宁可略多误报也要保高召回率 $R$。"
   },
   {
@@ -148,7 +148,7 @@ window.AI_DATA.formulas = [
     name: "YOLO v1 网格输出张量维度",
     math: "$$\\text{Output Shape} = S \\times S \\times (B \\times 5 + C)$$",
     symbols: "$S\\times S$ 为网格划分数，$B$ 为每个网格预测的边界框个数，每个框含 5 个量 $(x, y, w, h, \\text{Conf})$，$C$ 为目标总类别数。",
-    condition: "YOLO 单阶段检测必考维度计算题（原论文 $S=7, B=2, C=20 \\Rightarrow 7\\times 7\\times 30$）。",
+    condition: "YOLO 单阶段检测的课堂输出维度计算（原论文 $S=7, B=2, C=20 \\Rightarrow 7\\times 7\\times 30$）。",
     trap: "YOLO v1 中每个网格只输出<strong>一套</strong> $C$ 维类别概率（不是每个框一套！），因此当两个小目标中心落在同一个格子里时，YOLO v1 只能预测一个类别，对密集小目标表现较弱。"
   },
   {

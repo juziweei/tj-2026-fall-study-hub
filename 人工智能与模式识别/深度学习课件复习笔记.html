@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深度学习课件复习笔记 · 人工智能与模式识别</title><link rel="stylesheet" href="阅读资源/style.css"><link rel="stylesheet" href="阅读资源/katex/katex.min.css"><script defer src="阅读资源/katex/katex.min.js"></script><script defer src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E8%AF%BE%E4%BB%B6%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h1 id="912">深度学习课件复习笔记 · 第9～12周</h1>
+<p>课堂、原课件与书面随堂测试交叉核对。先读第九周第16页网络架构总览，再顺着实际计算担任什么任务去学各个网络。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>课件页</th>
+<th>复习内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第9周 15–16、20页</td>
+<td>损失、七种架构关系、Sigmoid 反向传播</td>
+</tr>
+<tr>
+<td>第9周 24–27页</td>
+<td>CNN 局部连接、卷积尺寸与参数、池化矩阵、LeNet</td>
+</tr>
+<tr>
+<td>第9周 29–35页</td>
+<td>AlexNet 的任务规模、结构与技术含义，理解性复习</td>
+</tr>
+<tr>
+<td>第9周 38–42、50、57、65–68页</td>
+<td>ResNet、RNN、LSTM 与注意力，按原图和公式理解</td>
+</tr>
+<tr>
+<td>第10～11周 12、21、33、40、49、59页</td>
+<td>候选框、框回归、RoI、RPN、检测器比较、YOLO输出</td>
+</tr>
+<tr>
+<td>第12周 9–13、24、30、34页</td>
+<td>上采样、转置卷积、最大反池化、分割结构、Dice</td>
+</tr>
+<tr>
+<td>第12周 40–43、48、57、65、67页</td>
+<td>Segmenter 与书面测试 SAM 工程应用所对应的页</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-cnnresnetrnn">第 9 周｜神经网络架构、CNN、ResNet、RNN、注意力</h3>
+<p><strong>课堂依据</strong>：11 月 13 日 49:45–52:50 激活函数，61:40–68:40 损失与架构总览，73:00–90:55 反向传播、卷积与池化；11 月 20 日 03:15–19:40 ResNet，25:55–29:50 再次展示七种架构，35:10 起展开 RNN，94:30 期末提示；11 月 27 日 04:55–10:05 LSTM/GRU，20:05–29:15 自注意力。</p>
+<h4 id="_1">先掌握网络结构之间的关系</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>内部如何计算</th>
+<th>主要作用及关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLP / FFNN</td>
+<td>每层对上一层输出做全连接加权、激活</td>
+<td>学习非线性映射，可用于分类/回归，也可构成其他网络的预测头</td>
+</tr>
+<tr>
+<td>CNN</td>
+<td>卷积核只连接局部邻域，在不同空间位置共享权重；池化可缩小特征图</td>
+<td>学习空间特征；LeNet、AlexNet、ResNet 都是它的发展或实例</td>
+</tr>
+<tr>
+<td>ResNet</td>
+<td>卷积分支学习修正量 $F(x)$，捷径传递 $x$，相加为 $H(x)=F(x)+x$</td>
+<td>降低深层网络拟合恒等映射的难度，也给梯度提供直接路径</td>
+</tr>
+<tr>
+<td>RNN</td>
+<td>本时刻输入和上一时刻隐藏状态一起计算新状态</td>
+<td>学习时间序列的关联；LSTM 和 GRU 是门控改进</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>遗忘门控制旧记忆，输入门写入新内容，输出门控制隐藏输出</td>
+<td>改善长期信息记忆；需要熟悉单元图及公式</td>
+</tr>
+<tr>
+<td>Encoder-Decoder</td>
+<td>输入经过编码形成表征，解码器据此生成目标输出</td>
+<td>翻译、图像分割等；编码器和解码器可以由 CNN、RNN、Transformer 等构成</td>
+</tr>
+<tr>
+<td>Transformer / ViT</td>
+<td>各位置通过 Q、K 匹配生成权重，对 V 加权求和</td>
+<td>建立不同位置或图块的全局关联；ViT 将图像划块用于注意力建模</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td>编码输入并用解码器重建输入本身</td>
+<td>从重建误差中学习表征，可用无人工类别标签数据训练</td>
+</tr>
+<tr>
+<td>GAN</td>
+<td>生成器产生样本，判别器区分真实与生成样本，两个网络相互反馈</td>
+<td>学习生成逼真数据；其生成器和判别器可使用 CNN 等网络</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="cnn">CNN、激活函数与训练</h4>
+<p>ReLU 是激活函数 $a=\max(0,z)$。当加权结果为 3 时输出 3，为 −2 时输出 0；正半轴导数为 1，有利于梯度通过。Sigmoid 将输出压到 0～1，其导数 $y(1-y)$ 可用于手算反传。分类常用交叉熵 $-\log_2p_y$，回归常用平方误差。</p>
+<p>卷积输出高宽用 $\lfloor(H+2P-K)/S\rfloor+1$ 分别计算，输入高宽记为 $H,W$，$K$ 为窗口边长、$P$ 为每侧填充、$S$ 为步长。含偏置的普通卷积参数量 $(K^2C_{in}+1)C_{out}$。每个普通卷积核跨越全部输入通道，空间位置共享权重；卷积核个数就是输出通道数。池化也按窗口移动位置计算高宽，逐通道取最大或平均值。</p>
+<p>LeNet 是手写数字分类的 CNN；AlexNet 保留同样的基本结构，并使用 5 个卷积层与 3 个全连接层面向大规模自然图像分类。层数更多表示特征经历更多次计算与组合。Dropout 在训练时随机屏蔽部分神经元的输出，以减轻过拟合。重叠最大池化使用窗口大于步长的最大值操作。大规模训练数据提供更多图像例子，GPU 将大量矩阵和卷积运算并行执行。教师实际重点讲了任务规模、结构与竞赛表现，其他技术按计算含义理解。</p>
+<h4 id="resnet">ResNet 和序列模型</h4>
+<p>普通深层网络可能出现训练误差和测试误差同时高于浅层网络的现象，老师称之为深层退化问题。把浅层权重复制到深网对应层、新增层实现恒等映射，可构造一个等效解；残差连接把目标表示写成 $H(x)=x+F(x)$，目标为恒等映射时只需学习 $F(x)\approx0$。</p>
+<p>RNN 按时间更新 $h_t=\tanh(W_xx_t+W_hh_{t-1}+b)$。LSTM 的两条线是记忆 $c_t$ 和隐藏输出 $h_t$：</p>
+<p>$$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\quad h_t=o_t\odot\tanh(c_t).$$</p>
+<p>注意力中的 Q 是当前位置查询，K 用于算匹配分数，V 是待汇总的内容；对分数做 Softmax 后，用得到的权重加权各 V。ViT 先将图片分块、转成向量，结合位置编码再进入 Transformer。</p>
+<p><strong>优先掌握</strong>：架构总览与组合关系（老师复习了两次），Sigmoid 反传、卷积与池化计算，ResNet 退化曲线和残差公式，LSTM 图与两个更新式，自注意力课堂六词加权操作。AlexNet 实验数字、研究论文和架构发展背景了解。<a href="章节合并/07_深度学习基础与卷积网络.html">CNN 与 MLP</a> · <a href="章节合并/08_残差学习、循环网络与识别决策.html">ResNet 与 RNN</a> · <a href="章节合并/09_序列记忆与视觉注意力.html">LSTM 与注意力</a></p>
+<h3 id="1011-r-cnnyolodetr">第 10～11 周｜目标检测：R-CNN、YOLO、DETR</h3>
+<p><strong>课堂依据</strong>：11 月 27 日 53:25–94:49 从分类过渡到目标检测，72:25–81:10 选择性搜索，82:00 框回归，88:20 RoI 池化，94:30 RPN 输出；12 月 4 日 13:05 YOLOv1 维度，31:45–39:10 YOLOv2/v3，55:25 DETR，62:00–95:12 城市路口课堂题。</p>
+<p>目标检测要预测每个对象的类别和位置框。两阶段检测先产生可能有物体的候选框，再做具体类别判定和位置修正；单阶段 YOLO 由整图特征直接预测结果；DETR 通过目标查询产生预测集合并在训练时和真实目标一对一匹配。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>网络</th>
+<th>从哪里得到框</th>
+<th>怎样共享计算 / 输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-CNN</td>
+<td>选择性搜索</td>
+<td>每个候选区域分别 CNN 提特征，分类和回归</td>
+</tr>
+<tr>
+<td>Fast R-CNN</td>
+<td>选择性搜索</td>
+<td>整图先卷积一次，RoI 池化把不同大小区域变成固定尺寸特征</td>
+</tr>
+<tr>
+<td>Faster R-CNN</td>
+<td>RPN 从共享特征图产生候选</td>
+<td>检测头继续分类与框回归；每位置 k 个锚框，分类 $2k$、框偏移 $4k$</td>
+</tr>
+<tr>
+<td>Mask R-CNN</td>
+<td>Faster R-CNN 的候选</td>
+<td>增加分割分支，输出每个目标的像素掩码</td>
+</tr>
+<tr>
+<td>YOLOv1</td>
+<td>整图网格直接预测</td>
+<td>每格 B 个框各有5个量，另有 C 个类别分数，输出 $S\times S\times(5B+C)$</td>
+</tr>
+<tr>
+<td>DETR</td>
+<td>查询向量经解码器产生框</td>
+<td>训练时二分匹配预测与真值，减少重复检测</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>IoU 为两个框交集面积除以并集面积。框回归根据候选框尺寸学习中心偏移和宽高比，理解这四个回归量的几何含义。</li>
+<li>RoI 池化对投影到特征图的候选区域按固定分格、逐通道取最大值，让不同大小候选输入相同维度的分类/回归头。</li>
+<li>课堂 YOLOv1：$S=7,B=2,C=20$，输出 $7\times7\times30=1470$；RPN 若每位置 9 个锚框则分类 18、回归 36。</li>
+<li>路口课堂题：根据置信度阈值确定保留框，再表明真实身份和是否漏检/误检，比较安全代价，并说明还需要距离、相对速度、是否在行驶路径上等信息辅助制动决策。</li>
+</ul>
+<p><strong>优先掌握</strong>：上述各代结构的候选来源与计算区别，IoU/框回归/RoI/RPN，YOLO 输出维度和 12/04 课堂题。开放词汇与版本演进按理解复习。<a href="章节合并/10_从候选区域到两阶段检测.html">两阶段检测</a> · <a href="章节合并/12月复习_人工智能与模式识别.html">12 月检测与分割</a></p>
+<h3 id="12-u-net">第 12 周｜图像分割、上采样、转置卷积和 U-Net</h3>
+<p><strong>课堂依据</strong>：12 月 11 日 12:00–24:40 三种上采样操作与转置卷积，27:55–54:10 FCN、SegNet、U-Net，57:10–61:15 Dice，61:15–81:00 与 89:10 后 Transformer 分割；81:46–87:08 明确示范期末解答题。</p>
+<p>语义分割为每个像素预测类别，因此网络需要同时提取目标语义并恢复空间分辨率。编码器通过卷积与下采样从原始图像提取特征，解码器再将较小特征图放大并生成像素类别。</p>
+<ul>
+<li>最近邻用距离最近的输入像素值填充输出位置；双线性插值按四个相邻值的距离权重求和；插零是在输入行列间插入零值。三者都是具体的空间位置操作。</li>
+<li>最大反池化利用编码时记录的极大值位置，把低分辨率特征值放回指定位置，其余位置补零。</li>
+<li>转置卷积用可学习的卷积核把低分辨率特征放大。对每个输入数值，将它乘卷积核投放到输出区域，重叠位置相加。按课堂 $3\times3$、核 $2\times2$、步长 2、填充 0 示例，输出 $6\times6$，中间插零网格为 $5\times5$。</li>
+<li>FCN 将传统全连接分类头改为卷积预测；SegNet 保存池化极大值索引辅助解码；U-Net 把同尺度编码特征与解码特征拼接，融合浅层定位细节与深层类别信息；V-Net 将相关思想推广到体数据。</li>
+<li>Dice $=2|P\cap T|/(|P|+|T|)$，IoU $=|P\cap T|/(|P|+|T|-|P\cap T|)$。课堂配套题中预测面积80、真值100、交集60，Dice 为 $2/3$，IoU 为 $1/2$。</li>
+</ul>
+<p>书面随堂测试第 11 题还考查 SAM（分割一切模型）：理解图像编码器对同一图像一次编码并缓存、提示编码器处理用户输入、轻量掩码解码器依据提示与图像表征输出候选掩码；一个点含义不明确时可以返回不同粒度的候选；红外图像与自然 RGB 训练数据统计分布不同，可通过领域适配和更准确的空间提示改善。此题是书面测试的 20 分主观题，按试题三问练习。</p>
+<p><strong>第一优先</strong>：按课堂要求写出转置卷积实际放大步骤、中间网格及结果，并练 SAM 书面应用题。<strong>第二优先</strong>：其他上采样与反池化、各分割网络的空间恢复方式、U-Net 跳跃连接、Dice/IoU 指标及 Segmenter 与 CNN 的特点。有关 SAM 的其余架构与实验细节按题目所需理解。<a href="章节合并/12月复习_人工智能与模式识别.html">第12周详细笔记</a></p></main></body></html>

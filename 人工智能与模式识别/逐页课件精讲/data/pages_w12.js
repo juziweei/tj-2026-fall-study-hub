@@ -18,7 +18,7 @@
           src: "assets/slides_hd/w12_p001.jpg",
           title: "课程封面：人工智能与模式识别（第十二周）",
           level: "skip",
-          explainHtml: R`<p>第十二周课程封面页（授课教师：张元建）。本讲系统覆盖<strong>图像到图像编解码网络、上采样与转置卷积、经典语义分割架构（FCN / SegNet / U-Net / V-Net）、纯 Transformer 分割（Segmenter）以及分割一切基础模型（SAM）</strong>，对应期末高频解答题与第 12 周随堂测试全部 11 题。</p>`
+          explainHtml: R`<p>第十二周课程封面页（授课教师：张元建）。本周课件具有图像到图像的编解码、上采样与转置卷积、FCN / SegNet / U-Net / V-Net、Transformer 分割与 SAM 扩展。课堂期末示范集中于上采样和转置卷积的操作步骤。</p>`
         },
         {
           id: "w12-p002",
@@ -36,7 +36,8 @@
           pdfPage: 3,
           src: "assets/slides_hd/w12_p003.jpg",
           title: "深度学习七大架构全景：监督学习与无监督学习",
-          level: "normal",
+          level: "key",
+          reviewBasis: "12/11 00:00–05:25 与 11/20 25:55–29:50：回顾网络架构总览。",
           explainHtml: R`<p>本页把整门课见过的 7 类深度学习架构按“是否需要人工标注真值（Ground Truth）”分成左右两大阵营，并用<strong>两个红框</strong>锁定本讲的主角：</p>
           <ul>
             <li><strong>监督学习（1–5）</strong>：包含前馈神经网络（1）、卷积神经网络（2）、循环神经网络（3）、<strong>编码器—解码器架构（4，红框重点）</strong>以及视觉 Transformer（5）。其中第 4 类接收图像/文本经编码器压成表征，再由解码器还原为等尺寸预测图，正是语义分割的标准骨架。</li>
@@ -83,6 +84,7 @@
           src: "assets/slides_hd/w12_p007.jpg",
           title: "自编码器：无监督学习低维表征与预训练微调范式",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p>本页讲透<strong>自编码器（Autoencoder）</strong>的核心思想及“无标注数据怎么变废为宝”的工程套路：</p>
           <ul>
             <li><strong>结构与目标</strong>：由对称的<strong>编码器（Encoder）</strong>和<strong>解码器（Decoder）</strong>组成，中间窄颈部就是浓缩后的<strong>低维潜空间表征（Latent space Representation）</strong>。训练时不需要任何人工类别标签，只要求重建输出图像与原始输入图像的像素误差尽可能小——因为中间通道很窄，网络被迫丢弃冗余噪声、只保留最本质的结构特征才能还原原图。</li>
@@ -113,6 +115,7 @@
           src: "assets/slides_hd/w12_p009.jpg",
           title: "上采样方法：插零（钉床法）、最近邻插值与双线性插值",
           level: "key",
+          reviewBasis: "12/11 12:00–26:25、81:46–87:08：上采样、反池化、转置卷积及期末解答题示范。",
           explainHtml: R`<p>本页展示三种<strong>不需要学习参数、按固定数学规则直接放大</strong>的上采样方法（以 $2\times 2 \to 4\times 4$ 放大 2 倍为例）：</p>
           <ol>
             <li><strong>插零法（Bed of Nails，钉床法，左图）</strong>：把输入 $2\times 2$ 的 4 个值 <code>1, 2, 3, 4</code> 分别钉在输出四个 $2\times 2$ 子块的左上角，其余位置一律补 <code>0</code>。输出极度稀疏，像满是空洞的钉板，后面必须配合卷积层把空位填实。</li>
@@ -136,6 +139,7 @@
           src: "assets/slides_hd/w12_p010.jpg",
           title: "上采样技术：最大反池化（Max Unpooling）",
           level: "key",
+          reviewBasis: "12/11 12:00–26:25、81:46–87:08：上采样、反池化、转置卷积及期末解答题示范。",
           explainHtml: R`<p>插零法总是傻傻地把数值放在每个 $2\times 2$ 子块的左上角，完全忘了特征原本出现在哪儿；<strong>最大反池化（Max Unpooling）</strong>的巧思就是：<strong>编码器做最大池化时顺手把最大值的位置坐标记下来，解码器放大时按原坐标物归原位！</strong></p>
           <ul>
             <li><strong>左半（编码器最大池化 + 记索引）</strong>：$4\times 4$ 特征图分成四个 $2\times 2$ 区域，分别挑出最大值：蓝格 <code>5</code>（右下）、紫格 <code>6</code>（左上）、绿格 <code>7</code>（左下）、粉格 <code>8</code>（右下），输出 $2\times 2$ 的 <code>[[5,6],[7,8]]</code>，并把这 4 个彩色坐标作为<strong>池化索引（Pooling Indices）</strong>存起来传给对称的解码层。</li>
@@ -150,6 +154,7 @@
           src: "assets/slides_hd/w12_p011.jpg",
           title: "上卷积（转置卷积）层：可学习的上采样与 5×5 → 6×6",
           level: "key",
+          reviewBasis: "12/11 12:00–26:25、81:46–87:08：上采样、反池化、转置卷积及期末解答题示范。",
           explainHtml: R`<p>前面几种方法要么是写死的数学插值，要么只能按索引填零。如果我们希望网络在反向传播中<strong>自己学会怎么把小特征图变成高分辨率细节</strong>，就要请出深度学习里最常用的可学习上采样层——<strong>转置卷积（Transposed Convolution，课件中又称上卷积 Up-convolution）</strong>。</p>
           <ul>
             <li><strong>看懂本页 $5\times 5 \to 6\times 6$ 构造过程</strong>：输入为粉色 $5\times 5$，卷积核为绿色 $2\times 2$，转置卷积步幅 $s=1$、填充 $p=0$。
@@ -176,6 +181,7 @@
           src: "assets/slides_hd/w12_p012.jpg",
           title: "转置卷积核心考题：3×3 → 6×6（核 2×2，步幅 2）三步拆解",
           level: "key",
+          reviewBasis: "12/11 12:00–26:25、81:46–87:08：上采样、反池化、转置卷积及期末解答题示范。",
           explainHtml: R`<p><strong>全课最重要、期末解答题点名示范的一页！</strong>把输入 $3\times 3$、卷积核 $k=2\times 2$、转置卷积步幅 $s=2$、转置卷积填充 $p=0$ 一步步彻底算透，顺手把课件两道思考题与随堂测试 14 分简答题全拿下：</p>
           <ol>
             <li><strong>第一步：原像素间插零 + 外围补零，构造中间网格（回答思考题 1 &amp; 2 与简答第①问）</strong>
@@ -197,7 +203,7 @@
                 <li><strong>最终输出尺寸</strong>：用 $2\times 2$ 核、步幅 $s'=1$ 在 $7\times 7$ 上做无填充标准卷积：
                   $$H_{\text{out}} = \frac{7 - 2}{1} + 1 = 6 \implies 6\times 6$$
                 </li>
-                <li><strong>通用转置卷积公式复核</strong>（记住这条公式考场 3 秒验算）：
+                <li><strong>通用转置卷积公式复核</strong>（用于核对输出尺寸）：
                   $$H_{\text{out}} = (H_{\text{in}} - 1)\times s - 2p + k = (3 - 1)\times 2 - 0 + 2 = 6$$
                   （含膨胀率 $d$ 与输出填充 $a$ 时为 $(H_{\text{in}}-1)s - 2p + d(k-1) + a + 1$。）
                 </li>
@@ -220,6 +226,7 @@
           src: "assets/slides_hd/w12_p013.jpg",
           title: "转置卷积的手算捷径：2×2 → 3×3 逐像素乘核投放与重叠相加",
           level: "key",
+          reviewBasis: "12/11 12:00–26:25、81:46–87:08：上采样、反池化、转置卷积及期末解答题示范。",
           explainHtml: R`<p>如果考题给你具体数字矩阵让你手算转置卷积的输出结果，用这页的<strong>“逐像素乘核投放 + 重叠相加”法</strong>比画中间网格还快十倍，而且和上页方法数学上完全等价！看图里的 $2\times 2 \to 3\times 3$ 实操（核 $2\times 2$、步幅 $s=1$、填充 $p=0$）：</p>
           <ul>
             <li><strong>输入矩阵</strong>：$\begin{bmatrix} 0 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}$，<strong>卷积核</strong>：$\begin{bmatrix} 0 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}$，输出尺寸 $(2-1)\times 1 + 2 = 3\times 3$。</li>
@@ -253,6 +260,7 @@
           src: "assets/slides_hd/w12_p015.jpg",
           title: "语义分割的定义：像素级分类且不区分同类不同实例",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p>这一页定死了<strong>语义分割（Semantic Segmentation）</strong>的两个核心定义要点，看右图两只牛（<code>Cow</code>）最直观：</p>
           <ul>
             <li><strong>像素级密集分类</strong>：给输入图像中的每一个像素分配一个语义类别标签（如左图猫 <code>Cat</code>、天空 <code>Sky</code>、草地 <code>Grass</code>、树 <code>Trees</code>）；</li>
@@ -279,6 +287,7 @@
           src: "assets/slides_hd/w12_p017.jpg",
           title: "全卷积网络（FCN）：全连接换卷积，整图一次前向输出 c×h×w",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p><strong>全卷积网络（Fully Convolutional Network, FCN）</strong>是深度学习语义分割的开山鼻祖，它用一招极其优雅的改造彻底干掉了滑动窗口的重复计算：</p>
           <ul>
             <li><strong>核心改造（见左上棕色框与左下箭头）</strong>：传统分类 CNN（如 LeNet/VGG）末端接的是<strong>全连接层（FC）</strong>，会把二维特征图硬压成一维向量，空间位置全毁，只输出 $c\times 1$ 的整图类别得分。FCN 将末尾的全连接层全部<strong>等价替换为卷积层</strong>，让整张网络从头到尾保留二维空间拓扑结构，输出直接变成 <strong>$c\times h\times w$</strong> 的三维空间类别得分图（$c$ 为类别数，$h\times w$ 为空间分辨率，如 PASCAL VOC 的 21 类）。</li>
@@ -367,12 +376,13 @@
           src: "assets/slides_hd/w12_p024.jpg",
           title: "SegNet 与 FCN 深度对比：传池化索引 vs 传完整特征图",
           level: "key",
-          explainHtml: R`<p><strong>必考架构对比图！</strong>把左右两张小方格图逐格看清，就能秒懂为什么 SegNet 在车端嵌入式设备里既省显存又能保住清晰边界：</p>
+          reviewBasis: "12/11 35:25–54:10、57:10–61:15：解码方式、U-Net 与 Dice。",
+          explainHtml: R`<p><strong>观察两种解码方式的课堂对比图。</strong>把左右两张小方格图逐格看清，可以理解为什么 SegNet 在车端嵌入式设备里既省显存又能保住清晰边界：</p>
           <ul>
             <li><strong>左图 SegNet（传索引 + 最大反池化 + 卷积稠密化）</strong>：编码端只向解码端传递极其轻量的<strong>最大池化位置索引（Max-pooling Indices）</strong>（每个 $2\times 2$ 窗口仅需 2 bit 记下 4 个位置之一）。解码端拿到 $2\times 2$ 的 <code>a, b, c, d</code> 后，直接按索引放进 $4\times 4$ 的准确原位、其余填 0，再过<strong>可训练卷积滤波器（Convolution with trainable decoder filters）</strong>把稀疏特征图变为稠密特征图。</li>
             <li><strong>右图 FCN（转置卷积放大 + 存全量编码特征图相加）</strong>：一方面用转置卷积（Deconvolution）把 <code>a, b, c, d</code> 放大为 $x_1\dots x_{16}$；另一方面为了救边界，必须把编码器里整张高分辨率<strong>完整特征图</strong>（经降维得 $y_1\dots y_{16}$）全部缓存在显存里，然后做逐像素相加（<code>+</code>）。</li>
           </ul>
-          <p><strong>一语道破胜负：</strong>保存 2 bit 的位置索引比保存成百上千通道的 32 位浮点完整特征图省了海量显存与内存带宽，同时又把高频边缘的位置精准锁死在解码器里！</p>`,
+          <p><strong>两种解码信息的区别：</strong>保存 2 bit 的位置索引比保存成百上千通道的 32 位浮点完整特征图省了海量显存与内存带宽，同时又把高频边缘的位置精准锁死在解码器里！</p>`,
           noteHtml: R`<p><strong>【第 12 周随堂测试 · 单选 3 真题对标】</strong>车端算力与显存受限时，SegNet 相比 FCN 既能大幅节省显存占用又能较好保留边缘位置的关键设计是：<strong>仅传递编码阶段的最大池化索引，在解码阶段利用索引进行最大反池化，再接可训练卷积层实现特征稠密化</strong>（而非保存并传递编码器的完整高分辨率特征图）。</p>`,
           quizIds: ["q-w12-03"]
         },
@@ -439,8 +449,9 @@
           pageLabel: "p.30",
           pdfPage: 30,
           src: "assets/slides_hd/w12_p030.jpg",
-          title: "U-Net 核心灵魂：同尺度跳跃连接（Copy & Crop）",
+          title: "U-Net 核心结构：同尺度跳跃连接（Copy & Crop）",
           level: "key",
+          reviewBasis: "12/11 35:25–54:10、57:10–61:15：解码方式、U-Net 与 Dice。",
           explainHtml: R`<p>图中从左半编码器横跨到右半解码器的四条<strong>灰色水平箭头（<code>copy and crop</code>）</strong>，正是 U-Net 精准分割的灵魂所在：</p>
           <ul>
             <li><strong>怎么连？通道拼接（Concatenation）</strong>：把左半编码器每一级在池化之前保留的<strong>高分辨率浅层特征图</strong>直接复制裁剪对齐，与右半解码器上采样后的<strong>深层语义特征图</strong>沿<strong>通道维度拼接在一起</strong>（注意不是像 FCN 那样直接相加，拼接完整保留了全部浅层通道，比如 <code>512 + 512 = 1024</code>），再送入后续 $3\times 3$ 卷积充分融合。</li>
@@ -495,8 +506,9 @@
           pageLabel: "p.34",
           pdfPage: 34,
           src: "assets/slides_hd/w12_p034.jpg",
-          title: "V-Net 破局利器：Dice 相似系数（DSC）与 Dice 损失函数",
+          title: "V-Net 分割评价指标：Dice 相似系数（DSC）与 Dice 损失函数",
           level: "key",
+          reviewBasis: "12/11 35:25–54:10、57:10–61:15：解码方式、U-Net 与 Dice。",
           explainHtml: R`<p>为了治好极端类别不平衡的顽疾，V-Net 引入了直接度量<strong>前景集合重叠度</strong>的 <strong>Dice 相似系数（Dice Similarity Coefficient, DSC）</strong> 及其对应损失函数：</p>
           $$\text{DSC} = \frac{2\,|X \cap Y|}{|X| + |Y|}, \qquad L_{\text{DSC}} = 1 - \text{DSC}$$
           <p>其中 $X$ 表示模型预测的前景像素（或体素）集合，$Y$ 表示真实标注的前景集合（课件图里分母简记为 $|X+Y|$，即两者像素个数之和 $|X|+|Y|$）。</p>
@@ -562,6 +574,7 @@
           src: "assets/slides_hd/w12_p038.jpg",
           title: "U-Net 深度实验核心结论：网络并非越深越好",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p>由上页消融数据一锤定音得出两条核心结论，同时引出多尺度融合思想（如 U-Net++）：</p>
           <ul>
             <li><strong>不同数据集对各层特征的依赖程度不同</strong>：小而规整、高度依赖局部纹理边缘的目标（如细胞核）在较浅深度（<code>L³</code>）表现最优；需要大范围上下文理解的复杂结构（如 EM）才更受益于深层语义（<code>L⁴</code>）。</li>
@@ -598,6 +611,7 @@
           src: "assets/slides_hd/w12_p040.jpg",
           title: "纯 Transformer 语义分割（Segmenter）架构图解",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p>传统 CNN（FCN / U-Net / DeepLab）靠局部小卷积核一层层慢慢扩大感受野；<strong>Segmenter</strong> 走了一条彻底抛弃卷积的<strong>纯 Transformer 路线</strong>，顺着架构图从左到右把数据流看透：</p>
           <ol>
             <li><strong>图像切块与嵌入（左侧）</strong>：把输入图像切分成互不重叠的小图像块（Patch），经展平与线性投影（<code>Flatten and Project</code>）变成粉色 <code>Patch embedding</code>，再加上紫色 <code>Position embedding</code> 保留每个块在原图里的二维坐标；</li>
@@ -650,6 +664,7 @@
           src: "assets/slides_hd/w12_p043.jpg",
           title: "经典对决：Segmenter（Transformer）vs DeepLabv3+（CNN）",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版原题所涉概念；结合12/11分割课堂录音复习。",
           explainHtml: R`<p>本页把纯 Transformer 分割代表 <strong>Segmenter</strong> 与经典卷积/空洞卷积分割霸主 <strong>DeepLabv3+</strong> 放在 ADE20K（左）和 <strong>Cityscapes 城市道路（右）</strong> 上同台 PK，两种架构的底层基因差异在放大框里暴露无遗：</p>
           <ul>
             <li><strong>DeepLabv3+（CNN 架构优势）：物体局部边界通常更清晰</strong>。卷积核天然自带强烈的局部空间归纳偏置，对精细边缘（如右图交通信号灯、路牌和行人轮廓）刻画得更锐利；但因为局部视野受限，遇到画面里占比很大的物体（如右上方大型公交车车头）或杂乱局部区域时，容易出现“车头一半判成公交、一半误判成建筑/卡车”的内部割裂。</li>
@@ -691,7 +706,8 @@
           pdfPage: 47,
           src: "assets/slides_hd/w12_p047.jpg",
           title: "分割一切模型（SAM）简介：三大支柱全景",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>就像大语言模型通过“提示词（Prompt）”实现对各种新 NLP 任务的零样本泛化一样，Meta AI 提出 <strong>SAM</strong>，旨在打造计算机视觉领域的<strong>通用图像分割基础模型</strong>。底部三联图勾勒出整篇工作的三大支柱（接下来 p.48–p.54 会逐块高亮放大）：</p>
           <ul>
             <li><strong>(a) 任务（Task）</strong>：设计“可提示分割（Promptable Segmentation）”预训练任务；</li>
@@ -706,6 +722,7 @@
           src: "assets/slides_hd/w12_p048.jpg",
           title: "SAM 任务定义：可提示分割与稀疏/密集两类提示",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版第11题（20分）的SAM工程应用，包括模块分工、提示及红外场景适配。",
           explainHtml: R`<p>聚焦三联图左块 <strong>(a) Task</strong>。SAM 把“分割一切”转化为一个极其清晰的接口规范：<strong>只要给出一张图和任意分割提示，哪怕这个提示有歧义（比如只点了一个点，没说清楚是要整个物体还是局部零件），模型也必须返回一个有效的分割掩码！</strong></p>
           <p>支持的两大类提示务必记牢（后面提示编码器按这两类分路处理）：</p>
           <ul>
@@ -719,7 +736,8 @@
           pdfPage: 49,
           src: "assets/slides_hd/w12_p049.jpg",
           title: "SAM 架构的三大硬性工程要求",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>聚焦三联图中块 <strong>(b) Model</strong>。为了真正胜任交互式标注与通用零样本下游任务，SAM 在动手画架构前立下了三条硬指标：</p>
           <ol>
             <li><strong>兼容多种灵活提示</strong>（点、框、掩码、文本随时组合）；</li>
@@ -734,7 +752,8 @@
           pdfPage: 50,
           src: "assets/slides_hd/w12_p050.jpg",
           title: "SAM 架构导览（一）：提示编码器（Prompt Encoder）",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>高亮图中央左侧的紫色模块 <strong><code>prompt encoder</code></strong>，它负责把花样繁多的用户提示翻译成解码器能读懂的向量：</p>
           <ul>
             <li><strong>点和框</strong>：用空间<strong>位置编码</strong>加上代表提示类型（如前景点 / 背景点 / 框左上角 / 框右下角）的<strong>可学习嵌入</strong>；</li>
@@ -748,7 +767,8 @@
           pdfPage: 51,
           src: "assets/slides_hd/w12_p051.jpg",
           title: "SAM 架构导览（二）：图像编码器（Image Encoder）",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>高亮图中央右侧最大的绿色模块 <strong><code>image encoder</code></strong>。它是整个 SAM 里参数量最重、算力消耗最大的核心骨干，采用经过<strong>掩码自编码器（MAE）自监督预训练的视觉 Transformer（ViT）</strong>，并做最小改动以适配高分辨率图像输入（$1024\times 1024$），输出高维空间图像嵌入（Image Embedding）。</p>
           <p>关键工程设计伏笔：虽然它很重，但<strong>同一张图片不管交互多少次，图像编码器只需要在最开始跑一次！</strong></p>`
         },
@@ -758,7 +778,8 @@
           pdfPage: 52,
           src: "assets/slides_hd/w12_p052.jpg",
           title: "SAM 架构导览（三）：轻量级掩码解码器（Lightweight Mask Decoder）",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>高亮图顶部的橙色红框模块 <strong><code>lightweight mask decoder</code></strong>。它的任务是把图像编码器吐出的图像嵌入、提示编码器吐出的提示嵌入，以及可学习输出词元高效地汇总，映射为最终的像素级分割掩码。</p>
           <p>为了让交互快到飞起，它极其精简——底层只用了 <strong>2 层改进型 Transformer 解码器模块 + 动态掩码预测头</strong>（具体细节见 p.62）。</p>`
         },
@@ -769,6 +790,7 @@
           src: "assets/slides_hd/w12_p053.jpg",
           title: "SAM 架构总览收束：三大模块的协同关系",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>架构导览收尾过渡页，完整定格 SAM 三模块分工图：底部左右两路（<code>prompt encoder</code> 与 <code>image encoder</code>）各自编码后汇入顶部的 <code>lightweight mask decoder</code>，输出 <code>valid mask</code>。架构定型后，下一个决定成败的问题就是：<strong>去哪找足够庞大且多样的掩码数据来训练它？</strong></p>`
         },
         {
@@ -778,6 +800,7 @@
           src: "assets/slides_hd/w12_p054.jpg",
           title: "SAM 训练数据引擎三阶段闭环与 SA-1B 数据集",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>聚焦三联图右块 <strong>(c) Data</strong>。互联网上没有现成的十亿级分割标注库，Meta 团队于是打造了一个<strong>“模型标数据 → 数据训更强模型”滚雪球式的数据引擎（Data Engine）</strong>，分三阶段完成：</p>
           <ol>
             <li><strong>第一阶段 · 模型辅助人工标注</strong>：标注员在浏览器里点选目标，早期版 SAM 实时辅助生成粗掩码供人快速微调修正，大幅提速并积累第一桶高质量数据；</li>
@@ -791,7 +814,8 @@
           pdfPage: 55,
           src: "assets/slides_hd/w12_p055.jpg",
           title: "SAM 核心逻辑三问三答总括",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>这一页用极简的“三问三答”把 SAM 成功实现零样本泛化的底层铁三角钉死在脑子里，答论述题极适合当开篇总起：</p>
           <ul>
             <li><strong>什么任务能实现零样本泛化？</strong>——可通过提示指定目标的分割任务（Promptable Segmentation）；</li>
@@ -805,7 +829,8 @@
           pdfPage: 56,
           src: "assets/slides_hd/w12_p056.jpg",
           title: "SAM 端到端推理流水线与“剪刀”多粒度歧义输出",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>本页用一张非常经典的<strong>剪刀图</strong>把 SAM 的完整前向流与<strong>多掩码歧义消解</strong>可视化出来：</p>
           <ul>
             <li><strong>前向数据流</strong>：原图送入 <code>image encoder</code> 生成 <code>image embedding</code>；若有密集 <code>mask</code> 提示，经 <code>conv</code> 后直接与图像嵌入做逐元素相加（$\oplus$）；稀疏提示（<code>points</code> / <code>box</code> / <code>text</code>）经 <code>prompt encoder</code> 编码，一同送入 <code>mask decoder</code>。</li>
@@ -819,6 +844,7 @@
           src: "assets/slides_hd/w12_p057.jpg",
           title: "SAM 实时交互标注的秘密：重型编码一次缓存 + 轻量解码毫秒响应",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版第11题（20分）的SAM工程应用，包括模块分工、提示及红外场景适配。",
           explainHtml: R`<p><strong>直接拆解随堂测试应用题第 11 题第①问的核心原理图！</strong>为什么一个基于重型 ViT-H（6.36 亿参数）的大模型，居然能在普通网页浏览器里做到“点一下鼠标几乎零延迟出掩码”？秘密全在这张左右解耦图底部的两个数字里：</p>
           <ul>
             <li><strong>左侧重型 <code>Image encoder</code>（GPU <code>@.15s</code>，约 150 毫秒）</strong>：参数极庞大，负责把高分辨率整图编码成 <code>Embedding</code>。但它<strong>与用户的交互提示完全无关</strong>，因此对每一张待标注图像<strong>只需要在服务器 GPU 上运行一次，把生成的图像嵌入直接缓存起来</strong>即可！</li>
@@ -832,7 +858,8 @@
           pdfPage: 58,
           src: "assets/slides_hd/w12_p058.jpg",
           title: "图像编码器内部结构：MAE 预训练的视觉 Transformer（ViT）",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>展开 SAM 图像编码器的内部积木：它沿用标准 <strong>ViT</strong> 结构（切分图像块 → 展平线性投影 + 位置编码 → 堆叠 $L$ 层由 LayerNorm、Multi-Head Attention、MLP 和残差连接构成的 Transformer Encoder 模块），关键是用 <strong>MAE（Masked Autoencoder，掩码自编码器）</strong>做过大规模自监督预训练。</p>
           <p>用 MAE 预训练的好处在于：MAE 在预训练阶段要根据可见图像块把被遮住的 75% 区域还原出来，天然强迫 ViT 学到极细腻的局部几何纹理与全局结构关联，比仅用分类标签预训练的骨干更适合像素级分割任务。</p>`
         },
@@ -842,7 +869,8 @@
           pdfPage: 59,
           src: "assets/slides_hd/w12_p059.jpg",
           title: "提示编码器双支路总览：稀疏嵌入拼接 vs 密集掩码选择",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>一张结构图看清提示编码器内部的两条并行支路：</p>
           <ul>
             <li><strong>左支路（<code>Sparse_Embeddings</code>，稀疏提示）</strong>：点提示走 <code>Embed_Points</code>，框提示走 <code>Embed_Boxes</code>（文本走 CLIP），全部按词元序列拼接（<code>Cat</code>）成稀疏提示向量集合送给解码器做交叉注意力；</li>
@@ -855,7 +883,8 @@
           pdfPage: 60,
           src: "assets/slides_hd/w12_p060.jpg",
           title: "提示编码器细节（一）：点与框的“位置编码 + 可学习嵌入”表示",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>细看稀疏几何提示（点和框）是怎么变成高维向量的（记住“<strong>坐标编码 + 身份标签嵌入相加</strong>”的统一套路）：</p>
           <ul>
             <li><strong>点提示（Point）</strong>：先把点的二维坐标送入高斯随机傅里叶位置编码（左下图的 <code>pos_encod_gaus_mat</code> 矩阵乘法，右图热力图展示了不同空间位置编码值的周期变化），再根据这个点是<strong>“前景点（我要它）”还是“背景点（排除它）”</strong>挑选对应的可学习类别嵌入，两者逐元素相加（<code>+</code>）。</li>
@@ -868,7 +897,8 @@
           pdfPage: 61,
           src: "assets/slides_hd/w12_p061.jpg",
           title: "提示编码器细节（二）：CLIP 文本编码与掩码卷积下采样",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>补全另外两种提示的内部处理流水线：</p>
           <ul>
             <li><strong>文本提示（Text）</strong>：直接复用现成的 <strong>CLIP</strong> 多模态预训练文本编码器，将自然语言短语（如 <code>"a wheel"</code>、<code>"a wiper"</code>）投影到与视觉对齐的语义嵌入空间；</li>
@@ -882,6 +912,7 @@
           src: "assets/slides_hd/w12_p062.jpg",
           title: "轻量级掩码解码器内部：两层双向交叉注意力与双头输出",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>把橙色框里的<strong>轻量级掩码解码器（Mask Decoder）</strong>彻底拆开看透——它虽然只有 <strong>2 层（图中央 <code>×2</code>）</strong>，设计却极为精巧：</p>
           <ol>
             <li><strong>两路输入</strong>：上方是 $256\times 64\times 64$ 的图像嵌入；下方是提示词元（<code>prompt tokens</code>）拼接上几个可学习的输出词元（<code>output tokens</code>，包含用于生成多粒度掩码的词元和用于预测 IoU 分数的词元）。</li>
@@ -901,6 +932,7 @@
           src: "assets/slides_hd/w12_p063.jpg",
           title: "SAM 全自动全景分割可视化图集（一）：中低密度场景",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>展示 SA-1B / SAM 全自动分割在中低目标密度场景下的实拍效果（从上到下每图约 <code>&lt;50</code>、<code>50–100</code>、<code>100–200 masks</code>），涵盖航拍海面、游乐场、集市摊位与货车。无需任何预设类别清单，SAM 就能把场景中大到天空地面、小到货箱水果逐一抠出干净掩码。</p>`
         },
         {
@@ -910,6 +942,7 @@
           src: "assets/slides_hd/w12_p064.jpg",
           title: "SAM 全自动全景分割可视化图集（二）：超高密度场景",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>上一页图集的极端加压版（每图包含 <code>200–300</code>、<code>300–400</code> 乃至 <code>&gt;400 masks</code>）：超市货架上的数百个商品盒、熙熙攘攘的集市商品与密密麻麻的玩具都能被清晰分离开，直观印证了 SA-1B 十亿掩码数据的惊人覆盖密度。</p>`
         },
         {
@@ -919,6 +952,7 @@
           src: "assets/slides_hd/w12_p065.jpg",
           title: "SAM 实验精析：汽车“雨刮器+点提示”纠偏与单点多粒度歧义消解",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版第11题（20分）的SAM工程应用，包括模块分工、提示及红外场景适配。",
           explainHtml: R`<p><strong>直接命中第 12 周随堂测试应用题第 11 题第②问的原图！</strong>把左右两半图的实验现象和工程解法吃透：</p>
           <ul>
             <li><strong>左半图 · 汽车细粒度部件分割与“雨刮器误分”纠偏</strong>：
@@ -935,7 +969,7 @@
               </ul>
             </li>
           </ul>`,
-          noteHtml: R`<p><strong>【第 12 周随堂测试 · 应用 11 第②问满分模板】</strong>遇到“智能汽车部件分割只输文本‘雨刮器’误把车窗立柱标出怎么办，以及 SAM 如何处理单点歧义”时，分两步答满：① <strong>纠偏办法</strong>：在文本提示基础上，在目标雨刮器上<strong>补充一个前景点提示（或结合框/负点提示）</strong>，以精确空间坐标消除纯文本的视觉混淆；② <strong>单点歧义处理</strong>：SAM 掩码解码器针对单点提示会<strong>同时预测 3 个不同语义粒度（整体、部分、局部子部件）的候选掩码并附带 IoU 置信度评分</strong>，从而自然化解层级歧义。</p>`,
+          noteHtml: R`<p><strong>【第12周随堂测试第11题第（2）问】</strong>遇到“智能汽车部件分割只输文本‘雨刮器’误把车窗立柱标出怎么办，以及 SAM 如何处理单点歧义”时，分两步回答：① <strong>纠偏办法</strong>：在文本提示基础上，在目标雨刮器上<strong>补充一个前景点提示（或结合框/负点提示）</strong>，以精确空间坐标消除纯文本的视觉混淆；② <strong>单点歧义处理</strong>：SAM 掩码解码器针对单点提示会<strong>同时预测 3 个不同语义粒度（整体、部分、局部子部件）的候选掩码并附带 IoU 置信度评分</strong>，从而自然化解层级歧义。</p>`,
           quizIds: ["q-w12-11"]
         },
         {
@@ -944,7 +978,8 @@
           pdfPage: 66,
           src: "assets/slides_hd/w12_p066.jpg",
           title: "SAM 缩放规律：数据量、模型参数量与提示点数对精度的影响",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>通过 23 个零样本分割基准的平均 mIoU 曲线，验证视觉基础模型的<strong>缩放规律（Scaling Law）</strong>与交互收益：</p>
           <ul>
             <li><strong>左图（训练数据规模与交互点数）</strong>：训练图从 <code>0.1M</code> 增至 <code>1M</code> 再到 <code>11M</code>，所有曲线稳步上升（1M 已释放大部分红利，11M 进一步巩固泛化）；同时每多给几个点提示（<code>2 points → 3 points → 5 points</code>），零样本 mIoU 从约 70 一路飙升至 82 以上，说明少量人工点交互就能带来极高回报。</li>
@@ -958,6 +993,7 @@
           src: "assets/slides_hd/w12_p067.jpg",
           title: "SAM 在医学/非自然域图像中的局限与改进（迁移至车载红外夜视）",
           level: "key",
+          reviewBasis: "第12周随堂测试学生版第11题（20分）的SAM工程应用，包括模块分工、提示及红外场景适配。",
           explainHtml: R`<p><strong>基础模型不是万能银弹！</strong>这页柱状图横跨 X-ray、肝脏 LiTS、心脏 ACDC、脑瘤 BraTS、胰腺 Pancreas 等 12 个医学影像数据集，把 5 种专用医学 U-Net 变体（蓝绿色高柱）与 3 种零样本 SAM（<code>SAM</code> / <code>SAM-Points</code> / <code>SAM-Boxes</code>，黄橙红矮柱）拉到同一起跑线——结果触目惊心：<strong>在几乎全部任务上，零样本 SAM 的 Dice 精度都远低于专用模型</strong>（胰腺上甚至跌到 0.1 以下）。</p>
           <p>把课件右侧的两个红字大问彻底答透，同时直接迁移到智能汽车<strong>车载红外夜视灰阶图像</strong>场景（二者痛点完全同源）：</p>
           <ol>
@@ -976,7 +1012,7 @@
               </ul>
             </li>
           </ol>`,
-          noteHtml: R`<p><strong>【第 12 周随堂测试 · 应用 11 第③问满分模板】</strong>题目把本页医学影像局限巧妙迁移到了<strong>智能汽车红外夜视灰阶图像</strong>上——作答只需按本页两段逻辑展开：<strong>① 原因</strong>紧扣“自然光 RGB vs 红外灰阶的域偏移 + 夜间低对比度弱纹理模糊边界 + 缺乏车载热成像领域语义先验”；<strong>② 改进</strong>答齐“红外领域微调 / LoRA-Adapter 适配 + 引入目标检测框/多点负点提示 + 离线微调 SAM 自动标注/知识蒸馏轻量专用 U-Net 上车”三板斧，稳拿满分！</p>`,
+          noteHtml: R`<p><strong>【第12周随堂测试第11题第（3）问】</strong>题目把本页医学影像局限巧妙迁移到了<strong>智能汽车红外夜视灰阶图像</strong>上——作答只需按本页两段逻辑展开：<strong>① 原因</strong>紧扣“自然光 RGB vs 红外灰阶的域偏移 + 夜间低对比度弱纹理模糊边界 + 缺乏车载热成像领域语义先验”；<strong>② 改进</strong>答齐“红外领域微调 / LoRA-Adapter 适配 + 引入目标检测框/多点负点提示 + 离线微调 SAM 自动标注/知识蒸馏轻量专用 U-Net 上车”等针对性措施。</p>`,
           quizIds: ["q-w12-11"]
         },
         {
@@ -985,7 +1021,8 @@
           pdfPage: 68,
           src: "assets/slides_hd/w12_p068.jpg",
           title: "第十二周知识全景小结",
-          level: "normal",
+          level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>一页清单收束全课脉络，正好当考前默写目录：<strong>自编码器</strong>（无监督表征预训练）→ <strong>上采样四大技法</strong>（插零 / 插值 / 最大反池化 / 转置卷积）→ <strong>语义分割演进</strong>（滑动窗口 → FCN → SegNet → U-Net/V-Net &amp; Dice → 纯 Transformer Segmenter）→ <strong>实例分割</strong>（Mask R-CNN，区分同类个体）→ <strong>基础模型 SAM</strong>（提示编码 + 缓存图像编码 + 两层解码 + 多掩码消歧 + 领域局限与微调）。</p>`
         },
         {
@@ -995,6 +1032,7 @@
           src: "assets/slides_hd/w12_p069.jpg",
           title: "典型应用（一）：自动驾驶环境感知",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>展示语义分割在智能网联汽车中的核心落地场景：逐像素精确分割前方可行驶路面、车道线、车辆、行人、护栏与人行道，为车辆局部避障、变道决策与轨迹规划提供稠密空间感知输入。</p>`
         },
         {
@@ -1004,6 +1042,7 @@
           src: "assets/slides_hd/w12_p070.jpg",
           title: "典型应用（二）：医学图像分割",
           level: "brief",
+          reviewBasis: "第十二周课件扩展；SAM 书面随堂测试第11题关联页已标为优先复习。此页按题目需要了解。",
           explainHtml: R`<p>展示脑部 MRI 切片中的灰质、白质与脑脊液精细分割。像素/体素级分割是肿瘤体积定量测量、手术路径导航与放射治疗靶区勾画的核心支撑技术（也是 U-Net / V-Net / Dice 损失诞生的主战场）。</p>`
         },
         {

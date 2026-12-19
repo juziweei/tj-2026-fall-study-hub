@@ -1,61 +1,66 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05_特征提取与降维 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="05_特征提取与降维.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="05">05 · 特征提取与降维</h3>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>05 · 特征提取与降维 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="../%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="../%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="../%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="../%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="../%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="../%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="../%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="../%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="../%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="05_%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96%E4%B8%8E%E9%99%8D%E7%BB%B4.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h3 id="05">05 · 特征提取与降维</h3>
+<!-- review-1219 -->
+<p><strong>第7周复习目标。</strong> LBP 位序、BoW 公共词典、PCA 贡献率及 PCA/LDA 的关系。
+<a href="../期末考点与每周复习路线.html">本周的课堂依据与考点顺序</a> · <a href="../简答题操作过程核心清单.html">解答题与计算操作</a></p>
+<!-- /review-1219 -->
+
 <h4 id="_1">为什么不总是直接使用全部像素</h4>
 <p>原始图像维度高，可能包含大量背景、噪声和与任务无关的变化。特征提取把原始观测变成更适合比较、分类或检索的表示；降维减少表示的分量数量。特征不必是人能直接命名的“眼睛”“鼻子”，也可以是纹理统计、视觉词频或线性投影坐标。（10/30 09:32–19:45）</p>
 <p>LBP 描述局部灰度次序，BoW 统计局部模式出现的频次，PCA 寻找方差大的投影方向，LDA 借助类别标签寻找判别方向。它们处理的信息和学习目标不同，不是可以不加区别互相替换的四个“分类器”。</p>
 <h4 id="lbp">LBP：把邻域与中心的关系编码</h4>
-<p>对一个中心灰度 <span class="math-source">$g_c$</span>，选取周围 <span class="math-source">$P$</span> 个采样点 <span class="math-source">$g_p$</span>。将邻居与中心比较，得到二进制位，再按约定的顺序赋予权重：</p>
-<p><span class="math-source">$$\operatorname{LBP}_{P,R}=\sum_{p=0}^{P-1}s(g_p-g_c)2^p,\qquad s(t)=\begin{cases}1,&amp;t\geq0\\0,&amp;t&lt;0\end{cases}$$</span></p>
+<p>对一个中心灰度 $g_c$，选取周围 $P$ 个采样点 $g_p$。将邻居与中心比较，得到二进制位，再按约定的顺序赋予权重：</p>
+<p>$$\operatorname{LBP}_{P,R}=\sum_{p=0}^{P-1}s(g_p-g_c)2^p,\qquad s(t)=\begin{cases}1,&amp;t\geq0\\0,&amp;t&lt;0\end{cases}$$</p>
 <p>原始三乘三邻域有 8 个邻居，得到 8 位编码，共 256 种可能值。课堂还介绍了圆形邻域及半径、采样点数的推广。邻居遍历的起点、方向以及等号怎样处理，必须固定，否则同一邻域会得到不同整数。（10/30 19:45–31:45）</p>
-<p>【配套演算】约定从左上开始顺时针，依次作为 <span class="math-source">$p=0,1,\ldots,7$</span>；中心为 10，邻居依次为 <span class="math-source">$[12,8,11,9,15,10,7,13]$</span>。比较位为 <span class="math-source">$[1,0,1,0,1,1,0,1]$</span>，对应 <span class="math-source">$1+4+16+32+128=181$</span>。这里第三和第六个等于/大于中心的点都按规则取 1；不能把显示的二进制字符串左端默认当作最高位而改变位序。</p>
+<p>【配套演算】约定从左上开始顺时针，依次作为 $p=0,1,\ldots,7$；中心为 10，邻居依次为 $[12,8,11,9,15,10,7,13]$。比较位为 $[1,0,1,0,1,1,0,1]$，对应 $1+4+16+32+128=181$。这里第三和第六个等于/大于中心的点都按规则取 1；不能把显示的二进制字符串左端默认当作最高位而改变位序。</p>
 <p>对区域内每个位置计算 LBP，统计各编码的频率形成直方图；可把图像分成多个小块，分别归一化直方图后拼接，保留一定空间布局。一个中心点的 LBP 编码不是整张图的特征向量。</p>
 <p>严格单调的灰度变换保留大小次序，因此基本 LBP 对这类变化具有不变性；普通 LBP 不自动具有任意旋转、尺度和视角不变性。中心附近的灰度差很小时，噪声可能翻转比较结果。LBP 描述局部纹理，不能直接把某个编码当成某人的身份。（10/30 26:00–31:45）</p>
-<p><a href="../配图/2026-10-30_LBP编码.jpg" target="_blank" rel="noopener"><img alt="LBP 的课堂编码说明" src="../配图/2026-10-30_LBP编码.jpg" /></a></p>
+<p><img alt="LBP 的课堂编码说明" src="../配图/2026-10-30_LBP编码.jpg"></p>
 <h4 id="bow">BoW：把局部描述子变成视觉词频</h4>
 <p>视觉词袋借鉴文本词频表示，但视觉“词”来自描述子的聚类中心。整体过程为：采样局部图块或关键点，提取局部描述子，在训练描述子上聚类得到公共词典，再把每个图像的描述子分配给最近的视觉词，最后统计各词出现次数。（10/30 31:45–54:15）</p>
-<p>采样可以采用滑动窗口、网格或兴趣点；图块大小和归一化会影响描述子。课堂举出 LBP、Gabor 等局部描述方向。若词典有 <span class="math-source">$K$</span> 个中心，则一幅图的基本 BoW 表示为 <span class="math-source">$K$</span> 维直方图；某个词没有出现时对应维度为零。</p>
-<p>【配套演算】公共词典有 3 个词，一幅图的 5 个描述子被分配到 <span class="math-source">$[1,2,2,3,2]$</span>，频数向量为 <span class="math-source">$(1,3,1)$</span>，除以总数得到 <span class="math-source">$(0.2,0.6,0.2)$</span>。另一幅图必须使用同一词典，两个向量的第 2 维才有相同含义。若每张图独立聚类，“第 2 个词”代表的局部模式不同，就不能直接比较词频。</p>
+<p>采样可以采用滑动窗口、网格或兴趣点；图块大小和归一化会影响描述子。课堂举出 LBP、Gabor 等局部描述方向。若词典有 $K$ 个中心，则一幅图的基本 BoW 表示为 $K$ 维直方图；某个词没有出现时对应维度为零。</p>
+<p>【配套演算】公共词典有 3 个词，一幅图的 5 个描述子被分配到 $[1,2,2,3,2]$，频数向量为 $(1,3,1)$，除以总数得到 $(0.2,0.6,0.2)$。另一幅图必须使用同一词典，两个向量的第 2 维才有相同含义。若每张图独立聚类，“第 2 个词”代表的局部模式不同，就不能直接比较词频。</p>
 <p>课堂提到直方图可采用卡方距离等方式比较。一种常用约定为：</p>
-<p><span class="math-source">$$d_{\chi^2}(h,g)=\frac12\sum_{k:h_k+g_k&gt;0}\frac{(h_k-g_k)^2}{h_k+g_k}$$</span></p>
-<p>分母为零的项取零；不同实现可能省去 <span class="math-source">$1/2$</span> 或加入很小的稳定项，实际比较需统一约定。只有词典、特征处理和归一化规则相同，距离才具有可比性。</p>
+<p>$$d_{\chi^2}(h,g)=\frac12\sum_{k:h_k+g_k&gt;0}\frac{(h_k-g_k)^2}{h_k+g_k}$$</p>
+<p>分母为零的项取零；不同实现可能省去 $1/2$ 或加入很小的稳定项，实际比较需统一约定。只有词典、特征处理和归一化规则相同，距离才具有可比性。</p>
 <p>基本词袋忽略局部描述子在全图的具体排列，因此两张空间结构不同的图像也可能有相似词频。它提高表示的统计稳定性，同时牺牲了部分空间关系；不能把视觉词一律解释成某个语义部件。</p>
-<p><a href="../配图/2026-10-30_词袋流程.jpg" target="_blank" rel="noopener"><img alt="视觉词袋的课堂流程" src="../配图/2026-10-30_词袋流程.jpg" /></a></p>
+<p><img alt="视觉词袋的课堂流程" src="../配图/2026-10-30_词袋流程.jpg"></p>
 <h4 id="pca">PCA：寻找保留方差最大的低维子空间</h4>
-<p>PCA 不使用类别标签。设 <span class="math-source">$N$</span> 个 <span class="math-source">$D$</span> 维样本为 <span class="math-source">$x_i$</span>，训练均值与中心化样本为：</p>
-<p><span class="math-source">$$\mu=\frac1N\sum_{i=1}^{N}x_i,\qquad\tilde x_i=x_i-\mu$$</span></p>
+<p>PCA 不使用类别标签。设 $N$ 个 $D$ 维样本为 $x_i$，训练均值与中心化样本为：</p>
+<p>$$\mu=\frac1N\sum_{i=1}^{N}x_i,\qquad\tilde x_i=x_i-\mu$$</p>
 <p>课堂采用总散布矩阵：</p>
-<p><span class="math-source">$$S_T=\sum_{i=1}^{N}\tilde x_i\tilde x_i^T$$</span></p>
-<p>协方差矩阵会再乘 <span class="math-source">$1/N$</span> 或 <span class="math-source">$1/(N-1)$</span>；整体比例不改变特征向量方向，但会改变特征值数值。不能把不同归一化下的特征值直接当作同一方差量。（10/30 55:00–69:05）</p>
-<p>令一维投影为 <span class="math-source">$y_i=m^T\tilde x_i$</span>，并约束 <span class="math-source">$m^Tm=1$</span>。投影后的总平方变化为：</p>
-<p><span class="math-source">$$\sum_i y_i^2=m^TS_Tm$$</span></p>
+<p>$$S_T=\sum_{i=1}^{N}\tilde x_i\tilde x_i^T$$</p>
+<p>协方差矩阵会再乘 $1/N$ 或 $1/(N-1)$；整体比例不改变特征向量方向，但会改变特征值数值。不能把不同归一化下的特征值直接当作同一方差量。（10/30 55:00–69:05）</p>
+<p>令一维投影为 $y_i=m^T\tilde x_i$，并约束 $m^Tm=1$。投影后的总平方变化为：</p>
+<p>$$\sum_i y_i^2=m^TS_Tm$$</p>
 <p>最大化该量，可建立拉格朗日函数：</p>
-<p><span class="math-source">$$\mathcal L(m,\lambda)=m^TS_Tm+\lambda(1-m^Tm)$$</span></p>
-<p>对 <span class="math-source">$m$</span> 求导并令其为零，得到 <span class="math-source">$S_Tm=\lambda m$</span>。在单位向量约束下，目标值为对应特征值，因此第一主方向选择最大的特征值对应特征向量。多维投影取若干相互正交的主方向，组成 <span class="math-source">$M\in\mathbb R^{D\times P}$</span>：</p>
-<p><span class="math-source">$$y=M^T(x-\mu),\qquad M^TM=I$$</span></p>
-<p>课堂也使用过 <span class="math-source">$y=Wx$</span> 的简记；在已经中心化、采用列向量的本节约定中，<span class="math-source">$W=M^T$</span>。维度和转置方向应一致，不能同时把 <span class="math-source">$M$</span> 当作 <span class="math-source">$D\times P$</span> 又直接左乘 <span class="math-source">$D$</span> 维列向量。</p>
-<p><a href="../配图/2026-10-30_PCA投影.jpg" target="_blank" rel="noopener"><img alt="PCA 投影与最大方差目标" src="../配图/2026-10-30_PCA投影.jpg" /></a></p>
+<p>$$\mathcal L(m,\lambda)=m^TS_Tm+\lambda(1-m^Tm)$$</p>
+<p>对 $m$ 求导并令其为零，得到 $S_Tm=\lambda m$。在单位向量约束下，目标值为对应特征值，因此第一主方向选择最大的特征值对应特征向量。多维投影取若干相互正交的主方向，组成 $M\in\mathbb R^{D\times P}$：</p>
+<p>$$y=M^T(x-\mu),\qquad M^TM=I$$</p>
+<p>课堂也使用过 $y=Wx$ 的简记；在已经中心化、采用列向量的本节约定中，$W=M^T$。维度和转置方向应一致，不能同时把 $M$ 当作 $D\times P$ 又直接左乘 $D$ 维列向量。</p>
+<p><img alt="PCA 投影与最大方差目标" src="../配图/2026-10-30_PCA投影.jpg"></p>
 <h4 id="pca_1">怎样选择维度，PCA 保留了什么</h4>
-<p>将非负特征值按 <span class="math-source">$\lambda_1\geq\cdots\geq\lambda_D$</span> 排列，保留前 <span class="math-source">$P$</span> 个的累计贡献率为：</p>
-<p><span class="math-source">$$r_P=\frac{\sum_{j=1}^{P}\lambda_j}{\sum_{j=1}^{D}\lambda_j}$$</span></p>
-<p>总方差非零时可根据贡献率辅助选择维度，但课堂没有规定所有任务必须使用某个固定百分比。分类任务还需要检查降维后验证性能；高方差方向可能主要反映光照或背景，并不一定最能区分类别。训练样本中心化后矩阵秩不超过 <span class="math-source">$\min(D,N-1)$</span>，因此不能无条件得到 <span class="math-source">$D$</span> 个有非零贡献的方向。</p>
-<p>【理解补充】在正交投影的条件下，保留方差最多也对应最小的平方重构误差；重构为 <span class="math-source">$\hat x=\mu+My$</span>。不同主成分之间不相关，但不相关不等于一般意义上的统计独立。</p>
-<p>【配套演算】样本为 <span class="math-source">$(-2,-2),(-1,-1),(1,1),(2,2)$</span>，均值为零，散布矩阵为 <span class="math-source">$\begin{bmatrix}10&amp;10\\10&amp;10\end{bmatrix}$</span>。特征值为 20 和 0，主方向为 <span class="math-source">$(1,1)^T/\sqrt2$</span>，投影依次为 <span class="math-source">$[-2\sqrt2,-\sqrt2,\sqrt2,2\sqrt2]$</span>。所有样本都在一条直线上，所以保留一个方向即可无误差重构。若把主方向整体反号，投影坐标也反号，但表示的子空间并未改变。</p>
+<p>将非负特征值按 $\lambda_1\geq\cdots\geq\lambda_D$ 排列，保留前 $P$ 个的累计贡献率为：</p>
+<p>$$r_P=\frac{\sum_{j=1}^{P}\lambda_j}{\sum_{j=1}^{D}\lambda_j}$$</p>
+<p>总方差非零时可根据贡献率辅助选择维度，但课堂没有规定所有任务必须使用某个固定百分比。分类任务还需要检查降维后验证性能；高方差方向可能主要反映光照或背景，并不一定最能区分类别。训练样本中心化后矩阵秩不超过 $\min(D,N-1)$，因此不能无条件得到 $D$ 个有非零贡献的方向。</p>
+<p>【理解补充】在正交投影的条件下，保留方差最多也对应最小的平方重构误差；重构为 $\hat x=\mu+My$。不同主成分之间不相关，但不相关不等于一般意义上的统计独立。</p>
+<p>【配套演算】样本为 $(-2,-2),(-1,-1),(1,1),(2,2)$，均值为零，散布矩阵为 $\begin{bmatrix}10&amp;10\\10&amp;10\end{bmatrix}$。特征值为 20 和 0，主方向为 $(1,1)^T/\sqrt2$，投影依次为 $[-2\sqrt2,-\sqrt2,\sqrt2,2\sqrt2]$。所有样本都在一条直线上，所以保留一个方向即可无误差重构。若把主方向整体反号，投影坐标也反号，但表示的子空间并未改变。</p>
 <p>【老师提示】PCA 推导页标注“仅供参考”，并建议认真阅读，尤其是计划读研的同学。这是学习建议，不能改写成“此推导必考”。（10/30 69:05）</p>
 <h4 id="pca_2">特征脸：PCA 在人脸表示中的应用</h4>
-<p>把对齐、统一尺寸的人脸图像展成列向量，组成训练数据矩阵；计算平均脸并逐列减去均值。对中心化矩阵做奇异值分解 <span class="math-source">$X=U\Sigma V^T$</span>，左奇异向量给出像素空间中的主方向；选择前 <span class="math-source">$P$</span> 列作为特征脸。由于 <span class="math-source">$XX^T=U\Sigma^2U^T$</span>，这与散布矩阵的特征分解对应。（10/30 71:55–75:30）</p>
+<p>把对齐、统一尺寸的人脸图像展成列向量，组成训练数据矩阵；计算平均脸并逐列减去均值。对中心化矩阵做奇异值分解 $X=U\Sigma V^T$，左奇异向量给出像素空间中的主方向；选择前 $P$ 列作为特征脸。由于 $XX^T=U\Sigma^2U^T$，这与散布矩阵的特征分解对应。（10/30 71:55–75:30）</p>
 <p>新图像必须采用相同的对齐、展平顺序和训练均值，再投影到同一特征空间。投影只是得到表示，还需最近邻等匹配规则才能输出身份。不能把每个人或每张图独立计算一套主方向后直接比较坐标。若输入人脸没有对齐，位置变化可能占据主要方差，影响识别。</p>
-<p><a href="../配图/2026-10-30_特征脸.jpg" target="_blank" rel="noopener"><img alt="特征脸流程" src="../配图/2026-10-30_特征脸.jpg" /></a></p>
+<p><img alt="特征脸流程" src="../配图/2026-10-30_特征脸.jpg"></p>
 <h4 id="lda">LDA：保留对类别区分有用的方向</h4>
-<p>LDA 使用类别标签，希望投影后同类更集中、异类更分离。课堂采用以下按类定义：第 <span class="math-source">$c$</span> 类有 <span class="math-source">$N_c$</span> 个样本，类均值为 <span class="math-source">$\mu_c$</span>；类内散布为：</p>
-<p><span class="math-source">$$\mu_c=\frac1{N_c}\sum_{x_i\in c}x_i,\qquad S_W=\sum_{c=1}^{C}\sum_{x_i\in c}(x_i-\mu_c)(x_i-\mu_c)^T$$</span></p>
+<p>LDA 使用类别标签，希望投影后同类更集中、异类更分离。课堂采用以下按类定义：第 $c$ 类有 $N_c$ 个样本，类均值为 $\mu_c$；类内散布为：</p>
+<p>$$\mu_c=\frac1{N_c}\sum_{x_i\in c}x_i,\qquad S_W=\sum_{c=1}^{C}\sum_{x_i\in c}(x_i-\mu_c)(x_i-\mu_c)^T$$</p>
 <p>课堂页面中的类间散布采用<strong>各类均值等权</strong>形式：</p>
-<p><span class="math-source">$$\bar\mu=\frac1C\sum_{c=1}^{C}\mu_c,\qquad S_B=\sum_{c=1}^{C}(\mu_c-\bar\mu)(\mu_c-\bar\mu)^T$$</span></p>
-<p>另一种常见写法对类间项乘 <span class="math-source">$N_c$</span>，并使用全体样本的均值；它体现按样本数加权的定义。两者不能只换一个均值或漏一个权重混用，尤其在类别样本数不同时。这里保持课堂页的约定。（10/30 77:05、84:20）</p>
+<p>$$\bar\mu=\frac1C\sum_{c=1}^{C}\mu_c,\qquad S_B=\sum_{c=1}^{C}(\mu_c-\bar\mu)(\mu_c-\bar\mu)^T$$</p>
+<p>另一种常见写法对类间项乘 $N_c$，并使用全体样本的均值；它体现按样本数加权的定义。两者不能只换一个均值或漏一个权重混用，尤其在类别样本数不同时。这里保持课堂页的约定。（10/30 77:05、84:20）</p>
 <p>一维 Fisher 判别目标为：</p>
-<p><span class="math-source">$$J(m)=\frac{m^TS_Bm}{m^TS_Wm}$$</span></p>
-<p>在分母为正且可规范化为 1 的方向上，约束 <span class="math-source">$m^TS_Wm=1$</span>，通过拉格朗日法得到广义特征值问题：</p>
-<p><span class="math-source">$$S_Bm=\lambda S_Wm$$</span></p>
-<p><span class="math-source">$S_W$</span> 可逆时可以形式上转为 <span class="math-source">$S_W^{-1}S_B$</span> 的特征问题；高维少样本时 <span class="math-source">$S_W$</span> 可能奇异，不能盲目求逆。可考虑先 PCA 降维或适当正则化等处理，这是解释适用条件的补充。类间散布最多有 <span class="math-source">$C-1$</span> 个独立方向，所以有效判别方向数量也受类别数限制。</p>
-<p><a href="../配图/2026-10-30_LDA散布.jpg" target="_blank" rel="noopener"><img alt="课堂 LDA 类内、类间散布定义" src="../配图/2026-10-30_LDA散布.jpg" /></a></p>
+<p>$$J(m)=\frac{m^TS_Bm}{m^TS_Wm}$$</p>
+<p>在分母为正且可规范化为 1 的方向上，约束 $m^TS_Wm=1$，通过拉格朗日法得到广义特征值问题：</p>
+<p>$$S_Bm=\lambda S_Wm$$</p>
+<p>$S_W$ 可逆时可以形式上转为 $S_W^{-1}S_B$ 的特征问题；高维少样本时 $S_W$ 可能奇异，不能盲目求逆。可考虑先 PCA 降维或适当正则化等处理，这是解释适用条件的补充。类间散布最多有 $C-1$ 个独立方向，所以有效判别方向数量也受类别数限制。</p>
+<p><img alt="课堂 LDA 类内、类间散布定义" src="../配图/2026-10-30_LDA散布.jpg"></p>
 <h4 id="pca-lda">PCA 和 LDA 应怎样比较</h4>
 <div class="table-scroll"><table>
 <thead>
@@ -102,4 +107,4 @@
 <h4 id="_2">易错点与复习问题</h4>
 <p>【复习考点】手算 LBP 并写明位序；解释公共视觉词典为何必需；说清 PCA 中心化、散布、特征向量和贡献率之间的关系；从约束优化得到 PCA 与 LDA 的特征值形式；比较两种降维目标。</p>
 <p>不要在训练集与测试集分别拟合词典或投影空间；不要把 PCA 主成分数直接当成类别数；不要把无监督聚类当成有监督身份分类；不要把表情信息的保留与全部像素重构质量视为同一目标。</p>
-<p><a href="../回放笔记/2026-10-30_特征提取与降维.html">10 月 30 日回放与时间轴</a> · <a href="../大作业要求.html">大作业的身份和表情评价</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p><a href="../回放笔记/2026-10-30_特征提取与降维.html">10 月 30 日回放与时间轴</a> · <a href="../大作业要求.html">大作业的身份和表情评价</a></p></main></body></html>

@@ -1,5 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公式速查 · 人工智能与模式识别</title><link rel="stylesheet" href="阅读资源/style.css"><link rel="stylesheet" href="阅读资源/katex/katex.min.css"><script defer src="阅读资源/katex/katex.min.js"></script><script defer src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="逐页课件精讲/index.html">逐页课件精讲</a><a href="复习目录.html">复习目录</a><a href="大作业要求.html">大作业要求</a><a href="人工智能与模式识别_总复习笔记.html">总复习</a><a href="例题与复习练习.html">例题练习</a><a href="简答题操作过程核心清单.html">简答题操作清单</a><a href="公式速查.html">公式速查</a><a href="课件索引.html">资料索引</a><a href="核对记录.html">核对记录</a></nav><div class="downloads"><a href="公式速查.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="_1">人工智能与模式识别 · 公式速查</h3>
-<p>本页用于复习和回查推导。11 月 20 日 94:30–95:15，老师提醒复习分类算法、不同网络结构的关系与作用、LSTM 的表示，并提到后续会讲一项基本公式推导。现有录音未能辨明确切公式名称，开闭卷方式和可携带资料仍待正式通知。<a href="回放笔记/2026-11-20_残差网络、循环网络与雨夜行人辨识.html">11/20 逐讲与考试提醒</a> · <a href="复习目录.html">专题笔记</a> · <a href="例题与复习练习.html">25 道例题与复习练习</a></p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公式速查 · 人工智能与模式识别</title><link rel="stylesheet" href="阅读资源/style.css"><link rel="stylesheet" href="阅读资源/katex/katex.min.css"><script defer src="阅读资源/katex/katex.min.js"></script><script defer src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h1 id="_1">人工智能与模式识别 · 公式速查</h1>
+<p>考试：2026 年 12 月 29 日 18:30–20:05，复楼 F202。先认清各符号、题设条件和要计算的目标，再代入公式。</p>
+<p><a href="期末考点与每周复习路线.html">考点与每周复习路线</a> · <a href="简答题操作过程核心清单.html">操作题演算</a> · <a href="例题与复习练习.html">例题</a></p>
 <h3 id="_2">图像与传感器</h3>
 <div class="table-scroll"><table>
 <thead>
@@ -12,88 +13,88 @@
 <tbody>
 <tr>
 <td>原始图像字节数</td>
-<td><span class="math-source">$B=WHCb/8$</span></td>
-<td>忽略压缩、头信息和对齐；<span class="math-source">$b$</span> 为每通道位数</td>
+<td>$B=WHCb/8$</td>
+<td>忽略压缩、头信息和对齐；$b$ 为每通道位数</td>
 </tr>
 <tr>
 <td>针孔投影</td>
-<td><span class="math-source">$u=fX/Z,\ v=fY/Z$</span></td>
+<td>$u=fX/Z,\ v=fY/Z$</td>
 <td>虚拟像面在前方、同向坐标约定</td>
 </tr>
 <tr>
 <td>往返测距</td>
-<td><span class="math-source">$R=v\Delta t/2$</span></td>
-<td>电磁波用 <span class="math-source">$c$</span>，超声波用声速；时间统一为秒</td>
+<td>$R=v\Delta t/2$</td>
+<td>电磁波用 $c$，超声波用声速；时间统一为秒</td>
 </tr>
 <tr>
 <td>波长</td>
-<td><span class="math-source">$\lambda=c/f_0$</span></td>
+<td>$\lambda=c/f_0$</td>
 <td>频率单位 Hz</td>
 </tr>
 <tr>
 <td>单基地多普勒</td>
-<td><span class="math-source">$f_D=2v_r/\lambda$</span></td>
+<td>$f_D=2v_r/\lambda$</td>
 <td>测得径向相对速度，符号依约定</td>
 </tr>
 <tr>
 <td>相位测角</td>
-<td><span class="math-source">$\Delta\phi=2\pi d\sin\theta/\lambda$</span></td>
+<td>$\Delta\phi=2\pi d\sin\theta/\lambda$</td>
 <td>远场与天线布置条件；相位有模糊性</td>
 </tr>
 <tr>
 <td>扫描点间隔</td>
-<td><span class="math-source">$\Delta s\approx R\Delta\theta$</span></td>
-<td>小角度，<span class="math-source">$\Delta\theta$</span> 用弧度</td>
+<td>$\Delta s\approx R\Delta\theta$</td>
+<td>小角度，$\Delta\theta$ 用弧度</td>
 </tr>
 <tr>
 <td>下视光束地面交点</td>
-<td><span class="math-source">$D=H/\tan\alpha$</span></td>
+<td>$D=H/\tan\alpha$</td>
 <td>平地几何；非完整盲区模型</td>
 </tr>
 <tr>
 <td>双目深度（理解补充）</td>
-<td><span class="math-source">$Z=fB/d$</span></td>
-<td>相机已标定、对应点可靠，<span class="math-source">$f,d$</span> 同单位</td>
+<td>$Z=fB/d$</td>
+<td>相机已标定、对应点可靠，$f,d$ 同单位</td>
 </tr>
 </tbody>
 </table></div>
-<p>RGB→HSV：<span class="math-source">$M=\max(r,g,b),m=\min(r,g,b),\Delta=M-m$</span>；<span class="math-source">$V=M$</span>，<span class="math-source">$M&gt;0$</span> 时 <span class="math-source">$S=\Delta/M$</span>，否则 <span class="math-source">$S=0$</span>。<span class="math-source">$\Delta&gt;0$</span> 时：</p>
-<p><span class="math-source">$$H=60^\circ\times\begin{cases}((g-b)/\Delta)\bmod6,&amp;M=r\\(b-r)/\Delta+2,&amp;M=g\\(r-g)/\Delta+4,&amp;M=b\end{cases}$$</span></p>
-<p><span class="math-source">$\Delta=0$</span> 时色调无确定意义，编码可约定为 0。此处 RGB 已归一化到 0–1。</p>
+<p>RGB→HSV：$M=\max(r,g,b),m=\min(r,g,b),\Delta=M-m$；$V=M$，$M&gt;0$ 时 $S=\Delta/M$，否则 $S=0$。$\Delta&gt;0$ 时：</p>
+<p>$$H=60^\circ\times\begin{cases}((g-b)/\Delta)\bmod6,&amp;M=r\\(b-r)/\Delta+2,&amp;M=g\\(r-g)/\Delta+4,&amp;M=b\end{cases}$$</p>
+<p>$\Delta=0$ 时色调无确定意义，编码可约定为 0。此处 RGB 已归一化到 0–1。</p>
 <h3 id="_3">神经网络与求导</h3>
-<p><span class="math-source">$$z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)},\qquad a^{(l)}=\sigma(z^{(l)})$$</span></p>
-<p><span class="math-source">$$\sigma(z)=\frac1{1+e^{-z}},\qquad\sigma'(z)=\sigma(z)(1-\sigma(z))$$</span></p>
-<p><span class="math-source">$$\theta_{\mathrm{new}}=\theta_{\mathrm{old}}-\eta\nabla_\theta L$$</span></p>
-<p>平方损失 <span class="math-source">$L=\tfrac12\|a^{(L)}-y\|^2$</span>、输出为逐元素激活时：</p>
-<p><span class="math-source">$$\delta^{(L)}=(a^{(L)}-y)\odot\sigma'(z^{(L)})$$</span></p>
-<p><span class="math-source">$$\delta^{(l)}=((W^{(l+1)})^T\delta^{(l+1)})\odot\sigma'(z^{(l)})$$</span></p>
-<p><span class="math-source">$$\nabla_{W^{(l)}}L=\delta^{(l)}(a^{(l-1)})^T,\qquad\nabla_{b^{(l)}}L=\delta^{(l)}$$</span></p>
-<p>单样本约定下，<span class="math-source">$W^{(l)}$</span> 是 <span class="math-source">$n_l\times n_{l-1}$</span>；批量损失的求和或平均需与梯度保持一致。计算图中沿路径相乘，遇到多条分支汇合要相加。</p>
+<p>$$z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)},\qquad a^{(l)}=\sigma(z^{(l)})$$</p>
+<p>$$\sigma(z)=\frac1{1+e^{-z}},\qquad\sigma'(z)=\sigma(z)(1-\sigma(z))$$</p>
+<p>$$\theta_{\mathrm{new}}=\theta_{\mathrm{old}}-\eta\nabla_\theta L$$</p>
+<p>平方损失 $L=\tfrac12\|a^{(L)}-y\|^2$、输出为逐元素激活时：</p>
+<p>$$\delta^{(L)}=(a^{(L)}-y)\odot\sigma'(z^{(L)})$$</p>
+<p>$$\delta^{(l)}=((W^{(l+1)})^T\delta^{(l+1)})\odot\sigma'(z^{(l)})$$</p>
+<p>$$\nabla_{W^{(l)}}L=\delta^{(l)}(a^{(l-1)})^T,\qquad\nabla_{b^{(l)}}L=\delta^{(l)}$$</p>
+<p>单样本约定下，$W^{(l)}$ 是 $n_l\times n_{l-1}$；批量损失的求和或平均需与梯度保持一致。计算图中沿路径相乘，遇到多条分支汇合要相加。</p>
 <h3 id="_4">图像处理与检测</h3>
-<p><span class="math-source">$$g(i,j)=\sum_{m=-a}^{a}\sum_{n=-a}^{a}f(i-m,j-n)h(m,n),\qquad a=(k-1)/2$$</span></p>
-<p>这是卷积记号；不翻转核的直接邻域乘积为互相关。核的归一化系数看权重和，均值核为 <span class="math-source">$1/k^2$</span>，加权核未必如此。</p>
-<p><span class="math-source">$$h(x,y)=\frac1{2\pi\sigma^2}\exp\left(-\frac{x^2+y^2}{2\sigma^2}\right)$$</span></p>
-<p><span class="math-source">$\sigma$</span> 为标准差，<span class="math-source">$\sigma^2$</span> 为方差；有限采样核重新归一化。</p>
-<p><span class="math-source">$$K_x=\begin{bmatrix}-1&amp;0&amp;1\\-2&amp;0&amp;2\\-1&amp;0&amp;1\end{bmatrix},\quad K_y=\begin{bmatrix}-1&amp;-2&amp;-1\\0&amp;0&amp;0\\1&amp;2&amp;1\end{bmatrix}$$</span></p>
-<p><span class="math-source">$$G=\sqrt{G_x^2+G_y^2},\qquad\theta=\operatorname{atan2}(G_y,G_x)$$</span></p>
-<p>局部自适应阈值可取邻域均值或中值减去常数 <span class="math-source">$C$</span>。阈值与窗口参数依图像而定。</p>
-<p><span class="math-source">$$S(x,y)=\sum_{u\leq x,\,v\leq y}I(u,v)$$</span></p>
-<p><span class="math-source">$$R=S(x_2,y_2)-S(x_1-1,y_2)-S(x_2,y_1-1)+S(x_1-1,y_1-1)$$</span></p>
-<p>积分图先构建，单次轴对齐矩形查询才是 <span class="math-source">$O(1)$</span>。</p>
-<p><span class="math-source">$$J_{K}=\sum_i\|x_i-\mu_{c_i}\|^2,\qquad H(x)=\operatorname{sgn}\sum_t\alpha_t h_t(x),\quad\alpha_t=\frac12\ln\frac{1-\epsilon_t}{\epsilon_t}$$</span></p>
+<p>$$g(i,j)=\sum_{m=-a}^{a}\sum_{n=-a}^{a}f(i-m,j-n)h(m,n),\qquad a=(k-1)/2$$</p>
+<p>这是卷积记号；不翻转核的直接邻域乘积为互相关。核的归一化系数看权重和，均值核为 $1/k^2$，加权核未必如此。</p>
+<p>$$h(x,y)=\frac1{2\pi\sigma^2}\exp\left(-\frac{x^2+y^2}{2\sigma^2}\right)$$</p>
+<p>$\sigma$ 为标准差，$\sigma^2$ 为方差；有限采样核重新归一化。</p>
+<p>$$K_x=\begin{bmatrix}-1&amp;0&amp;1\\-2&amp;0&amp;2\\-1&amp;0&amp;1\end{bmatrix},\quad K_y=\begin{bmatrix}-1&amp;-2&amp;-1\\0&amp;0&amp;0\\1&amp;2&amp;1\end{bmatrix}$$</p>
+<p>$$G=\sqrt{G_x^2+G_y^2},\qquad\theta=\operatorname{atan2}(G_y,G_x)$$</p>
+<p>局部自适应阈值可取邻域均值或中值减去常数 $C$。阈值与窗口参数依图像而定。</p>
+<p>$$S(x,y)=\sum_{u\leq x,\,v\leq y}I(u,v)$$</p>
+<p>$$R=S(x_2,y_2)-S(x_1-1,y_2)-S(x_2,y_1-1)+S(x_1-1,y_1-1)$$</p>
+<p>积分图先构建，单次轴对齐矩形查询才是 $O(1)$。</p>
+<p>$$J_{K}=\sum_i\|x_i-\mu_{c_i}\|^2,\qquad H(x)=\operatorname{sgn}\sum_t\alpha_t h_t(x),\quad\alpha_t=\frac12\ln\frac{1-\epsilon_t}{\epsilon_t}$$</p>
 <p>左式为 K-means 目标；右式为课堂二分类 Boosting 形式。两者任务与学习方式不同。</p>
 <h3 id="_5">特征与降维</h3>
-<p><span class="math-source">$$\operatorname{LBP}_{P,R}=\sum_{p=0}^{P-1}\mathbf{1}[g_p\geq g_c]2^p$$</span></p>
+<p>$$\operatorname{LBP}_{P,R}=\sum_{p=0}^{P-1}\mathbf{1}[g_p\geq g_c]2^p$$</p>
 <p>需声明邻居位序；基本 8 邻域编码为 0–255，区域直方图通常有 256 个分量。</p>
-<p><span class="math-source">$$\mu=\frac1N\sum_i x_i,\quad S_T=\sum_i(x_i-\mu)(x_i-\mu)^T$$</span></p>
-<p><span class="math-source">$$S_Tm=\lambda m,\quad y=M^T(x-\mu),\quad M^TM=I,\quad r_P=\frac{\sum_{j=1}^{P}\lambda_j}{\sum_j\lambda_j}$$</span></p>
-<p>PCA 的 <span class="math-source">$M$</span> 为 <span class="math-source">$D\times P$</span>，取较大特征值方向；测试图使用训练均值和同一投影。</p>
-<p><span class="math-source">$$S_W=\sum_c\sum_{x_i\in c}(x_i-\mu_c)(x_i-\mu_c)^T$$</span></p>
-<p><span class="math-source">$$\bar\mu=\frac1C\sum_c\mu_c,\qquad S_B=\sum_c(\mu_c-\bar\mu)(\mu_c-\bar\mu)^T$$</span></p>
-<p><span class="math-source">$$J(m)=\frac{m^TS_Bm}{m^TS_Wm},\qquad S_Bm=\lambda S_Wm$$</span></p>
-<p>这里是课堂等类权定义；按样本数加权的版本另有 <span class="math-source">$N_c$</span> 因子，均值定义也不同。<span class="math-source">$S_W$</span> 奇异时不能直接求逆。</p>
+<p>$$\mu=\frac1N\sum_i x_i,\quad S_T=\sum_i(x_i-\mu)(x_i-\mu)^T$$</p>
+<p>$$S_Tm=\lambda m,\quad y=M^T(x-\mu),\quad M^TM=I,\quad r_P=\frac{\sum_{j=1}^{P}\lambda_j}{\sum_j\lambda_j}$$</p>
+<p>PCA 的 $M$ 为 $D\times P$，取较大特征值方向；测试图使用训练均值和同一投影。</p>
+<p>$$S_W=\sum_c\sum_{x_i\in c}(x_i-\mu_c)(x_i-\mu_c)^T$$</p>
+<p>$$\bar\mu=\frac1C\sum_c\mu_c,\qquad S_B=\sum_c(\mu_c-\bar\mu)(\mu_c-\bar\mu)^T$$</p>
+<p>$$J(m)=\frac{m^TS_Bm}{m^TS_Wm},\qquad S_Bm=\lambda S_Wm$$</p>
+<p>这里是课堂等类权定义；按样本数加权的版本另有 $N_c$ 因子，均值定义也不同。$S_W$ 奇异时不能直接求逆。</p>
 <h3 id="_6">识别指标、近邻与分类器</h3>
-<p><strong>先指定正类。</strong> <span class="math-source">$TP,FN$</span> 来自真实正类，<span class="math-source">$TN,FP$</span> 来自真实负类，<span class="math-source">$N=TP+TN+FP+FN$</span>。在下列分母非零时：</p>
+<p><strong>先指定正类。</strong> $TP,FN$ 来自真实正类，$TN,FP$ 来自真实负类，$N=TP+TN+FP+FN$。在下列分母非零时：</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -105,59 +106,107 @@
 <tbody>
 <tr>
 <td>准确率</td>
-<td><span class="math-source">$(TP+TN)/N$</span></td>
+<td>$(TP+TN)/N$</td>
 <td>所有样本</td>
 </tr>
 <tr>
 <td>精确率</td>
-<td><span class="math-source">$TP/(TP+FP)$</span></td>
+<td>$TP/(TP+FP)$</td>
 <td>所有被判为正的样本</td>
 </tr>
 <tr>
 <td>召回率、真正率（TPR）</td>
-<td><span class="math-source">$TP/(TP+FN)$</span></td>
+<td>$TP/(TP+FN)$</td>
 <td>所有真实正类</td>
 </tr>
 <tr>
 <td>特异度</td>
-<td><span class="math-source">$TN/(TN+FP)$</span></td>
+<td>$TN/(TN+FP)$</td>
 <td>所有真实负类</td>
 </tr>
 <tr>
 <td>假正率（FPR）</td>
-<td><span class="math-source">$FP/(TN+FP)$</span></td>
+<td>$FP/(TN+FP)$</td>
 <td>所有真实负类</td>
 </tr>
 <tr>
-<td><span class="math-source">$F_1$</span></td>
-<td><span class="math-source">$2TP/(2TP+FP+FN)$</span></td>
+<td>$F_1$</td>
+<td>$2TP/(2TP+FP+FN)$</td>
 <td>精确率与召回率的调和平均对应的计数式</td>
 </tr>
 </tbody>
 </table></div>
-<p>每个决策阈值给出一个 ROC 点 <span class="math-source">$(\mathrm{FPR},\mathrm{TPR})$</span>；改变阈值才能画曲线并求 AUC。多类 Top-1 准确率看最高分类别命中的比例。Top-5 错误率看真实类别未进入前五的比例，等于 1 减 Top-5 准确率。<a href="课堂画面/2026-11-06/0014_t00-22-25_s001345.jpg">11/6 22:25 ROC</a> · <a href="课堂画面/2026-11-20/0016_t00-20-30_s001230.jpg">11/20 20:30 网络指标比较</a></p>
-<p><strong>k 近邻与距离。</strong> 按距离选最近的 <span class="math-source">$k$</span> 个带标签样本，再多数投票。欧氏距离 <span class="math-source">$d_2(x,z)=\sqrt{\sum_j(x_j-z_j)^2}$</span>，曼哈顿距离 <span class="math-source">$d_1(x,z)=\sum_j\lvert x_j-z_j\rvert$</span>。等长二进制串的汉明距离为异或后 1 的个数，课堂例 <span class="math-source">$1011\oplus1100=0111$</span>，距离为 3。<a href="课堂画面/2026-11-06/0032_t00-59-55_s003595.jpg">11/6 59:55 汉明距离</a></p>
-<p><strong>贝叶斯与 SVM。</strong> 在各类错判代价相同的条件下，比较各类 <span class="math-source">$s_c=P(c)p(x\mid c)$</span> 可选最大后验类，后验概率为 <span class="math-source">$s_c/\sum_j s_j$</span>。朴素贝叶斯进一步假定给定类别后各维特征条件独立，可以使用 <span class="math-source">$s_c=P(c)\prod_i p(x_i\mid c)$</span>。二分类线性 SVM 用 <span class="math-source">$f(x)=w^\mathsf{T}x+b$</span> 的符号判类，规范化硬间隔约束为 <span class="math-source">$y_if(x_i)\ge1$</span>，其中 <span class="math-source">$y_i\in\{-1,+1\}$</span>。两条支持平面 <span class="math-source">$f(x)=\pm1$</span> 之间的总宽为 <span class="math-source">$2/\lVert w\rVert_2$</span>。软间隔允许 <span class="math-source">$y_if(x_i)\ge1-\xi_i$</span>，并最小化 <span class="math-source">$\tfrac12\lVert w\rVert_2^2+C\sum_i\xi_i$</span>，其中 <span class="math-source">$\xi_i\ge0,\ C&gt;0$</span>。<a href="章节合并/06_传统匹配与分类.html">11/6 匹配与分类专题</a></p>
+<p>每个决策阈值给出一个 ROC 点 $(\mathrm{FPR},\mathrm{TPR})$；改变阈值才能画曲线并求 AUC。多类 Top-1 准确率看最高分类别命中的比例。Top-5 错误率看真实类别未进入前五的比例，等于 1 减 Top-5 准确率。<a href="课堂画面/2026-11-06/0014_t00-22-25_s001345.jpg">11/6 22:25 ROC</a> · <a href="课堂画面/2026-11-20/0016_t00-20-30_s001230.jpg">11/20 20:30 网络指标比较</a></p>
+<p><strong>k 近邻与距离。</strong> 按距离选最近的 $k$ 个带标签样本，再多数投票。欧氏距离 $d_2(x,z)=\sqrt{\sum_j(x_j-z_j)^2}$，曼哈顿距离 $d_1(x,z)=\sum_j\lvert x_j-z_j\rvert$。等长二进制串的汉明距离为异或后 1 的个数，课堂例 $1011\oplus1100=0111$，距离为 3。<a href="课堂画面/2026-11-06/0032_t00-59-55_s003595.jpg">11/6 59:55 汉明距离</a></p>
+<p><strong>贝叶斯与 SVM。</strong> 在各类错判代价相同的条件下，比较各类 $s_c=P(c)p(x\mid c)$ 可选最大后验类，后验概率为 $s_c/\sum_j s_j$。朴素贝叶斯进一步假定给定类别后各维特征条件独立，可以使用 $s_c=P(c)\prod_i p(x_i\mid c)$。二分类线性 SVM 用 $f(x)=w^\mathsf{T}x+b$ 的符号判类，规范化硬间隔约束为 $y_if(x_i)\ge1$，其中 $y_i\in\{-1,+1\}$。两条支持平面 $f(x)=\pm1$ 之间的总宽为 $2/\lVert w\rVert_2$。软间隔允许 $y_if(x_i)\ge1-\xi_i$，并最小化 $\tfrac12\lVert w\rVert_2^2+C\sum_i\xi_i$，其中 $\xi_i\ge0,\ C&gt;0$。<a href="章节合并/06_传统匹配与分类.html">11/6 匹配与分类专题</a></p>
 <h3 id="_7">损失、卷积与残差</h3>
-<p>真实类预测概率为 <span class="math-source">$p_y$</span> 时，11/13 课图使用单样本交叉熵 <span class="math-source">$L=-\log_2p_y$</span>；回归示例为 <span class="math-source">$L=\lVert F(x;\theta)-y\rVert_2^2$</span>。单神经元计算图则采用 <span class="math-source">$z=wx+b,\ \hat y=\operatorname{sigmoid}(z),\ L=(\hat y-t)^2/2$</span>，故 <span class="math-source">$\partial L/\partial w=(\hat y-t)\hat y(1-\hat y)x$</span>。题目换用平方误差的另一种常数因子时，梯度也跟着变化。<a href="课堂画面/2026-11-13/0057_t01-01-40_s003700.jpg">11/13 61:40 损失图</a> · <a href="课堂画面/2026-11-13/0060_t01-13-00_s004380.jpg">73:00 单神经元</a></p>
-<p>对无空洞扩张的普通卷积，输入为 <span class="math-source">$H\times W\times C_{\mathrm{in}}$</span>，使用 <span class="math-source">$C_{\mathrm{out}}$</span> 个 <span class="math-source">$K\times K$</span> 核，空间步长 <span class="math-source">$S$</span>、四边各填充 <span class="math-source">$P$</span>。输出为 <span class="math-source">$H'\times W'\times C_{\mathrm{out}}$</span>，若每核一个偏置则有：</p>
-<p><span class="math-source">$$H'=\left\lfloor\frac{H+2P-K}{S}\right\rfloor+1,\quad W'=\left\lfloor\frac{W+2P-K}{S}\right\rfloor+1,\quad N_{\mathrm{param}}=(K^2C_{\mathrm{in}}+1)C_{\mathrm{out}}.$$</span></p>
-<p>参数在空间位置共享。残差块两路形状一致时，在加法节点有 <span class="math-source">$H(x)=x+F(x)$</span>，若希望原样保留输入，残差分支的目标为 <span class="math-source">$F(x)=0$</span>。课图中的加法后可另接 ReLU。<a href="课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">11/13 86:05 卷积</a> · <a href="课堂画面/2026-11-20/0009_t00-13-45_s000825.jpg">11/20 13:45 残差块</a></p>
+<p>真实类预测概率为 $p_y$ 时，11/13 课图使用单样本交叉熵 $L=-\log_2p_y$；回归示例为 $L=\lVert F(x;\theta)-y\rVert_2^2$。单神经元计算图则采用 $z=wx+b,\ \hat y=\operatorname{sigmoid}(z),\ L=(\hat y-t)^2/2$，故 $\partial L/\partial w=(\hat y-t)\hat y(1-\hat y)x$。题目换用平方误差的另一种常数因子时，梯度也跟着变化。<a href="课堂画面/2026-11-13/0057_t01-01-40_s003700.jpg">11/13 61:40 损失图</a> · <a href="课堂画面/2026-11-13/0060_t01-13-00_s004380.jpg">73:00 单神经元</a></p>
+<p>对无空洞扩张的普通卷积，输入为 $H\times W\times C_{\mathrm{in}}$，使用 $C_{\mathrm{out}}$ 个 $K\times K$ 核，空间步长 $S$、四边各填充 $P$。输出为 $H'\times W'\times C_{\mathrm{out}}$，若每核一个偏置则有：</p>
+<p>$$H'=\left\lfloor\frac{H+2P-K}{S}\right\rfloor+1,\quad W'=\left\lfloor\frac{W+2P-K}{S}\right\rfloor+1,\quad N_{\mathrm{param}}=(K^2C_{\mathrm{in}}+1)C_{\mathrm{out}}.$$</p>
+<p>参数在空间位置共享。残差块两路形状一致时，在加法节点有 $H(x)=x+F(x)$，若希望原样保留输入，残差分支的目标为 $F(x)=0$。课图中的加法后可另接 ReLU。<a href="课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">11/13 86:05 卷积</a> · <a href="课堂画面/2026-11-20/0009_t00-13-45_s000825.jpg">11/20 13:45 残差块</a></p>
 <h3 id="rnn">RNN、门控记忆与自注意力</h3>
-<p><strong>RNN。</strong> <span class="math-source">$h_t=\phi(W_xx_t+W_hh_{t-1}+b)$</span>。<span class="math-source">$x_t$</span> 是当前输入，<span class="math-source">$h_{t-1}$</span> 带来先前状态；展开后各时间步共用同一组参数。沿时间反传时，长链上的导数连乘可能衰减或放大。<a href="课堂画面/2026-11-20/0025_t00-35-10_s002110.jpg">11/20 35:10 时间展开</a></p>
-<p><strong>LSTM。</strong> 遗忘门 <span class="math-source">$f_t$</span> 乘旧记忆，输入门 <span class="math-source">$i_t$</span> 乘候选记忆，输出门 <span class="math-source">$o_t$</span> 决定读出量，<span class="math-source">$\odot$</span> 表示逐分量相乘：</p>
-<p><span class="math-source">$$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t).$$</span></p>
-<p><strong>GRU。</strong> 重置门参与候选状态 <span class="math-source">$\tilde h_t$</span> 的计算。按本课将更新门 <span class="math-source">$z_t$</span> 放在候选项的约定，<span class="math-source">$h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t$</span>；<span class="math-source">$z_t$</span> 趋近 0 时更保留旧值，趋近 1 时更接近候选值。<a href="章节合并/09_序列记忆与视觉注意力.html">11/27 04:55 LSTM 与 07:30 GRU 图解</a></p>
-<p><strong>缩放点积注意力。</strong> <span class="math-source">$q_i$</span> 为第 <span class="math-source">$i$</span> 个位置的查询，<span class="math-source">$k_j,v_j$</span> 分别为第 <span class="math-source">$j$</span> 个位置的键和值，<span class="math-source">$d_k$</span> 为键维数。固定查询 <span class="math-source">$i$</span> 后，沿全部可见位置 <span class="math-source">$j$</span> 做 softmax，再将值加权相加：</p>
-<p><span class="math-source">$$a_{ij}=\frac{\exp(q_i^\mathsf{T}k_j/\sqrt{d_k})}{\sum_l\exp(q_i^\mathsf{T}k_l/\sqrt{d_k})},\qquad y_i=\sum_j a_{ij}v_j,\qquad\sum_j a_{ij}=1.$$</span></p>
-<p>ViT 将 <span class="math-source">$H\times W$</span> 图像分成边长为 <span class="math-source">$P$</span> 的非重叠方块。高宽均可被 <span class="math-source">$P$</span> 整除时，图块数为 <span class="math-source">$(H/P)(W/P)$</span>；若另有一个分类 token，则输入序列长度还要加 1。<a href="课堂画面/2026-11-27/0012_t00-25-40_s001540.jpg">11/27 25:40 自注意力</a> · <a href="课堂画面/2026-11-27/0015_t00-29-20_s001760.jpg">29:20 图块编码</a></p>
+<p><strong>RNN。</strong> $h_t=\phi(W_xx_t+W_hh_{t-1}+b)$。$x_t$ 是当前输入，$h_{t-1}$ 带来先前状态；展开后各时间步共用同一组参数。沿时间反传时，长链上的导数连乘可能衰减或放大。<a href="课堂画面/2026-11-20/0025_t00-35-10_s002110.jpg">11/20 35:10 时间展开</a></p>
+<p><strong>LSTM。</strong> 遗忘门 $f_t$ 乘旧记忆，输入门 $i_t$ 乘候选记忆，输出门 $o_t$ 决定读出量，$\odot$ 表示逐分量相乘：</p>
+<p>$$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t).$$</p>
+<p><strong>GRU。</strong> 重置门参与候选状态 $\tilde h_t$ 的计算。按本课将更新门 $z_t$ 放在候选项的约定，$h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t$；$z_t$ 趋近 0 时更保留旧值，趋近 1 时更接近候选值。<a href="章节合并/09_序列记忆与视觉注意力.html">11/27 04:55 LSTM 与 07:30 GRU 图解</a></p>
+<p><strong>缩放点积注意力。</strong> $q_i$ 为第 $i$ 个位置的查询，$k_j,v_j$ 分别为第 $j$ 个位置的键和值，$d_k$ 为键维数。固定查询 $i$ 后，沿全部可见位置 $j$ 做 softmax，再将值加权相加：</p>
+<p>$$a_{ij}=\frac{\exp(q_i^\mathsf{T}k_j/\sqrt{d_k})}{\sum_l\exp(q_i^\mathsf{T}k_l/\sqrt{d_k})},\qquad y_i=\sum_j a_{ij}v_j,\qquad\sum_j a_{ij}=1.$$</p>
+<p>ViT 将 $H\times W$ 图像分成边长为 $P$ 的非重叠方块。高宽均可被 $P$ 整除时，图块数为 $(H/P)(W/P)$；若另有一个分类 token，则输入序列长度还要加 1。<a href="课堂画面/2026-11-27/0012_t00-25-40_s001540.jpg">11/27 25:40 自注意力</a> · <a href="课堂画面/2026-11-27/0015_t00-29-20_s001760.jpg">29:20 图块编码</a></p>
 <h3 id="_8">两阶段检测与候选框</h3>
-<p>候选框 <span class="math-source">$p$</span>、真实框 <span class="math-source">$g$</span> 都采用“中心横坐标、中心纵坐标、宽、高”的约定。宽高均为正时，R-CNN 的训练目标为：</p>
-<p><span class="math-source">$$t_x=(g_x-p_x)/p_w,\quad t_y=(g_y-p_y)/p_h,\quad t_w=\ln(g_w/p_w),\quad t_h=\ln(g_h/p_h).$$</span></p>
-<p>解码时把预测偏移乘回候选框尺寸，<span class="math-source">$\hat g_x=p_x+p_w\hat t_x,\ \hat g_y=p_y+p_h\hat t_y$</span>；宽高为 <span class="math-source">$\hat g_w=p_w e^{\hat t_w},\ \hat g_h=p_h e^{\hat t_h}$</span>。RPN 课图每个特征位置有 <span class="math-source">$k$</span> 个锚框，用前景、背景双分数作分类，输出 <span class="math-source">$2k$</span> 个分数及 <span class="math-source">$4k$</span> 个回归量。<a href="课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg">11/27 82:00 框回归</a> · <a href="课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg">94:30 RPN 输出</a></p>
-<p>定位重叠程度 <span class="math-source">$\mathrm{IoU}(A,B)=\lvert A\cap B\rvert/\lvert A\cup B\rvert$</span>，其中竖线表示面积。按指定 IoU 阈值和匹配规则判断正误后，通过多个置信度阈值绘制各类的精确率–召回率曲线，得到各类 AP。在同一评价设置下，<span class="math-source">$\mathrm{mAP}=\tfrac1C\sum_{c=1}^C\mathrm{AP}_c$</span>。单个框的 IoU 或单个阈值的精确率均不足以确定 mAP。<a href="章节合并/10_从候选区域到两阶段检测.html">11/27 两阶段检测专题</a></p>
+<p>候选框 $p$、真实框 $g$ 都采用“中心横坐标、中心纵坐标、宽、高”的约定。宽高均为正时，R-CNN 的训练目标为：</p>
+<p>$$t_x=(g_x-p_x)/p_w,\quad t_y=(g_y-p_y)/p_h,\quad t_w=\ln(g_w/p_w),\quad t_h=\ln(g_h/p_h).$$</p>
+<p>解码时把预测偏移乘回候选框尺寸，$\hat g_x=p_x+p_w\hat t_x,\ \hat g_y=p_y+p_h\hat t_y$；宽高为 $\hat g_w=p_w e^{\hat t_w},\ \hat g_h=p_h e^{\hat t_h}$。RPN 课图每个特征位置有 $k$ 个锚框，用前景、背景双分数作分类，输出 $2k$ 个分数及 $4k$ 个回归量。<a href="课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg">11/27 82:00 框回归</a> · <a href="课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg">94:30 RPN 输出</a></p>
+<p>定位重叠程度 $\mathrm{IoU}(A,B)=\lvert A\cap B\rvert/\lvert A\cup B\rvert$，其中竖线表示面积。按指定 IoU 阈值和匹配规则判断正误后，通过多个置信度阈值绘制各类的精确率–召回率曲线，得到各类 AP。在同一评价设置下，$\mathrm{mAP}=\tfrac1C\sum_{c=1}^C\mathrm{AP}_c$。单个框的 IoU 或单个阈值的精确率均不足以确定 mAP。<a href="章节合并/10_从候选区域到两阶段检测.html">11/27 两阶段检测专题</a></p>
 <h3 id="_9">大作业的指标</h3>
-<p><span class="math-source">$$a_{\mathrm{orig}}=\frac1N\sum_i\mathbf1[I(x_i)=y_i],\quad a_{\mathrm{anon}}=\frac1N\sum_i\mathbf1[I(A(x_i))=y_i]$$</span></p>
-<p><span class="math-source">$$c_{\mathrm{expr}}=\frac1N\sum_i\mathbf1[E(A(x_i))=E(x_i)]$$</span></p>
+<p>$$a_{\mathrm{orig}}=\frac1N\sum_i\mathbf1[I(x_i)=y_i],\quad a_{\mathrm{anon}}=\frac1N\sum_i\mathbf1[I(A(x_i))=y_i]$$</p>
+<p>$$c_{\mathrm{expr}}=\frac1N\sum_i\mathbf1[E(A(x_i))=E(x_i)]$$</p>
 <p>三个量要一起解释。原图身份模型需可靠，匿名后身份识别率应降低，表情预测尽量一致；具体指标阈值未见明确规定。表情一致率不能代替表情模型独立准确率。</p>
-<p><a href="大作业要求.html">完整大作业要求</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p><a href="大作业要求.html">完整大作业要求</a></p>
+<h2 id="12">12月公式补充</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>计算内容</th>
+<th>公式</th>
+<th>变量及条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLOv1 输出</td>
+<td>$S\times S\times(5B+C)$</td>
+<td>S 为网格边长，B 为每格框数，C 为共享类别数；7×7×30 共1470</td>
+</tr>
+<tr>
+<td>普通池化高宽</td>
+<td>$\lfloor(H+2P-K)/S\rfloor+1$</td>
+<td>H 为输入高，宽公式同理；普通池化逐通道运算、通道数保持；P 每侧填充，S 步长，K 窗口边长</td>
+</tr>
+<tr>
+<td>普通卷积参数量</td>
+<td>$(K^2 C_{in}+1)C_{out}$</td>
+<td>普通方形核，每核一个偏置；Cout 为核数量，无偏置时省去每核的 1</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>$a=\max(0,z)$</td>
+<td>正输入导数为 1，负输入导数为 0，0 处按实现约定</td>
+</tr>
+<tr>
+<td>转置卷积单维输出</td>
+<td>$(H-1)S-2P+K$</td>
+<td>dilation=1、output padding=0；一般公式另需核扩张和输出填充项</td>
+</tr>
+<tr>
+<td>Dice</td>
+<td>$2\lvert P\cap T\rvert/(\lvert P\rvert+\lvert T\rvert)$</td>
+<td>P/T 为预测和真实前景区域，Dice Loss=1−Dice</td>
+</tr>
+<tr>
+<td>IoU</td>
+<td>$\lvert P\cap T\rvert/\lvert P\cup T\rvert$</td>
+<td>并集面积等于两者面积和减交集</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如转置卷积 H=3、S=2、P=0、K=2，先插零形成5×5，课堂用于滑动演示再外围补1成为7×7，最后输出6×6。详见<a href="回放笔记/2026-12-11_上采样、语义分割与%20U-Net.html">老师期末示范</a>。</p></main></body></html>

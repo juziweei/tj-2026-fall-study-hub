@@ -66,6 +66,7 @@
         src: "assets/slides_hd/w06_p005.jpg",
         title: "滤波器实现：掩模处理与局部乘积求和",
         level: "key",
+        reviewBasis: "10/23 14:35–44:45：掩模、平滑及 Sobel 的具体讲解。",
         explainHtml: R`<p>上面说的“图像滤网”在计算机里到底怎么算？答案就是<strong>掩模处理（Mask Processing）</strong>——拿一个小矩阵（掩模/滤波核 $h$）盖在原图 $f$ 的每一个像素位置上，把重合位置的像素值与核权重<strong>逐项相乘再求和</strong>，算出来的单个数字就填进输出图 $g$ 对应的中心位置。</p>
         <p>设窗口尺寸为奇数 $k \times k$（选奇数就是为了有唯一的正中心像素），令半径 $a = (k-1)/2$，二维离散卷积的数学写法为：</p>
         $$g(i,j) = \sum_{m=-a}^{a}\sum_{n=-a}^{a} f(i-m,\, j-n)\times h(m,n)$$
@@ -113,6 +114,7 @@
         src: "assets/slides_hd/w06_p008.jpg",
         title: "均值掩模与加权均值掩模：平滑去噪与模糊代价",
         level: "key",
+        reviewBasis: "10/23 14:35–44:45：掩模、平滑及 Sobel 的具体讲解。",
         explainHtml: R`<p>为什么图像经常一上来就要先做<strong>平滑（Smoothing）</strong>？因为相机采集的像素里混着随机高频噪声——孤立的亮噪点或暗噪点与周围邻居差得很远。最直接的压噪办法就是<strong>邻域平均</strong>：把中心像素替换成它与周围邻居的均值，孤立噪点被周围正常像素“拉回均值”，随机波动就被抹平了。</p>
         <p>图中 Figure 6.18 给出了三种经典平滑掩模（未写前端归一化系数前）：</p>
         <ul>
@@ -132,7 +134,7 @@
         explainHtml: R`<p>这一页只有两条短句，却是考试最爱挖坑的两个细节：</p>
         <ol>
           <li><strong>为什么必须乘归一化常数？并且到底除以什么？</strong>
-            假如原图有一大片灰度全为 $100$ 的均匀天空，直接拿全 $1$ 的 $3\times 3$ 核去乘积求和而不除以 $9$，输出就会变成 $900$（直接溢出截断成纯白 $255$）！为了让<strong>常量区域的平均亮度保持不变</strong>，平滑核所有元素的总和必须归一化为 $1$。对于全 $1$ 的 $k\times k$ 均匀均值核，权重和恰好是 $k^2$，所以归一化常数为 $\dfrac{1}{k^2}$；<strong>但一旦换成加权均值核，归一化常数必须是“所有权重之和的倒数”</strong>，绝对不能死背 $\frac{1}{k^2}$！</li>
+            假如原图有一大片灰度全为 $100$ 的均匀天空，直接拿全 $1$ 的 $3\times 3$ 核去乘积求和而不除以 $9$，输出就会变成 $900$（直接溢出截断成纯白 $255$）！为了让<strong>常量区域的平均亮度保持不变</strong>，平滑核所有元素的总和必须归一化为 $1$。对于全 $1$ 的 $k\times k$ 均匀均值核，权重和恰好是 $k^2$，所以归一化常数为 $\dfrac{1}{k^2}$；<strong>但一旦换成加权均值核，归一化常数必须是“所有权重之和的倒数”</strong>，绝对不能记忆 $\frac{1}{k^2}$！</li>
           <li><strong>为什么会改变图像的直方图？</strong>
             直方图统计的是每个灰度值出现了多少个像素。平滑把原本极亮、极暗的孤立像素和边缘像素拉向邻域平均灰度，极端灰度像素变少、中间灰度像素变多，整张图的灰度分布（直方图）自然随之改变，对比度通常会略微收窄。</li>
         </ol>`,
@@ -184,14 +186,14 @@
         pdfPage: 11,
         src: "assets/slides_hd/w06_p011.jpg",
         title: "二维高斯掩模：参数 σ 的影响与 5×5 离散核",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>图像是二维的，把一维高斯函数推广到水平 $x$、竖直 $y$ 两个方向（各向同性、零均值），就得到本页核心的<strong>二维高斯函数</strong>（这页公式印得完全正确）：</p>
         $$h(x,y) = \frac{1}{2\pi\sigma^2}\exp\!\left[\frac{-(x^2 + y^2)}{2\sigma^2}\right] = \left[\frac{1}{\sqrt{2\pi}\sigma}\exp\!\left(-\frac{x^2}{2\sigma^2}\right)\right]\cdot\left[\frac{1}{\sqrt{2\pi}\sigma}\exp\!\left(-\frac{y^2}{2\sigma^2}\right)\right]$$
         <p>它在空间里是一座<strong>圆对称的山峰</strong>（见上方两张 3D 曲面图）：只要到中心的欧氏距离 $r=\sqrt{x^2+y^2}$ 相等，权重就完全相等，因此高斯平滑具有<strong>各向同性（旋转不变）</strong>，不会像方形均值核那样容易在横竖方向产生“方块伪影”。</p>
         <p><strong>怎么把连续公式变成离散掩模？</strong>以图中右下角 $\sigma = 1$ 的 $5\times 5$ 离散高斯核为例：把中心定为 $(0,0)$，对 $x,y\in\{-2,-1,0,1,2\}$ 逐格代入公式采样并近似成整数，再<strong>重新除以所有元素总和</strong>保证归一化：</p>
         $$h_{5\times 5} = \frac{1}{273}\begin{bmatrix}1 &amp; 4 &amp; 7 &amp; 4 &amp; 1\\ 4 &amp; 16 &amp; 26 &amp; 16 &amp; 4\\ 7 &amp; 26 &amp; 41 &amp; 26 &amp; 7\\ 4 &amp; 16 &amp; 26 &amp; 16 &amp; 4\\ 1 &amp; 4 &amp; 7 &amp; 4 &amp; 1\end{bmatrix}$$
         <p>验算一下权重和：$4\times 1 + 8\times 4 + 4\times 7 + 4\times 16 + 4\times 26 + 41 = 4+32+28+64+104+41 = 273$，正好严丝合缝！</p>`,
-        noteHtml: R`<p><strong>两个高频考点提醒：</strong><br>
+        noteHtml: R`<p><strong>两个理解要点：</strong><br>
         1. <strong>有限离散核必须重新归一化</strong>：连续高斯函数是在 $(-\infty,+\infty)$ 上积分才等于 $1$；截断成 $3\times 3$ 或 $5\times 5$ 有限窗口后，丢掉了尾巴部分，直接用公式算出的权重和小于 $1$，必须再除以离散元素总和，否则滤波后图像会整体变暗。<br>
         2. <strong>二维高斯的可分离性（工程加速）</strong>：因为 $h(x,y)=h(x)h(y)$，一次 $k\times k$ 二维高斯滤波等价于先做一次 $1\times k$ 水平一维高斯滤波、再做一次 $k\times 1$ 竖直一维高斯滤波，每个像素的乘加次数从 $k^2$ 直接降到 $2k$！</p>`
       },
@@ -270,7 +272,8 @@
         pdfPage: 17,
         src: "assets/slides_hd/w06_p017.jpg",
         title: "Sobel 算子：中心加权抗噪与梯度—边界垂直关系",
-        level: "normal",
+        level: "key",
+        reviewBasis: "10/23 14:35–44:45：掩模、平滑及 Sobel 的具体讲解。",
         explainHtml: R`<p>Prewitt 在平滑方向上给上、中、下三行的权重一样都是 $[1,1,1]$，既然前面学高斯滤波时已经知道“离中心越近应该权重越大”，把平滑向量从 $[1,1,1]$ 升级成类似高斯的中心加权 $[1,2,1]$，就得到了经典的 <strong>Sobel 算子</strong>：</p>
         $$K_x = \begin{bmatrix}-1 &amp; 0 &amp; 1\\ -2 &amp; 0 &amp; 2\\ -1 &amp; 0 &amp; 1\end{bmatrix} = \begin{bmatrix}1\\ 2\\ 1\end{bmatrix}\begin{bmatrix}-1 &amp; 0 &amp; 1\end{bmatrix},\qquad K_y = \begin{bmatrix}-1 &amp; -2 &amp; -1\\ 0 &amp; 0 &amp; 0\\ 1 &amp; 2 &amp; 1\end{bmatrix} = \begin{bmatrix}-1\\ 0\\ 1\end{bmatrix}\begin{bmatrix}1 &amp; 2 &amp; 1\end{bmatrix}$$
         <p><strong>核心理解（记这两句就够）</strong>：Sobel 相比 Prewitt 在中间行/列把权重加倍成了 $-2, 0, 2$，相当于多了一层中心加权平滑，因此<strong>噪声抑制能力更强</strong>。如果遇到给核手算，直接套用 p.5 的“对应位置相乘求和”即可。</p>
@@ -301,7 +304,7 @@
         src: "assets/slides_hd/w06_p019.jpg",
         title: "Canny 边缘检测器（课堂约 50 秒带过，了解即可）",
         level: "brief",
-        explainHtml: R`<p><strong>复习定位：了解级，无需当简答题死背。</strong>PPT 只列了 Canny 的三条设计目标：<strong>良好的检测能力</strong>（少漏真边、少报假边）、<strong>良好的定位能力</strong>（边缘贴近真实中心）、<strong>最小响应</strong>（同一条边只输出单像素细线）。</p>
+        explainHtml: R`<p><strong>复习定位：了解级，无需当简答题记忆。</strong>PPT 只列了 Canny 的三条设计目标：<strong>良好的检测能力</strong>（少漏真边、少报假边）、<strong>良好的定位能力</strong>（边缘贴近真实中心）、<strong>最小响应</strong>（同一条边只输出单像素细线）。</p>
         <p><em>（拓展背景，仅作了解）</em>Canny 标准实现大致包含：高斯平滑去噪 → 计算梯度幅值与方向 → 非极大值抑制把粗边削成细线 → 用高低双阈值筛选并连接边缘。</p>`,
         teacher: [
           {
@@ -502,7 +505,8 @@
         src: "assets/slides_hd/w06_p033.jpg",
         title: "K-means 算法流程：分配与更新的交替优化",
         level: "key",
-        explainHtml: R`<p>把上一页的直观动画写成标准数学迭代步骤（本页伪代码是必考计算模板，必须会手算一轮完整迭代）：</p>
+        reviewBasis: "10/23 61:00–79:20：K-means 与积分图操作。",
+        explainHtml: R`<p>把上一页的直观动画写成标准数学迭代步骤（本页伪代码是课堂算法流程，练习手算一轮完整迭代）：</p>
         <ol>
           <li><strong>初始化</strong>：随机选取 $K$ 个聚类中心 $\mu_1, \mu_2, \dots, \mu_K \in \mathbb{R}^n$。</li>
           <li><strong>循环直到收敛（簇分配不再变化或中心位移小于阈值）</strong>：
@@ -605,7 +609,7 @@
         pdfPage: 39,
         src: "assets/slides_hd/w06_p039.jpg",
         title: "Haar 矩形特征：用局部明暗差刻画人脸结构",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>第一大支柱：<strong>Haar 特征</strong>，本质就是一组由相邻白色矩形和黑色矩形拼成的“矩形滤波器”。它的特征值计算极其直观：</p>
         $$\text{特征值} = \sum_{\text{白色区域}} I(x,y) - \sum_{\text{黑色区域}} I(x,y)$$
         <p><strong>为什么这么粗糙的黑白块居然能抓住人脸？</strong>因为人类正脸在自然光下有非常稳定的局部明暗先验规律（对照右下角人脸图一眼看懂）：</p>
@@ -666,6 +670,7 @@
         src: "assets/slides_hd/w06_p043.jpg",
         title: "积分图 O(1) 容斥求和：区域求和表公式与手算验算",
         level: "key",
+        reviewBasis: "10/23 61:00–79:20：K-means 与积分图操作。",
         explainHtml: R`<p>积分图建好之后，神奇的事情发生了：不管你想算图像里<strong>多大的任意矩形区域</strong>的像素和（哪怕是 $500\times 500$ 的超大块），都<strong>再也不用遍历里面的像素</strong>，只需要查积分图上的 <strong>4 个角点</strong>做一次加减法（容斥原理）！</p>
         <p>看左下角示意图，假设我们要算黄色目标矩形 <strong>区域 1</strong> 的像素和，标出四个关键角点（其中 $A$ 是目标区右下角，$D$ 是目标区左上角再往外退一行一列的角点，$B, C$ 分别是正上方与正左侧外沿角点）：</p>
         <ul>
@@ -678,7 +683,7 @@
         <p>若用像素坐标写（目标矩形左上角 $(x_1,y_1)$、右下角 $(x_2,y_2)$，含边界），公式等价写作：</p>
         $$R = S(x_2,y_2) - S(x_1-1,\,y_2) - S(x_2,\,y_1-1) + S(x_1-1,\,y_1-1)$$
         <p><strong>对照右上角 $5\times 6$ 实例验证一次：</strong>黄色目标区（第 2–4 行、第 3–4 列）六个元素直接相加为 $0.2+0.7+0.3+0.3+0.1+0.1 = \mathbf{1.7}$；去右侧积分图直接查四个红框角点：$I(A)=3.7,\; I(B)=0.5,\; I(C)=1.7,\; I(D)=0.2$，套容斥公式得 $3.7 - 0.5 - 1.7 + 0.2 = \mathbf{1.7}$，完全一致！因此<strong>单次任意矩形求和的时间复杂度彻底降到了 $O(1)$</strong>（算一个两矩形 Haar 特征也只需查 6 个点、三矩形只需查 8 个点，全是常数次操作）。</p>`,
-        noteHtml: R`<p><strong>【高频概念陷阱】别把 $O(1)$ 理解歪了！</strong><br>
+        noteHtml: R`<p><strong>理解 $O(1)$ 的含义</strong><br>
         1. $O(1)$ 指的是<strong>积分图建好之后，计算单个矩形和或单个 Haar 特征的查询时间</strong>与矩形面积大小无关；<br>
         2. 建积分图本身仍需要扫描整张图一次，预处理开销是 $O(WH)$，而且整幅图滑窗检测还要遍历所有窗口和特征，所以<strong>整个图像的目标检测复杂度并不是 $O(1)$</strong>！<br>
         3. <strong>下标别错位</strong>：算包含第 $x_1$ 行到第 $x_2$ 行的矩形和时，减去的 $B, C, D$ 坐标都在目标矩形的<strong>外侧紧邻一行/一列</strong>（即 $x_1-1$ 和 $y_1-1$），不是目标矩形自己的左上角像素！手算题最容易在这里差一格算错。</p>`,
@@ -706,10 +711,10 @@
         pdfPage: 45,
         src: "assets/slides_hd/w06_p045.jpg",
         title: "Boosting 集成核心：弱分类器加权投票与 α 权重公式",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>第三大支柱：<strong>Boosting（提升法，Viola-Jones 具体采用 AdaBoost）</strong>。它的哲学就像“三个臭皮匠顶个诸葛亮”：找一个能一步到位识别所有复杂人脸的“完美单一特征”几乎不可能，但如果只要求每个 Haar 特征做成的<strong>弱分类器 $h_i(x)\in\{-1,+1\}$ 只要比瞎猜强一点点</strong>（二分类错误率 $\epsilon_i &lt; 0.5$），再把大量各有特长的弱分类器按本事大小<strong>加权投票</strong>，就能攒出一个错误率极低的<strong>强分类器 $H(x)$</strong>：</p>
         $$H(x) = \operatorname{sgn}\!\left(\sum_{i=1}^{n} \alpha_i\, h_i(x)\right),\qquad \alpha_i = \frac{1}{2}\ln\!\left(\frac{1-\epsilon_i}{\epsilon_i}\right)$$
-        <p>盯着页右下角那条 $\alpha$ 关于错误率 $\epsilon$ 的曲线，把权重公式的物理直觉刻进脑子里（这是高频必考式）：</p>
+        <p>根据右下角曲线，理解分类器错误率 $\epsilon$ 怎样影响它的加权投票权重 $\alpha$：</p>
         <ul>
           <li><strong>当 $\epsilon_i \to 0$（极其靠谱）</strong>：$\dfrac{1-\epsilon_i}{\epsilon_i} \to +\infty$，于是 $\alpha_i &gt; 0$ 且数值很大——<strong>越准的弱分类器，投票话语权越重</strong>；</li>
           <li><strong>当 $\epsilon_i = 0.5$（和抛硬币瞎猜一样）</strong>：$\ln(1) = 0 \implies \alpha_i = 0$——<strong>完全废话的分类器直接给 $0$ 票，彻底踢出局</strong>；</li>
@@ -816,7 +821,7 @@
         pdfPage: 54,
         src: "assets/slides_hd/w06_p054.jpg",
         title: "注意力级联（Attention Cascade）：逐级加严与早停拒绝",
-        level: "key",
+        level: "normal",
         explainHtml: R`<p>第四大支柱：<strong>注意力级联分类器（Attention Cascade）</strong>，思路跟简历海选或机场多级安检完全一样——把多个复杂度递增的强分类器串成一条流水线：</p>
         <ul>
           <li><strong>第一关（极便宜，例如仅用 2 个特征）</strong>：门槛调得很宽容，只要求<strong>几乎 $100\%$ 放行真脸</strong>，顺手把一半明显长歪了的背景（蓝天、白墙）一秒踢掉；</li>

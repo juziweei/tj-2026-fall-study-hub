@@ -1,80 +1,92 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>例题与复习练习 · 人工智能与模式识别</title><link rel="stylesheet" href="阅读资源/style.css"><link rel="stylesheet" href="阅读资源/katex/katex.min.css"><script defer src="阅读资源/katex/katex.min.js"></script><script defer src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><!-- look-dec2026 -->
-<section style="margin:1rem 0 2rem;padding:1.3rem;background:#f3faf6;color:#173c33;border-left:4px solid #19745f;border-radius:8px;line-height:1.8;overflow-wrap:anywhere"><h2>期末复习 · 更新至 2026-12-11</h2>
-<p>考试　2026-12-29　18:30–20:05　复楼F202</p>
-<p>LOOK 共 11 场。本地课件共 4 份。</p>
-<h3>2026-12-04　YOLO 检测、开放词汇与 DETR</h3>
-<p><strong>课堂 10 分题，阈值 0.50 与 0.30 各保留哪些候选？越低是否越好？仅凭类别和置信度能否决定制动？</strong></p>
-<p>比较结果（4 分）　0.50 保留 A、B，漏检 C，无误检。0.30 保留 A、B、C、D，无漏检，D 是误检。阈值取舍（3 分）　降低阈值找回受遮挡行人，也引入广告图案误报。应按场景中漏检与误报的代价选取。决策依据（3 分）　类别与分数无法说明目标是否将进入行驶路径，还需要相对距离、相对速度或预计轨迹等信息。</p>
-<h3>2026-12-11　上采样、语义分割与 U-Net</h3>
-<p><strong>复习练习，预测前景 80 个像素，真实前景 100 个，正确重叠 60 个。计算 Dice、Dice 损失和 IoU。</strong></p>
-<p>Dice = 2 × 60 / (80 + 100) = 2/3，损失 = 1/3。并集为 80 + 100 − 60 = 120，IoU = 60/120 = 1/2。Dice 的分母是两个区域面积之和，IoU 的分母要扣掉重复的交集。</p>
-<hr />
-<h3>11 月及之前的整理记录</h3></section>
-<!-- /look-dec2026 --><nav><a href="逐页课件精讲/index.html">逐页课件精讲</a><a href="复习目录.html">复习目录</a><a href="大作业要求.html">大作业要求</a><a href="人工智能与模式识别_总复习笔记.html">总复习</a><a href="例题与复习练习.html">例题练习</a><a href="简答题操作过程核心清单.html">简答题操作清单</a><a href="公式速查.html">公式速查</a><a href="课件索引.html">资料索引</a><a href="核对记录.html">核对记录</a></nav><div class="downloads"><a href="例题与复习练习.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="_1">人工智能与模式识别 · 例题与复习练习</h3>
-<p>当前确认的正式作业是<a href="大作业要求.html">小组大作业</a>。本页重做课堂计算例子，并补充同类演算；补充题均为复习练习，不是老师布置的新增提交任务。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>例题与复习练习 · 人工智能与模式识别</title><link rel="stylesheet" href="阅读资源/style.css"><link rel="stylesheet" href="阅读资源/katex/katex.min.css"><script defer src="阅读资源/katex/katex.min.js"></script><script defer src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h1 id="_1">人工智能与模式识别 · 例题与复习练习</h1>
+<p>考试：2026 年 12 月 29 日 18:30–20:05，复楼 F202。本版共32题，保留原课堂题与配套计算，新增12月示范、CNN池化和Sigmoid等手算。</p>
+<p><a href="简答题操作过程核心清单.html">按考点顺序做题</a> · <a href="期末考点与每周复习路线.html">期末考点与每周复习路线</a> · <a href="公式速查.html">公式速查</a></p>
+<p><strong>建议先做第28、30、32题，再回到第17、23题及各周手算。</strong> 原题只按录音或书面测试的可核对来源标注；配套例子用于检验能否应用同一公式。</p>
+<p><a id="1"></a></p>
 <h3 id="1">1. 图像容量与位深【配套练习】</h3>
-<p><strong>题目。</strong> <span class="math-source">$4000\times3000$</span> 图像分别按 1 位二值、8 位灰度、每通道 8 位 RGB 存储，忽略其他开销，分别多少字节？</p>
-<p><strong>解析。</strong> 像素数为 12,000,000。每像素分别需要 <span class="math-source">$1/8$</span>、1、3 字节，因此为 1,500,000、12,000,000、36,000,000 字节，即 1.5、12、36 MB（十进制）。1 位二值结果是假定按位打包；实际数组若每像素占 1 字节，仍可能需要 12 MB。压缩后的文件大小不能用这个结果直接替代。</p>
+<p><strong>题目。</strong> $4000\times3000$ 图像分别按 1 位二值、8 位灰度、每通道 8 位 RGB 存储，忽略其他开销，分别多少字节？</p>
+<p><strong>解析。</strong> 像素数为 12,000,000。每像素分别需要 $1/8$、1、3 字节，因此为 1,500,000、12,000,000、36,000,000 字节，即 1.5、12、36 MB（十进制）。1 位二值结果是假定按位打包；实际数组若每像素占 1 字节，仍可能需要 12 MB。压缩后的文件大小不能用这个结果直接替代。</p>
+<p><a id="2"></a></p>
 <h3 id="2-rgb-hsv">2. RGB 转 HSV【配套练习】</h3>
-<p><strong>题目。</strong> 归一化 RGB 为 <span class="math-source">$(1,0.5,0)$</span>，求 HSV。再说明 <span class="math-source">$(0.5,0.5,0.5)$</span> 的特殊性。</p>
-<p><strong>解析。</strong> 第一组中最大值 1、最小值 0、差值 1。<span class="math-source">$V=1$</span>，<span class="math-source">$S=(1-0)/1=1$</span>。最大值来自红通道，<span class="math-source">$H=60^\circ(0.5-0)/1=30^\circ$</span>。第二组差值为零，故 <span class="math-source">$S=0,V=0.5$</span>，色调无确定意义，编码可约定为 0。不能在灰度情况下继续除以零。</p>
+<p><strong>题目。</strong> 归一化 RGB 为 $(1,0.5,0)$，求 HSV。再说明 $(0.5,0.5,0.5)$ 的特殊性。</p>
+<p><strong>解析。</strong> 第一组中最大值 1、最小值 0、差值 1。$V=1$，$S=(1-0)/1=1$。最大值来自红通道，$H=60^\circ(0.5-0)/1=30^\circ$。第二组差值为零，故 $S=0,V=0.5$，色调无确定意义，编码可约定为 0。不能在灰度情况下继续除以零。</p>
+<p><a id="3"></a></p>
 <h3 id="3">3. 雷达与超声波测距【配套练习】</h3>
-<p><strong>题目。</strong> 电磁波回波往返延迟为 <span class="math-source">$1\ \mu\mathrm{s}$</span>；超声波回波延迟为 10 ms。分别取 <span class="math-source">$c=3\times10^8\ \mathrm{m/s}$</span>、<span class="math-source">$v_s=340\ \mathrm{m/s}$</span>，求距离。</p>
-<p><strong>解析。</strong> 雷达：<span class="math-source">$R=c\Delta t/2=150\ \mathrm m$</span>。超声波：<span class="math-source">$R=v_s\Delta t/2=1.7\ \mathrm m$</span>。时间量都必须转换为秒，且传播路径为往返。两个式子的结构相同，但传播速度不可互换。</p>
+<p><strong>题目。</strong> 电磁波回波往返延迟为 $1\ \mu\mathrm{s}$；超声波回波延迟为 10 ms。分别取 $c=3\times10^8\ \mathrm{m/s}$、$v_s=340\ \mathrm{m/s}$，求距离。</p>
+<p><strong>解析。</strong> 雷达：$R=c\Delta t/2=150\ \mathrm m$。超声波：$R=v_s\Delta t/2=1.7\ \mathrm m$。时间量都必须转换为秒，且传播路径为往返。两个式子的结构相同，但传播速度不可互换。</p>
+<p><a id="4"></a></p>
 <h3 id="4">4. 径向速度与相位测角【配套练习】</h3>
-<p><strong>题目。</strong> 77 GHz 单基地雷达测得多普勒频移幅值 1000 Hz。若接收天线间距为半波长、相位差为 <span class="math-source">$\pi/2$</span>，求径向速度幅值和入射角。</p>
-<p><strong>解析。</strong> <span class="math-source">$\lambda=c/f_0\approx0.0038961\ \mathrm m$</span>，<span class="math-source">$|v_r|=\lambda|f_D|/2\approx1.9481\ \mathrm{m/s}$</span>。测角满足 <span class="math-source">$\sin\theta=\lambda(\pi/2)/(2\pi\lambda/2)=1/2$</span>，在指定主值角度区间中得 <span class="math-source">$30^\circ$</span>。速度是径向分量；接近或远离的符号以及角度是否存在模糊，还要看系统约定。</p>
+<p><strong>题目。</strong> 77 GHz 单基地雷达测得多普勒频移幅值 1000 Hz。若接收天线间距为半波长、相位差为 $\pi/2$，求径向速度幅值和入射角。</p>
+<p><strong>解析。</strong> $\lambda=c/f_0\approx0.0038961\ \mathrm m$，$|v_r|=\lambda|f_D|/2\approx1.9481\ \mathrm{m/s}$。测角满足 $\sin\theta=\lambda(\pi/2)/(2\pi\lambda/2)=1/2$，在指定主值角度区间中得 $30^\circ$。速度是径向分量；接近或远离的符号以及角度是否存在模糊，还要看系统约定。</p>
+<p><a id="5"></a></p>
 <h3 id="5">5. 激光扫描的远距离空隙【课堂例子重算】</h3>
-<p><strong>题目。</strong> 距离 200 m，相邻扫描方向相差约 <span class="math-source">$0.4^\circ$</span>，估算横向间隔。（10/9 50:30 附近）</p>
-<p><strong>解析。</strong> <span class="math-source">$\Delta s=200\tan0.4^\circ\approx1.3963\ \mathrm m$</span>。也可用弧度小角度近似：<span class="math-source">$200\times0.4\pi/180\approx1.3963$</span> m。角分辨率固定时，越远处的实际点间隔越大；远距离细目标可能没有被足够的光束命中。</p>
+<p><strong>题目。</strong> 距离 200 m，相邻扫描方向相差约 $0.4^\circ$，估算横向间隔。（10/9 50:30 附近）</p>
+<p><strong>解析。</strong> $\Delta s=200\tan0.4^\circ\approx1.3963\ \mathrm m$。也可用弧度小角度近似：$200\times0.4\pi/180\approx1.3963$ m。角分辨率固定时，越远处的实际点间隔越大；远距离细目标可能没有被足够的光束命中。</p>
+<p><a id="6"></a></p>
 <h3 id="6">6. 自动微分与分支累加【课堂例子重算】</h3>
-<p><strong>题目。</strong> <span class="math-source">$f=(x+y)xy$</span>，在 <span class="math-source">$(2,3)$</span> 求函数值及两个偏导数。（10/16 55:00–65:00）</p>
-<p><strong>解析。</strong> 设 <span class="math-source">$a=x+y=5,b=xy=6$</span>，故 <span class="math-source">$f=30$</span>。局部导数为 <span class="math-source">$\partial f/\partial a=b$</span>、<span class="math-source">$\partial f/\partial b=a$</span>。<span class="math-source">$x$</span> 经加法和乘法两条路径影响输出，因而 <span class="math-source">$\partial f/\partial x=b+ay=21$</span>；同理 <span class="math-source">$\partial f/\partial y=b+ax=16$</span>。不能只沿一条路径传播。</p>
+<p><strong>题目。</strong> $f=(x+y)xy$，在 $(2,3)$ 求函数值及两个偏导数。（10/16 55:00–65:00）</p>
+<p><strong>解析。</strong> 设 $a=x+y=5,b=xy=6$，故 $f=30$。局部导数为 $\partial f/\partial a=b$、$\partial f/\partial b=a$。$x$ 经加法和乘法两条路径影响输出，因而 $\partial f/\partial x=b+ay=21$；同理 $\partial f/\partial y=b+ax=16$。不能只沿一条路径传播。</p>
+<p><a id="7"></a></p>
 <h3 id="7">7. 一个神经元怎样更新【课堂例子及配套演算】</h3>
-<p><strong>题目。</strong> <span class="math-source">$\hat y=wx+b$</span>，<span class="math-source">$x=1.5,w=0.8,b=0.2,y=0.8$</span>，<span class="math-source">$L=\tfrac12(\hat y-y)^2$</span>。求损失与梯度，并采用学习率 0.1 更新一次。（10/16 89:00–95:00 的单元演示；更新结果为配套重算）</p>
-<p><strong>解析。</strong> 前向值为 1.4，残差为 0.6，损失为 0.18。权重梯度为 <span class="math-source">$0.6\times1.5=0.9$</span>，偏置梯度为 0.6。新参数为 <span class="math-source">$w'=0.71,b'=0.14$</span>；新预测 1.205，新损失 0.0820125。若损失不带 <span class="math-source">$1/2$</span>，梯度将加倍，不能保持原梯度不变。</p>
+<p><strong>题目。</strong> $\hat y=wx+b$，$x=1.5,w=0.8,b=0.2,y=0.8$，$L=\tfrac12(\hat y-y)^2$。求损失与梯度，并采用学习率 0.1 更新一次。（10/16 89:00–95:00 的单元演示；更新结果为配套重算）</p>
+<p><strong>解析。</strong> 前向值为 1.4，残差为 0.6，损失为 0.18。权重梯度为 $0.6\times1.5=0.9$，偏置梯度为 0.6。新参数为 $w'=0.71,b'=0.14$；新预测 1.205，新损失 0.0820125。若损失不带 $1/2$，梯度将加倍，不能保持原梯度不变。</p>
+<p><a id="8"></a></p>
 <h3 id="8">8. 均值与加权均值【配套练习】</h3>
-<p><strong>题目。</strong> 三乘三邻域只有中心为 100，其他 8 点均为 10。分别用均值核和 <span class="math-source">$\tfrac1{16}\begin{bmatrix}1&amp;2&amp;1\\2&amp;4&amp;2\\1&amp;2&amp;1\end{bmatrix}$</span> 求中心输出。</p>
-<p><strong>解析。</strong> 均值输出 <span class="math-source">$(100+80)/9=20$</span>。加权核中心权重为 4，其余权重和为 12，输出 <span class="math-source">$(4\times100+12\times10)/16=32.5$</span>。加权核按权重和归一化，不能除以窗口面积 9。</p>
+<p><strong>题目。</strong> 三乘三邻域只有中心为 100，其他 8 点均为 10。分别用均值核和 $\tfrac1{16}\begin{bmatrix}1&amp;2&amp;1\\2&amp;4&amp;2\\1&amp;2&amp;1\end{bmatrix}$ 求中心输出。</p>
+<p><strong>解析。</strong> 均值输出 $(100+80)/9=20$。加权核中心权重为 4，其余权重和为 12，输出 $(4\times100+12\times10)/16=32.5$。加权核按权重和归一化，不能除以窗口面积 9。</p>
+<p><a id="9"></a></p>
 <h3 id="9-sobel">9. Sobel 响应对应哪种边界【配套练习】</h3>
-<p><strong>题目。</strong> 邻域各行均为 <span class="math-source">$[0,0,1]$</span>，按章节中的 Sobel 核直接乘积求和，求 <span class="math-source">$G_x,G_y$</span> 和边界方向。</p>
-<p><strong>解析。</strong> <span class="math-source">$G_x=1+2+1=4$</span>；上下行相同，因此 <span class="math-source">$G_y=-1+1=0$</span>。幅值为 4，梯度沿水平方向，边界切线沿竖直方向。不要把梯度方向与边缘方向混同。若按数学卷积翻转方向核，响应符号会变化，但幅值不变。</p>
+<p><strong>题目。</strong> 邻域各行均为 $[0,0,1]$，按章节中的 Sobel 核直接乘积求和，求 $G_x,G_y$ 和边界方向。</p>
+<p><strong>解析。</strong> $G_x=1+2+1=4$；上下行相同，因此 $G_y=-1+1=0$。幅值为 4，梯度沿水平方向，边界切线沿竖直方向。不要把梯度方向与边缘方向混同。若按数学卷积翻转方向核，响应符号会变化，但幅值不变。</p>
+<p><a id="10"></a></p>
 <h3 id="10">10. 积分图的矩形和【配套练习】</h3>
-<p><strong>题目。</strong> 原图为 <span class="math-source">$I=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{bmatrix}$</span>，求积分图和右下二乘二区域的像素和。</p>
-<p><strong>解析。</strong> 左上累加得到 <span class="math-source">$S=\begin{bmatrix}1&amp;3&amp;6\\5&amp;12&amp;21\\12&amp;27&amp;45\end{bmatrix}$</span>。采用从 1 开始的坐标，右下矩形为行列 2–3，求和为 <span class="math-source">$45-6-12+1=28$</span>；直接相加 <span class="math-source">$5+6+8+9$</span> 也为 28。最后加回 1，是因为左上重叠区域先前被减了两次。</p>
+<p><strong>题目。</strong> 原图为 $I=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;9\end{bmatrix}$，求积分图和右下二乘二区域的像素和。</p>
+<p><strong>解析。</strong> 左上累加得到 $S=\begin{bmatrix}1&amp;3&amp;6\\5&amp;12&amp;21\\12&amp;27&amp;45\end{bmatrix}$。采用从 1 开始的坐标，右下矩形为行列 2–3，求和为 $45-6-12+1=28$；直接相加 $5+6+8+9$ 也为 28。最后加回 1，是因为左上重叠区域先前被减了两次。</p>
+<p><a id="11"></a></p>
 <h3 id="11-k-means">11. K-means 的一轮更新【配套练习】</h3>
-<p><strong>题目。</strong> 一维点为 <span class="math-source">$[0,1,8,9]$</span>，<span class="math-source">$K=2$</span>，初始中心为 0 和 8。做一次分配及中心更新。</p>
-<p><strong>解析。</strong> 0、1 距中心 0 更近，8、9 距中心 8 更近，分为 <span class="math-source">$\{0,1\}$</span> 和 <span class="math-source">$\{8,9\}$</span>。新中心分别为 0.5 和 8.5，更新后簇内平方和为 <span class="math-source">$4\times0.5^2=1$</span>。中心更新是对当前簇取均值，不是选一个距离整体数据最近的样本点。</p>
+<p><strong>题目。</strong> 一维点为 $[0,1,8,9]$，$K=2$，初始中心为 0 和 8。做一次分配及中心更新。</p>
+<p><strong>解析。</strong> 0、1 距中心 0 更近，8、9 距中心 8 更近，分为 $\{0,1\}$ 和 $\{8,9\}$。新中心分别为 0.5 和 8.5，更新后簇内平方和为 $4\times0.5^2=1$。中心更新是对当前簇取均值，不是选一个距离整体数据最近的样本点。</p>
+<p><a id="12"></a></p>
 <h3 id="12-lbp">12. LBP 位序与直方图【配套练习】</h3>
-<p><strong>题目。</strong> 中心为 10，邻居从左上顺时针依次为 <span class="math-source">$[12,8,11,9,15,10,7,13]$</span>，该顺序对应从低位到高位，按邻居大于等于中心取 1，求编码。</p>
-<p><strong>解析。</strong> 比较位为 <span class="math-source">$[1,0,1,0,1,1,0,1]$</span>，整数值为 <span class="math-source">$2^0+2^2+2^4+2^5+2^7=181$</span>。若改成从高位到低位，整数会变化，因此答案必须带位序约定。把区域内大量编码统计成 256 维直方图，才得到区域纹理统计；181 本身仅是一个邻域的编码。</p>
+<p><strong>题目。</strong> 中心为 10，邻居从左上顺时针依次为 $[12,8,11,9,15,10,7,13]$，该顺序对应从低位到高位，按邻居大于等于中心取 1，求编码。</p>
+<p><strong>解析。</strong> 比较位为 $[1,0,1,0,1,1,0,1]$，整数值为 $2^0+2^2+2^4+2^5+2^7=181$。若改成从高位到低位，整数会变化，因此答案必须带位序约定。把区域内大量编码统计成 256 维直方图，才得到区域纹理统计；181 本身仅是一个邻域的编码。</p>
+<p><a id="13"></a></p>
 <h3 id="13">13. 词袋的公共坐标【配套练习】</h3>
-<p><strong>题目。</strong> 3 词词典下，一幅图的描述子分配序列为 <span class="math-source">$[1,2,2,3,2]$</span>。求频数与频率向量，并说明为什么测试图不能重新独立聚类生成词典。</p>
-<p><strong>解析。</strong> 频数为 <span class="math-source">$(1,3,1)$</span>，归一化后为 <span class="math-source">$(0.2,0.6,0.2)$</span>。独立聚类后，同一编号可能代表完全不同的描述模式，两个直方图的坐标失去统一含义。正确做法是固定训练得到的词典，再编码测试描述子。</p>
+<p><strong>题目。</strong> 3 词词典下，一幅图的描述子分配序列为 $[1,2,2,3,2]$。求频数与频率向量，并说明为什么测试图不能重新独立聚类生成词典。</p>
+<p><strong>解析。</strong> 频数为 $(1,3,1)$，归一化后为 $(0.2,0.6,0.2)$。独立聚类后，同一编号可能代表完全不同的描述模式，两个直方图的坐标失去统一含义。正确做法是固定训练得到的词典，再编码测试描述子。</p>
+<p><a id="14"></a></p>
 <h3 id="14-pca">14. PCA 的主方向和贡献率【配套练习】</h3>
-<p><strong>题目。</strong> 对 <span class="math-source">$(-2,-2),(-1,-1),(1,1),(2,2)$</span> 做中心化 PCA，求散布矩阵、第一方向和一维贡献率。</p>
-<p><strong>解析。</strong> 均值为零，<span class="math-source">$S_T=\begin{bmatrix}10&amp;10\\10&amp;10\end{bmatrix}$</span>。特征向量 <span class="math-source">$(1,1)^T/\sqrt2$</span> 对应特征值 20，正交方向对应 0，故一维贡献率为 <span class="math-source">$20/(20+0)=100\%$</span>。该方向可整体反号，不影响子空间。若另一问题的特征值为 4、1，则只保留第一维的贡献率是 80%，不能由“保留了一半维度”推断为 50%。</p>
+<p><strong>题目。</strong> 对 $(-2,-2),(-1,-1),(1,1),(2,2)$ 做中心化 PCA，求散布矩阵、第一方向和一维贡献率。</p>
+<p><strong>解析。</strong> 均值为零，$S_T=\begin{bmatrix}10&amp;10\\10&amp;10\end{bmatrix}$。特征向量 $(1,1)^T/\sqrt2$ 对应特征值 20，正交方向对应 0，故一维贡献率为 $20/(20+0)=100\%$。该方向可整体反号，不影响子空间。若另一问题的特征值为 4、1，则只保留第一维的贡献率是 80%，不能由“保留了一半维度”推断为 50%。</p>
+<p><a id="15"></a></p>
 <h3 id="15-lda">15. LDA 的类内、类间变化【配套练习】</h3>
-<p><strong>题目。</strong> 一维两类为 <span class="math-source">$\{0,2\}$</span> 与 <span class="math-source">$\{6,8\}$</span>。按课堂等类权形式求 <span class="math-source">$S_W,S_B$</span> 以及方向 <span class="math-source">$m=1$</span> 的 Fisher 比。</p>
-<p><strong>解析。</strong> 两类均值为 1、7，类均值的平均为 4。<span class="math-source">$S_W=(0-1)^2+(2-1)^2+(6-7)^2+(8-7)^2=4$</span>；<span class="math-source">$S_B=(1-4)^2+(7-4)^2=18$</span>；故 <span class="math-source">$J=18/4=4.5$</span>。如果采用每类乘样本数的另一种定义，<span class="math-source">$S_B$</span> 为 36，数值目标相应变为 9；两种定义不能混用。</p>
+<p><strong>题目。</strong> 一维两类为 $\{0,2\}$ 与 $\{6,8\}$。按课堂等类权形式求 $S_W,S_B$ 以及方向 $m=1$ 的 Fisher 比。</p>
+<p><strong>解析。</strong> 两类均值为 1、7，类均值的平均为 4。$S_W=(0-1)^2+(2-1)^2+(6-7)^2+(8-7)^2=4$；$S_B=(1-4)^2+(7-4)^2=18$；故 $J=18/4=4.5$。如果采用每类乘样本数的另一种定义，$S_B$ 为 36，数值目标相应变为 9；两种定义不能混用。</p>
+<p><a id="16"></a></p>
 <h3 id="16">16. 大作业指标能否支持结论【配套分析】</h3>
 <p><strong>题目。</strong> 在 100 对原图—匿名图中，原图身份识别正确 92 张；匿名图仍被识别为原身份 18 张；原图与匿名图的表情预测一致 88 对。应报告什么？能否据此直接宣称通过作业验收？</p>
-<p><strong>解析。</strong> 原图身份准确率 92%，匿名图身份准确率 18%，表情一致率 88%。身份准确率下降 <strong>74 个百分点</strong>，相对降幅为 <span class="math-source">$(92-18)/92\approx80.43\%$</span>，两者不是同一量。需要说明样本划分、失败处理、模型独立验证以及代表性案例。老师未在当前可读说明中给出固定通过阈值，因此不能仅凭这三个示例数值宣称“已达标”。如果表情分类器本身无效，高一致率也不能证明表情保留良好。</p>
+<p><strong>解析。</strong> 原图身份准确率 92%，匿名图身份准确率 18%，表情一致率 88%。身份准确率下降 <strong>74 个百分点</strong>，相对降幅为 $(92-18)/92\approx80.43\%$，两者不是同一量。需要说明样本划分、失败处理、模型独立验证以及代表性案例。老师未在当前可读说明中给出固定通过阈值，因此不能仅凭这三个示例数值宣称“已达标”。如果表情分类器本身无效，高一致率也不能证明表情保留良好。</p>
+<p><a id="17"></a></p>
 <h3 id="17-11-13">17. 改变近邻数会怎样改变绿点的类别【课堂原题，11 月 13 日复习】</h3>
-<p><strong>题目。</strong> 绿点是待分类样本，图中实线圈和虚线圈分别包含最近的三个和五个训练样本。分别用 <span class="math-source">$k=3$</span>、<span class="math-source">$k=5$</span> 判断绿点的类别，解释两次结果为何不同。这是 11 月 6 日讲授、11 月 13 日再次回顾的同一幅图。<a href="课堂画面/2026-11-06/0022_t00-51-15_s003075.jpg">11/6 51:15 原题</a> · <a href="课堂画面/2026-11-13/0005_t00-02-40_s000160.jpg">11/13 02:40 回顾</a></p>
-<p><strong>解析。</strong> 实线圈内有 2 个红三角、1 个蓝方块，<span class="math-source">$k=3$</span> 时判为红三角。虚线圈多包含 2 个蓝方块，票数变为红 2、蓝 3，<span class="math-source">$k=5$</span> 时判为蓝方块。两个新增邻居改变了局部多数。绿点没有已知标签，不参与投票；若改问 <span class="math-source">$k=1$</span>，还须找出离绿点最近的那一个训练样本。</p>
+<p><strong>题目。</strong> 绿点是待分类样本，图中实线圈和虚线圈分别包含最近的三个和五个训练样本。分别用 $k=3$、$k=5$ 判断绿点的类别，解释两次结果为何不同。这是 11 月 6 日讲授、11 月 13 日再次回顾的同一幅图。<a href="课堂画面/2026-11-06/0022_t00-51-15_s003075.jpg">11/6 51:15 原题</a> · <a href="课堂画面/2026-11-13/0005_t00-02-40_s000160.jpg">11/13 02:40 回顾</a></p>
+<p><strong>解析。</strong> 实线圈内有 2 个红三角、1 个蓝方块，$k=3$ 时判为红三角。虚线圈多包含 2 个蓝方块，票数变为红 2、蓝 3，$k=5$ 时判为蓝方块。两个新增邻居改变了局部多数。绿点没有已知标签，不参与投票；若改问 $k=1$，还须找出离绿点最近的那一个训练样本。</p>
+<p><a id="18"></a></p>
 <h3 id="18-roc">18. 从混淆矩阵算识别指标和一个 ROC 点【配套演算】</h3>
-<p><strong>题目。</strong> 100 次身份验证中把“同一人”定义为正类。20 次实际同一人，其中 15 次通过；另 80 次实际不同人，其中 8 次被误放行。求准确率、召回率、精确率、特异度、<span class="math-source">$F_1$</span> 和 ROC 坐标。<a href="课堂画面/2026-11-06/0011_t00-16-10_s000970.jpg">11/6 16:10 混淆矩阵</a> · <a href="课堂画面/2026-11-06/0014_t00-22-25_s001345.jpg">11/6 22:25 ROC 图</a></p>
-<p><strong>解析。</strong> 先按真实类别填表。正类中 <span class="math-source">$TP=15,\ FN=5$</span>，负类中 <span class="math-source">$FP=8,\ TN=72$</span>。准确率为 <span class="math-source">$(15+72)/100=87\%$</span>。召回率以真实正类为分母，等于 <span class="math-source">$15/20=75\%$</span>；精确率以预测正类为分母，等于 <span class="math-source">$15/(15+8)\approx65.22\%$</span>。特异度是 <span class="math-source">$72/80=90\%$</span>，假正率为 <span class="math-source">$8/80=10\%$</span>。<span class="math-source">$F_1=2TP/(2TP+FP+FN)=30/43\approx69.77\%$</span>。ROC 横轴是假正率、纵轴是真正率，故该阈值对应 <span class="math-source">$(0.10,0.75)$</span>。计算 AUC 还需其他阈值下的表现。</p>
+<p><strong>题目。</strong> 100 次身份验证中把“同一人”定义为正类。20 次实际同一人，其中 15 次通过；另 80 次实际不同人，其中 8 次被误放行。求准确率、召回率、精确率、特异度、$F_1$ 和 ROC 坐标。<a href="课堂画面/2026-11-06/0011_t00-16-10_s000970.jpg">11/6 16:10 混淆矩阵</a> · <a href="课堂画面/2026-11-06/0014_t00-22-25_s001345.jpg">11/6 22:25 ROC 图</a></p>
+<p><strong>解析。</strong> 先按真实类别填表。正类中 $TP=15,\ FN=5$，负类中 $FP=8,\ TN=72$。准确率为 $(15+72)/100=87\%$。召回率以真实正类为分母，等于 $15/20=75\%$；精确率以预测正类为分母，等于 $15/(15+8)\approx65.22\%$。特异度是 $72/80=90\%$，假正率为 $8/80=10\%$。$F_1=2TP/(2TP+FP+FN)=30/43\approx69.77\%$。ROC 横轴是假正率、纵轴是真正率，故该阈值对应 $(0.10,0.75)$。计算 AUC 还需其他阈值下的表现。</p>
+<p><a id="19"></a></p>
 <h3 id="19">19. 卷积有多少输出，学多少参数【配套演算】</h3>
-<p><strong>题目。</strong> 输入为 <span class="math-source">$7\times7\times3$</span>，用两个 <span class="math-source">$3\times3$</span> 普通卷积核、步长 2、无填充，每核附一个偏置。求输出形状及参数总数。<a href="课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">11/13 86:05 卷积图</a></p>
-<p><strong>解析。</strong> 沿每条边核起点可取 0、2、4，共 <span class="math-source">$\lfloor(7-3)/2\rfloor+1=3$</span> 个位置。两维各有 3 个位置，每核产生一个输出通道，输出为 <span class="math-source">$3\times3\times2$</span>。普通卷积的每个核跨越全部 3 个输入通道，共 <span class="math-source">$3\times3\times3=27$</span> 个权重。加上两个核各自的偏置，参数总数为 <span class="math-source">$2(27+1)=56$</span>。同一组权重在 9 个空间位置共享。</p>
+<p><strong>题目。</strong> 输入为 $7\times7\times3$，用两个 $3\times3$ 普通卷积核、步长 2、无填充，每核附一个偏置。求输出形状及参数总数。<a href="课堂画面/2026-11-13/0065_t01-26-05_s005165.jpg">11/13 86:05 卷积图</a></p>
+<p><strong>解析。</strong> 沿每条边核起点可取 0、2、4，共 $\lfloor(7-3)/2\rfloor+1=3$ 个位置。两维各有 3 个位置，每核产生一个输出通道，输出为 $3\times3\times2$。普通卷积的每个核跨越全部 3 个输入通道，共 $3\times3\times3=27$ 个权重。加上两个核各自的偏置，参数总数为 $2(27+1)=56$。同一组权重在 9 个空间位置共享。</p>
+<p><a id="20"></a></p>
 <h3 id="20">20. 深层网络的训练误差和测试误差都升高【课堂读图】</h3>
 <p><strong>题目。</strong> CIFAR-10 图中，普通 56 层网络的训练与测试误差均高于 20 层网络。能否只用过拟合解释？怎样构造一个与浅层网络表现相同的深层解？残差块怎样实现这一思路？<a href="课堂画面/2026-11-20/0006_t00-06-05_s000365.jpg">11/20 06:05 误差曲线</a> · <a href="课堂画面/2026-11-20/0009_t00-13-45_s000825.jpg">13:45 残差块</a></p>
-<p><strong>解析。</strong> 先看训练误差。56 层网络连训练样本都没有拟合到 20 层网络的水平，单凭过拟合难以解释。若新增层能实现恒等映射，复制浅层参数并让新增层原样传递输入，就能构造达到相同训练误差的解。实际优化未必找到它。残差块让分支学习修正量 <span class="math-source">$F(x)=H(x)-x$</span>，与捷径 <span class="math-source">$x$</span> 相加得到 <span class="math-source">$H(x)$</span>。希望保持原特征时，只需把分支输出学到接近零；恒等捷径也让梯度有一条直接传递的路径。</p>
+<p><strong>解析。</strong> 先看训练误差。56 层网络连训练样本都没有拟合到 20 层网络的水平，单凭过拟合难以解释。若新增层能实现恒等映射，复制浅层参数并让新增层原样传递输入，就能构造达到相同训练误差的解。实际优化未必找到它。残差块让分支学习修正量 $F(x)=H(x)-x$，与捷径 $x$ 相加得到 $H(x)$。希望保持原特征时，只需把分支输出学到接近零；恒等捷径也让梯度有一条直接传递的路径。</p>
+<p><a id="21"></a></p>
 <h3 id="21">21. 同一末帧为什么可能有两种预测【配套演算】</h3>
-<p><strong>题目。</strong> 设标量循环单元为 <span class="math-source">$h_t=x_t+0.5h_{t-1}$</span>，<span class="math-source">$h_0=0$</span>，用最后状态作读出值。对序列 <span class="math-source">$(2,1)$</span> 和 <span class="math-source">$(0,1)$</span> 分别计算读出。<a href="课堂画面/2026-11-20/0025_t00-35-10_s002110.jpg">11/20 35:10 RNN 时间展开</a></p>
-<p><strong>解析。</strong> 第一段先得 <span class="math-source">$h_1=2$</span>，再得 <span class="math-source">$h_2=1+0.5\times2=2$</span>。第二段先得 <span class="math-source">$h_1=0$</span>，再得 <span class="math-source">$h_2=1+0.5\times0=1$</span>。第二步输入都为 1，但第一帧的信息经 <span class="math-source">$h_1$</span> 传给第二步，所以读出不同。一个只处理末帧的确定性模型没有这项历史输入。</p>
+<p><strong>题目。</strong> 设标量循环单元为 $h_t=x_t+0.5h_{t-1}$，$h_0=0$，用最后状态作读出值。对序列 $(2,1)$ 和 $(0,1)$ 分别计算读出。<a href="课堂画面/2026-11-20/0025_t00-35-10_s002110.jpg">11/20 35:10 RNN 时间展开</a></p>
+<p><strong>解析。</strong> 第一段先得 $h_1=2$，再得 $h_2=1+0.5\times2=2$。第二段先得 $h_1=0$，再得 $h_2=1+0.5\times0=1$。第二步输入都为 1，但第一帧的信息经 $h_1$ 传给第二步，所以读出不同。一个只处理末帧的确定性模型没有这项历史输入。</p>
+<p><a id="22"></a></p>
 <h3 id="22">22. 雨夜的轮廓是真行人，还是广告牌上的人像【课堂分组原题】</h3>
 <p><strong>题目。</strong> 雨夜行车时，摄像头拍到一个模糊的人形。给出支持两种判断的依据，解释容易出错的原因，比较误报、漏检的后果，并提出改进办法。<a href="课堂画面/2026-11-20/0036_t00-50-05_s003005.jpg">11/20 50:05 原题</a></p>
 <p><strong>答题步骤。</strong></p>
@@ -84,15 +96,48 @@
 <li>令真人为正类。把广告像认成行人是误报，会造成不必要的避让或制动；把真人当广告像是漏检，可能危及行人。还要结合距离、相对运动和是否占用路径判断风险。即使判定为广告牌，也要考虑它是否倒在路上。</li>
 <li>对应前面的错误补足证据。加入连续帧与深度线索，整理雨夜真人及广告人像的难例，分别验证误报和漏检。有相应传感器时可再做融合。老师在约 90–92 分钟的总结强调空间感知，也指出视觉模型可以估计深度。<a href="章节合并/08_残差学习、循环网络与识别决策.html">完整课堂讨论与答案</a></li>
 </ol>
+<p><a id="23"></a></p>
 <h3 id="23">23. 怎样沿门控图判断记忆是否保留【配套演算】</h3>
-<p><strong>题目。</strong> 在 LSTM 图中，若某个分量的遗忘门为 1、输入门为 0、输出门为 0，会怎样改变这一步的记忆和隐藏输出？再按本课 GRU 的约定，令 <span class="math-source">$h_{t-1}=0.8,\ \tilde h_t=-0.2,\ z_t=0.25$</span>，求 <span class="math-source">$h_t$</span>。<a href="课堂画面/2026-11-27/0003_t00-04-55_s000295.jpg">11/27 04:55 LSTM</a> · <a href="课堂画面/2026-11-27/0004_t00-07-30_s000450.jpg">07:30 GRU</a></p>
-<p><strong>解析。</strong> 将门值当作理想开关。LSTM 中 <span class="math-source">$c_t=1\cdot c_{t-1}+0\cdot\tilde c_t=c_{t-1}$</span>，旧记忆继续传递。<span class="math-source">$h_t=0\cdot\tanh(c_t)=0$</span>，这一分量无法从该步隐藏输出读到；仍可在后续时间步被打开的输出门读出。GRU 课堂式把 <span class="math-source">$z_t$</span> 乘在候选值前，故 <span class="math-source">$h_t=(1-0.25)\times0.8+0.25\times(-0.2)=0.55$</span>。答题时先看图中门乘在哪条支路上。</p>
+<p><strong>题目。</strong> 在 LSTM 图中，若某个分量的遗忘门为 1、输入门为 0、输出门为 0，会怎样改变这一步的记忆和隐藏输出？再按本课 GRU 的约定，令 $h_{t-1}=0.8,\ \tilde h_t=-0.2,\ z_t=0.25$，求 $h_t$。<a href="课堂画面/2026-11-27/0003_t00-04-55_s000295.jpg">11/27 04:55 LSTM</a> · <a href="课堂画面/2026-11-27/0004_t00-07-30_s000450.jpg">07:30 GRU</a></p>
+<p><strong>解析。</strong> 将门值当作理想开关。LSTM 中 $c_t=1\cdot c_{t-1}+0\cdot\tilde c_t=c_{t-1}$，旧记忆继续传递。$h_t=0\cdot\tanh(c_t)=0$，这一分量无法从该步隐藏输出读到；仍可在后续时间步被打开的输出门读出。GRU 课堂式把 $z_t$ 乘在候选值前，故 $h_t=(1-0.25)\times0.8+0.25\times(-0.2)=0.55$。答题时先看图中门乘在哪条支路上。</p>
+<p><a id="24"></a></p>
 <h3 id="24">24. 将候选框移动并缩放到真实框【配套演算】</h3>
-<p><strong>题目。</strong> 候选框 <span class="math-source">$p=(50,40,20,10)$</span>，真实框 <span class="math-source">$g=(54,38,30,10)$</span>，依次表示中心横坐标、中心纵坐标、宽、高。求训练目标 <span class="math-source">$(t_x,t_y,t_w,t_h)$</span>，并反算检查。<a href="课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg">11/27 82:00 框回归公式</a></p>
-<p><strong>解析。</strong> 先按候选框自身的宽高归一化平移量，<span class="math-source">$t_x=(54-50)/20=0.2,\ t_y=(38-40)/10=-0.2$</span>。尺度用宽高比值的自然对数，<span class="math-source">$t_w=\ln(30/20)=\ln1.5,\ t_h=\ln(10/10)=0$</span>。反算中心得 <span class="math-source">$(50+20\times0.2,\ 40-10\times0.2)=(54,38)$</span>，反算尺寸得 <span class="math-source">$(20e^{\ln1.5},10e^0)=(30,10)$</span>，与真框一致。</p>
+<p><strong>题目。</strong> 候选框 $p=(50,40,20,10)$，真实框 $g=(54,38,30,10)$，依次表示中心横坐标、中心纵坐标、宽、高。求训练目标 $(t_x,t_y,t_w,t_h)$，并反算检查。<a href="课堂画面/2026-11-27/0045_t01-22-00_s004920.jpg">11/27 82:00 框回归公式</a></p>
+<p><strong>解析。</strong> 先按候选框自身的宽高归一化平移量，$t_x=(54-50)/20=0.2,\ t_y=(38-40)/10=-0.2$。尺度用宽高比值的自然对数，$t_w=\ln(30/20)=\ln1.5,\ t_h=\ln(10/10)=0$。反算中心得 $(50+20\times0.2,\ 40-10\times0.2)=(54,38)$，反算尺寸得 $(20e^{\ln1.5},10e^0)=(30,10)$，与真框一致。</p>
+<p><a id="25"></a></p>
 <h3 id="25-rpn-2k-4k">25. RPN 为什么输出 2k 个分数与 4k 个回归量【课堂读图】</h3>
 <p><strong>题目。</strong> Faster R-CNN 课图给每个特征图位置配置 3 种尺度、每种 3 种宽高比的锚框。图中分类支路和回归支路每个位置的输出通道数分别是多少？分类支路在判断什么？<a href="课堂画面/2026-11-27/0063_t01-34-30_s005670.jpg">11/27 94:30 RPN 原图</a></p>
-<p><strong>解析。</strong> 尺度和宽高比两两组合，<span class="math-source">$k=3\times3=9$</span> 个锚框。按图，每个锚框有背景、前景两个分数，分类支路共 <span class="math-source">$2k=18$</span> 个。每个锚框还要给 2 个中心偏移和 2 个尺度调整量，回归支路共 <span class="math-source">$4k=36$</span> 个。RPN 用前景分数挑出可能含物体的候选，再交给检测头判断具体类别。<a href="章节合并/10_从候选区域到两阶段检测.html">候选区域与两阶段检测</a></p>
+<p><strong>解析。</strong> 尺度和宽高比两两组合，$k=3\times3=9$ 个锚框。按图，每个锚框有背景、前景两个分数，分类支路共 $2k=18$ 个。每个锚框还要给 2 个中心偏移和 2 个尺度调整量，回归支路共 $4k=36$ 个。RPN 用前景分数挑出可能含物体的候选，再交给检测头判断具体类别。<a href="章节合并/10_从候选区域到两阶段检测.html">候选区域与两阶段检测</a></p>
 <h3 id="_2">复习完成的判断</h3>
 <p>能写出假设和单位、解释中间步骤，并用原理检查结果，比记住某道题的最终数字更有用。计算图例题要检查分支是否漏掉；图像算子要检查方向与归一化；降维要检查中心化、矩阵尺寸和定义；项目评价要检查原图、匿名图是否成对、模型是否一致。</p>
-<p><a href="复习目录.html">专题目录</a> · <a href="公式速查.html">公式速查</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p><a href="复习目录.html">专题目录</a> · <a href="公式速查.html">公式速查</a></p>
+<p><a id="26"></a></p>
+<p><a id="26"></a></p>
+<h3 id="26-sigmoid">26. Sigmoid 单神经元与一次更新【配套演算】</h3>
+<p><strong>题目。</strong> $z=0,x=2,t=1$，预测 $y=\sigma(z)$，损失 $L=(y-t)^2/2$。求预测、损失、权重梯度和偏置梯度。</p>
+<p><strong>解析。</strong> $y=0.5,L=0.125$。局部导数 $y(1-y)=0.25$，$L_z=(y-t)\times0.25=-0.125$；$L_w=-0.125\times2=-0.25,L_b=-0.125$。学习率 0.1 时，权重增加 0.025、偏置增加 0.0125。</p>
+<p><a id="27"></a></p>
+<h3 id="27-1113">27. 池化的矩阵与尺寸【11/13 课堂图重算】</h3>
+<p><strong>题目。</strong> 输入 $\begin{bmatrix}1&amp;1&amp;2&amp;4\\5&amp;6&amp;7&amp;8\\3&amp;2&amp;1&amp;0\\1&amp;2&amp;3&amp;4\end{bmatrix}$，池化窗口2×2、步长2。求最大和平均池化结果。</p>
+<p><strong>解析。</strong> 四个窗口互不重叠。最大池化 $\begin{bmatrix}6&amp;8\\3&amp;4\end{bmatrix}$；平均池化 $\begin{bmatrix}3.25&amp;5.25\\2&amp;2\end{bmatrix}$。每条边 $(4-2)/2+1=2$，普通池化维持输入通道数。</p>
+<p><a id="28"></a></p>
+<h3 id="28-yolo-1204-10">28. YOLO 城市路口置信阈值【12/04 课堂10分题】</h3>
+<p><strong>题目。</strong> A 汽车0.94，B 人行道行人0.78，C 遮挡行人0.43，D 广告人像0.36。阈值0.50和0.30分别怎样筛选？比较漏检与误报，说明制动判断。</p>
+<p><strong>解析。</strong> （4分）0.50保留A、B，漏检C、无误检；0.30保留所有候选，无漏检、误检D。（3分）降低阈值增加召回率但可能产生无故制动，依据漏检和误报的代价选择。（3分）结合相对距离、速度、行驶路径或预测轨迹等信息判断安全风险。</p>
+<p><a id="29"></a></p>
+<h3 id="29-yolov1-1204">29. YOLOv1 输出维度【12/04 课堂例子】</h3>
+<p><strong>题目。</strong> S=7、B=2、C=20，求输出大小和输出值总数。</p>
+<p><strong>解析。</strong> 每格 $5B+C=30$，$7\times7\times30=1470$。每个框5个量，同格类别概率共享。</p>
+<p><a id="30"></a></p>
+<h3 id="30-33-66121110">30. 转置卷积 3×3 放大到6×6【12/11期末示范及随堂测试第10题】</h3>
+<p><strong>题目。</strong> 核2×2、步长2、填充0，按插零、外围补零、最后滑动计算给出操作。</p>
+<p><strong>解析。</strong> （5分）每相邻两行和两列之间插1个0，使原本相邻的输入间隔扩大到2，并让新增中间位置没有原始输入的贡献。（5分）补零后的中间网格用步长1计算，原始步长已经体现在插零位置的间隔中。（4分）先插零3→5，再四周补1得到7，使用2×2核得到6，输出6×6。</p>
+<p><a id="31"></a></p>
+<h3 id="31-diceiou">31. Dice、IoU 与损失【配套练习】</h3>
+<p><strong>题目。</strong> 预测前景80、真实前景100、交集60，分别求三个指标。</p>
+<p><strong>解析。</strong> Dice=$2\times60/(80+100)=2/3$，Dice Loss=$1/3$；IoU=$60/(80+100-60)=1/2$。</p>
+<p><a id="32"></a></p>
+<h3 id="32-sam-1211">32. SAM 车载交互、歧义及红外场景【第12周书面测试第11题】</h3>
+<p><strong>题目。</strong> 说明 SAM 怎样快速重复交互、如何提示雨刮器并处理车门把手的单点歧义、红外小行人表现不足有什么原因及改进。</p>
+<p><strong>解析。</strong> （6分）重图像编码一次后缓存，同一图像的新提示只需运行轻量提示编码器和掩码解码器。（6分）在真正雨刮器位置补充前景点；单点含义可对应不同层级目标，模型输出多个候选掩码与质量分数。（8分）自然 RGB 到红外造成领域偏移，小行人像素少、边界弱且缺领域训练信息。针对性利用红外标注数据适配模型，或提供红外检测器的候选框/空间提示并蒸馏轻量分割模型。</p>
+<p><a href="逐页课件精讲/index.html#week12test">全部第12周测试与参考答案</a></p></main></body></html>

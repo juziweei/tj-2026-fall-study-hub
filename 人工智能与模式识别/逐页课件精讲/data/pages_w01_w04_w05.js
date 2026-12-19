@@ -220,7 +220,7 @@
           src: "assets/slides_hd/w01_p019.jpg",
           title: "核心挑战（1）：光照变化",
           level: "brief",
-          explainHtml: R`<p>看完应用前景后，接下来连续 5 页集中回答一个简答题高频问题：<strong>“人眼一眼就能认出的东西，为什么对计算机来说这么难？”</strong></p>
+          explainHtml: R`<p>看完应用前景后，接下来连续 5 页集中回答一个概念理解题：<strong>“人眼一眼就能认出的东西，为什么对计算机来说这么难？”</strong></p>
           <p>第一大挑战是<strong>光照变化</strong>：白天与黑夜、顺光与逆光、局部阴影与强反光，会让同一个物体在图像里的像素亮度剧烈漂移。如果算法死板地只看原始 RGB 像素值，一旦变天或进隧道就会彻底失效。</p>`
         },
         {
@@ -439,8 +439,9 @@
           pageLabel: "p.37",
           pdfPage: 37,
           src: "assets/slides_hd/w01_p037.jpg",
-          title: "【必考计算】原始图像存储量公式与 Lena 算例",
+          title: "【计算练习】原始图像存储量公式与 Lena 算例",
           level: "key",
+          reviewBasis: "09/18 83:25–89:45：老师讲像素、位深与存储量。",
           explainHtml: R`<p>这是第一周最核心的定量计算页！不考虑文件头和压缩编码时，一张原始数字图像占用的存储空间等于“总像素数 $\times$ 通道数 $\times$ 每通道位数”：</p>
           $$\text{原始存储量（Bytes）} = \frac{W \times H \times C \times b}{8}$$
           <p>跟着课件算一遍 $4000 \times 3000$（共 $1.2\times 10^7$ 像素，即 1200 万像素）的标准例题：</p>
@@ -486,7 +487,7 @@
           src: "assets/slides_hd/w01_p040.jpg",
           title: "颜色模型与颜色空间的应用分工",
           level: "normal",
-          explainHtml: R`<p>不同工程任务对颜色的关注点不同，因此演化出了四类主流颜色空间，务必记住它们的<strong>一对一适用场景</strong>（选择题高频）：</p>
+          explainHtml: R`<p>不同工程任务对颜色的关注点不同，因此演化出了四类主流颜色空间，务必记住它们的<strong>一对一适用场景</strong>（了解其典型用途）：</p>
           <ul>
             <li><strong>RGB 颜色模型</strong>：面向<strong>图像显示与相机采集</strong>（屏幕发光加色混合）；</li>
             <li><strong>CMYK 颜色模型</strong>：面向<strong>图像印刷与打印</strong>（油墨吸收光的减色模型）；</li>
@@ -544,7 +545,7 @@
           pdfPage: 45,
           src: "assets/slides_hd/w01_p045.jpg",
           title: "通用计算机视觉与模式识别系统标准流水线",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>把上一页的人眼直觉正式抽象成全课程最标准的<strong>通用视觉与模式识别系统流程图</strong>：</p>
           <ol>
             <li><strong>分割 / 目标检测</strong>：先把感兴趣的目标从杂乱背景里框出来或抠出来；</li>
@@ -637,7 +638,7 @@
           pdfPage: 4,
           src: "assets/slides_hd/w04_p004.jpg",
           title: "【核心总表】五大环境感知传感器优缺点与量程对比",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>这是理解全章最重要的一张“总纲对比表”，后面的 50 多页其实都是把这张表里的每一种传感器拆开讲细：</p>
           <ul>
             <li><strong>激光雷达</strong>：精度高、可直接构建周边 3D 点云模型（约 200 m 以内），但易受雨雪雾影响且造价较高；</li>
@@ -646,7 +647,7 @@
             <li><strong>超声波雷达</strong>：技术成熟、成本极低、抗恶劣天气强，但量程很短（约 3 m 以内，泊车专用）、角分辨率差；</li>
             <li><strong>GNSS / IMU 定位技术</strong>：广域导航定位，但在高楼林立的城区峡谷或隧道中容易丢星降精度。</li>
           </ul>`,
-          noteHtml: R`<p><strong>考点/易错：</strong>简答题必考——<strong>“为什么智能汽车要配置多种传感器进行融合？”</strong>答案核心在于<strong>物理测量机理天然互补</strong>：摄像头给语义色彩，毫米波给全天候距离与径向速度，激光雷达给高精度三维几何，超声波补近身盲区；同时注意，融合不是把传感器堆越多越好，必须解决<strong>时空同步</strong>与<strong>内外参标定</strong>问题。</p>`,
+          noteHtml: R`<p><strong>考点/易错：</strong>可用下面的思路回答<strong>“为什么智能汽车要配置多种传感器进行融合？”</strong>答案核心在于<strong>物理测量机理天然互补</strong>：摄像头给语义色彩，毫米波给全天候距离与径向速度，激光雷达给高精度三维几何，超声波补近身盲区；同时注意，融合不是把传感器堆越多越好，必须解决<strong>时空同步</strong>与<strong>内外参标定</strong>问题。</p>`,
           teacher: [
             {
               time: "10/09 06:15–11:35",
@@ -728,6 +729,7 @@
           src: "assets/slides_hd/w04_p012.jpg",
           title: "【核心公式】毫米波雷达飞行时间测距 R = cΔt / 2",
           level: "key",
+          reviewBasis: "10/09 11:50–26:50：老师讲测距、测速与测角的计算关系。",
           explainHtml: R`<p>本页给出所有雷达（毫米波、激光、超声波）最底层的<strong>往返飞行时间测距公式</strong>。图中画出车载调频连续波（FMCW）发射的三角波频率曲线与滞后 $\Delta t$ 的回波曲线，电磁波以光速 $c \approx 3\times 10^8\ \text{m/s}$ 传播，目标单程距离为：</p>
           $$R = \frac{c\Delta t}{2}$$
           <p><strong>为什么必须除以 2？</strong>因为测得的时间 $\Delta t$ 是信号“从雷达到目标（去程）+ 从目标反射回雷达（回程）”的<strong>往返总耗时</strong>，走的是两倍距离 $2R$。</p>
@@ -775,6 +777,7 @@
           src: "assets/slides_hd/w04_p016.jpg",
           title: "【核心公式】多普勒测速与 FMCW 上下扫频差频分离",
           level: "key",
+          reviewBasis: "10/09 11:50–26:50：老师讲测距、测速与测角的计算关系。",
           explainHtml: R`<p>这一页把毫米波雷达的<strong>测速数学公式</strong>完整摆了出来，务必逐行推导看懂：</p>
           <p>当目标沿雷达视线方向以相对径向速度 $V$ 运动时，电磁波经历“雷达射向目标 + 目标反射回雷达”两次多普勒效应，因此总多普勒频移 $f_d$ 与径向速度 $V$ 的基本关系为（其中波长 $\lambda = c / f_0$，$f_0$ 为中心载频）：</p>
           $$f_d = \frac{2V}{\lambda} \iff V = \frac{\lambda f_d}{2}$$
@@ -820,7 +823,7 @@
             {
               time: "10/09 24:35–26:50",
               tag: "测角核心",
-              text: R`老师在图上标出 RX1 与 RX2 的直角三角形路径差 $b = d\sin\theta$，提醒同学们结合三角几何理解公式，不要死背字母。`
+              text: R`老师在图上标出 RX1 与 RX2 的直角三角形路径差 $b = d\sin\theta$，提醒同学们结合三角几何理解公式，不要记忆字母。`
             }
           ],
           quizIds: ["q-w04-sensor"]
@@ -872,7 +875,7 @@
           src: "assets/slides_hd/w04_p023.jpg",
           title: "毫米波雷达优缺点总结",
           level: "normal",
-          explainHtml: R`<p>毫米波雷达小节的满分收官总结，简答题直接对应得分点：</p>
+          explainHtml: R`<p>总结毫米波雷达的测量原理与应用特点：</p>
           <ul>
             <li><strong>核心优点</strong>：距离与速度分辨率高、探测距离远、抗电磁与环境干扰强、<strong>全天候工作（强穿透雨、雪、大雾、沙尘）</strong>、车规成熟且成本较低；</li>
             <li><strong>核心缺点</strong>：对行人和纸箱/塑料等非金属障碍物反射微弱（容易漏检）、对金属物体过于敏感（路边护栏、井盖易造成虚警）、点云极稀疏导致信息量少（难以分辨物体形状与语义类别）、角度分辨率低、传统型号缺失高度信息。</li>
@@ -1354,7 +1357,7 @@
           pdfPage: 65,
           src: "assets/slides_hd/w04_p065.jpg",
           title: "【核心模型】HSV 六角锥颜色空间的几何与物理意义",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>承接 RGB 过渡到本周另一大核心考点——<strong>HSV（Hue, Saturation, Value）颜色空间</strong>，又称<strong>六角锥体模型（Hexcone Model）</strong>，三个分量各有清晰的几何位置和直观含义：</p>
           <ul>
             <li><strong>色调 $H$（Hue，色度 $0^\circ\text{–}360^\circ$）</strong>：绕圆环的角度，决定“是什么颜色”——务必记住 6 个基准方位：<strong>红 $0^\circ$、黄 $60^\circ$、绿 $120^\circ$、青 $180^\circ$、蓝 $240^\circ$、品红 $300^\circ$</strong>（每隔 $60^\circ$ 一个主/补色）；</li>
@@ -1368,8 +1371,8 @@
           pdfPage: 66,
           src: "assets/slides_hd/w04_p066.jpg",
           title: "【核心辨析】为什么视觉任务常要把 RGB 转成 HSV？",
-          level: "key",
-          explainHtml: R`<p>简答题超高频考点！把 RGB 和 HSV 的设计哲学一句话讲透：<strong>RGB 是面向硬件（显示器发光原理）的，HSV 是面向人眼感知与视觉处理的</strong>。</p>
+          level: "normal",
+          explainHtml: R`<p>比较 RGB 与 HSV 的表示方式。<strong>RGB 是面向硬件（显示器发光原理）的，HSV 是面向人眼感知与视觉处理的</strong>。</p>
           <p>在 RGB 空间里，颜色种类和光照强弱死死绑在一起——同一块红色禁令标志，太阳暴晒时可能是 $(250, 40, 35)$，树荫下就掉成了 $(110, 18, 15)$，三个通道全变，极难划定稳定阈值。而转换到 <strong>HSV 空间后，色调 $H$（是什么色）与明度 $V$（有多亮）相对解耦</strong>，光照变化主要落在 $V$ 上，红色依然稳稳停在 $H \approx 0^\circ$（或近 $360^\circ$）附近，因此提取红绿灯、红色标志、黄色车道线时，HSV 比 RGB 好用得多！</p>`
         },
         {
@@ -1378,7 +1381,8 @@
           pdfPage: 67,
           src: "assets/slides_hd/w04_p067.jpg",
           title: "RGB 转换到 HSV 的完整分段公式",
-          level: "brief",
+          level: "key",
+          reviewBasis: "10/09 77:00–82:00：老师讲 RGB、HSV 的含义与转换。",
           explainHtml: R`<p>这是第四周必会手算公式！给定像素颜色先将三通道归一化到 $[0, 1]$ 得到 $(r, g, b)$（若原值为 $0\text{–}255$ 整数，先统一除以 $255$），记 $M = \max(r, g, b)$，$m = \min(r, g, b)$，$\Delta = M - m$：</p>
           $$v = M,\qquad s = \begin{cases} 0, &amp; M = 0 \\ \dfrac{M - m}{M} = 1 - \dfrac{m}{M}, &amp; M &gt; 0 \end{cases}$$
           $$h = \begin{cases} 0^\circ, &amp; M = m \\ 60^\circ \times \dfrac{g - b}{M - m} + 0^\circ, &amp; M = r \text{ 且 } g \ge b \\ 60^\circ \times \dfrac{g - b}{M - m} + 360^\circ, &amp; M = r \text{ 且 } g &lt; b \\ 60^\circ \times \dfrac{b - r}{M - m} + 120^\circ, &amp; M = g \\ 60^\circ \times \dfrac{r - g}{M - m} + 240^\circ, &amp; M = b \end{cases}$$
@@ -1557,7 +1561,7 @@
             {
               time: "10/09 90:20–95:00",
               tag: "承上启下",
-              text: R`老师快速串讲完车道线、行人及交通标志视觉应用后收课，下周开头会衔接复盘这部分视觉感知，随即转入神经网络与反向传播硬核推导。`
+              text: R`老师快速串讲完车道线、行人及交通标志视觉应用后收课，下周开头会衔接复盘这部分视觉感知，随即转入神经网络与反向传播公式推导。`
             }
           ]
         }
@@ -1658,12 +1662,13 @@
           src: "assets/slides_hd/w05_p006.jpg",
           title: "【核心公式】单神经元方程、Sigmoid 激活、偏置与矩阵展开",
           level: "key",
+          reviewBasis: "10/16 25:00–44:30：神经元、全连接矩阵、损失与参数更新。",
           explainHtml: R`<p>在上一页加权求和的基础上补上<strong>偏置 $b$（Bias）</strong>并套入 <strong>Sigmoid 激活函数 $\sigma$</strong>，就得到第 1 层第 0 个神经元的完整计算公式：</p>
           $$a_0^{(1)} = \sigma\left(w_{0,0}a_0^{(0)} + w_{0,1}a_1^{(0)} + \dots + w_{0,n}a_n^{(0)} + b_0\right)$$
-          <p>其中课堂重点使用的 <strong>Sigmoid 函数及其极其优雅的导数</strong>（后面推 BP 必用，务必背熟！）：</p>
+          <p>其中课堂重点使用的 <strong>Sigmoid 函数及其导数</strong>（反向传播时会用到）：</p>
           $$\sigma(z) = \frac{1}{1 + e^{-z}},\qquad \sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr)$$
           <p>当本层有多个神经元时，不必一个个写冗长的求和式——把所有权重排成矩阵 $W$，上一层输出排成列向量 $a^{(0)}$，每个神经元的偏置排成列向量 $b$，整层计算瞬间变成一次整齐的<strong>矩阵乘向量再加偏置向量</strong>！</p>`,
-          noteHtml: R`<p><strong>考点/易错：</strong>两个必考概念问答题：①<strong>偏置 $b$ 有什么用？</strong>它调节神经元被激活的难易门槛，使输入全为 0 时也能有非零仿射输出、决策超平面不必死过原点（注意：偏置不等于图像的“平移不变性”！）；②<strong>为什么必须加非线性激活函数 $\sigma$？</strong>因为线性变换复合线性变换还是线性变换——没有非线性激活，叠 100 层网络在数学上也完全等价于 1 层线性回归，失去拟合复杂模式的能力！</p>`
+          noteHtml: R`<p><strong>考点/易错：</strong>需要理解的两个概念：①<strong>偏置 $b$ 有什么用？</strong>它调节神经元被激活的难易门槛，使输入全为 0 时也能有非零仿射输出、决策超平面不必死过原点（注意：偏置不等于图像的“平移不变性”！）；②<strong>为什么必须加非线性激活函数 $\sigma$？</strong>因为线性变换复合线性变换还是线性变换——没有非线性激活，叠 100 层网络在数学上也完全等价于 1 层线性回归，失去拟合复杂模式的能力！</p>`
         },
         {
           id: "w05-p007",
@@ -1672,6 +1677,7 @@
           src: "assets/slides_hd/w05_p007.jpg",
           title: "【必会维度自检】全连接层前向矩阵方程 a = σ(Wa + b)",
           level: "key",
+          reviewBasis: "10/16 25:00–44:30：神经元、全连接矩阵、损失与参数更新。",
           explainHtml: R`<p>把上一页的大括号展开浓缩成深度学习里最经典的一行前向传播公式（采用列向量约定）：</p>
           $$z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)},\qquad a^{(l)} = \sigma\bigl(z^{(l)}\bigr)$$
           <p><strong>考试与写代码最实用的“矩阵维度自检法”</strong>：设上一层有 $n_{l-1}$ 个单元、本层有 $n_l$ 个单元，则每一项的形状严格锁定为：</p>
@@ -1716,6 +1722,7 @@
           src: "assets/slides_hd/w05_p009.jpg",
           title: "【核心原理】损失函数、导数方向与梯度下降更新公式",
           level: "key",
+          reviewBasis: "10/16 25:00–44:30：神经元、全连接矩阵、损失与参数更新。",
           explainHtml: R`<p>前向传播只解决了“给定参数怎么算出预测值”，现在解决最核心的问题——<strong>“预测错了，参数往哪调才能让误差变小？”</strong></p>
           <p>课件用一个极简三层网络（输入时间 $t \to$ 隐藏层 $h=\tanh(w_1 t+b_1) \to$ 输出位移 $x=w_2 h+b_2$，平方损失 $L=(x-x_{\text{真实}})^2$）配“闭眼下山找谷底”的比喻讲透<strong>梯度下降（Gradient Descent）</strong>：</p>
           <ul>
@@ -1786,8 +1793,9 @@
           pageLabel: "p.13",
           pdfPage: 13,
           src: "assets/slides_hd/w05_p013.jpg",
-          title: "【必考手算·步骤3】计算图反向传播与多分支梯度相加",
+          title: "【计算练习·步骤3】计算图反向传播与多分支梯度相加",
           level: "key",
+          reviewBasis: "10/16 55:00–66:00、75:00–95:00：计算图和参数更新的具体操作。",
           explainHtml: R`<p>全课最硬核的手算题！紧接前向缓存值 $(x=2,\, y=3,\, a=5,\, b=6,\, f=30)$，从终点输出 $f$ 出发，逆着箭头一路把偏导数传回 $x$ 和 $y$：</p>
           <ol>
             <li><strong>起点初始化</strong>：输出对自身的导数 $\dfrac{\partial f}{\partial f} = 1$；</li>
@@ -1863,8 +1871,9 @@
           pageLabel: "p.17",
           pdfPage: 17,
           src: "assets/slides_hd/w05_p017.jpg",
-          title: "【硬核推导】BP 误差反向传播四大核心公式与隐藏层多路汇总",
+          title: "【公式推导】BP 误差反向传播四大核心公式与隐藏层多路汇总",
           level: "key",
+          reviewBasis: "10/16 55:00–66:00、75:00–95:00：计算图和参数更新的具体操作。",
           explainHtml: R`<p>这是整周推导含金量最高的一页！如果对每层每个权重都从头写超长链式法则，重复计算会铺天盖地。BP 算法的绝妙之处，是给每一层神经元定义一个<strong>误差信号（灵敏度）</strong> $\delta_i^{(l)} = \dfrac{\partial \text{loss}}{\partial z_i^{(l)}}$，整个反传瞬间化繁为简：</p>
           <ol>
             <li><strong>输出层误差项</strong>（损失导数 $\times$ 激活导数）：
@@ -1890,8 +1899,9 @@
           pageLabel: "p.18",
           pdfPage: 18,
           src: "assets/slides_hd/w05_p018.jpg",
-          title: "【必考完整演算】单线性神经元前向、反传与梯度下降一步更新",
+          title: "【完整演算】单线性神经元前向、反传与梯度下降一步更新",
           level: "key",
+          reviewBasis: "10/16 55:00–66:00、75:00–95:00：计算图和参数更新的具体操作。",
           explainHtml: R`<p>学完抽象矩阵后，用一道最干净完整的<strong>单神经元数值全流程演算</strong>把前向、损失、反传与更新彻底打通！模型为线性单元 $y = wx + b$，平方损失 $L = \dfrac{1}{2}(y - y_{gt})^2$，已知初始值 $x = 1.5,\; w = 0.8,\; b = 0.2,\; y_{gt} = 0.8$：</p>
           <ol>
             <li><strong>第一步 · 前向计算与损失</strong>：

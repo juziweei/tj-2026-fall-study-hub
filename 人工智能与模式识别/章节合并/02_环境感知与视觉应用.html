@@ -1,4 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02_环境感知与视觉应用 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>图像与特征 · 分类与匹配 · 深度网络 · 目标检测</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../大作业要求.html">大作业要求</a><a href="../人工智能与模式识别_总复习笔记.html">总复习</a><a href="../例题与复习练习.html">例题练习</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">资料索引</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a href="02_环境感知与视觉应用.md" download>本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3 id="02">02 · 环境感知与视觉应用</h3>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 · 环境感知与视觉应用 · 人工智能与模式识别</title><link rel="stylesheet" href="../阅读资源/style.css"><link rel="stylesheet" href="../阅读资源/katex/katex.min.css"><script defer src="../阅读资源/katex/katex.min.js"></script><script defer src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer src="../阅读资源/math.js"></script></head><body><header><div class="brand">人工智能与模式识别</div><small>第1～12周复习内容 · 更新于2026-12-19</small></header><main><nav><a href="../%E5%A4%8D%E4%B9%A0%E7%9B%AE%E5%BD%95.html">复习目录</a><a href="../%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E4%B8%8E%E6%AF%8F%E5%91%A8%E5%A4%8D%E4%B9%A0%E8%B7%AF%E7%BA%BF.html">期末考点</a><a href="../%E9%80%90%E9%A1%B5%E8%AF%BE%E4%BB%B6%E7%B2%BE%E8%AE%B2/index.html">逐页精讲</a><a href="../%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E6%A8%A1%E5%BC%8F%E8%AF%86%E5%88%AB_%E6%80%BB%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0.html">总复习笔记</a><a href="../%E7%AE%80%E7%AD%94%E9%A2%98%E6%93%8D%E4%BD%9C%E8%BF%87%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%B8%85%E5%8D%95.html">操作清单</a><a href="../%E4%BE%8B%E9%A2%98%E4%B8%8E%E5%A4%8D%E4%B9%A0%E7%BB%83%E4%B9%A0.html">例题练习</a><a href="../%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5.html">公式速查</a><a href="../%E8%AF%BE%E7%A8%8B%E5%85%B3%E9%94%AE%E4%BA%8B%E9%A1%B9.html">课程事项</a><a href="../%E8%AF%BE%E4%BB%B6%E7%B4%A2%E5%BC%95.html">来源索引</a></nav><div class="downloads"><a href="02_%E7%8E%AF%E5%A2%83%E6%84%9F%E7%9F%A5%E4%B8%8E%E8%A7%86%E8%A7%89%E5%BA%94%E7%94%A8.md" download>本篇 Markdown</a> · 配图和公式支持离线使用</div><h3 id="02">02 · 环境感知与视觉应用</h3>
+<!-- review-1219 -->
+<p><strong>第4周复习目标。</strong> 传感器各自测什么、为什么互补；测距单位、RGB/HSV 与颜色转换。
+<a href="../期末考点与每周复习路线.html">本周的课堂依据与考点顺序</a> · <a href="../简答题操作过程核心清单.html">解答题与计算操作</a></p>
+<!-- /review-1219 -->
+
 <h4 id="_1">感知需要同时回答哪些问题</h4>
 <p>车辆需要知道目标在哪里、距离多少、相对运动怎样，以及目标是什么。相机擅长提供纹理、颜色和类别信息；毫米波雷达提供距离与径向速度信息；激光雷达提供较直接的三维几何；超声波适合近距离测量。传感器互补的原因来自物理测量方式，而不是“数量越多自然越好”。融合还需要时空对齐、标定和一致的数据含义。（10/9 06:15–11:35）</p>
 <div class="table-scroll"><table>
@@ -39,38 +44,38 @@
 </table></div>
 <p>课堂展示的具体频率、线数、视场和量程是设备示例，不代表所有产品的统一规格。传感器不能只按“最远探测距离”选用，还要看盲区、分辨率、刷新速度、安装与目标反射特性。</p>
 <h4 id="_2">毫米波雷达：距离、速度、方向</h4>
-<p>电磁波传播速度近似为 <span class="math-source">$c=3\times10^8\ \mathrm{m/s}$</span>。如果发射至回波接收时间为 <span class="math-source">$\Delta t$</span>，单程距离为：</p>
-<p><span class="math-source">$$R=\frac{c\Delta t}{2}$$</span></p>
+<p>电磁波传播速度近似为 $c=3\times10^8\ \mathrm{m/s}$。如果发射至回波接收时间为 $\Delta t$，单程距离为：</p>
+<p>$$R=\frac{c\Delta t}{2}$$</p>
 <p>分母 2 来自信号往返两程。课堂介绍了 24 GHz、77 GHz 等车载雷达应用示例；从严格波段定义看，毫米波常对应约 30–300 GHz，不能据此把 24 GHz 算成波长小于 10 mm。（10/9 11:50–18:20）</p>
 <p>目标沿视线的运动会引起多普勒频移。单基地雷达、低速近似下：</p>
-<p><span class="math-source">$$f_D=\frac{2v_r}{\lambda},\qquad v_r=\frac{\lambda f_D}{2},\qquad\lambda=\frac{c}{f_0}$$</span></p>
-<p><span class="math-source">$v_r$</span> 是径向相对速度，不是任意方向的速度模长。符号取决于接近/远离约定。调频连续波雷达把回波与发射信号混频，距离与速度共同影响差频；上、下扫频结果可以组合分离两种作用。具体差频加减号必须跟扫频、频移符号约定一致，不宜脱离课图硬背。（10/9 18:20–24:35）</p>
-<p>双接收天线间距为 <span class="math-source">$d$</span>，远场平面波入射角为 <span class="math-source">$\theta$</span> 时，路径差为 <span class="math-source">$d\sin\theta$</span>，相位差满足：</p>
-<p><span class="math-source">$$\Delta\phi=\frac{2\pi d\sin\theta}{\lambda},\qquad \theta=\arcsin\frac{\lambda\Delta\phi}{2\pi d}$$</span></p>
+<p>$$f_D=\frac{2v_r}{\lambda},\qquad v_r=\frac{\lambda f_D}{2},\qquad\lambda=\frac{c}{f_0}$$</p>
+<p>$v_r$ 是径向相对速度，不是任意方向的速度模长。符号取决于接近/远离约定。调频连续波雷达把回波与发射信号混频，距离与速度共同影响差频；上、下扫频结果可以组合分离两种作用。具体差频加减号必须跟扫频、频移符号约定一致，不宜脱离课图硬背。（10/9 18:20–24:35）</p>
+<p>双接收天线间距为 $d$，远场平面波入射角为 $\theta$ 时，路径差为 $d\sin\theta$，相位差满足：</p>
+<p>$$\Delta\phi=\frac{2\pi d\sin\theta}{\lambda},\qquad \theta=\arcsin\frac{\lambda\Delta\phi}{2\pi d}$$</p>
 <p>相位有周期性；从相位得到唯一角度需要天线布置与角度范围条件。课堂由传统距离、速度、方位测量引出可增加高度信息的 4D 雷达；“4D”并不是四个空间坐标。（10/9 22:25–26:20）</p>
-<p>【配套演算】回波延迟 <span class="math-source">$1\ \mu\mathrm{s}$</span>，距离为 150 m；若忘记除以 2，会误算成 300 m。77 GHz 下波长约 3.896 mm，若多普勒频移为 1000 Hz，则径向速度约 1.948 m/s。若 <span class="math-source">$d=\lambda/2$</span> 且相位差为 <span class="math-source">$\pi/2$</span>，则 <span class="math-source">$\sin\theta=1/2$</span>，得到 <span class="math-source">$30^\circ$</span>。</p>
-<p><a href="../配图/2026-10-09_毫米波测距.jpg" target="_blank" rel="noopener"><img alt="毫米波测距的往返信号" src="../配图/2026-10-09_毫米波测距.jpg" /></a></p>
-<p><a href="../配图/2026-10-09_毫米波测角.jpg" target="_blank" rel="noopener"><img alt="双接收天线的测角几何" src="../配图/2026-10-09_毫米波测角.jpg" /></a></p>
+<p>【配套演算】回波延迟 $1\ \mu\mathrm{s}$，距离为 150 m；若忘记除以 2，会误算成 300 m。77 GHz 下波长约 3.896 mm，若多普勒频移为 1000 Hz，则径向速度约 1.948 m/s。若 $d=\lambda/2$ 且相位差为 $\pi/2$，则 $\sin\theta=1/2$，得到 $30^\circ$。</p>
+<p><img alt="毫米波测距的往返信号" src="../配图/2026-10-09_毫米波测距.jpg"></p>
+<p><img alt="双接收天线的测角几何" src="../配图/2026-10-09_毫米波测角.jpg"></p>
 <h4 id="_3">激光雷达：点云不是完整连续的表面</h4>
-<p>飞行时间测距同样使用往返传播关系。根据测得的距离和光束方向，可以得到三维坐标；点云常用 <span class="math-source">$(x,y,z)$</span> 加反射强度描述。旋转扫描在不同水平角、俯仰角处取得点，机械式、固态、MEMS、Flash 等实现方式并不相同。（10/9 33:25–54:30）</p>
+<p>飞行时间测距同样使用往返传播关系。根据测得的距离和光束方向，可以得到三维坐标；点云常用 $(x,y,z)$ 加反射强度描述。旋转扫描在不同水平角、俯仰角处取得点，机械式、固态、MEMS、Flash 等实现方式并不相同。（10/9 33:25–54:30）</p>
 <p>“64 线”等说法与垂直方向光束或扫描通道有关，不能直接理解为图像的 64 行连续像素。垂直视场、角分辨率、扫描方式和距离共同决定点密度；同一角间隔在远处对应更大的实际间距。</p>
-<p>小角度条件下，距离 <span class="math-source">$R$</span> 处相邻两束的间隔约为：</p>
-<p><span class="math-source">$$\Delta s\approx R\Delta\theta$$</span></p>
-<p>角度需用弧度；更直观的几何形式可用 <span class="math-source">$R\tan\Delta\theta$</span>。课堂以约 <span class="math-source">$0.4^\circ$</span> 角间隔、200 m 距离说明点间隔可达约 1.40 m，因此细小目标可能落在扫描空隙中。（10/9 50:30–52:40）</p>
-<p>传感器安装高度为 <span class="math-source">$H$</span>，最向下的激光相对水平的俯角为 <span class="math-source">$\alpha$</span>，平坦地面上的最近交点距离近似为 <span class="math-source">$H/\tan\alpha$</span>。这是几何盲区示例，实际近距能力还受硬件最小量程和车体遮挡影响，不能把一个式子当作完整盲区模型。</p>
-<p><a href="../配图/2026-10-09_激光点云.jpg" target="_blank" rel="noopener"><img alt="激光雷达扫描点的数据结构" src="../配图/2026-10-09_激光点云.jpg" /></a></p>
+<p>小角度条件下，距离 $R$ 处相邻两束的间隔约为：</p>
+<p>$$\Delta s\approx R\Delta\theta$$</p>
+<p>角度需用弧度；更直观的几何形式可用 $R\tan\Delta\theta$。课堂以约 $0.4^\circ$ 角间隔、200 m 距离说明点间隔可达约 1.40 m，因此细小目标可能落在扫描空隙中。（10/9 50:30–52:40）</p>
+<p>传感器安装高度为 $H$，最向下的激光相对水平的俯角为 $\alpha$，平坦地面上的最近交点距离近似为 $H/\tan\alpha$。这是几何盲区示例，实际近距能力还受硬件最小量程和车体遮挡影响，不能把一个式子当作完整盲区模型。</p>
+<p><img alt="激光雷达扫描点的数据结构" src="../配图/2026-10-09_激光点云.jpg"></p>
 <h4 id="_4">超声波：近距离与传播环境</h4>
 <p>超声波频率高于人耳通常可听的范围，课堂以 20 kHz 为界说明其概念。声波在空气中的速度远低于光速，课堂近似取 340 m/s。相同往返关系为：</p>
-<p><span class="math-source">$$R=\frac{v_s\Delta t}{2}$$</span></p>
-<p>【配套演算】回波时间为 10 ms，用 <span class="math-source">$v_s=340\ \mathrm{m/s}$</span> 计算距离为 1.7 m。把毫秒直接当秒代入会放大 1000 倍；把光速用于声波传播也会完全失去物理意义。</p>
-<p>温度变化会影响声速；斜面可能把回波反射到接收器之外；多探头要考虑覆盖和互相干扰。泊车时探头输出可用于发现近距离障碍与空位。若车辆沿车位边缘运动，检测到“空缺”的时间长为 <span class="math-source">$\Delta t_g$</span>，匀速近似下长度约为 <span class="math-source">$v\Delta t_g$</span>；真实场景还需要车辆运动估计、传感器安装位置和探测角度修正。（10/9 55:20–65:10）</p>
+<p>$$R=\frac{v_s\Delta t}{2}$$</p>
+<p>【配套演算】回波时间为 10 ms，用 $v_s=340\ \mathrm{m/s}$ 计算距离为 1.7 m。把毫秒直接当秒代入会放大 1000 倍；把光速用于声波传播也会完全失去物理意义。</p>
+<p>温度变化会影响声速；斜面可能把回波反射到接收器之外；多探头要考虑覆盖和互相干扰。泊车时探头输出可用于发现近距离障碍与空位。若车辆沿车位边缘运动，检测到“空缺”的时间长为 $\Delta t_g$，匀速近似下长度约为 $v\Delta t_g$；真实场景还需要车辆运动估计、传感器安装位置和探测角度修正。（10/9 55:20–65:10）</p>
 <h4 id="_5">视觉传感器与典型应用</h4>
-<p>视觉采集过程包括光学成像、图像传感器、模数转换、图像处理及数据输出。单目、双目、三目和环视相机的观测结构不同。双目通过对应点视差恢复几何，在相机已标定、对应点可靠的条件下，可用 <span class="math-source">$Z=fB/d$</span> 理解深度与视差的反比关系；这里 <span class="math-source">$B$</span> 是基线距离，<span class="math-source">$d$</span> 是视差，<span class="math-source">$f$</span> 与 <span class="math-source">$d$</span> 必须使用一致的像素单位。这是对课堂双目原理的补充公式，实际还需考虑标定和误匹配。</p>
+<p>视觉采集过程包括光学成像、图像传感器、模数转换、图像处理及数据输出。单目、双目、三目和环视相机的观测结构不同。双目通过对应点视差恢复几何，在相机已标定、对应点可靠的条件下，可用 $Z=fB/d$ 理解深度与视差的反比关系；这里 $B$ 是基线距离，$d$ 是视差，$f$ 与 $d$ 必须使用一致的像素单位。这是对课堂双目原理的补充公式，实际还需考虑标定和误匹配。</p>
 <p>道路视觉具有实时性要求；逆光、雨雾、阴影、车身振动和目标快速运动都可能影响可用图像。提高分辨率会增加数据处理量，不能忽略计算延迟。感知结果若过旧，规划使用的就不是当前状态。（10/9 82:00–90:20；10/16 00:00–10:00）</p>
 <p><strong>车道线检测</strong>可以先确定感兴趣区域，再做灰度化、边缘或阈值处理，利用几何模型拟合线条，例如 Hough 变换；学习方法则可预测像素类别或车道线表示。直线、弯道、磨损标线和阴影对应不同难点，不应只用一张清晰直道图片检验方法。</p>
 <p><strong>行人和车辆感知</strong>包括定位、分类以及跨帧跟踪。单帧可以提取形状外观，多帧增加运动线索；融合雷达或点云能提供距离与几何。把三维点投影到相机图像，需要相机内参与两个传感器之间的外参，并处理时刻、遮挡和视场差异。（10/16 10:00–22:00；10/23 08:00–12:30）</p>
-<p><strong>交通标志识别</strong>可以先利用颜色与形状提出候选区域，再对区域统一尺寸并分类。课堂示例把图块归一到 <span class="math-source">$48\times48$</span>，提到 Otsu 自动阈值用于减轻某些光照影响。这个尺寸是示例处理设置，不能当成全部识别模型的规定输入。交通灯、交通标志也不能仅靠颜色区分，形状、位置、上下文和亮度都可能重要。（10/16 22:00–25:00）</p>
+<p><strong>交通标志识别</strong>可以先利用颜色与形状提出候选区域，再对区域统一尺寸并分类。课堂示例把图块归一到 $48\times48$，提到 Otsu 自动阈值用于减轻某些光照影响。这个尺寸是示例处理设置，不能当成全部识别模型的规定输入。交通灯、交通标志也不能仅靠颜色区分，形状、位置、上下文和亮度都可能重要。（10/16 22:00–25:00）</p>
 <h4 id="_6">复习问题与常见误解</h4>
 <p>【复习考点】从传播路径推导为何测距要除以 2；区分径向速度与真实速度；解释相位测角的几何关系；从角分辨率估算远距离点间隔；说明相机和雷达为何互补。</p>
 <p>量程远不等于远处细节分辨率高；点云有三维坐标不等于知道目标类别；图像语义颜色与点云深度伪彩色含义不同。融合前不能把不同坐标系的数值直接相加；双目测距不能忽略对应点与标定条件。</p>
-<p><a href="../回放笔记/2026-10-09_环境感知与颜色.html">10 月 9 日回放</a> · <a href="../回放笔记/2026-10-16_神经网络与反向传播.html">10 月 16 日回放</a></p><footer>9 讲 · 更新至 2026-11-27 · 项目时间与提交要求见大作业专页。</footer></main></body></html>
+<p><a href="../回放笔记/2026-10-09_环境感知与颜色.html">10 月 9 日回放</a> · <a href="../回放笔记/2026-10-16_神经网络与反向传播.html">10 月 16 日回放</a></p></main></body></html>

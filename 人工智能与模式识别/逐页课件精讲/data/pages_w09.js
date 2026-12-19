@@ -138,6 +138,7 @@
           src: "assets/slides_hd/w09_p011.jpg",
           title: "非线性：4 种核心激活函数（ReLU、Sigmoid、Tanh、Softplus）",
           level: "key",
+          reviewBasis: "11/13 49:45–52:50、61:40–64:45、73:00–75:30：激活函数、损失与单元反传。",
           explainHtml: R`<p><strong>先回答最常考的原理问：为什么隐藏层一定要加非线性激活函数 $f$？</strong>如果两层全连接都不加非线性，只做线性加偏置，把第一层代入第二层会直接坍缩成一层仿射变换：</p>
           $$W_2(W_1 \boldsymbol{x} + \boldsymbol{b}_1) + \boldsymbol{b}_2 = (W_2 W_1)\boldsymbol{x} + (W_2 \boldsymbol{b}_1 + \boldsymbol{b}_2)$$
           <p>也就是说，<strong>没有非线性激活，堆叠 100 层和只有 1 层表达能力完全一样</strong>，连最简单的异或问题都解不了！加入非线性后，深层才能对浅层折出来的模式再做弯折组合。</p>
@@ -225,6 +226,7 @@
           src: "assets/slides_hd/w09_p015.jpg",
           title: "目标（损失）函数：分类交叉熵 vs 回归平方误差",
           level: "key",
+          reviewBasis: "11/13 49:45–52:50、61:40–64:45、73:00–75:30：激活函数、损失与单元反传。",
           explainHtml: R`<p>训练网络必须先给它一把“尺子”来打分，告诉优化器现在错得有多离谱。分类和回归各自最经典的目标（损失）函数必须熟记公式与物理含义：</p>
           <ul>
             <li><strong>分类任务 → 交叉熵损失（Cross-Entropy）</strong>：目标是<strong>最大化模型预测给真实类别 $y$ 的概率</strong> $p_y = p(F(\boldsymbol{x}; \boldsymbol{\theta}) = \boldsymbol{y})$。取负对数转化为最小化问题（课件采用以 $2$ 为底的对数）：
@@ -242,11 +244,12 @@
           pdfPage: 16,
           src: "assets/slides_hd/w09_p016.jpg",
           title: "深度学习七大架构全景：监督学习 vs 无监督学习",
-          level: "normal",
-          explainHtml: R`<p>这张全景图把本课程涉及的七大主流网络架构按<strong>“监督信号（Ground Truth）从哪来”</strong>分成两大阵营，后面每切换一章都会回到这张地图上框出当前位置：</p>
+          level: "key",
+          reviewBasis: "11/13 64:45–73:00，11/20 25:55–29:50：两次总览及网络作用；11/20 94:30 期末提醒。",
+          explainHtml: R`<p>这张图展示了七种网络架构的典型用途及训练信号来源。复习时掌握结构、信息流、作用和架构之间的组合关系：</p>
           <ul>
-            <li><strong>监督学习（1–5，依赖人工标注的 Ground Truth）</strong>：
-              <strong>1. 前馈神经网络（Feed Forward / MLP）</strong> 处理少量数值特征；
+            <li><strong>图中 1–5 展示监督学习的典型流程，训练时使用已知目标值或标签：</strong>
+              <strong>1. 前馈神经网络（Feed Forward / MLP）</strong> 通过全连接层逐层组合特征，完成分类或回归；
               <strong>2. 卷积神经网络（CNN）</strong> 处理二维图像；
               <strong>3. 循环神经网络（RNN）</strong> 处理时序序列；
               <strong>4. 编码器-解码器（Encoder-Decoder）</strong> 实现序列/跨模态转换；
@@ -255,11 +258,17 @@
               <strong>6. 自编码器（Autoencoder）</strong> 把输入压缩成中间表征后再解码重建，<strong>拿原输入本身当真值（Exact copy of input）</strong>计算重建误差；
               <strong>7. 生成对抗网络（GAN）</strong> 由生成器把随机噪声变成假图，判别器拿真图和假图做真假二分类互相博弈，训练结束后判别器丢弃、保留生成器。</li>
           </ul>`,
+          noteHtml: R`<p><strong>复习网络结构的关系与作用：</strong>CNN 采用局部连接和权重共享，ResNet 在 CNN 中引入残差连接；LSTM 属于 RNN 的门控改进；编码器和解码器可由 CNN、RNN 或 Transformer 等构成，自编码器使用重建输入作为训练目标；GAN 的生成器和判别器也可使用这些网络。11 月 20 日课末明确提醒复习不同网络结构的关系与作用和 LSTM 的表示，结合当天重讲本图的过程，建议优先以这张架构总览为线索复习，再掌握 ResNet、LSTM 等关键改进。</p>`,
           teacher: [
             {
               time: "2026-11-13 64:45–68:40",
               tag: "课堂追问",
-              text: R`老师重点提问<strong>“训练中的真值（监督信号）从哪来”</strong>：分类靠人工标签，自编码器靠输入自身重建，GAN 靠样本“真/假来源”驱动判别器给生成器反馈。复习时要能说清每种架构收到什么反馈。`
+              text: R`老师讲解<strong>训练中的真值（监督信号）从哪来</strong>：分类使用标签，自编码器使用输入自身重建，GAN 利用样本的真实或生成来源给判别器提供反馈。`
+            },
+            {
+              time: "2026-11-20 25:55–29:50",
+              tag: "课堂复习",
+              text: R`老师再次投影这张七种网络架构的总览图，回顾监督与无监督学习，逐项提及前馈网络、卷积网络、循环网络、编码器—解码器和 Transformer，并介绍编码解码的自然语言应用及 Transformer 的注意力机制。同日 94:30 左右的期末提醒可结合本图理解。`
             }
           ]
         },
@@ -287,7 +296,8 @@
           pdfPage: 19,
           src: "assets/slides_hd/w09_p019.jpg",
           title: "前馈网络：多层感知机（MLP）与参数学习问题",
-          level: "normal",
+          level: "key",
+          reviewBasis: "11/13 64:45–73:00，11/20 25:55–29:50：两次总览及网络作用；11/20 94:30 期末提醒。",
           explainHtml: R`<p>图示用猫狗图像分类展示了典型的<strong>多层感知机（MLP）</strong>：相邻两层之间两两全连接，信息严格从输入层单向流向隐藏层再流向输出层（没有回环，故称“前馈”）。</p>
           <p>网络结构定好后，核心问题立刻浮出水面——<strong>成千上万条连线上的权重 $w$ 和偏置 $b$ 该怎么定？</strong>靠人工调显然不可能，必须依靠下一页的<strong>反向传播（Backpropagation）</strong>算法从误差中自动求梯度更新。</p>`
         },
@@ -296,8 +306,9 @@
           pageLabel: "p.20",
           pdfPage: 20,
           src: "assets/slides_hd/w09_p020.jpg",
-          title: "反向传播必考：带 Sigmoid 单神经元计算图与梯度推导",
+          title: "反向传播复习：带 Sigmoid 单神经元计算图与梯度推导",
           level: "key",
+          reviewBasis: "11/13 49:45–52:50、61:40–64:45、73:00–75:30：激活函数、损失与单元反传。",
           explainHtml: R`<p>这是整章最核心的手算推导题原型！顺着图里的节点先做一遍<strong>前向传播（算输出与损失）</strong>，再逆着箭头用链式法则做一遍<strong>反向传播（算偏导更新参数）</strong>：</p>
           <p><strong>第一步：前向计算（从左到右）</strong></p>
           <ol>
@@ -357,7 +368,8 @@
           pdfPage: 24,
           src: "assets/slides_hd/w09_p024.jpg",
           title: "卷积神经网络总览：局部感受野、权值共享与 LeNet 示意",
-          level: "normal",
+          level: "key",
+          reviewBasis: "11/13 64:45–73:00，11/20 25:55–29:50：两次总览及网络作用；11/20 94:30 期末提醒。",
           explainHtml: R`<p>CNN 用两把绝妙的手术刀彻底治好了 MLP 处理图像的参数爆炸顽疾：</p>
           <ul>
             <li><strong>局部连接（局部感受野）</strong>：如右图“掩码（卷积核）”所示，每个输出像素只看输入图像中一小块局部邻域（比如 $3\times 3$ 或 $5\times 5$），不再和整张图所有像素全连接；</li>
@@ -370,9 +382,10 @@
           pageLabel: "p.25",
           pdfPage: 25,
           src: "assets/slides_hd/w09_p025.jpg",
-          title: "卷积层核心必考：输出尺寸公式、多通道运算与参数量计算",
+          title: "卷积层重点练习：输出尺寸公式、多通道运算与参数量计算",
           level: "key",
-          explainHtml: R`<p>这一页是全卷最容易出数值计算题的硬核页！先看懂左右两张图，再背死两个公式：</p>
+          reviewBasis: "11/13 80:10–90:55：LeNet、卷积核移动、多通道、池化计算。",
+          explainHtml: R`<p>先看懂老师讲解的多通道卷积图，再练习计算输出特征图尺寸及可学习参数数量。</p>
           <p><strong>怎么读右侧多通道卷积实例图？</strong></p>
           <ul>
             <li>最左列是原始 $5\times 5\times 3$ 输入四周各补一圈 $0$（填充 $P=1$）后得到的 <code>Input Volume (+pad 1) (7x7x3)</code>，分成 R/G/B 三个 $7\times 7$ 通道；</li>
@@ -380,11 +393,13 @@
             <li>每次滑动到右上角蓝色 $3\times 3$ 窗口时，<code>W0</code> 的三个 $3\times 3$ 切片分别与输入三个通道的对应窗口逐元素相乘，<strong>把全部 3 个通道的乘积累加起来再加上偏置 $b_0=1$</strong>（图中右上绿框算得 $(-3) + 1 + 5 + 1 = 4$），得到输出图 <code>o[:,:,0]</code> 的一个像素；</li>
             <li>以步幅 $S=2$ 横竖滑动，每边可停 3 个位置；2 个滤波器各自生成 1 张 $3\times 3$ 特征图，合起来就是最右侧的 <code>Output Volume (3x3x2)</code>！</li>
           </ul>
-          <p><strong>必背两大核心公式</strong>（输入 $H\times W\times C_{\text{in}}$，方形核边长 $K$，四周填充 $P$，步幅 $S$，滤波器个数 $C_{\text{out}}$）：</p>
+          <p><strong>输出尺寸与参数量公式。</strong> $H,W$ 是原始特征图高和宽，$K$ 是卷积核边长，$P$ 是每一侧补零的格数，$S$ 是每次移动的像素数。$C_{\text{in}}$ 表示输入特征图张数，$C_{\text{out}}$ 表示卷积核数量，也是输出特征图张数。</p>
           $$H_{\text{out}} = \left\lfloor \frac{H + 2P - K}{S} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W + 2P - K}{S} \right\rfloor + 1$$
+          <p>第一个公式数卷积核沿每条边可以摆放多少次。$H+2P$ 是填充后总高，减去 $K$ 得到可移动的最大距离，再除以 $S$ 并向下取整得到完整移动次数；初始位置也要计算一次，所以加 1。</p>
           $$\text{可学习参数总数} = \bigl(K \times K \times C_{\text{in}} + 1\bigr) \times C_{\text{out}} \quad (\text{含每核 } 1 \text{ 个偏置})$$
-          <p><strong>套公式秒验右图数据：</strong>若按已补零后的 $7\times 7\times 3$ 算（不再额外补零 $P=0$），$K=3, S=2, C_{\text{out}}=2$，则输出高宽 $= \lfloor(7-3)/2\rfloor + 1 = 3$，输出形状为 $3\times 3\times 2$；总参数量 $= (3\times 3\times 3 + 1)\times 2 = 28 \times 2 = 56$ 个！</p>`,
-          noteHtml: R`<p><strong>两大高频易错点：</strong>① 算参数量时<strong>千万别忘乘输入通道数 $C_{\text{in}}$</strong>，单个卷积核是 $K\times K\times C_{\text{in}}$ 的三维砖块而非二维方片；还要看清题目是否要求计入每核 $+1$ 的偏置。② 由于权值共享，<strong>卷积层参数量与输入图像高宽 $H, W$ 无关</strong>（大图小图用同一套核），但计算量会随输出位置数增大而增加。</p>`,
+          <p>第二个公式数需要训练的权重和偏置。每个通道有 $K^2$ 个权重，卷积核覆盖全部输入通道，再加每核一个偏置。乘卷积核个数就得到全层参数总数。</p>
+          <p><strong>代入右图：</strong>原输入 $5\times 5\times 3$，$P=1,K=3,S=2,C_{\text{out}}=2$，每条边可以停在补零图的起点 0、2、4。因此输出形状为 $3\times3\times2$，共有18个输出数值；参数量为 $(3\times3\times3+1)\times2=56$，卷积核的权重在空间位置共享。</p>`,
+          noteHtml: R`<p><strong>两个计算要点：</strong>① 算参数量时<strong>每个普通卷积核要跨越全部输入通道 $C_{\text{in}}$</strong>，单个卷积核是 $K\times K\times C_{\text{in}}$ 的三维砖块而非二维方片；还要看清题目是否要求计入每核 $+1$ 的偏置。② 由于权值共享，<strong>卷积层参数量与输入图像高宽 $H, W$ 无关</strong>（大图小图用同一套核），但计算量会随输出位置数增大而增加。</p>`,
           quizIds: ["q-w09-conv"]
         },
         {
@@ -394,12 +409,14 @@
           src: "assets/slides_hd/w09_p026.jpg",
           title: "池化层：空间下采样、最大池化与平均池化",
           level: "key",
+          reviewBasis: "11/13 80:10–90:55：LeNet、卷积核移动、多通道、池化计算。",
           explainHtml: R`<p>卷积层之后通常紧跟<strong>池化层（Pooling Layer）</strong>，作用是在空间维度（高、宽）上做下采样压缩。对照左右两图把握全部考点：</p>
           <ul>
             <li><strong>左图（维度变化规律）</strong>：$224\times 224\times 64$ 经核大小 $2\times 2$、步幅 $2$ 的池化后变成 $112\times 112\times 64$——<strong>空间高宽各减半，通道数 $64$ 严格保持不变！</strong></li>
             <li><strong>右图（$4\times 4$ 矩阵最大池化手算）</strong>：把单通道 $4\times 4$ 特征图切分成 4 个互不重叠的 $2\times 2$ 区域，每区挑最大值：左上 $[1,1; 5,6]\to 6$，右上 $[2,4; 7,8]\to 8$，左下 $[3,2; 1,2]\to 3$，右下 $[1,0; 3,4]\to 4$，拼出 $2\times 2$ 输出矩阵 $\begin{bmatrix}6 &amp; 8\\3 &amp; 4\end{bmatrix}$。若改为<strong>平均池化</strong>，则每区取 4 个数的算术平均（如左上区 $(1+1+5+6)/4 = 3.25$）。</li>
           </ul>
-          <p><strong>池化层的三大核心特性：</strong></p>
+          <p><strong>为什么 224 变成 112？</strong>池化窗口 $K=2$、步长 $S=2$、无填充，每次移动两个像素。每条边的输出尺寸为 $\lfloor(224-2)/2\rfloor+1=112$。池化输出尺寸按窗口滑动的次数计算；在偶数输入高宽且 $K=S=2$、无填充时，两边恰好减半。下采样指空间尺寸变小的过程，池化是一种具体的下采样操作。</p>
+          <p><strong>池化层的三个特点：</strong></p>
           <ol>
             <li><strong>零可学习参数</strong>：只做取最大或取平均运算，没有权重需要训练；</li>
             <li><strong>逐通道独立操作</strong>：每个通道各自做下采样，绝不跨通道混合（跨通道加权融合并改变通道数是前面卷积层的活）；</li>
@@ -409,7 +426,7 @@
             {
               time: "2026-11-13 88:39–90:55",
               tag: "课堂辨析",
-              text: R`老师专门用 $4\times 4$ 分区例子强调：最大值在小区内换位置输出不变，但跨过分区边界就可能改变，因此池化带来的是<strong>局部位置容忍性</strong>；同时特别区分池化“各通道独立”与卷积“多通道求和”。`
+              text: R`老师用 $4\times 4$ 分区例子演示最大池化和平均池化，在 01:30:04–01:30:14 特别指出划分好的小区域内最大值和其具体位置无关，具有一定的空间不变性。此前 LeNet 讲解中也说明每张特征图分别下采样。跨分区移动可能改变结果，是根据池化窗口规则进一步得到的结论。`
             }
           ]
         },
@@ -419,7 +436,8 @@
           pdfPage: 27,
           src: "assets/slides_hd/w09_p027.jpg",
           title: "LeNet-5 经典架构与逐层尺寸读取",
-          level: "normal",
+          level: "key",
+          reviewBasis: "11/13 80:10–90:55：LeNet、卷积核移动、多通道、池化计算。",
           explainHtml: R`<p>1998 年 Yann LeCun 提出的 <strong>LeNet-5</strong> 奠定了现代 CNN“卷积 → 池化 → 卷积 → 池化 → 全连接”的黄金范式，在手写数字识别（MNIST / 银行支票邮编识别）中大获成功。学会从左到右准确读出每一层的 <code>通道数 @ 高×宽</code>：</p>
           <ol>
             <li><strong>INPUT</strong>：$32\times 32$ 单通道灰度手写字符图；</li>
@@ -447,52 +465,54 @@
           src: "assets/slides_hd/w09_p029.jpg",
           title: "从数字识别迈向自然图像：AlexNet 与 Hinton 团队",
           level: "brief",
-          explainHtml: R`<p>承上启下介绍 2012 年里程碑论文 <em>ImageNet Classification with Deep Convolutional Neural Networks</em>（A. Krizhevsky, I. Sutskever, G. E. Hinton, NIPS 2012），即著名的 <strong>AlexNet</strong>，正是它把 CNN 从黑白手写数字推向了千类彩色自然图像识别舞台。</p>`
+          explainHtml: R`<p>前面的 LeNet 是手写数字分类的例子，这里介绍 2012 年的 AlexNet，用 CNN 实现大规模自然图像分类。先理解任务从 10 类手写数字扩大到 1000 类自然图像，随后观察神经网络怎样处理更大的输入与更多类别。论文的作者和发展时间作为背景了解。</p>`
         },
         {
           id: "w09-p030",
           pageLabel: "p.30",
           pdfPage: 30,
           src: "assets/slides_hd/w09_p030.jpg",
-          title: "从 MNIST 到 ImageNet：自然图像识别的三大规模挑战",
+          title: "从手写数字到自然图像：尺寸、类别和数据量的变化",
           level: "normal",
-          explainHtml: R`<p>为什么 1998 年的 LeNet 隔了 14 年才由 AlexNet 在自然图像上引爆深度学习？因为从实验室手写数字跨向真实世界物体，任务规模发生了三个维度的剧烈跃升：</p>
+          explainHtml: R`<p>老师用下面三组数据说明，识别自然图像时为什么需要更强的特征表示能力和更多计算资源。</p>
           <ul>
-            <li><strong>图像尺寸更大</strong>：从 $28\times 28$ 灰度数字图跃升至 $227\times 227\times 3$ 彩色自然图像（像素量暴增约 200 倍）；</li>
-            <li><strong>类别数更多</strong>：从 10 个数字类扩展到 1000 个细粒度自然物体类别（包含不同品种的狗、各类交通工具等）；</li>
-            <li><strong>样本量更大</strong>：训练图从 6 万幅激增至 120 万幅，背景杂乱、光照遮挡多变，迫切需要更深更宽的网络、更强的正则化和 GPU 算力支撑。</li>
-          </ul>`
+            <li><strong>图像尺寸：</strong>从 $28\times 28$ 灰度图片到 $227\times 227$ 的自然图像。较大的图像提供更多空间位置和像素信息，网络需处理更多特征。</li>
+            <li><strong>类别：</strong>从数字 0–9 的 10 类到 1000 个物体类别。网络要学习足够丰富的特征，才能区分外观相近的对象。</li>
+            <li><strong>训练数据：</strong>从 6 万幅增加到 120 万幅。更多训练样本提供了物体在不同背景、光照与姿态下的例子，也增加了训练计算量。</li>
+          </ul><p>复习时能够用这三个方面解释 LeNet 和 AlexNet 对应的任务有何区别。</p>`,
+          teacher: [{time: "2026-11-13 92:45–93:54", tag: "课堂讲解", text: R`老师逐项比较了手写数字和自然图像的输入大小、类别数、训练样本量，用这三个变化引出 AlexNet。`}]
         },
         {
           id: "w09-p031",
           pageLabel: "p.31",
           pdfPage: 31,
           src: "assets/slides_hd/w09_p031.jpg",
-          title: "AlexNet 完整结构、逐层尺寸核算与通道数控制",
+          title: "阅读 AlexNet 结构图：5 个卷积层与 3 个全连接层",
           level: "normal",
-          explainHtml: R`<p>AlexNet 在 2012 年 ImageNet 竞赛中把 Top-5 错误率压到 <strong>15.3%</strong>（第二名传统方法为 26.2%）。顺着图中箭头公式，可以把前面学的卷积/池化尺寸公式实战验收一遍（全网共 <strong>5 个卷积层 + 3 个全连接层 = 8 层</strong>）：</p>
+          explainHtml: R`<p>AlexNet 仍然沿用 CNN 的基本计算流程，即卷积提取特征、激活函数引入非线性、池化降低高宽、全连接层输出类别得分。这里所说的 <strong>8 层</strong>，是指 5 个带权重的卷积层及 3 个全连接层。网络更深，表示特征要依次经过更多层的计算和组合。</p><p>老师讲到 AlexNet 的比赛表现（错误率 15.3%，第二名 26.2%）及特征图尺寸变化。可用下面的尺寸练习巩固卷积与池化公式：</p>
           <ul>
             <li><code>227×227×3</code> → <strong>Conv1</strong>（$11\times 11, S=4, 96$ 核）→ $(227-11)/4+1=55$，得 <code>55×55×96</code> → <strong>Pool1</strong>（$3\times 3, S=2$）→ <code>27×27×96</code>；</li>
             <li><strong>Conv2</strong>（$5\times 5, P=2, 256$ 核）→ <code>27×27×256</code> → <strong>Pool2</strong>（$3\times 3, S=2$）→ <code>13×13×256</code>；</li>
             <li><strong>Conv3–5</strong> 连续三层 $3\times 3, P=1$（空间尺寸保持 $13\times 13$）：通道先升至 <code>384</code> → 保持 <code>384</code> → 再降至 <code>256</code>；</li>
             <li><strong>Pool3</strong>（$3\times 3, S=2$）→ <code>6×6×256</code> → 展平为 $6\times 6\times 256 = 9216$ 维向量 → <strong>FC 4096 → FC 4096 → 1000 Softmax</strong>。</li>
           </ul>`,
-          noteHtml: R`<p><strong>解答图中底部红字提问：“如何减少特征图（通道）的数量？”</strong><br>
-          池化层只能缩小高宽（例如 Pool3 把 $13\times 13\times 256$ 变成 $6\times 6\times 256$），<strong>绝不能改变通道数</strong>！要减少通道数，必须靠下一层卷积设置<strong>更少的卷积核数量</strong>（例如图里 Conv5 用 256 个卷积核把前面 384 个通道压回 256 个通道）；在更现代的网络（Inception、ResNet 瓶颈块）里，通常专门放一层 <strong>$1\times 1$ 卷积</strong>来低成本压缩通道数。</p>`
+          noteHtml: R`<p><strong>图中的思考题：</strong>怎样减少特征图的张数？普通卷积中输出通道数由卷积核个数决定，因此设定 256 个卷积核即可把 384 个输入通道变为 256 个输出通道。普通池化逐通道减小高宽。复习时优先练会给定尺寸和卷积核条件后的计算方法。</p>`,
+          teacher: [{time: "2026-11-13 93:54–94:37；2026-11-20 03:15–04:25", tag: "课堂讲解", text: R`老师在第一讲介绍比赛表现与 AlexNet 的结构图，第二讲用 AlexNet 的八层结构与更深网络对比，引出网络增加层数后能否改善分类效果的问题。`}]
         },
         {
           id: "w09-p032",
           pageLabel: "p.32",
           pdfPage: 32,
           src: "assets/slides_hd/w09_p032.jpg",
-          title: "AlexNet 三大关键技术要点：ReLU、Dropout 与重叠池化",
-          level: "normal",
-          explainHtml: R`<p>除了使用 GPU 训练与海量数据，AlexNet 在网络工程上做出的<strong>三大标志性改进</strong>是考试简答题的高频答案：</p>
+          title: "AlexNet 技术改进（了解）：ReLU、Dropout 与重叠池化",
+          level: "brief",
+          explainHtml: R`<p>这一页是课件列出的 AlexNet 三项技术改进，复习时了解各自的含义与作用即可。</p>
           <ol>
-            <li><strong>用 ReLU 替代 Tanh/Sigmoid 激活函数</strong>：消除正半轴梯度饱和问题，在达到相同训练准确率时，<strong>收敛速度提高了 6 倍</strong>；</li>
-            <li><strong>引入 Dropout 正则化</strong>：在全连接层训练时以概率 $p=0.5$ 随机让一半神经元失活，迫使网络不依赖少数特定神经元协同记忆，从而有效<strong>减轻过拟合</strong>（代价是达到收敛所需的训练时间大约加倍；测试时恢复全部神经元）；</li>
-            <li><strong>采用重叠池化（Overlapping Pooling）</strong>：池化窗口 $3\times 3$、步幅 $2$（核边长大于步幅，相邻窗口有 1 像素重叠），在缩小特征图的同时抑制过拟合，使 Top-1 和 Top-5 错误率分别降低了 <strong>0.4%</strong> 和 <strong>0.3%</strong>。</li>
-          </ol>`
+            <li><strong>ReLU（修正线性单元）：</strong>神经元先做加权计算得到 $z$，再经过 $a=\max(0,z)$。例如 $z=-2$ 时输出 0，$z=3$ 时输出 3。正半轴导数为 1，使梯度在正输入时能够直接通过该激活函数，有助于缓解使用 Sigmoid 或 tanh 时的梯度饱和。老师在本讲 50:03 左右详细画过 ReLU 的曲线。</li>
+            <li><strong>Dropout（随机失活）：</strong>训练时按概率随机把一部分神经元的输出置零。例如一次正向训练中，从四个神经元中选两项暂时置零；下次训练重新抽样。网络由此学习利用多种特征组合，减轻对训练样本的过度拟合；正式预测时使用全部神经元。</li>
+            <li><strong>重叠最大池化（Overlapping Pooling）：</strong>每个 $3\times 3$ 区域取最大值，池化窗口每次移动 2 格。因为窗口边长 3 大于步长 2，相邻区域共享一行或一列像素。例如 $55\times 55$ 特征图池化后由 $(55-3)/2+1=27$ 得到 $27\times 27$，通道数保持不变。</li>
+          </ol>`,
+          noteHtml: R`<p><strong>课堂核对与复习优先级：</strong>11 月 13 日 50:03–50:49 老师实际讲了 ReLU 的公式和曲线。AlexNet 小节的实讲集中在任务规模、竞赛表现与结构图；Dropout、重叠池化及课件中的具体实验速度或误差率变化按课件了解。优先掌握 ReLU 的计算、普通卷积与池化的尺寸，以及不同网络的结构和作用。</p>`
         },
         {
           id: "w09-p033",
@@ -501,39 +521,41 @@
           src: "assets/slides_hd/w09_p033.jpg",
           title: "ImageNet 与 ILSVRC 竞赛基准数据集",
           level: "brief",
-          explainHtml: R`<p>明确两个常一起出现的名称区别：<strong>ImageNet</strong> 全库有超过 1500 万张高分辨率标注图、约 22000 个类别；而著名的 <strong>ILSVRC（ImageNet 大规模视觉识别挑战赛）</strong> 取其中的 <strong>1000 类子集</strong>（每类约 1000 张），划分为约 120 万张训练图、5 万张验证图和 15 万张测试图，成为之后十余年视觉模型的统一试金石。</p>`
+          explainHtml: R`<p>ImageNet 是大规模带标签自然图像数据集。ILSVRC 是利用其中的 1000 类子集进行的视觉识别比赛，课件所说的 120 万幅训练图就是这一分类任务的训练规模。共同的数据和评测规则使不同网络的分类性能能够在同一任务上比较。</p>`,
+          teacher: [{time: "2026-11-20 02:08–03:15", tag: "课堂承接", text: R`老师从 ImageNet 和比赛所用的 1000 类子集承接上次 AlexNet 的内容，随后比较更深的网络。`}]
         },
         {
           id: "w09-p034",
           pageLabel: "p.34",
           pdfPage: 34,
           src: "assets/slides_hd/w09_p034.jpg",
-          title: "AlexNet 在 ILSVRC-2012 中的压倒性表现",
+          title: "AlexNet 的竞赛表现与 Top-5 错误率",
           level: "brief",
-          explainHtml: R`<p>展示 ILSVRC-2012 各参赛队的 Top-5 错误率柱状对比：排名第一的 SuperVision（即 AlexNet）把错误率直接拉低到约 15.3%，把一众基于传统手工特征的亚军队伍（26.2% 以上）甩开超过 10 个百分点，从此计算机视觉全面迈入深度学习时代。</p>`
+          explainHtml: R`<p>Top-5 错误率的含义是：在模型得分最高的五个预测类别中包含真实类别，就记为一次正确；真实类别未进入前五名的样本占比即为 Top-5 错误率。课件中的 2012 年比赛结果为 AlexNet 15.3%、第二名 26.2%，说明该 CNN 在大规模图像分类任务上取得了很好的表现。</p>`
         },
         {
           id: "w09-p035",
           pageLabel: "p.35",
           pdfPage: 35,
           src: "assets/slides_hd/w09_p035.jpg",
-          title: "LeNet (1998) 与 AlexNet (2012) 全维度对比",
-          level: "key",
-          explainHtml: R`<p>这一页把相隔 14 年的两代里程碑 CNN 放在一张表里对比，非常适合出简答对比题——既要看到它们一脉相承的骨架（卷积 + 池化 + 末端全连接），更要答全 AlexNet 的五项代际升级：</p>
+          title: "LeNet (1998) 与 AlexNet (2012) 的结构及任务对比",
+          level: "normal",
+          explainHtml: R`<p>两者都是 CNN，卷积层负责提取图像特征，池化层负责下采样，末端全连接层综合特征计算分类结果。AlexNet 把这种基本结构用于更复杂、类别更多的自然图像，并改进了激活、正则化、计算硬件等环节。</p><p>按下表理解每项技术改变了网络中的哪个环节：</p>
           <table class="nice-table">
             <thead>
               <tr><th>对比维度</th><th>LeNet (1998)</th><th>AlexNet (2012)</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>激活函数（非线性）</strong></td><td>Sigmoid 或 Tanh</td><td><strong>ReLU</strong>（收敛快 6 倍）</td></tr>
-              <tr><td><strong>池化方式</strong></td><td>平均池化（Average Pooling）</td><td><strong>最大池化</strong>（重叠池化 $3\times 3, S=2$）</td></tr>
+              <tr><td><strong>结构深度</strong></td><td>两次交替卷积与下采样，随后分类</td><td>5 个卷积层、3 个全连接层，逐层组合出更复杂的特征表示</td></tr>
+              <tr><td><strong>激活函数（如何变换特征）</strong></td><td>Sigmoid 或 Tanh</td><td><strong>ReLU</strong>，输出 $\max(0,z)$，有助于缓解正半轴梯度饱和</td></tr>
+              <tr><td><strong>池化方式（如何下采样）</strong></td><td>取局部区域平均值</td><td><strong>取局部区域最大值</strong>，保留显著响应</td></tr>
               <tr><td><strong>末端结构（共同点）</strong></td><td>末端使用全连接层（FC）</td><td>末端同样使用全连接层（FC）</td></tr>
-              <tr><td><strong>正则化防过拟合</strong></td><td>无 Dropout</td><td>引入 <strong>Dropout</strong> 正则化</td></tr>
+              <tr><td><strong>正则化（怎样训练）</strong></td><td>课件未列出 Dropout</td><td>训练时随机屏蔽部分神经元输出，减轻过拟合</td></tr>
               <tr><td><strong>训练数据集与规模</strong></td><td>MNIST（6 万幅、10 类、手写数字）</td><td><strong>ImageNet</strong>（120 万幅、1000 类、自然图像）</td></tr>
-              <tr><td><strong>计算硬件实现</strong></td><td>CPU 训练</td><td><strong>GPU 并行加速实现</strong></td></tr>
+              <tr><td><strong>计算资源</strong></td><td>课件未列出</td><td>用 GPU 并行进行大量卷积等数值计算，加快训练</td></tr>
             </tbody>
           </table>`,
-          noteHtml: R`<p><strong>记忆抓手：</strong>记住红字标出的三大时代跨越——<strong>Dropout 防过拟合 + ImageNet 百万级大数据 + GPU 算力</strong>，再加上算法内部的两个替换（Sigmoid/Tanh → ReLU，平均池化 → 最大池化），整张对比表一字不漏全拿分！</p>`
+          noteHtml: R`<p><strong>课堂核对与复习优先级：</strong>11 月 13 日约 01:32:45–01:34:37，老师讲到了从手写数字到自然图像时图像尺寸、类别和训练数据量的变化，以及 AlexNet 的竞赛表现和架构。11 月 20 日约 00:02:08 起回顾 ImageNet，00:03:15 已进入 AlexNet 与更深网络的比较。先掌握两者的 CNN 共同结构、任务规模差异及各层基本作用；其余技术了解其计算或训练含义。期末的网络关系与作用复习可进一步联系第16页总览、CNN 与 ResNet、RNN 与 LSTM。</p>`
         },
         {
           id: "w09-p036",
@@ -566,14 +588,15 @@
           pageLabel: "p.38",
           pdfPage: 38,
           src: "assets/slides_hd/w09_p038.jpg",
-          title: "网络退化问题必考：20 层 vs 56 层普通网络误差曲线诊断",
+          title: "网络退化问题复习：20 层 vs 56 层普通网络误差曲线诊断",
           level: "key",
+          reviewBasis: "11/20 05:45–16:20：深层退化曲线、等效解与残差捷径。",
           explainHtml: R`<p>在 CIFAR-10 数据集上，研究者用完全相同的方式简单堆叠 $3\times 3$ 普通卷积层，分别训练 20 层和 56 层网络，结果发现了令人意外的现象——<strong>退化问题（Degradation Problem）</strong>：</p>
           <ul>
             <li><strong>左图（train error 训练误差）</strong>：红线（56 层）全程<strong>高于</strong>黄线（20 层）！</li>
             <li><strong>右图（test error 测试误差）</strong>：红线（56 层）同样<strong>高于</strong>黄线（20 层）！</li>
           </ul>
-          <p><strong>为什么这一眼就能排除“过拟合”？（核心必考点！）</strong></p>
+          <p><strong>从训练误差与测试误差判断深层网络的优化问题。</strong></p>
           <p>如果是因为模型太复杂导致的<strong>过拟合（Overfitting）</strong>，表现为模型把训练集背得极熟——<strong>训练误差会更低</strong>，只是测试误差升高。而图中 56 层网络<strong>连训练误差本身都比 20 层更差</strong>，说明问题根本不是过拟合，而是随着网络变深，准确率饱和后迅速下降、<strong>深层普通网络极难优化</strong>！</p>`,
           noteHtml: R`<p><strong>看图诊断铁律：</strong>考试给出两条深浅网络的误差曲线让你判断病因时，<strong>先盯训练误差曲线</strong>！训练低、测试高 → 过拟合；<strong>训练和测试同时变高 → 深层退化（优化困难）</strong>。</p>`,
           teacher: [
@@ -590,16 +613,24 @@
           pageLabel: "p.39",
           pdfPage: 39,
           src: "assets/slides_hd/w09_p039.jpg",
-          title: "构造性反证：为什么深网“存在等效解”却训不出来？",
-          level: "normal",
-          explainHtml: R`<p>怎么严格证明 56 层变差不是因为“表达能力不够”？研究者给出了一个极其漂亮的<strong>构造性反证</strong>（图以 18 层浅网和 34 层深网为例）：</p>
+          title: "ResNet 的动机：深层网络的等效解与优化困难",
+          level: "key",
+          reviewBasis: "11/20 05:45–16:20：深层退化曲线、等效解与残差捷径。",
+          explainHtml: R`<p>上一页的实验发现，普通网络加深后训练误差和测试误差都可能升高。在这一页，老师用 18 层与 34 层网络的构造说明深网至少具备复现浅网的能力：</p>
           <ol>
             <li><strong>复制原有层</strong>：把已经训好的 18 层浅网参数原封不动复制到 34 层深网对应的层里；</li>
             <li><strong>新增层设为恒等映射</strong>：把多出来的那些蓝色方框 <code>"extra" layers</code> 全部设为<strong>恒等映射（Identity Mapping）</strong>，即输入是什么就原样输出什么（$f(x)=x$）；</li>
-            <li><strong>必然结论</strong>：这样构造出的 34 层深网，在训练集上的误差<strong>至少能和 18 层浅网一样低</strong>，绝不可能更差！</li>
+            <li><strong>结论</strong>：这样构造出的 34 层深网对相同输入产生与 18 层浅网一致的输出，因此训练误差相同。只要新增层可以实现恒等映射，深网至少存在这样一组参数。</li>
           </ol>
-          <p>既然这个解在参数空间里明明白白存在，为什么实际训练时 SGD 却得到更差的训练误差？答案只有一个——<strong>优化困难（Optimization Difficulty）</strong>：用多层非线性卷积去硬拟合一个简单的恒等映射 $H(x)=x$，求解器从随机初始化出发根本找不到这组参数！</p>`,
-          noteHtml: R`<p><strong>思维升华：</strong>一定要把<strong>“存在好解（表达能力）”</strong>和<strong>“优化器能训出来（可优化性）”</strong>拆开看。ResNet 的天才之处不在于增加了花哨的参数，而在于改写网络结构，让求解器轻松找到接近恒等映射的解。</p>`
+          <p>实际训练仍可能得到较高的训练误差，说明优化器难以找到合适的参数组合，这就是<strong>优化困难（Optimization Difficulty）</strong>。残差连接使原样传递输入更容易实现。</p>`,
+          noteHtml: R`<p><strong>复习要求：</strong>能够用“复制原有层—新增层实现恒等映射—输出及训练误差相同”解释深层网络的可行解，并联系上一页训练误差升高的实验说明优化困难。这一推理是理解下一页残差映射 $H(x)=x+F(x)$ 的基础。</p>`,
+          teacher: [
+            {
+              time: "2026-11-20 08:55–12:30",
+              tag: "课堂重点讲解",
+              text: R`老师逐步讲解 18 层和 34 层网络的参数复制、新增层原样传递输入、同一训练集上误差相同，并强调存在可行参数组合与训练算法能否找到它是两个问题，随后转入 ResNet 的残差学习结构。`
+            }
+          ]
         },
         {
           id: "w09-p040",
@@ -609,8 +640,15 @@
           title: "深度残差学习（上）：普通双层卷积直接拟合 $H(x)$",
           level: "normal",
           explainHtml: R`<p>为了解决上一页的优化难题，先聚焦网络中任意相邻的两层卷积（普通网络 Plain Net）：输入特征 $x$ 依次经过 <code>weight layer → relu → weight layer → relu</code>，期望这两层直接拟合出目标映射 $H(x)$。</p>
-          <p>结合上一页的结论：一旦这两层只需要起“略微调整”或“保持不变（$H(x) \approx x$）”的作用，要求两层带 ReLU 的卷积权重从零凑出一个精确的恒等映射非常困难。</p>
-          <p><strong>破局思路（紧接下一页 p.41 完整残差块）：</strong>既然直接学 $H(x)$ 难，那就加一条把输入 $x$ 原样直送末端的恒等捷径（Shortcut），让两层卷积改去学习<strong>残差（差值）</strong> $F(x) = H(x) - x$，在末端相加还原出 $H(x) = x + F(x)$！</p>`,
+          <p>当理想映射接近恒等映射（$H(x) \approx x$）时，两层卷积的参数仍需共同调整，使输出接近期望结果。</p>
+          <p>下一页通过恒等捷径（Shortcut）把输入 $x$ 直接传到加法节点，让卷积分支学习残差 $F(x)=H(x)-x$，相加得到 $H(x)=x+F(x)$。</p>`,
+          teacher: [
+            {
+              time: "2026-11-20 12:30–13:40",
+              tag: "课堂讲解",
+              text: R`老师沿普通网络的单一串行路径讲解输入、两层卷积及激活函数，说明两层参数需要共同调整以拟合期望的输出，为下一页对照残差结构做铺垫。`
+            }
+          ],
           quizIds: ["q-w09-resnet"]
         },
         {
@@ -618,27 +656,28 @@
           pageLabel: "p.41",
           pdfPage: 41,
           src: "assets/slides_hd/w09_p041.jpg",
-          title: "深度残差学习（下）：残差块 $H(x)=F(x)+x$ 与梯度高速路",
+          title: "深度残差学习（下）：残差块 $H(x)=F(x)+x$ 与梯度传播",
           level: "key",
-          explainHtml: R`<p>这就是载入深度学习史册的 <strong>Residual Learning Block（残差学习块）</strong>！对照右图两条支路，彻底吃透它为何能让 152 层深网丝滑收敛：</p>
+          reviewBasis: "11/20 05:45–16:20：深层退化曲线、等效解与残差捷径。",
+          explainHtml: R`<p>对照右图，理解残差学习块（Residual Learning Block）的两条支路及其作用：</p>
           <ul>
             <li><strong>左路（卷积残差分支）</strong>：两层卷积拟合残差函数 $F(x) = H(x) - x$；</li>
-            <li><strong>右路（红色 <code>identity</code> 恒等捷径）</strong>：不经任何非线性扭曲，直接把输入 $x$ 跨层送到末端圆圈 $\oplus$，与左路逐元素相加得到：
+            <li><strong>右路（红色 <code>identity</code> 恒等捷径）</strong>：直接把输入 $x$ 跨层送到末端圆圈 $\oplus$，与左路逐元素相加得到：
               $$H(x) = F(x) + x$$
               随后再经过一个 ReLU 激活输出。</li>
           </ul>
-          <p><strong>为什么这一条弯曲的捷径就彻底治好了深层退化？（必背三条理由）</strong></p>
+          <p><strong>残差连接如何缓解深层网络的优化困难？</strong></p>
           <ol>
-            <li><strong>恒等映射近乎零成本</strong>：如果某两层多余、恒等映射就是最优解，普通网络要费尽心思凑权重，而残差块只需让卷积权重向 $0$ 衰减（$F(x)\to 0$），输出自然退化为完美的 $x$；</li>
-            <li><strong>学习微小扰动更轻松</strong>：即便最优映射不是严格恒等、只是在 $x$ 上做微调，以恒等为基准去学一个细小扰动 $F(x)$，也远比从零拟合全新的 $H(x)$ 容易；</li>
-            <li><strong>反向传播的“梯度高速路”</strong>：对加法节点求导得 $\dfrac{\partial H(x)}{\partial x} = I + \dfrac{\partial F(x)}{\partial x}$。由于常数单位阵 $I$ 的存在，无论残差支路导数有多小，误差梯度都能沿着捷径无衰减地直达浅层，极大缓解深网梯度消失！</li>
+            <li><strong>恒等映射</strong>：如果理想映射为 $H(x)=x$，卷积分支只需使自己的输出 $F(x)$ 接近 $0$；</li>
+            <li><strong>学习修正量</strong>：当理想映射接近恒等映射时，卷积分支学习所需的修正量 $F(x)=H(x)-x$；</li>
+            <li><strong>反向传播</strong>：恒等捷径提供一条直接传递梯度的路径，缓解深层网络的梯度衰减。对加法节点求导可写为 $\dfrac{\partial H(x)}{\partial x} = I + \dfrac{\partial F(x)}{\partial x}$（公式为帮助理解的链式法则推导）。</li>
           </ol>`,
           noteHtml: R`<p><strong>维度对齐前提：</strong>在 $\oplus$ 处做逐元素相加要求 $F(x)$ 与 $x$ 的<strong>空间高宽和通道数完全一致</strong>。若某块做了步幅为 2 的下采样或通道翻倍，捷径支路上需用 $1\times 1$ 卷积做线性投影（或补零）对齐维度，见下一页虚线弧线。</p>`,
           teacher: [
             {
               time: "2026-11-20 12:30–16:20",
               tag: "核心精讲",
-              text: R`老师在 11/13 和 11/20 两次细致讲解这张残差块原图，强调既要会从前向讲清“学习修正量 $F(x)$”，也要会从反向讲清“为梯度开辟直达底层的通道”。`
+              text: R`11 月 13 日约 25:15–26:24 在发展历程中介绍过残差分支与直接连接。11 月 20 日约 13:40–16:20 详细讲解本图：恒等捷径原样传递输入、卷积分支学习所需修正量，反向传播时梯度也获得直接传递的路径。复习重点是读图、写出残差公式并解释这两方面的作用。`
             }
           ]
         },
@@ -649,11 +688,18 @@
           src: "assets/slides_hd/w09_p042.jpg",
           title: "整网对照：VGG-19、34 层普通网络与 34 层残差网络",
           level: "normal",
-          explainHtml: R`<p>把单个残差块串成整张深层网络，本页将 <strong>VGG-19</strong>（下）、<strong>34 层普通网络</strong>（中）与 <strong>34 层 ResNet</strong>（上）平铺对照，读懂两个关键视觉细节：</p>
+          explainHtml: R`<p>本页把 <strong>34 层 ResNet</strong>（上）、<strong>34 层普通网络</strong>（中）和 <strong>VGG-19</strong>（下）并排比较。重点认出串行卷积与残差捷径，并理解特征图尺寸改变时为什么需要对齐。</p>
           <ul>
-            <li><strong>实线捷径 vs 虚线捷径</strong>：最上方 34 层残差网每跨两层就有一条弧线。当特征图尺寸和通道数不变时（如 64→64）画<strong>实线</strong>，直接恒等相加；每当进入下一阶段出现 <code>/2</code> 空间减半且通道翻倍时（$64\to 128\to 256\to 512$）画<strong>虚线</strong>，提示此处两路形状不同，需经投影对齐维度后才能相加。</li>
-            <li><strong>告别笨重全连接层</strong>：对比最底下的 VGG-19 末端拖着两个庞大的 <code>fc 4096</code>，ResNet 末端只用一次全局平均池化（<code>avg pool</code>）直连 <code>fc 1000</code>，大幅削减了全连接层的冗余参数！</li>
-          </ul>`
+            <li><strong>实线捷径与虚线捷径</strong>：34 层残差网络的每个残差块有一条旁路。特征尺寸不变时可以直接相加；切换阶段后空间尺寸或通道数改变，需要对两条支路进行尺寸对齐。常用方法包括 $1\times1$ 卷积投影。</li>
+            <li><strong>分类末端</strong>：图中 VGG-19 使用两个 4096 维全连接层再输出 1000 类；ResNet 使用全局平均池化连接 1000 类全连接层。</li>
+          </ul>`,
+          teacher: [
+            {
+              time: "2026-11-20 16:20–19:40",
+              tag: "结构读图",
+              text: R`老师对比 34 层普通网络的串行卷积与 ResNet 的每两层旁路，指出阶段内部特征尺寸相同可以直接相加，阶段切换时两条支路需要尺寸对齐，随后简要介绍 VGG 的分段堆叠和末端全连接层。`
+            }
+          ]
         },
         {
           id: "w09-p043",
@@ -662,33 +708,40 @@
           src: "assets/slides_hd/w09_p043.jpg",
           title: "其他常用 CNN 架构脉络：VGG、Inception 与 Xception",
           level: "brief",
-          explainHtml: R`<p>除 ResNet 外，CNN 家族还有三条重要演进思路需要知道各自特征：<strong>VGG</strong> 主打规整的纯串行 $3\times 3$ 小卷积堆叠（结构极简洁但参数与算力偏大）；<strong>GoogLeNet（Inception 系列）</strong> 在同一层内并行放置多种尺度卷积分支（$1\times 1, 3\times 3, 5\times 5$）并拼接特征，借助 $1\times 1$ 卷积控制计算开销；<strong>Xception</strong> 采用深度可分离卷积，把空间滤波与跨通道融合解耦，进一步提升参数效率。</p>`
+          explainHtml: R`<p>这页是 CNN 架构发展的时间线，了解各名称和大致关系。下一页老师会通过结构图介绍三种思路：<strong>VGG</strong> 串行堆叠小卷积；<strong>Inception</strong> 多个卷积分支并行处理输入并融合特征；<strong>Xception</strong> 将空间特征提取与通道信息融合分开。</p>`,
+          teacher: [
+            {
+              time: "2026-11-20 19:40–20:15",
+              tag: "过渡",
+              text: R`老师快速回顾 CNN 发展时间线，随后进入 VGG、Inception 与 Xception 的结构和性能比较。`
+            }
+          ]
         },
         {
           id: "w09-p044",
           pageLabel: "p.44",
           pdfPage: 44,
           src: "assets/slides_hd/w09_p044.jpg",
-          title: "经典 CNN 气泡图读法必考：Top-1 准确率、运算量与参数量",
-          level: "key",
-          explainHtml: R`<p>工程选型从来不是只看准确率，还要权衡算力与存储！这张经典气泡图同时编码了<strong>三个维度</strong>，考试给图分析时按“先读三坐标 → 再比优劣”三步走：</p>
+          title: "经典 CNN 结构与性能比较：Top-1 准确率、运算量与参数量",
+          level: "normal",
+          explainHtml: R`<p>老师先对比 VGG 串行卷积、Inception 并行卷积分支和 Xception 可分离卷积，再通过右侧气泡图比较准确率、运算量和参数量。理解这样的结构设计如何影响模型性能：</p>
           <ol>
-            <li><strong>横轴（X 轴）= 运算量 <code>Operations [G-Ops]</code></strong>：单位十亿次浮点运算，<strong>越靠左计算量越小</strong>（越省算力）；</li>
+            <li><strong>横轴（X 轴）= 运算量 <code>Operations [G-Ops]</code></strong>：单位十亿次运算，越靠左计算量越小；</li>
             <li><strong>纵轴（Y 轴）= <code>Top-1 accuracy [%]</code></strong>：预测得分第一名恰好命中真实类别的比例，<strong>越靠上越准确</strong>；</li>
-            <li><strong>圆圈面积 = 模型参数量（<code>5M</code> 到 <code>155M</code>）</strong>：<strong>圆越小越省内存/显存</strong>。</li>
+            <li><strong>气泡大小 = 模型参数量（<code>5M</code> 到 <code>155M</code>）</strong>：圆越小，可学习参数越少，相同参数精度下权重存储量越小。</li>
           </ol>
           <p><strong>图中一眼能读出的典型结论：</strong></p>
           <ul>
-            <li>右侧两个绿色巨圆 <strong>VGG-16 / VGG-19</strong> 既耗算力（30–40 G-Ops）又占内存（约 138M–144M 参数），Top-1 准确率却只有约 71%，明显不是高性价比之选；</li>
-            <li>左上至中上区的 <strong>Inception-v3、ResNet-50、Inception-v4、ResNet-101</strong> 用不到 VGG 一半甚至三分之一的运算量和参数量，就把 Top-1 准确率推到了 76%–80% 左右；</li>
-            <li><strong>选型方法</strong>：若车端或边缘设备算力受限，先在横轴划定运算量上限、再按存储上限筛掉大圆，最后在可行区域里选纵轴最高者（注意：G-Ops 是理论运算量，实际芯片上的推理延迟还需实测）。</li>
+            <li>图中 <strong>VGG-16 / VGG-19</strong> 在右侧、气泡较大，准确率约 71%，说明运算量较大和参数较多未必带来更高准确率。</li>
+            <li><strong>Inception-v3、Inception-v4 和部分 ResNet</strong> 位于图中较靠左且靠上的区域，能用较小的运算量、参数量获得较高的准确率。</li>
+            <li><strong>应用理解</strong>：车载设备受算力与存储约束时，可在资源预算内比较准确率，具体数值以题目图表为准。</li>
           </ul>`,
-          noteHtml: R`<p><strong>防反转必看提醒！</strong>对比 p.37 比赛柱状图和本页气泡图：p.37 纵轴是 <strong>Top-5 错误率</strong>（越低越好），本页纵轴是 <strong>Top-1 准确率</strong>（越高越好）！不仅 Top-1 与 Top-5 定义不同，<strong>优劣方向也完全相反</strong>，读图第一秒务必先盯纵轴标签！</p>`,
+          noteHtml: R`<p><strong>读图复习提醒：</strong>第37页是 Top-5 错误率（越低越好），本页是 Top-1 准确率（越高越好）。识别坐标和气泡大小，能结合图表解释模型规模与分类效果的关系。老师重点强调合理的结构设计和信息传递方式对提升模型性能的作用。</p>`,
           teacher: [
             {
-              time: "2026-11-20 19:40–25:55",
+              time: "2026-11-20 20:15–25:55",
               tag: "读图重点",
-              text: R`老师专门点出两张图纵轴的区别：前图读 Top-5 错误率，此图读 Top-1 准确率，看架构优劣前务必先读坐标轴和气泡大小图例。`
+              text: R`老师先讲串行、并行分支和可分离卷积，约 22:00 起逐一解释横轴运算量、纵轴 Top-1 准确率和气泡参数量，再比较 Inception 与 VGG，强调增加参数量或网络规模不一定能提高效果，应通过结构和特征传递方式改进模型。`
             }
           ]
         },
@@ -755,8 +808,9 @@
           pageLabel: "p.50",
           pdfPage: 50,
           src: "assets/slides_hd/w09_p050.jpg",
-          title: "RNN 沿时间展开架构与权值共享必考",
+          title: "RNN 沿时间展开架构与权值共享复习",
           level: "key",
+          reviewBasis: "11/20 35:10–44:30、94:30，11/27 04:55–10:05：RNN 展开与 LSTM 表示。",
           explainHtml: R`<p>把上一页带回路的单个单元 <code>A</code> 沿着时间轴横向拉直，就得到这张极其经典的<strong>RNN 时间展开图</strong>。读图必须牢记两条核心机制：</p>
           <ul>
             <li><strong>跨时间步权值共享</strong>：图中排成一排的每一个绿色方框都标着同一个字母 <code>A</code>——它们不是好几个独立网络，而是<strong>同一个单元、共用完全相同的一组权重参数</strong> $(W_x, W_h, b)$，只是在不同时刻被反复调用！因此 RNN 可以处理任意长度的变长序列。</li>
@@ -827,11 +881,12 @@
           src: "assets/slides_hd/w09_extra_rain.jpg",
           title: "11/20 课堂分组讨论原题：雨夜行人 vs 广告牌人像辨识四连问",
           level: "key",
+          reviewBasis: "11/20 50:05–92:13：课堂分组题，88:00 后老师总结。",
           explainHtml: R`<p>这是 2026-11-20 课堂下半节（50:05–92:13）全班分组讨论并逐组汇报的<strong>真实课堂原题</strong>，正好穿插在 RNN 与 LSTM 之间，把视觉特征、时序推理、误报/漏检权衡与多传感器融合串成一道综合工程大题。</p>
           <p><strong>原题题干：</strong>一辆具备辅助驾驶功能的汽车在雨夜行驶，摄像头拍到前方一个模糊轮廓，可能是行人，也可能是广告牌上的人物。此时，AI 该如何识别，汽车又该如何反应？</p>
           <table class="nice-table">
             <thead>
-              <tr><th style="width:20%;">课堂四连问</th><th>结构化满分作答框架（综合各组发言与老师总结）</th></tr>
+              <tr><th style="width:20%;">课堂四连问</th><th>参考作答思路（综合各组发言与老师总结）</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -890,9 +945,10 @@
           pageLabel: "p.57",
           pdfPage: 57,
           src: "assets/slides_hd/w09_p057.jpg",
-          title: "LSTM 核心结构必考：两条状态线与三扇门表示",
+          title: "LSTM 核心结构复习：两条状态线与三扇门表示",
           level: "key",
-          explainHtml: R`<p><strong>11/20 老师临下课亲口点名的核心必考点！</strong>对比左侧的标准 RNN（单条线 + 单个 <code>tanh</code>）与右侧的 <code>LSTM CELL</code>，先认清最右图例（粉色 <code>sig</code> = Sigmoid，橙色 <code>tanh</code> = 双曲正切，黄色 $\otimes$ = 逐元素相乘，绿色 $\oplus$ = 逐元素相加），再按<strong>“两条线 + 三扇门”</strong>彻底背熟：</p>
+          reviewBasis: "11/20 35:10–44:30、94:30，11/27 04:55–10:05：RNN 展开与 LSTM 表示。",
+          explainHtml: R`<p><strong>11/20 老师课末明确提醒复习 LSTM 的表示。</strong>对比左侧的标准 RNN（单条线 + 单个 <code>tanh</code>）与右侧的 <code>LSTM CELL</code>，先认清最右图例（粉色 <code>sig</code> = Sigmoid，橙色 <code>tanh</code> = 双曲正切，黄色 $\otimes$ = 逐元素相乘，绿色 $\oplus$ = 逐元素相加），再按<strong>“两条线 + 三扇门”</strong>理解各条信息流：</p>
           <p><strong>一、两条水平状态线（分工明确）</strong></p>
           <ul>
             <li><strong>上方横线 $C_t$（Cell State 记忆状态）</strong>：贯穿全序列的“长期记忆传送带”，只经一个乘号和一个加号微调，梯度极易长距离回传；</li>
@@ -923,7 +979,7 @@
           pdfPage: 58,
           src: "assets/slides_hd/w09_p058.jpg",
           title: "门控循环单元（GRU）：双门精简结构与课堂公式方向",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p>2014 年提出的 <strong>GRU（Gated Recurrent Unit）</strong> 是 LSTM 的轻量化精简变体：它把 LSTM 的两条状态线（$C_t$ 和 $h_t$）合并为<strong>单条隐藏状态 $h_t$</strong>，把三扇门精简为<strong>两扇门（更新门 $z_t$、重置门 $r_t$）</strong>，参数更少、训练更快，长程效果却与 LSTM 相当。</p>
           <p><strong>对照课件右侧四个公式逐行读懂：</strong></p>
           <ol>
@@ -944,7 +1000,7 @@
               <tr><td>长程依赖与参数量</td><td>易梯度衰减；参数最少</td><td>长程能力强；参数最多</td><td>长程能力强；参数少于 LSTM</td></tr>
             </tbody>
           </table>`,
-          noteHtml: R`<p><strong>考场防背反铁律：</strong>极少数参考书会把 GRU 更新式写成 $z_t * h_{t-1} + (1-z_t)*\tilde{h}_t$，方向刚好与本页相反！做选择题或计算题时，<strong>永远先看题目/课件给出的公式里 $z_t$ 乘在谁前面</strong>，再判断 $z_t=1$ 是保留还是更新——本课程固定采用 $h_t=(1-z_t)*h_{t-1}+z_t*\tilde{h}_t$！</p>`,
+          noteHtml: R`<p><strong>GRU 更新门记号约定：</strong>极少数参考书会把 GRU 更新式写成 $z_t * h_{t-1} + (1-z_t)*\tilde{h}_t$，方向刚好与本页相反！做选择题或计算题时，<strong>永远先看题目/课件给出的公式里 $z_t$ 乘在谁前面</strong>，再判断 $z_t=1$ 是保留还是更新——本课程固定采用 $h_t=(1-z_t)*h_{t-1}+z_t*\tilde{h}_t$！</p>`,
           quizIds: ["q-w09-lstm"]
         },
         {
@@ -973,7 +1029,7 @@
           pdfPage: 61,
           src: "assets/slides_hd/w09_p061.jpg",
           title: "RNN 任务范式（3）：多对多（机器翻译与编码器-解码器瓶颈）",
-          level: "key",
+          level: "normal",
           explainHtml: R`<p><strong>多对多（Many-to-Many）</strong>：输入是序列、输出也是序列，最典型的应用是右侧的<strong>机器翻译（Encoder–Decoder 架构）</strong>：编码器先逐词读完英文 <code>"She is eating a green apple"</code>，汇总成一个定长上下文向量 <code>Context vector</code>，再交给解码器按中文语法顺序逐词吐出 <code>"她在吃一个绿苹果"</code>。</p>
           <ul>
             <li><strong>切勿误解为逐词对齐</strong>：输入长度 $T_x$ 和输出长度 $T_y$ <strong>不必相等</strong>，不同语言的语序也常颠倒（例如定语位置差异），因此必须由编码器整体理解后再由解码器按目标语序生成。</li>
@@ -1019,6 +1075,7 @@
           src: "assets/slides_hd/w09_p065.jpg",
           title: "自注意力机制（下）：6 词示例逐路拆解（第 3 词如何聚合全句）",
           level: "key",
+          reviewBasis: "11/27 20:05–36:15：六词自注意力演示及 Transformer、ViT。",
           explainHtml: R`<p>11/27 课堂老师带着大家一步步走完这张 6 词演练图，把句子 <code>"I love the art technology programme"</code> 映射成 6 个词嵌入向量 $x_1, x_2, x_3, x_4, x_5, x_6$，以<strong>第 3 个词 $x_3$（<code>the</code>）</strong>为例看它的新表征 $y_3$ 是如何诞生的：</p>
           <ol>
             <li><strong>发问匹配（算相关分）</strong>：把 $x_3$ 拿去分别与全句 <strong>6 个位置（$x_1, x_2, x_3, x_4, x_5, x_6$，注意包含 $x_3$ 自身！）</strong>做点积，算出 6 个相关性打分；</li>
@@ -1040,9 +1097,10 @@
           pageLabel: "p.66",
           pdfPage: 66,
           src: "assets/slides_hd/w09_p066.jpg",
-          title: "Transformer 架构与课堂核心四问速查表必考",
+          title: "Transformer 架构与课堂核心四问速查表复习",
           level: "key",
-          explainHtml: R`<p>左侧是经典论文 <em>Attention Is All You Need</em> 的标准编码器-解码器结构图（引入了<strong>位置编码 Positional Encoding</strong>补足无序自注意力的次序信息、<strong>残差连接与层归一化 Add &amp; Norm</strong>、<strong>多头注意力 Multi-Head Attention</strong>，以及解码器防偷看未来词的 <strong>Masked Multi-Head Attention</strong>）。右侧的四行问答表是 11/27 老师逐条讲解的自测清单，务必背牢：</p>
+          reviewBasis: "11/27 20:05–36:15：六词自注意力演示及 Transformer、ViT。",
+          explainHtml: R`<p>左侧是经典论文 <em>Attention Is All You Need</em> 的标准编码器-解码器结构图（引入了<strong>位置编码 Positional Encoding</strong>补足无序自注意力的次序信息、<strong>残差连接与层归一化 Add &amp; Norm</strong>、<strong>多头注意力 Multi-Head Attention</strong>，以及解码器防偷看未来词的 <strong>Masked Multi-Head Attention</strong>）。右侧的四行问答表是 11/27 老师逐条讲解的自测清单，按图理解和作答：</p>
           <table class="nice-table">
             <thead>
               <tr><th style="width:28%;">课堂核心四问</th><th>标准精炼解答与理解要点</th></tr>
@@ -1092,8 +1150,9 @@
           pageLabel: "p.68",
           pdfPage: 68,
           src: "assets/slides_hd/w09_p068.jpg",
-          title: "ViT 核心四步流程必考：图像切块、Token 计算与位置编码",
+          title: "ViT 核心四步流程复习：图像切块、Token 计算与位置编码",
           level: "key",
+          reviewBasis: "11/27 20:05–36:15：六词自注意力演示及 Transformer、ViT。",
           explainHtml: R`<p>本页用四条核心要点总结了上一页（p.67）ViT 架构的工作步骤——核心思想一句话：<strong>把二维图像切成“图块序列”，伪装成 NLP 里的“单词序列”喂给标准 Transformer 编码器！</strong></p>
           <ol>
             <li><strong>将输入图像划分为等大不重叠的小图像块（Patches）</strong>：把 $H\times W\times C$ 图像按 $P\times P$ 网格切开，每块展平为长度 $P^2 C$ 的一维向量；</li>
@@ -1116,8 +1175,8 @@
           pdfPage: 69,
           src: "assets/slides_hd/w09_p069.jpg",
           title: "ViT vs ResNet 的数据规模规律：归纳偏置与大数据反超",
-          level: "key",
-          explainHtml: R`<p>ViT 是否在任何场景下都无脑碾压 CNN（ResNet）？绝对不是！读懂这张论文原图里的<strong>数据规模反转规律</strong>是本节极高频的概念题考点：</p>
+          level: "normal",
+          explainHtml: R`<p>根据图中的训练数据规模与实验准确率，理解 ViT 和 CNN 在不同训练条件下的表现：</p>
           <ul>
             <li><strong>读坐标</strong>：横轴为预训练数据集规模（左 <code>ImageNet</code> 约 130 万图 → 中 <code>ImageNet-21k</code> 约 1400 万图 → 右 <code>JFT-300M</code> 约 3 亿图）；纵轴为 ImageNet Top-1 准确率；灰色阴影带代表强力 CNN 基线 <strong>BiT ResNet</strong>，彩色圆点是不同尺寸与切块粒度的 ViT（如 <code>ViT-B/32</code>、<code>ViT-L/16</code>、<code>ViT-H/14</code>）。</li>
             <li><strong>小数据阶段（左侧 ImageNet）→ ResNet 占优</strong>：几乎所有 ViT 圆点（尤其是大模型 <code>ViT-L</code>）都落在灰色阴影带下方，明显不如 ResNet！原因在于 <strong>CNN 天生内置了强烈的视觉“归纳偏置（Inductive Bias）”</strong>——局部感受野和平移等变性让它在样本不多时就能高效学出边缘与物体；而 ViT 缺少这些先验假设，小数据集上容易过拟合。</li>
@@ -1157,7 +1216,7 @@
           pageLabel: "p.72",
           pdfPage: 72,
           src: "assets/slides_hd/w09_p072.jpg",
-          title: "深度学习腾飞的三驾马车：算法、算力与大数据",
+          title: "深度学习腾飞的三个发展条件：算法、算力与大数据",
           level: "normal",
           explainHtml: R`<p>回看整个第九周的演进史，深度学习能在近十余年彻底改写视觉与人工智能格局，离不开本页总结的<strong>三大支柱缺一不可</strong>：</p>
           <ol>
