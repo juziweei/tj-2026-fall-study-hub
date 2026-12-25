@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2026-12-17_第13讲_互换性与技术测量：长度测量基础与误差数据处理 · 机械工程基础</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script></head><body><header><div class="brand">机械工程基础</div></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../机械工程基础_总复习笔记.html">总复习</a><a href="../习题详解.html">习题详解</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a><a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="2026-12-17_第13讲_互换性与技术测量：长度测量基础与误差数据处理.md">本篇 Markdown</a></div><h1>互换性与技术测量：长度测量基础与误差数据处理</h1>
+<p>机械工程基础　·　2026-12-17第5-6节　·　97:11</p>
+<p>3互换性-长度测量基础-to学生.pdf（p.1–51，本课程最后一块计算题）</p>
+<p><a href="../Canvas%E8%AF%BE%E4%BB%B6/3%E4%BA%92%E6%8D%A2%E6%80%A7-%E9%95%BF%E5%BA%A6%E6%B5%8B%E9%87%8F%E5%9F%BA%E7%A1%80-to%E5%AD%A6%E7%94%9F.pdf">3互换性-长度测量基础-to学生</a>　／　<a href="../原始字幕/2026-12-17_字幕.srt">下载字幕</a>　／　<a href="../原始字幕/2026-12-17_原文.txt">下载转写原文</a>　／　<a href="../原始字幕/2026-12-17_时间轴.txt">时间轴</a></p>
+<blockquote><p>93:30 明确划定本课程所有计算题仅限上讲尺寸公差配合与本讲误差数据处理，后续几何公差和表面粗糙度不再考计算（以选择、填空、判断和标注含义为主）。</p></blockquote>
+<h2>课前回顾与本节地位（00:00–03:20）</h2>
+<p>前两讲介绍了互换性概述以及孔轴尺寸偏差与公差设计（解决“设计怎么标”），本讲进入加工完成后的“怎么测与误差怎么处理”。<strong>93:30 老师在课末明确划定计算题范围</strong>：本门课<strong>所有的计算题就考两部分——上讲的公差配合计算和本讲的误差数据处理计算</strong>；后面几何公差与表面粗糙度没有计算题，主要考选择、填空、判断和图样标注含义。</p>
+<h2>测量过程四要素与量块“按等/按级” · 1–2 节（03:20–21:40）</h2>
+<p>测量是将被测量与具有计量单位的标准量比较求比值的实验认知过程，包含<strong>四要素</strong>：<strong>测量对象</strong>（几何量）、<strong>计量单位</strong>（米制 mm/μm）、<strong>测量方法</strong>（原理、器具、条件总和）、<strong>测量精确度</strong>（与真值一致程度）。</p>
+<p>实际长度传递以线纹尺和<strong>量块</strong>（特殊合金钢制，线胀系数小、稳定耐磨）为实物基准：</p>
+<ul><li><strong>制造精度分 5 级</strong>（K、0、1、2、3 级，0 级最高、3 级最低，K 为校准级）→ <strong>按“级”使用</strong>以标称公称尺寸作工作尺寸，包含制造误差；</li><li><strong>检定精度分 5 等</strong>（1、2、3、4、5 等，1 等最高）→ <strong>按“等”使用</strong>以检定实测长度作工作尺寸，不含制造误差，仅含较小的检定误差。</li><li><strong>记忆口诀（15:50 老师技巧）</strong>：“等级”二字中“等”在左、“级”在右，数字越左精度越高，故<strong>按“等”使用精度高于按“级”使用</strong>。</li><li><strong>量块组合</strong>：靠极薄油膜分子引力研合，尽量不超过 4–5 块以减组合误差，选用时从<strong>消去所需尺寸最小尾数</strong>开始逐块选取。角度天然以圆周 <span class="math-source">$360^\circ$</span> 为基准，实物基准为正/非正多面棱体（如 8 面棱体测 <span class="math-source">$n\times 45^\circ$</span>）。</li></ul>
+<h2>测量方法与三类测量误差 · 3 节（21:40–57:35）</h2>
+<p>测量方法按 7 维度分类：直接/间接测量（车速由轮速与半径换算属典型间接测量）、绝对/相对测量、接触/非接触测量、主动/被动测量、单项/综合测量、静态/动态测量、等精度/不等精度测量。</p>
+<p>绝对误差 <span class="math-source">$=$</span> 测得值 <span class="math-source">$-$</span> 真值；相对误差 <span class="math-source">$=$</span> 绝对误差 <span class="math-source">$/$</span> 真值（无量纲）。按规律分三类误差：</p>
+<ol><li><strong>系统误差</strong>（有确定规律）：恒值系统误差（如 IMU 零偏，无法靠同条件多次测量发现，须改变条件实验对比）与变值系统误差（如温漂、刻度盘偏心）；可用<strong>根除法、修正法（标定补偿）、抵消法（正反翻转平均）</strong>消除。</li><li><strong>随机误差</strong>（不可预知，单次无规律但多次服从正态分布）：具有<strong>对称性、单峰性、有界性、抵偿性</strong>；用标准差 <span class="math-source">$\sigma$</span> 评定离散程度，取 <strong><span class="math-source">$\pm 3\sigma$</span>（置信概率 99.73%）</strong>作为单次测量极限误差。</li><li><strong>粗大误差</strong>（明显失真错误值）：先用拉依达准则（<span class="math-source">$3\sigma$</span> 准则，<strong>注意测量次数 <span class="math-source">$n \le 10$</span> 时不能用</strong>）剔除。</li></ol>
+<p><strong>高频概念区分（53:40–57:30）</strong>：</p>
+<ul><li><strong>精密度</strong>：反映<strong>随机误差</strong>影响（多次测得值彼此密集一致，但可能偏离真值）；</li><li><strong>正确度</strong>：反映<strong>系统误差</strong>影响（散布围绕真值，但可能较分散）；</li><li><strong>准确度</strong>：反映系统误差与随机误差的<strong>综合影响</strong>（既密集又靠近真值）。</li></ul>
+<h2>直接与间接测量数据处理（核心计算题，64:55–91:55）</h2>
+<p><strong>直接测量随机误差处理四步法（必须按步写清）</strong>：</p>
+<ol><li>算术平均值：<span class="math-source">$\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$</span>；</li><li>残差：<span class="math-source">$v_i = x_i - \bar{x}$</span>；</li><li>单次测量标准偏差（贝塞尔公式）：<span class="math-source">$\sigma = \sqrt{\frac{\sum_{i=1}^n v_i^2}{n-1}}$</span>；</li><li>算术平均值标准误差：<span class="math-source">$\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$</span>；最终测量结果必须写作区间形式：<strong><span class="math-source">$L = \bar{x} \pm 3\sigma_{\bar{x}}$</span></strong>。</li></ol>
+<p><strong>间接测量误差传递</strong>（设 <span class="math-source">$y = f(x_1, x_2, \dots, x_m)$</span>）：</p>
+<ul><li>系统误差传递：<span class="math-source">$\Delta y = \sum_{i=1}^m \frac{\partial f}{\partial x_i}\Delta x_i$</span>（先将各直接量系统误差补偿进测得值或按公式算出系统误差并修正）；</li><li>随机误差与极限误差传递：<span class="math-source">$\sigma_y = \sqrt{\sum_{i=1}^m \left(\frac{\partial f}{\partial x_i}\sigma_i\right)^2}$</span>，<span class="math-source">$\delta_{\lim, y} = \sqrt{\sum_{i=1}^m \left(\frac{\partial f}{\partial x_i}\delta_{\lim, i}\right)^2}$</span>。</li></ul>
+<p><strong>计量器具选择（89:55）</strong>：检验光滑工件尺寸常留安全裕度 <span class="math-source">$A$</span>（通常约为工件公差的 <span class="math-source">$1/10$</span>），总不确定度 <span class="math-source">$u = \sqrt{u_1^2 + u_2^2} \le 0.9A$</span>（其中计量器具不确定度允许值 <span class="math-source">$u_1 \le 0.9A$</span>，温度/压陷等其他不确定度 <span class="math-source">$u_2 \le 0.45A$</span>）。</p>
+<h2>复习自测</h2>
+<p><strong>简述精密度、正确度与准确度各自反映哪类误差，并写出直接等精度测量列（n 次测量值 xi）最终测量结果的四步计算公式。</strong></p>
+<p>精密度反映随机误差大小（重复一致性）；正确度反映系统误差大小（接近真值程度）；准确度反映系统误差与随机误差的综合影响。四步法：① 算术平均值 x̄ = (1/n)∑xi；② 残差 vi = xi − x̄；③ 贝塞尔公式求单次标准偏差 σ = √[∑vi²/(n−1)]；④ 平均值标准误差 σ_x̄ = σ/√n，最终结果表示为 x̄ ± 3σ_x̄。</p>
+<h2>回放时间轴</h2>
+<ul><li>00:00-03:20：课前回顾与互换性后续安排（测量基础、几何公差、表面粗糙度）</li><li>03:20-07:40：第一节 长度测量基础：测量定义与测量过程四要素</li><li>07:40-16:00：第二节 尺寸传递：米的定义、线纹尺与量块特性、按“级”与按“等”使用对比</li><li>16:00-19:50：量块研合性与组合选用原则（不超过 4–5 块，消最小尾数起）</li><li>19:50-21:40：角度量值传递系统（圆周 360° 自然基准与多面棱体）</li><li>21:40-32:40：第三节 测量仪器与方法：计量器具分类与 7 种测量方法分类（直接/间接等）</li><li>32:40-35:50：测量误差基本概念（绝对误差、相对误差与六类误差来源）</li><li>35:50-50:55：三类基本误差分类：系统误差、随机误差（正态分布四特性）与粗大误差</li><li>50:55-57:35：标准差 σ、极限误差 ±3σ 与测量精度三概念区分（精密度/正确度/准确度）</li><li>57:35-64:55：系统误差的发现与消除（根除法、修正法、抵消法）</li><li>64:55-74:50：直接测量随机误差数据处理四步法与粗大误差 3σ 准则、例题演练</li><li>74:50-89:55：间接测量误差传递公式（系统误差、随机误差与极限误差）与弓高弦长法例题</li><li>89:55-92:00：计量器具选择与光滑工件检验安全裕度 A（公差 1/10、内缩/不内缩方案）</li><li>92:00-97:11：全节要点小结与考试计算题范围明确提醒</li></ul>
+<h2>课堂画面</h2>
+<p><a href="../配图/1924464_00400.jpg" rel="noopener" target="_blank"><img alt="06:40 第一节 长度测量基础：测量定义与测量过程四要素" src="../配图/1924464_00400.jpg"/></a></p>
+<p>06:40　第一节 长度测量基础：测量定义与测量过程四要素</p>
+<p><a href="../配图/1924464_01385.jpg" rel="noopener" target="_blank"><img alt="23:05 第三节 测量仪器与方法：计量器具分类与 7 种测量方法分类（直接/间接等）" src="../配图/1924464_01385.jpg"/></a></p>
+<p>23:05　第三节 测量仪器与方法：计量器具分类与 7 种测量方法分类（直接/间接等）</p>
+<p><a href="../配图/1924464_02165.jpg" rel="noopener" target="_blank"><img alt="36:05 三类基本误差分类：系统误差、随机误差（正态分布四特性）与粗大误差" src="../配图/1924464_02165.jpg"/></a></p>
+<p>36:05　三类基本误差分类：系统误差、随机误差（正态分布四特性）与粗大误差</p>
+<p><a href="../配图/1924464_03475.jpg" rel="noopener" target="_blank"><img alt="57:55 系统误差的发现与消除（根除法、修正法、抵消法）" src="../配图/1924464_03475.jpg"/></a></p>
+<p>57:55　系统误差的发现与消除（根除法、修正法、抵消法）</p>
+<p><a href="../配图/1924464_04480.jpg" rel="noopener" target="_blank"><img alt="74:40 直接测量随机误差数据处理四步法与粗大误差 3σ 准则、例题演练" src="../配图/1924464_04480.jpg"/></a></p>
+<p>74:40　直接测量随机误差数据处理四步法与粗大误差 3σ 准则、例题演练</p>
+<p><a href="../配图/1924464_05400.jpg" rel="noopener" target="_blank"><img alt="90:00 计量器具选择与光滑工件检验安全裕度 A（公差 1/10、内缩/不内缩方案）" src="../配图/1924464_05400.jpg"/></a></p>
+<p>90:00　计量器具选择与光滑工件检验安全裕度 A（公差 1/10、内缩/不内缩方案）</p>
+<p><a href="../配图/1924464_05515.jpg" rel="noopener" target="_blank"><img alt="91:55 计量器具选择与光滑工件检验安全裕度 A（公差 1/10、内缩/不内缩方案）" src="../配图/1924464_05515.jpg"/></a></p>
+<p>91:55　计量器具选择与光滑工件检验安全裕度 A（公差 1/10、内缩/不内缩方案）</p>
+<p><a href="../配图/1924464_05815.jpg" rel="noopener" target="_blank"><img alt="96:55 全节要点小结与考试计算题范围明确提醒" src="../配图/1924464_05815.jpg"/></a></p>
+<p>96:55　全节要点小结与考试计算题范围明确提醒</p>
+<p>时间按本次 LOOK 回放的分、秒标记。自动转写可能误识别公式、专有名词和数字，请结合课堂投影与录音核对。</p></main></body></html>

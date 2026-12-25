@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>20_2026-12-16_路面激励功率谱密度、空间与时间频率转换及动力总成隔振 · 汽车理论</title><link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="../复习目录.html">复习目录</a><a href="../汽车理论_总复习笔记.html">总复习</a><a href="../章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="../第三章作业伴学.html">第三章作业伴学</a><a href="../习题详解.html">习题详解</a><a href="../公式速查.html">公式速查</a><a href="../课件索引.html">原课件</a><a href="../课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="20_2026-12-16_路面激励功率谱密度、空间与时间频率转换及动力总成隔振.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h1>路面激励功率谱密度、空间与时间频率转换及动力总成隔振</h1>
+<p>汽车理论　·　2026-12-16第5-6节　·　99:36</p>
+<p>第六章 p.30–34 · 路面统计特征（高危考点）与悬置隔振特性</p>
+<p><a href="../Canvas%E8%AF%BE%E4%BB%B6/6%20%E6%B1%BD%E8%BD%A6%E7%9A%84%E5%99%AA%E5%A3%B0%E4%B8%8E%E6%8C%AF%E5%8A%A8%E6%80%A7%E8%83%BD.pdf">6 汽车的噪声与振动性能</a>　／　<a href="../原始字幕/2026-12-16_字幕.srt">下载字幕</a>　／　<a href="../原始字幕/2026-12-16_原文.txt">下载转写原文</a>　／　<a href="../原始字幕/2026-12-16_时间轴.txt">时间轴</a></p>
+<blockquote><p>42:30 提醒位移/速度/加速度功率谱的 (2πn)² 与 (2πn)⁴ 关系考到阵亡率极高；70:30 强调空间频率与时间频率转换及车速影响（谱线上移）必会；92:40 提醒抓紧补交缺交的作业。</p></blockquote>
+<h2>课前回顾 · 自相关函数怎样处理随机路面（00:00–10:15）</h2>
+<p>真实路面高低起伏千差万别，无法直接用确定性解析式做傅里叶变换。先对路面不平度函数做<strong>自相关函数</strong> <span class="math-source">$R_q(\tau)$</span>（衡量信号滞后一段距离或时间后与自身的相似度）：纯周期成分会被保留，而杂乱的随机成分转化为“零滞后最高、向两侧对称衰减”的统一函数形态，从而可进一步做傅里叶变换。</p>
+<h2>路面空间频率功率谱密度与 A–H 路面分级 · p.30–31（10:15–32:20）</h2>
+<p>对自相关函数作傅里叶变换得到<strong>自功率谱密度函数</strong> <span class="math-source">$G_q(n)$</span>（“自”=自相关，“功率”=幅值平方/能量，“谱”=频域，“密度”=单位频带能量分布；曲线下面积即平稳随机过程的均方值/总能量）。国标 GB 7031 与 ISO 推荐由大量实验回归得到的<strong>拟合公式</strong>：</p>
+<p><span class="math-source">$$G_q(n) = G_q(n_0)\left(\frac{n}{n_0}\right)^{-W}$$</span></p>
+<ul><li><span class="math-source">$n$</span> 为<strong>空间频率</strong>（单位 <span class="math-source">$\text{m}^{-1}$</span>，即每米包含的波长数 <span class="math-source">$1/\lambda$</span>）；</li><li><span class="math-source">$n_0 = 0.1\text{ m}^{-1}$</span> 为参考空间频率；<span class="math-source">$G_q(n_0)$</span> 为路面不平度系数；</li><li><span class="math-source">$W$</span> 为<strong>频率指数</strong>（通常取 <span class="math-source">$W = 2$</span>）。两边取对数 <span class="math-source">$\lg G_q(n) = \lg G_q(n_0) - W\lg(n/n_0)$</span>，在双对数坐标中即为过定点 <span class="math-source">$(n_0, G_q(n_0))$</span>、斜率为 <span class="math-source">$-W$</span> 的直线。据此将路面由好到差分为 <strong>A–H 八级</strong>（高速公路多属 A 级，越往上同频率下能量越大、越颠簸）。</li></ul>
+<h2>位移、速度、加速度功率谱与白噪声（42:30 高危考点）· p.32（32:20–58:40）</h2>
+<p>类比时域求导（傅里叶变换中一阶导乘 <span class="math-source">$j\omega$</span>、二阶导乘 <span class="math-source">$(j\omega)^2$</span>），由于功率谱代表<strong>幅值平方</strong>，空间频率下的位移谱 <span class="math-source">$G_q(n)$</span>、速度谱 <span class="math-source">$G_{\dot q}(n)$</span> 与加速度谱 <span class="math-source">$G_{\ddot q}(n)$</span> 满足：</p>
+<p><span class="math-source">$$G_{\dot q}(n) = (2\pi n)^2 G_q(n), \qquad G_{\ddot q}(n) = (2\pi n)^4 G_q(n)$$</span></p>
+<p><strong>42:30 老师特别警告</strong>：这块理解较抽象，“要么不考，考到了阵亡率很高”，务必区分幅值谱（乘 <span class="math-source">$2\pi n$</span>）与功率谱（乘 <span class="math-source">$(2\pi n)^2$</span> 和 <span class="math-source">$(2\pi n)^4$</span>）。</p>
+<p>当取 <span class="math-source">$W = 2$</span> 时，速度功率谱化简为与空间频率 <span class="math-source">$n$</span> 无关的常数 <span class="math-source">$G_{\dot q}(n) = (2\pi n_0)^2 G_q(n_0)$</span>，即能量在整个频域均匀分布的<strong>白噪声</strong>。若幅值同时服从高斯正态分布，则称<strong>高斯白噪声</strong>。实验识别未知系统传递函数 <span class="math-source">$H(f)$</span> 时输入白噪声，输出频谱形态即可直接反映系统自身频响特征。</p>
+<h2>空间频率到时间频率的转换（70:30 必会考点）· p.32–33（58:40–71:35）</h2>
+<p>汽车以车速 <span class="math-source">$v\ (\text{m/s})$</span> 行驶时，空间间隔 <span class="math-source">$\xi = v\tau$</span>，通过量纲（<span class="math-source">$\text{m/s} \times \text{m}^{-1} = \text{s}^{-1}$</span>）即可防记反：</p>
+<p><span class="math-source">$$f = v n, \qquad G_q(f) = \frac{1}{v} G_q(n)$$</span></p>
+<p>当 <span class="math-source">$W = 2$</span> 时，令常数 <span class="math-source">$E = G_q(n_0)n_0^2 v$</span>，得时间频率下的位移、速度、加速度功率谱：</p>
+<ul><li><span class="math-source">$G_q(f) = E f^{-2}$</span>（双对数斜率 <strong><span class="math-source">$-2$</span></strong>）；</li><li><span class="math-source">$G_{\dot q}(f) = 4\pi^2 E$</span>（双对数斜率 <strong><span class="math-source">$0$</span></strong>，速度输入仍为白噪声）；</li><li><span class="math-source">$G_{\ddot q}(f) = 16\pi^4 E f^2$</span>（双对数斜率 <strong><span class="math-source">$+2$</span></strong>）。</li></ul>
+<p><strong>68:40 易错判断</strong>：当车速 <span class="math-source">$v$</span> 增大时，<span class="math-source">$E$</span> 增大，上述<strong>三条谱线在双对数图上全部竖直上移</strong>（同一时间频率下的输入能量增大），不要误看成左移或右移。70:30 老师再次强调：空间频率与时间频率的转换关系复习了就必对、不复习胡猜一定错。</p>
+<h2>动力总成悬置单自由度隔振特性（71:35–93:20）</h2>
+<p>三大结构传振路径中，本讲先介绍动力总成悬置（下讲开头明确说明此部分<strong>不考</strong>，作拓展理解）。单个隔振器可简化为单自由度弹簧-阻尼系统，所有不同阻尼比的传递率曲线都穿过频率比 <span class="math-source">$\lambda = \sqrt{2}$</span>、传递率 <span class="math-source">$= 1$</span> 的定点：</p>
+<ul><li><strong>低频区（<span class="math-source">$\lambda &lt; \sqrt{2}$</span>）</strong>：发生共振放大，希望<strong>大阻尼、大刚度</strong>（压低共振峰并推后共振区）；</li><li><strong>高频区（<span class="math-source">$\lambda &gt; \sqrt{2}$</span>）</strong>：进入自然衰减区，希望<strong>小阻尼、小刚度</strong>（衰减更深、更早进入衰减区）。</li></ul>
+<p>悬置支架与橡胶元件为刚度串联关系（<span class="math-source">$1/K_{\text{总}} = 1/K_1 + 1/K_2$</span>），工程要求支架刚度为弹性元件的 6–10 倍以上方可近似视为刚体。92:40 提醒未交作业的同学尽快补交，避免无谓扣平时分。</p>
+<h2>复习自测</h2>
+<p><strong>某路面频率指数 W = 2，参考空间频率 n0 = 0.1 m⁻¹，路面不平度系数 Gq(n0) = 64×10⁻⁶ m³（B 级路面）。汽车以 v = 20 m/s 行驶时，求时间频率 f = 2 Hz 处对应的空间频率 n、位移功率谱 Gq(f) 与速度功率谱 Gq̇(f)。</strong></p>
+<p>由 f = vn 得 n = 2 / 20 = 0.1 m⁻¹（恰等于 n0）。故 Gq(n) = Gq(n0) = 64×10⁻⁶ m³。时间频率位移谱 Gq(f) = Gq(n)/v = 64×10⁻⁶ / 20 = 3.2×10⁻⁶ m²/Hz（也可用 E = Gq(n0)n0²v = 1.28×10⁻⁵，Gq(f) = E/f² = 3.2×10⁻⁶ m²/Hz）。速度功率谱 Gq̇(f) = 4π²E = (2πf)²Gq(f) = 16π² × 3.2×10⁻⁶ ≈ 5.05×10⁻⁴ m²/(s²·Hz)（与频率 f 无关，为白噪声）。</p>
+<h2>回放时间轴</h2>
+<ul><li>00:00-10:15：课前回顾：为何用统计特征表征路面与自相关函数物理意义 · p.30</li><li>10:15-18:00：自相关函数傅里叶变换得自功率谱密度函数（曲线下面积为均方值/能量） · p.30</li><li>18:00-32:20：路面不平度的空间频率功率谱密度拟合公式与 A–H 级路面划分 · p.31</li><li>32:20-49:50：位移、速度、加速度功率谱关系（(2πn)² 与 (2πn)⁴，高阵亡率考点） · p.32</li><li>49:50-58:40：白噪声与高斯白噪声定义及在系统识别中的工程作用 · p.32</li><li>58:40-71:35：空间频率转时间频率：f = vn、Gq(f) = Gq(n)/v 与车速对三条谱线的影响 · p.32–33</li><li>71:35-78:45：进入汽车振动传递，动力总成悬置系统结构与单自由度隔振器模型 · p.34 及补充页</li><li>78:45-87:30：单自由度隔振传递率曲线：低频大阻尼大刚度、高频小阻尼小刚度（λ = √2 定点）</li><li>87:30-92:40：悬置支架串联刚度要求（6–10 倍）与悬置支撑/抗扭/隔振性能概述</li><li>92:40-99:36：作业补交提醒与点名</li></ul>
+<h2>课堂画面</h2>
+<p><a href="../配图/1952512_01040.jpg" rel="noopener" target="_blank"><img alt="17:20 自相关函数傅里叶变换得自功率谱密度函数（曲线下面积为均方值/能量） · p.30" src="../配图/1952512_01040.jpg"/></a></p>
+<p>17:20　自相关函数傅里叶变换得自功率谱密度函数（曲线下面积为均方值/能量） · p.30</p>
+<p><a href="../配图/1952512_01195.jpg" rel="noopener" target="_blank"><img alt="19:55 路面不平度的空间频率功率谱密度拟合公式与 A–H 级路面划分 · p.31" src="../配图/1952512_01195.jpg"/></a></p>
+<p>19:55　路面不平度的空间频率功率谱密度拟合公式与 A–H 级路面划分 · p.31</p>
+<p><a href="../配图/1952512_03080.jpg" rel="noopener" target="_blank"><img alt="51:20 白噪声与高斯白噪声定义及在系统识别中的工程作用 · p.32" src="../配图/1952512_03080.jpg"/></a></p>
+<p>51:20　白噪声与高斯白噪声定义及在系统识别中的工程作用 · p.32</p>
+<p><a href="../配图/1952512_03660.jpg" rel="noopener" target="_blank"><img alt="61:00 空间频率转时间频率：f = vn、Gq(f) = Gq(n)/v 与车速对三条谱线的影响 · p.32–33" src="../配图/1952512_03660.jpg"/></a></p>
+<p>61:00　空间频率转时间频率：f = vn、Gq(f) = Gq(n)/v 与车速对三条谱线的影响 · p.32–33</p>
+<p><a href="../配图/1952512_04005.jpg" rel="noopener" target="_blank"><img alt="66:45 空间频率转时间频率：f = vn、Gq(f) = Gq(n)/v 与车速对三条谱线的影响 · p.32–33" src="../配图/1952512_04005.jpg"/></a></p>
+<p>66:45　空间频率转时间频率：f = vn、Gq(f) = Gq(n)/v 与车速对三条谱线的影响 · p.32–33</p>
+<p><a href="../配图/1952512_04440.jpg" rel="noopener" target="_blank"><img alt="74:00 进入汽车振动传递，动力总成悬置系统结构与单自由度隔振器模型 · p.34 及补充页" src="../配图/1952512_04440.jpg"/></a></p>
+<p>74:00　进入汽车振动传递，动力总成悬置系统结构与单自由度隔振器模型 · p.34 及补充页</p>
+<p><a href="../配图/1952512_05290.jpg" rel="noopener" target="_blank"><img alt="88:10 悬置支架串联刚度要求（6–10 倍）与悬置支撑/抗扭/隔振性能概述" src="../配图/1952512_05290.jpg"/></a></p>
+<p>88:10　悬置支架串联刚度要求（6–10 倍）与悬置支撑/抗扭/隔振性能概述</p>
+<p><a href="../配图/1952512_05410.jpg" rel="noopener" target="_blank"><img alt="90:10 悬置支架串联刚度要求（6–10 倍）与悬置支撑/抗扭/隔振性能概述" src="../配图/1952512_05410.jpg"/></a></p>
+<p>90:10　悬置支架串联刚度要求（6–10 倍）与悬置支撑/抗扭/隔振性能概述</p>
+<p>时间按本次 LOOK 回放的分、秒标记。自动转写可能误识别公式、专有名词和数字，请结合课堂投影与录音核对。</p></main></body></html>

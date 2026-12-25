@@ -1,5 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>习题详解 · 汽车理论</title><link href="阅读资源/style.css" rel="stylesheet"/><link href="阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="阅读资源/katex/katex.min.js"></script><script defer="" src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><nav><a href="复习目录.html">复习目录</a><a href="汽车理论_总复习笔记.html">总复习</a><a href="章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="第三章作业伴学.html">第三章作业伴学</a><a href="习题详解.html">习题详解</a><a href="公式速查.html">公式速查</a><a href="课件索引.html">原课件</a><a href="课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="习题详解.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 作业详解与新增练习</h3>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>习题详解 · 汽车理论</title><link href="阅读资源/style.css" rel="stylesheet"/><link href="阅读资源/katex/katex.min.css" rel="stylesheet"/><script defer="" src="阅读资源/katex/katex.min.js"></script><script defer="" src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="阅读资源/math.js"></script><style>img{max-width:100%;height:auto;cursor:zoom-in}main{min-width:0}.katex-display{overflow-x:auto;overflow-y:hidden}@media print{nav,.downloads{display:none}h3,h4{break-after:avoid}img{max-height:65vh;object-fit:contain}}</style></head><body><header><div class="brand">汽车理论</div><small>轮胎外力 · 动力性 · 经济性与匹配 · 制动性 · 操纵稳定性 · 噪声与振动性能</small></header><main><!-- look-dec2026 -->
+<section style="margin:1rem 0 2rem;padding:1.3rem;background:#f3faf6;color:#173c33;border-left:4px solid #19745f;border-radius:8px;line-height:1.8;overflow-wrap:anywhere"><h2>期末复习 · 更新至 2026-12-21</h2>
+<p>考试　2027-01-14　13:30–15:30　博楼B216</p>
+<p>LOOK 共 21 场。本地课件共 7 份。</p>
+<h3>2026-12-02　侧倾转向、变形转向与准静态侧翻</h3>
+<p><strong>复习练习，平路刚体模型中轮距 1.60 m、质心高 0.80 m，理论侧翻阈值是多少？附着系数只有 0.7 时如何判断？</strong></p>
+<p>阈值 aᵧ/g = 1.60/(2 × 0.80) = 1。若只受轮胎附着约束，横向加速度约在 0.7g 就达到附着极限，因而先侧滑。碰到路缘触发绊倒等情形不适用这一比较。</p>
+<h3>2026-12-07　汽车 NVH、声压级与噪声评价</h3>
+<p><strong>复习练习，有效声压 0.20 Pa，对应多大声压级？若有两个相互独立、同级的声源呢？</strong></p>
+<p>p/p₀ = 0.20/(2 × 10⁻⁵) = 10⁴，单个声源为 80 dB。两个不相干声源相加，80 + 10 lg 2 ≈ 83.0 dB。不能把分贝数直接相加。</p>
+<h3>2026-12-14　噪声评价与汽车振动平顺性评价（ISO 2631 与加权方法）</h3>
+<p><strong>按国标 GB/T 4970-1996，已知座椅支承面三向频率加权加速度均方根值分别为 awx = 0.20 m/s²、awy = 0.20 m/s²、awz = 0.40 m/s²，求总加权加速度均方根值 aw0 及对应的加权振级 Law。</strong></p>
+<p>水平轴加权系数取 1.4、垂向取 1.0：aw0 = [(1.4×0.20)² + (1.4×0.20)² + 0.40²]^(1/2) = (0.0784 + 0.0784 + 0.16)^(1/2) = √0.3168 ≈ 0.563 m/s²。加权振级 Law = 20 lg(0.563 / 10⁻⁶) ≈ 20 × 5.75 = 115.0 dB（对应主观感受“比较不舒适”）。</p>
+<h3>2026-12-16　路面激励功率谱密度、空间与时间频率转换及动力总成隔振</h3>
+<p><strong>某路面频率指数 W = 2，参考空间频率 n0 = 0.1 m⁻¹，路面不平度系数 Gq(n0) = 64×10⁻⁶ m³（B 级路面）。汽车以 v = 20 m/s 行驶时，求时间频率 f = 2 Hz 处对应的空间频率 n、位移功率谱 Gq(f) 与速度功率谱 Gq̇(f)。</strong></p>
+<p>由 f = vn 得 n = 2 / 20 = 0.1 m⁻¹（恰等于 n0）。故 Gq(n) = Gq(n0) = 64×10⁻⁶ m³。时间频率位移谱 Gq(f) = Gq(n)/v = 64×10⁻⁶ / 20 = 3.2×10⁻⁶ m²/Hz（也可用 E = Gq(n0)n0²v = 1.28×10⁻⁵，Gq(f) = E/f² = 3.2×10⁻⁶ m²/Hz）。速度功率谱 Gq̇(f) = 4π²E = (2πf)²Gq(f) = 16π² × 3.2×10⁻⁶ ≈ 5.05×10⁻⁴ m²/(s²·Hz)（与频率 f 无关，为白噪声）。</p>
+<h3>2026-12-21　汽车振动模型简化与车身单质量系统频响特性</h3>
+<p><strong>车身单质量系统满足 |z/q| = √{[1+(2ζλ)²] / [(1−λ²)²+(2ζλ)²]}，请分别写出 λ ≪ 1、λ = 1、λ = √2 及 λ ≫ 1（区分 ζ = 0 与 ζ = 0.5）时的幅值或双对数渐近线斜率。</strong></p>
+<p>① λ ≪ 1：|z/q| → 1，双对数渐近线为水平线，斜率 0:1；② λ = 1：|z/q| = √(1 + 1/(4ζ²))（ζ=0 趋无穷，ζ=0.5 为 √2）；③ λ = √2：|z/q| 恒等于 1，与阻尼比 ζ 无关；④ λ ≫ 1：ζ = 0 时 |z/q| → λ⁻²，渐近线斜率 −2:1；ζ = 0.5 时 |z/q| → 1/λ，渐近线斜率 −1:1。</p>
+<hr/>
+<h3>11 月及之前的整理记录</h3></section>
+<!-- /look-dec2026 --><nav><a href="复习目录.html">复习目录</a><a href="汽车理论_总复习笔记.html">总复习</a><a href="章节合并/第06章_汽车的噪声与振动性能.html">第六章NVH</a><a href="第三章作业伴学.html">第三章作业伴学</a><a href="习题详解.html">习题详解</a><a href="公式速查.html">公式速查</a><a href="课件索引.html">原课件</a><a href="课程关键事项.html">课程事项</a></nav><div class="downloads"><a download="" href="习题详解.md">本篇 Markdown</a> · 配图可点击放大 · 浏览器可打印</div><h3>汽车理论 · 作业详解与新增练习</h3>
 <p>对应 Canvas 已发布的前三章作业共 <strong>20 道大题</strong>，另附第四章作业解答（<a href="第4章%20汽车的制动性%20作业解答.pdf">第4章 汽车的制动性 作业解答.pdf</a>）及 12 月第 17–18 讲新增自测练习（更新至 <strong>2026-12-13</strong>）。第五章作业（Canvas 121985）与团队作业（Canvas 122511）原题请以 Canvas 为准；第六章不单独布置作业。本讲义为复习用参考解，不是教师标准答案；应按课程要求独立组织手写作业。</p>
 <p><a href="作业原题/第1章%20作用在汽车上的外力.pdf">第一章原题</a> · <a href="作业原题/第2章%20汽车的动力性.pdf">第二章原题</a> · <a href="作业原题/第3章%20汽车的经济性.pdf">第三章原题</a> · <a href="作业原题/第4章%20汽车的制动性.pdf">第四章原题</a> · <a href="公式速查.html">公式速查</a></p>
 <h3>十二月新增自测练习（第五章收尾与第六章声学）</h3>

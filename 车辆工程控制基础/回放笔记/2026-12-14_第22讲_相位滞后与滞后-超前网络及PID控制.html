@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2026-12-14_第22讲_相位滞后与滞后-超前网络及PID控制 · 车辆工程控制基础</title>
+<link href="../阅读资源/style.css" rel="stylesheet"/><link href="../阅读资源/katex/katex.min.css" rel="stylesheet"/>
+<script defer="" src="../阅读资源/katex/katex.min.js"></script><script defer="" src="../阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="../阅读资源/math.js"></script></head>
+<body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><nav><a href="../复习目录.html">复习目录</a> <a href="../车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="../课件索引.html">原始课件</a> <a href="../习题详解.html">习题详解</a> <a href="../实验指导.html">实验指导</a> <a href="../课程关键事项.html">课程事项</a> <a href="../核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="2026-12-14_第22讲_相位滞后与滞后-超前网络及PID控制.md">下载本篇 Markdown</a></div><h1>相位滞后与滞后-超前网络及PID控制</h1>
+<p>车辆工程控制基础　·　2026-12-14第7-8节　·　96:09</p>
+<p>第六章讲义 p.17–36 · 相位滞后/滞后-超前网络与 PID 控制</p>
+<p><a href="../%E5%8E%9F%E5%A7%8B%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%E8%AE%B2%E4%B9%89.pdf">第六章讲义</a>　／　<a href="../原始字幕/2026-12-14_字幕.srt">下载字幕</a>　／　<a href="../原始字幕/2026-12-14_原文.txt">下载转写原文</a>　／　<a href="../原始字幕/2026-12-14_时间轴.txt">时间轴</a></p>
+<blockquote><p>38:30 强调滞后校正必须记住设计原则 1/τ ≪ ωc′；75:54 对比 PD 与超前校正的差异（PD 高频收不住易放大噪声）；85:04–91:24 强调 PI 控稳态精度时需调 Kp 限制积分频段以防破坏稳定性。</p></blockquote>
+<h2>课前回顾 · 理想三频段与超前校正的双重作用（00:00–11:45）</h2>
+<p>开场复盘第六章框架：校正的本质是从<strong>零极点分布</strong>或<strong>开环频率特性</strong>两视角改造系统；理想三频段要求低频高增益/大斜率保稳态精度、中频在 <span class="math-source">$\omega_c$</span> 附近以 <span class="math-source">$-20\text{ dB/dec}$</span> 穿越且带宽足够保稳定裕量、高频快速衰减抑噪声。</p>
+<p>重点补充超前校正 <span class="math-source">$G_c(s) = \alpha\frac{\tau s + 1}{\alpha\tau s + 1}$</span>（<span class="math-source">$0 &lt; \alpha &lt; 1$</span>，通常 <span class="math-source">$\alpha \ge 0.07$</span>）的两个作用：当用开环放大倍数补偿掉衰减系数 <span class="math-source">$\alpha$</span> 后，其幅频在高频段为正值，因此不仅通过最大超前相角 <span class="math-source">$\varphi_m = \arcsin\frac{1-\alpha}{1+\alpha}$</span>（位于几何中心 <span class="math-source">$\omega_m = 1/(\tau\sqrt{\alpha})$</span>，幅值 <span class="math-source">$10\lg(1/\alpha)$</span>）弥补相角裕度不足，还会使<strong>截止频率 <span class="math-source">$\omega_c$</span> 右移</strong>，从而同时提高<strong>相对稳定性</strong>与<strong>响应快速性</strong>（改善动态品质）。</p>
+<h2>无源与有源网络的负载效应对比（11:45–26:20）</h2>
+<p>无源阻容网络结构简单、特性稳定，但只能衰减信号，且输入阻抗并非无穷大、输出阻抗并非无穷小（且二者耦合），直接串入前后级电路时会改变原电路分压关系，产生<strong>负载效应</strong>，通常需加隔离放大器。</p>
+<p>有源校正网络利用运放深度负反馈的<strong>虚短与虚断</strong>特性：输入阻抗可由输入电阻 <span class="math-source">$R_1$</span> 独立设定为较大值，输出电流由外部电源提供而非信号回路，输出阻抗近似为零，实现了输入/输出阻抗完全解耦、消除负载效应，且增益可放大可衰减。</p>
+<h2>相位滞后校正的本质与设计铁律（26:20–44:50）</h2>
+<p>传递函数 <span class="math-source">$G_c(s) = \frac{\tau s + 1}{\beta\tau s + 1}$</span>（<span class="math-source">$\beta &gt; 1$</span>，常用 <span class="math-source">$\beta = 10$</span>），极点 <span class="math-source">$-1/(\beta\tau)$</span> 在零点 <span class="math-source">$-1/\tau$</span> 右侧，相角恒为负，最大滞后角 <span class="math-source">$\varphi_m = \arcsin\frac{1-\beta}{1+\beta}$</span> 在 <span class="math-source">$\omega_m = 1/(\tau\sqrt{\beta})$</span> 处，幅频为低通滤波特性（高频衰减 <span class="math-source">$-20\lg\beta$</span>）。</p>
+<p><strong>31:10 老师重点澄清容易误解的表述</strong>：滞后校正并非直接“把低频拉高”，其真实作用是<strong>在允许提高开环增益以改善稳态精度的同时，通过在低中频段向下折一下把右移的 <span class="math-source">$\omega_c$</span> 拉回来（左移），从而不过多影响系统稳定裕量</strong>。代价是 <span class="math-source">$\omega_c$</span> 左移使响应速度变慢。</p>
+<p><strong>核心设计前提（38:30–41:45 反复强调）</strong>：滞后环节本身会引入额外负相角，为使它对新截止频率 <span class="math-source">$\omega_c'$</span> 处相角裕度的破坏足够小，第二个转折频率必须远离 <span class="math-source">$\omega_c'$</span>：</p>
+<p><span class="math-source">$$\omega_2 = \frac{1}{\tau} \ll \omega_c' \quad \text{（工程常取 }\frac{1}{\tau} \approx \frac{\omega_c'}{10}\text{）}$$</span></p>
+<h2>滞后-超前校正与 PID 控制（44:50–95:00）</h2>
+<p>滞后-超前网络传递函数 <span class="math-source">$G_c(s) = \frac{(\tau_1 s+1)(\tau_2 s+1)}{(\beta\tau_1 s+1)(\tau_2 s/\beta + 1)}$</span>（<span class="math-source">$\beta &gt; 1$</span>），幅频呈带阻特性：低频由滞后段提高稳态精度，中高频由超前段改善动态与稳定裕量，高频斜率归零不恶化抗噪性。有源滞后-超前网络（含原点极点）可改写为标准 <strong>PID 控制器</strong>：</p>
+<p><span class="math-source">$$G_c(s) = K_p\left(1 + \frac{1}{T_i s} + T_d s\right)$$</span></p>
+<p>计算机数字实现将积分离散为求和、微分离散为前后拍差分。四种组合的机理与权衡：</p>
+<ul><li><strong>P 控制（<span class="math-source">$K_p &gt; 1$</span>）</strong>：幅频整条上移，稳态误差减小、<span class="math-source">$\omega_c$</span> 右移加快响应，但相角裕度减小（从闭环特征式看：<span class="math-source">$\omega_n$</span> 增大而阻尼比 <span class="math-source">$\zeta$</span> 减小，振荡增强）。仅在原系统稳定裕量充分大时使用。</li><li><strong>PD 控制（<span class="math-source">$K_p + T_d s$</span>）</strong>：微分反映偏差变化趋势（超前时间 <span class="math-source">$T_d$</span>），等效引入开环零点抵消原系统大时间常数惯性极点，提升 <span class="math-source">$\omega_c$</span> 与相角裕度；但与相位超前网络不同，<strong>PD 高频增益持续上升收不住</strong>，易放大高频噪声导致执行机构饱和，且微分不单独使用。</li><li><strong>PI 控制（<span class="math-source">$K_p(1 + \frac{1}{T_i s})$</span>）</strong>：串联积分使系统型别加 1、消除稳态误差，同时配一个开环零点 <span class="math-source">$\omega_z = 1/(K_p T_i)$</span> 弥补纯积分带来的 <span class="math-source">$-90^\circ$</span> 相角滞后。<strong>88:35 重点提醒</strong>：积分绝不单独使用，且要通过调节 <span class="math-source">$K_p$</span> 使转折频率 <span class="math-source">$1/(K_p T_i)$</span> 尽量低（远离 <span class="math-source">$\omega_c$</span>），限制积分作用频段，避免恶化中频段斜率与稳定性。</li><li><strong>PID 控制</strong>：1 个原点极点提稳态精度 + 2 个负实零点提动态性能，设计上必须保证 <strong>I 在低频、D 在中高频</strong>（即 <span class="math-source">$T_i &gt; T_d$</span>）。</li></ul>
+<h2>复习自测</h2>
+<p><strong>为什么工程中不单独使用纯积分（I）控制，而采用 PI 控制，并且要求其转折频率 1/(Kp·Ti) 远离截止频率 ωc？</strong></p>
+<p>纯积分环节在全频段引入 −90° 滞后相角且降低幅频斜率 −20 dB/dec，极易导致系统失稳（劳斯表缺项或相角裕度不足）。PI 控制在提高系统型别消除稳态误差的同时，增加一个开环零点恢复中高频相角；使转折频率 1/(Kp·Ti) ≪ ωc 可将积分带来的负相角和 −20 dB/dec 斜率限制在低频段，避免在 ωc 附近削弱稳定裕量。</p>
+<h2>回放时间轴</h2>
+<ul><li>00:00-11:45：课前回顾：校正实质、理想三频段特性与超前校正双作用（补相角+右移 ωc）</li><li>11:45-17:10：无源超前网络的输入/输出阻抗与负载效应分析</li><li>17:10-26:20：有源超前校正网络推导（虚短/虚断、增益可调与输入输出阻抗解耦）</li><li>26:20-30:40：串联相位滞后校正传递函数、伯德图与最大滞后角特征</li><li>30:40-37:00：滞后校正的真实作用：允许提高低频增益同时不过大削弱稳定裕量</li><li>37:00-44:50：滞后校正核心设计原则 ω2 = 1/τ ≪ ωc′ 与无源/有源实现</li><li>44:50-53:40：串联滞后-超前校正网络（带阻特性、低频滞后+中高频超前）</li><li>53:40-58:40：滞后-超前无源与有源实现，转化为标准 PID 控制器传递函数</li><li>58:40-64:40：PID 控制基本结构、离散计算机实现（求和替积分、差分替微分）</li><li>64:40-70:20：P 控制（Kp &gt; 1）的频域与闭环阻尼比/自然频率双视角分析</li><li>70:20-81:00：PD 控制（预测特性、超前时间 Td、高频放大噪声缺点与极点抵消机理）</li><li>81:00-92:40：PI 控制（提高型别消稳态误差、开环零点补偿与调 Kp 限制积分频段）</li><li>92:40-96:09：完整 PID 控制的零极点分布与频段分工（低频 I 在前、中高频 D 在后）</li></ul>
+<h2>课堂画面</h2>
+<p><a href="../配图/1951803_00465.jpg" rel="noopener" target="_blank"><img alt="07:45 课前回顾：校正实质、理想三频段特性与超前校正双作用（补相角+右移 ωc）" src="../配图/1951803_00465.jpg"/></a></p>
+<p>07:45　课前回顾：校正实质、理想三频段特性与超前校正双作用（补相角+右移 ωc）</p>
+<p><a href="../配图/1951803_01580.jpg" rel="noopener" target="_blank"><img alt="26:20 串联相位滞后校正传递函数、伯德图与最大滞后角特征" src="../配图/1951803_01580.jpg"/></a></p>
+<p>26:20　串联相位滞后校正传递函数、伯德图与最大滞后角特征</p>
+<p><a href="../配图/1951803_01795.jpg" rel="noopener" target="_blank"><img alt="29:55 串联相位滞后校正传递函数、伯德图与最大滞后角特征" src="../配图/1951803_01795.jpg"/></a></p>
+<p>29:55　串联相位滞后校正传递函数、伯德图与最大滞后角特征</p>
+<p><a href="../配图/1951803_02565.jpg" rel="noopener" target="_blank"><img alt="42:45 滞后校正核心设计原则 ω2 = 1/τ ≪ ωc′ 与无源/有源实现" src="../配图/1951803_02565.jpg"/></a></p>
+<p>42:45　滞后校正核心设计原则 ω2 = 1/τ ≪ ωc′ 与无源/有源实现</p>
+<p><a href="../配图/1951803_03325.jpg" rel="noopener" target="_blank"><img alt="55:25 滞后-超前无源与有源实现，转化为标准 PID 控制器传递函数" src="../配图/1951803_03325.jpg"/></a></p>
+<p>55:25　滞后-超前无源与有源实现，转化为标准 PID 控制器传递函数</p>
+<p><a href="../配图/1951803_03910.jpg" rel="noopener" target="_blank"><img alt="65:10 P 控制（Kp &gt; 1）的频域与闭环阻尼比/自然频率双视角分析" src="../配图/1951803_03910.jpg"/></a></p>
+<p>65:10　P 控制（Kp &gt; 1）的频域与闭环阻尼比/自然频率双视角分析</p>
+<p><a href="../配图/1951803_04455.jpg" rel="noopener" target="_blank"><img alt="74:15 PD 控制（预测特性、超前时间 Td、高频放大噪声缺点与极点抵消机理）" src="../配图/1951803_04455.jpg"/></a></p>
+<p>74:15　PD 控制（预测特性、超前时间 Td、高频放大噪声缺点与极点抵消机理）</p>
+<p><a href="../配图/1951803_05030.jpg" rel="noopener" target="_blank"><img alt="83:50 PI 控制（提高型别消稳态误差、开环零点补偿与调 Kp 限制积分频段）" src="../配图/1951803_05030.jpg"/></a></p>
+<p>83:50　PI 控制（提高型别消稳态误差、开环零点补偿与调 Kp 限制积分频段）</p>
+<p>时间按本次 LOOK 回放的分、秒标记。自动转写可能误识别公式、专有名词和数字，请结合课堂投影与录音核对。</p></main></body></html>

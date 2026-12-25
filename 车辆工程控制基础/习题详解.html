@@ -4,16 +4,25 @@
 <link href="阅读资源/style.css" rel="stylesheet"/><link href="阅读资源/katex/katex.min.css" rel="stylesheet"/>
 <script defer="" src="阅读资源/katex/katex.min.js"></script><script defer="" src="阅读资源/katex/contrib/auto-render.min.js"></script><script defer="" src="阅读资源/math.js"></script></head>
 <body><header><div class="brand">车辆工程控制基础</div><small>同济大学汽车学院 · 2026 秋 · 戴海峰</small></header><main><!-- look-dec2026 -->
-<section style="margin:1rem 0 2rem;padding:1.3rem;background:#f3faf6;color:#173c33;border-left:4px solid #19745f;border-radius:8px;line-height:1.8;overflow-wrap:anywhere"><h2>期末复习 · 更新至 2026-12-09</h2>
+<section style="margin:1rem 0 2rem;padding:1.3rem;background:#f3faf6;color:#173c33;border-left:4px solid #19745f;border-radius:8px;line-height:1.8;overflow-wrap:anywhere"><h2>期末复习 · 更新至 2026-12-23</h2>
 <p>考试　2027-01-13　13:30–15:30　博楼B214</p>
-<p>LOOK 共 21 场。本地课件共 7 份。</p>
+<p>LOOK 共 24 场。本地课件共 7 份。</p>
 <h3>2026-12-07　稳定裕量计算与闭环频率特性</h3>
 <p><strong>例 5-10 中，a 从 10 变为 100，为什么幅值裕量会变成负的？</strong></p>
 <p>增益乘 10，整条对数幅频曲线上移 20 dB，相频曲线不变，ωg 也不变。按讲义图解，原裕量约 7.95 dB，变成 7.95 − 20 ≈ −12.05 dB。精确核算时，ωg = √5 处 |L| = a/30，对应 a = 10 和 100 的精确裕量为 9.54 dB、−10.46 dB。两种方法对稳定性的判断一致。</p>
 <h3>2026-12-09　控制系统综合与相位超前校正</h3>
 <p><strong>复习练习，要求最大超前角 30°，放在 6 rad/s，按投影表达式求 α 与 τ。</strong></p>
 <p>α = (1−sin 30°)/(1+sin 30°) = 1/3。τ = 1/(6√α) = √3/6 ≈ 0.289 s。两个转折频率约为 3.46 和 10.39 rad/s，几何平均为 6 rad/s。</p>
-<hr />
+<h3>2026-12-14　相位滞后与滞后-超前网络及PID控制</h3>
+<p><strong>为什么工程中不单独使用纯积分（I）控制，而采用 PI 控制，并且要求其转折频率 1/(Kp·Ti) 远离截止频率 ωc？</strong></p>
+<p>纯积分环节在全频段引入 −90° 滞后相角且降低幅频斜率 −20 dB/dec，极易导致系统失稳（劳斯表缺项或相角裕度不足）。PI 控制在提高系统型别消除稳态误差的同时，增加一个开环零点恢复中高频相角；使转折频率 1/(Kp·Ti) ≪ ωc 可将积分带来的负相角和 −20 dB/dec 斜率限制在低频段，避免在 ωc 附近削弱稳定裕量。</p>
+<h3>2026-12-21　串联超前与滞后校正的分析法设计步骤与例题</h3>
+<p><strong>串联超前校正与串联滞后校正步骤中都引入了修正角 ε，两者的物理来源有什么区别？</strong></p>
+<p>超前校正加 ε 是因为校正后截止频率 ωc 右移，原系统在更高频率处相角会继续减小（更负），需提前多留超前角来补偿这一跌幅；滞后校正加 ε 是因为滞后网络虽然把 ω2 选在远低于 ωc′ 的低频，但在 ωc′ 处仍会残留少量负相角（通常 5°–15°），需在反查原系统相频曲线时预留裕量。</p>
+<h3>2026-12-23　期望频率特性法与复合控制（顺馈与前馈）</h3>
+<p><strong>在带输入顺馈补偿 Gcr(s) 的复合控制系统中（主通道控制器 Gc(s)、被控对象 Gr(s)，顺馈接在 Gc(s) 输出之后、Gr(s) 之前），写出误差传递函数 Φe(s) 并给出实现完全不变性的条件。</strong></p>
+<p>按叠加原理，主通道输入产生的误差为 E1(s) = R(s)/[1+Gc(s)Gr(s)]，顺馈支路引入的输出经负反馈产生的误差为 E2(s) = −Gcr(s)Gr(s)R(s)/[1+Gc(s)Gr(s)]。相加得 Φe(s) = E(s)/R(s) = [1 − Gcr(s)Gr(s)] / [1 + Gc(s)Gr(s)]。令 Gcr(s) = 1/Gr(s)，则 E(s) ≡ 0，实现完全不变性。</p>
+<hr/>
 <h3>11 月及之前的整理记录</h3></section>
 <!-- /look-dec2026 --><nav><a href="复习目录.html">复习目录</a> <a href="车辆工程控制基础_总复习笔记.html">总复习笔记</a> <a href="课件索引.html">原始课件</a> <a href="习题详解.html">习题详解</a> <a href="实验指导.html">实验指导</a> <a href="课程关键事项.html">课程事项</a> <a href="核对记录.html">核对记录</a></nav><div class="downloads"><a download="" href="习题详解.md">下载本篇 Markdown</a></div><h3 id="_1">自控习题 · 题号、原图与复算</h3>
 <p>第一、二章作业沿用 11 月 2 日保存的题目清单和两份原答案。11 月 25 日老师确认第三章作业已发课程群，当时尚未通知截止时间。下面第三、五章练习按讲义或课堂板书列出；第三章作业的实际题号见课程群原题。凡是带有教材题图的题，先按箭头确认输入和输出，再对照传函。<a href="核对资料/1951787_5674-5694.mp3">11 月 25 日课后原音</a></p>
