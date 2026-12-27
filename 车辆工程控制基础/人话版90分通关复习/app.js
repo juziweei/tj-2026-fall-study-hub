@@ -30,7 +30,7 @@
     try {
       const sp = new URLSearchParams(window.location.search);
       const qv = sp.get("view") || (window.location.hash ? window.location.hash.slice(1) : "");
-      if (qv && /^(overview|formulas|traps|u-(?:ch[0-9-]+|hw-ch[0-9]+|exam))$/.test(qv)) {
+      if (qv && /^(overview|formulas|traps|u-(?:ch[0-9-]+|hw-ch[0-9]+|class-[0-9]+|exam))$/.test(qv)) {
         state.view = qv;
       }
       if (sp.get("sidebar") === "0") {
@@ -83,16 +83,16 @@
       { key: "ch3", label: "第三章 时域分析" },
       { key: "ch5", label: "第五章 频域分析" },
       { key: "ch6", label: "第六章 综合与校正" },
+      { key: "class_ex", label: "课堂板书与补充例题" },
       { key: "hw", label: "课后作业精讲（1–6 章）" },
       { key: "exam", label: "往年期末真题与纠错" }
     ];
 
     let html = `<div class="nav-group">
-      <div class="nav-group-label">总览与速查</div>
-      <button class="nav-btn ${state.view === "overview" ? "active" : ""}" data-view="overview">考前说明与全书目录</button>
-      <button class="nav-btn ${state.view === "formulas" ? "active" : ""}" data-view="formulas">常用公式速查</button>
+      <div class="nav-group-label">考前与速查</div>
+      <button class="nav-btn ${state.view === "overview" ? "active" : ""}" data-view="overview">考前硬规则与红黑榜</button>
+      <button class="nav-btn ${state.view === "formulas" ? "active" : ""}" data-view="formulas">拉氏变换与公式速查</button>
       <button class="nav-btn ${state.view === "traps" ? "active" : ""}" data-view="traps">易错点与课件勘误</button>
-      <a class="nav-btn" href="../第二轮复习_薄弱点与带图例题本.html" target="_blank" rel="noopener" style="display:block;text-decoration:none;">二轮薄弱点与例题本 ↗</a>
     </div>`;
 
     groups.forEach((g) => {
@@ -135,10 +135,10 @@
     }
 
     if (state.view === "overview") {
-      if (crumb) crumb.textContent = "考前说明与全书目录";
+      if (crumb) crumb.textContent = "考前硬规则与红黑榜";
       if (right) right.innerHTML = "";
     } else if (state.view === "formulas") {
-      if (crumb) crumb.textContent = "常用公式速查";
+      if (crumb) crumb.textContent = "拉氏变换与公式速查";
       if (right) right.innerHTML = "";
     } else if (state.view === "traps") {
       if (crumb) crumb.textContent = "易错点与课件勘误";
@@ -301,72 +301,79 @@
   function renderOverview() {
     const { meta, units } = getData();
     const exam = meta.exam || { date: "2027-01-13", time: "13:30–15:30", room: "博楼B214", code: "CAS342802" };
-    const totalSlides = units.reduce((acc, u) => acc + (u.slides || []).length, 0);
+    const pptSlides = units.filter((u) => !u.isPractice).reduce((acc, u) => acc + (u.slides || []).length, 0);
+    const exItems = units.filter((u) => u.chapter === "class_ex").reduce((acc, u) => acc + (u.slides || []).length, 0);
+    const hwItems = units.filter((u) => u.chapter === "hw").reduce((acc, u) => acc + (u.slides || []).length, 0);
+    const examItems = units.filter((u) => u.chapter === "exam").reduce((acc, u) => acc + (u.slides || []).length, 0);
 
     return `<div class="page-header">
-      <h1>车辆工程控制基础 · 考前说明与全书目录</h1>
-      <div class="page-meta">授课教师：戴海峰 · 已覆盖第 1–3、5、6 章全部 ${totalSlides} 页原版单页课件（同步至 2026-12-26 第六章全 70 页完整版）</div>
+      <h1>车辆工程控制基础 · 考前硬规则与红黑榜</h1>
+      <div class="page-meta">戴海峰 · ${esc(exam.date)} ${esc(exam.time)} ${esc(exam.room)}（${esc(exam.code)}）· 整合 ${pptSlides} 页原版 PPT、${exItems} 组课堂板书题、${hwItems} 题作业与 ${examItems} 题往年真题</div>
     </div>
 
     <div class="doc-section" style="margin-top:0;">
-      <div class="doc-label">第六章期末 5 大必考得分点（已同步正式 70 页讲义 + 第 21–24 讲全套回放）</div>
-      <div class="doc-body">
-        <ol style="margin-top:0;">
-          <li><strong>校正实质与理想三频段（6.1）</strong>：不可变/可变部分、纯调 $K$ 矛盾、图 6-1 四种校正工程限制、低频高陡（$\\le\\text{II}$ 型）/中频 $-20\\,\\text{dB/dec}$ 宽带 $\\approx 10\\times$/高频陡降抗噪。</li>
-          <li><strong>串联网络与 PID 对应（6.2）</strong>：超前（$0<\\alpha<1$，避 p.18 错印 <code>arcsin</code>）、滞后（$\\beta>1$，铁律 $1/\\tau\\ll\\omega_c'$，避 p.23 错印 $\\beta$）、无源/有源电路阻抗解耦、PD（高频收不住）/PI（防纯 I 失稳）/PID（$T_i>T_d$）。</li>
-          <li><strong>分析法设计大题（6.3）</strong>：务必先化尾一求准 $K$ $\\rightarrow$ 超前六步（不达标<strong>加大 $\\varepsilon$</strong>，例 6-1 &amp; 课堂例 6-2）、滞后五步（不达标<strong>减小 $\\omega_2$</strong>，例 6-2/6-3）。</li>
-          <li><strong>期望频率特性法大题（6.3）</strong>：中频 $-20$、低中频 $-40$ 过渡、高频借用原系统拐点 $\\rightarrow$ $L_c=L_e-L_0$ 求滞后-超前参数并校验 $\\gamma'$（例 6-3/6-4，避 p.50 漏分子零点项勘误）。</li>
-          <li><strong>复合控制推导大题（6.5 · 第 24 讲重点）</strong>：现场推顺馈 $\\Phi_e=\\frac{1-G_{CL}G_2}{1+G_1G_2}$、全补偿 $G_{CL}=1/G_2$、前馈全抗扰 $G_c=-G_n/G_2$，以及不改变闭环特征方程的证明（含例 6-5）。</li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="doc-section">
-      <div class="doc-label">二轮复习快捷入口 &amp; 第五章期末 6 大必考得分点</div>
-      <div class="doc-body">
-        <p style="margin-top:0;">配套个人薄弱点刷题本已补齐第五章全套考点、10 道带图母题与 11 处课件勘误：<a href="../第二轮复习_薄弱点与带图例题本.html" target="_blank" rel="noopener"><strong>打开《第二轮复习_薄弱点与带图例题本》↗</strong></a> ｜ <a href="../期末90分冲刺实战手册.html" target="_blank" rel="noopener"><strong>打开《期末 90+ 冲刺实战手册》↗</strong></a></p>
-        <ol>
-          <li><strong>正弦稳态输出（5.1）</strong>：先判稳 → 代 $s=j\\omega_0$（因子法算相角防象限错，<strong>严禁终值定理</strong>）。</li>
-          <li><strong>Nyquist 手绘与反判（5.2）</strong>：八大典型环节 + 起止角（$\\nu$ 与 $n-m$）+ I 型渐近线 + 2/3 括号穿轴速算 + 看图反判 $T_1, T_2$。</li>
-          <li><strong>Bode 正画与实验辨识（5.2.2–5.3）</strong>：尾一化 → 锚点 $(1, 20\\lg K)$ → 折线加减斜率；辨识先写通式 → 定 $K, \\zeta$ → 相频校验补纯延迟 $\\tau$（必换弧度）。</li>
-          <li><strong>Nyquist / Bode 判稳（5.5）</strong>：$Z = P - 2N_+$（$P$ 不含原点积分）、两图正穿越方向相反、Bode 只算 $L(\\omega) &gt; 0\\,\\text{dB}$、含积分<strong>卷面内必画顺时针大圆弧</strong>。</li>
-          <li><strong>双稳定裕度计算（5.6）</strong>：交叉查（$\\omega_c\\to\\gamma$、$\\omega_g\\to K_g$）、折线方程求 $\\omega_c$、反三角互余 $ab=1$ 求 $\\omega_g$、增益平移 $+20\\lg k\\,\\text{dB}$（注意 p.58 漏负号与紫线画歪双勘误）。</li>
-          <li><strong>闭环频响与理想三频段（5.3）</strong>：分清 $\\omega_c / \\omega_g / \\omega_b$、低频高陡（型别 $\\le \\text{II}$）、中频 $-20\\,\\text{dB/dec}$ 宽带 $\\ge 10$ 倍频程、高频陡降抗噪。</li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="doc-section">
-      <div class="doc-label">考试安排与基本要求</div>
-      <div class="doc-body">
-        <ul>
-          <li><strong>考试时间与考场</strong>：${esc(exam.date)} ${esc(exam.time)}，${esc(exam.room)}（课程代码 ${esc(exam.code)}）。</li>
-          <li><strong>总评构成</strong>：平时 40%（考勤、作业、2 次实验）+ 期末闭卷 60%。</li>
-          <li><strong>计算器要求</strong>：必须携带科学计算器（如卡西欧，不能使用手机），计算 $\\arccos\\zeta$、$20\\lg$、$\\arctan$、$\\arcsin$ 时需要用到。</li>
-          <li><strong>试卷附表</strong>：试卷提供拉普拉斯正反变换表，但脉冲、阶跃、斜坡、抛物线 $\\frac{1}{2}t^2$、指数五个基础变换建议熟记。</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="doc-section">
-      <div class="doc-label">课堂明确不考范围</div>
-      <div class="doc-body">
-        <p>信号流图与梅森公式；框图串联负载效应推导；复积分求拉氏反变换；赫尔维茨行列式（统一用劳斯表）；<strong>第四章根轨迹全章</strong>；5.4 时域频域一般换算；卷积、傅里叶与幅角原理严格证明；第六章反馈校正只作了解不作深入要求；第七章及之后的非线性、离散、现代控制内容。</p>
-      </div>
-    </div>
-
-    <div class="doc-section">
-      <div class="doc-label">全书逐页讲义目录（一页不漏，按原课件顺序排列）</div>
+      <div class="doc-label">1. 考场硬性规定与卷面已知</div>
       <div class="doc-body">
         <table class="nice-table">
-          <thead><tr><th>单元</th><th>页数</th><th>对应课件与回放</th></tr></thead>
+          <thead><tr><th style="width:110px;">事项</th><th>课堂核实口径</th><th style="width:140px;">出处</th></tr></thead>
+          <tbody>
+            <tr><td><strong>考核权重</strong></td><td>平时 40%（考勤、作业、2 次实验）+ 期末闭卷 60%。</td><td>第 01/19 讲</td></tr>
+            <tr><td><strong>计算器</strong></td><td><strong>必带科学计算器</strong>（严禁手机），用于 $\\arccos\\zeta$（弧度）、$e^x$、$20\\lg$、$\\arctan$、$\\arcsin$。</td><td>第 19 讲 91:09</td></tr>
+            <tr><td><strong>拉氏附表</strong></td><td>试卷附《常见拉普拉斯正反变换表》，但 5 个基础变换须脱口而出：$\\delta\\leftrightarrow 1$、$1(t)\\leftrightarrow\\frac{1}{s}$、$t\\leftrightarrow\\frac{1}{s^2}$、<strong>$\\frac{1}{2}t^2\\leftrightarrow\\frac{1}{s^3}$</strong>、$Ae^{at}\\leftrightarrow\\frac{A}{s-a}$。</td><td>第 05/09 讲</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <div class="doc-label">2. 明确不考清单（直接划掉）</div>
+      <div class="doc-body">
+        <ol style="margin-top:0;">
+          <li>信号流图与梅森公式（第 2.5 节；一律用框图化简或节点方程/叠加原理）。</li>
+          <li>框图串联的负载效应物理推导（标准框图默认无负载效应；完整电路则整网列方程）。</li>
+          <li>复变反演积分求拉氏反变换（只考部分分式展开 + 查表）。</li>
+          <li>赫尔维茨（Hurwitz）行列式（全班统一用劳斯表）。</li>
+          <li><strong>第四章根轨迹全章</strong>。</li>
+          <li>5.4 节时频域一般换算公式（只需知二阶 $M_p,M_r$ 均取决于 $\\zeta$，且带宽越大响应越快）。</li>
+          <li>卷积、傅里叶与幅角原理的纯数学严格证明。</li>
+          <li>第六章反馈校正仅了解不深究；第七章及以后（非线性、离散 Z 变换、状态空间）全部不考。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <div class="doc-label">3. 戴老师 10 条高频必考与硬扣分红线</div>
+      <div class="doc-body">
+        <table class="nice-table">
+          <thead><tr><th style="width:42px;">#</th><th style="width:155px;">考点</th><th>出题口径与扣分红线</th><th style="width:110px;">讲次</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>系统分类</strong></td><td>防两个坑：常数偏置项（如 $+3$）破坏齐次性属非线性；自然常数 $e$ 是常数非变量 $t$。</td><td>第 02 讲</td></tr>
+            <tr><td>2</td><td><strong>机电 / 电路建模</strong></td><td>每年必考，难度不低于电子节气门；不可漏反电动势 $K_e\\dot\\theta$；先拉氏变换变代数式再消元，做完代 $s=0$ 验算。</td><td>第 03/07/08 讲</td></tr>
+            <tr><td>3</td><td><strong>多输入框图</strong></td><td>参考输入 $R$ 与扰动 $N$ 用叠加原理分算；令 $R=0$ 时主比较点负号须保留为 $-1$。</td><td>第 08/09/13 讲</td></tr>
+            <tr><td>4</td><td><strong>二阶指标与降阶</strong></td><td>$t_r,t_p,M_p,t_s$ 正算反求（$\\arccos\\zeta$ 用弧度）；主导极点降阶必先化尾一 $(1+s/p)$ 保直流增益不变。</td><td>第 11/14 讲</td></tr>
+            <tr><td>5</td><td><strong>劳斯判稳口径</strong></td><td>临界稳定（虚轴根）一律算不稳定，$K$ 稳定区间严禁带等号；全零行取上一行写 $A(s)$ 求导续表。</td><td>第 11/12 讲</td></tr>
+            <tr><td>6</td><td><strong>稳态误差</strong></td><td>第 0 步先判闭环稳定；$3t^2=6\\times\\frac{1}{2}t^2$ 系数是 $6$；删 PI 零点变纯积分可能失稳。</td><td>第 13/14 讲</td></tr>
+            <tr><td>7</td><td><strong>正弦稳态输出</strong></td><td>先判稳再代 $s=j\\omega_0$（因子法算相角）；严禁做拉氏反变换、严禁套用终值定理。</td><td>第 15 讲</td></tr>
+            <tr><td>8</td><td><strong>Nyquist 图与判稳</strong></td><td>必标起止角、增频箭头、实轴交点；含积分判稳卷面内必画顺时针大圆弧，不画不算分；会看图反判 $T_1,T_2$。</td><td>第 15/18/19 讲</td></tr>
+            <tr><td>9</td><td><strong>Bode 正画与辨识</strong></td><td>先化尾一再画折线；辨识按步给分：写结构式 → 定 $\\nu,K$ → 定拐点与 $\\zeta$ → 相频校验补纯延迟 $\\tau$（必换弧度）。</td><td>第 16/17 讲</td></tr>
+            <tr><td>10</td><td><strong>裕度与第六章校正</strong></td><td>交叉查 $\\omega_c\\to\\gamma,\\,\\omega_g\\to K_g$；超前不达标加大 $\\varepsilon$、滞后不达标减小 $\\omega_2$；会现场推导顺馈/前馈不变性条件。</td><td>第 19/23/24 讲</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <div class="doc-label">4. 本站全目录（课件 · 板书例题 · 课后作业 · 真题）</div>
+      <div class="doc-body">
+        <table class="nice-table">
+          <thead><tr><th>单元</th><th style="width:74px;">体量</th><th>说明</th></tr></thead>
           <tbody>
             ${units
               .map(
                 (u) => `<tr>
                   <td><a href="#${esc(u.id)}" data-jump-view="${esc(u.id)}">${esc(u.title)}</a></td>
-                  <td style="white-space:nowrap;">${(u.slides || []).length} 页</td>
-                  <td>${esc(u.pptLabel || "")}${u.replayLabel ? ` · ${esc(u.replayLabel)}` : ""}</td>
+                  <td style="white-space:nowrap;">${(u.slides || []).length} ${u.isPractice ? "题" : "页"}</td>
+                  <td>${esc(u.pptLabel || "")}</td>
                 </tr>`
               )
               .join("")}
@@ -380,19 +387,20 @@
     const { formulas } = getData();
     const tabs = [
       { id: "all", label: "全部" },
+      { id: "laplace", label: "拉氏变换表" },
       { id: "ch2", label: "第二章" },
       { id: "ch3", label: "第三章" },
       { id: "ch5", label: "第五章" },
       { id: "ch6", label: "第六章" }
     ];
-    const chNames = { ch2: "第二章", ch3: "第三章", ch5: "第五章", ch6: "第六章" };
+    const chNames = { laplace: "拉氏变换", ch2: "第二章", ch3: "第三章", ch5: "第五章", ch6: "第六章" };
     const list = formulas.filter(
       (f) => state.formulaChapter === "all" || f.chapter === state.formulaChapter
     );
 
     return `<div class="page-header">
-      <h1>常用公式速查</h1>
-      <div class="page-meta">全学期 ${formulas.length} 条核心公式、适用前提与易错提示</div>
+      <h1>拉氏变换与核心公式速查</h1>
+      <div class="page-meta">拉氏变换完整正反变换表、基本运算定理与全学期 ${formulas.length} 条高频公式</div>
     </div>
     <div class="filter-row" style="margin-bottom:20px;">
       ${tabs
@@ -406,7 +414,7 @@
       .map(
         (f) => `<div class="formula-row">
           <div class="formula-title">${esc(f.name)}<span>${chNames[f.chapter] || ""}</span></div>
-          <div class="formula-math">${f.math}</div>
+          <div class="formula-math ${f.isTable ? "is-table" : ""}">${f.math}</div>
           <div class="formula-meta">
             <p><strong>符号：</strong>${f.symbols}</p>
             <p><strong>条件：</strong>${f.condition}</p>

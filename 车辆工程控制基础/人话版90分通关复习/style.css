@@ -453,6 +453,38 @@ code {
   margin-bottom: 10px;
   color: var(--ink);
 }
+.hw-pitfall {
+  padding: 9px 12px;
+  background: #fafafa;
+  border-left: 2px solid #52525b;
+  border-radius: 3px;
+  margin: 10px 0;
+  color: var(--ink-2);
+}
+.hw-audit-ok {
+  padding: 9px 12px;
+  background: #fafafa;
+  border-left: 2px solid #52525b;
+  border-radius: 3px;
+  margin: 8px 0;
+  color: var(--ink-2);
+}
+.hw-audit-err {
+  padding: 9px 12px;
+  background: #fafafa;
+  border-left: 2px solid var(--warn);
+  border-radius: 3px;
+  margin: 8px 0;
+  color: var(--ink-2);
+}
+.hw-audit-err strong { color: var(--warn); }
+.formula-math.is-table {
+  padding: 0;
+  background: transparent;
+}
+.formula-math.is-table .nice-table {
+  margin: 0;
+}
 .slide-frame-multi {
   display: flex;
   flex-direction: column;

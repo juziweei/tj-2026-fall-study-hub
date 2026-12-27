@@ -1,6 +1,81 @@
 (function () {
   const R = String.raw;
   window.CTRL_DATA.formulas = [
+    // ===== 拉氏变换表 =====
+    {
+      chapter: "laplace", must: true, isTable: true,
+      name: "常用拉普拉斯变换对总表（正/反变换）",
+      math: R`<table class="nice-table">
+        <thead><tr><th>信号或反变换形状</th><th>时域 $f(t)\ (t\ge 0)$</th><th>复频域 $F(s)$</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单位冲激（脉冲）</strong></td><td>$\delta(t)$</td><td>$1$</td></tr>
+          <tr><td><strong>单位阶跃</strong></td><td>$u(t)$</td><td>$\dfrac{1}{s}$</td></tr>
+          <tr><td><strong>单位斜坡</strong></td><td>$t\,u(t)$</td><td>$\dfrac{1}{s^2}$</td></tr>
+          <tr><td><strong>单位抛物线</strong></td><td>$\dfrac{1}{2}t^2\,u(t)$</td><td>$\dfrac{1}{s^3}$</td></tr>
+          <tr><td><strong>指数函数</strong></td><td>$e^{pt}u(t)$</td><td>$\dfrac{1}{s-p}$</td></tr>
+          <tr><td>正弦</td><td>$\sin(\omega t)u(t)$</td><td>$\dfrac{\omega}{s^2+\omega^2}$</td></tr>
+          <tr><td>余弦</td><td>$\cos(\omega t)u(t)$</td><td>$\dfrac{s}{s^2+\omega^2}$</td></tr>
+          <tr><td>衰减正弦</td><td>$e^{-at}\sin(\omega t)u(t)$</td><td>$\dfrac{\omega}{(s+a)^2+\omega^2}$</td></tr>
+          <tr><td>衰减余弦</td><td>$e^{-at}\cos(\omega t)u(t)$</td><td>$\dfrac{s+a}{(s+a)^2+\omega^2}$</td></tr>
+          <tr><td>二重极点</td><td>$t\,e^{pt}u(t)$</td><td>$\dfrac{1}{(s-p)^2}$</td></tr>
+          <tr><td>$m$ 重极点</td><td>$\dfrac{t^{m-1}}{(m-1)!}e^{pt}u(t)$</td><td>$\dfrac{1}{(s-p)^m}\ (m=1,2,\ldots)$</td></tr>
+          <tr><td>延迟冲激 / 延迟阶跃</td><td>$\delta(t-\tau)$ / $u(t-\tau)$</td><td>$e^{-\tau s}$ / $\dfrac{e^{-\tau s}}{s}\ (\tau\ge 0)$</td></tr>
+        </tbody>
+      </table>`,
+      symbols: R`单边拉普拉斯变换 $f(t)\leftrightarrow F(s)$，因果信号 $t\ge 0$；$a\gt 0$ 时 $\frac{1}{s+a}\leftrightarrow e^{-at}u(t)$，先读极点 $-a$ 再写指数。`,
+      condition: R`试卷提供附表，但加粗的 5 个基础变换（冲激、阶跃、斜坡、$\frac{1}{2}t^2$、指数）课堂要求脱口而出。`,
+      trap: R`看到 $3t^2$ 必须拆成 $6\times\frac{1}{2}t^2\leftrightarrow \frac{6}{s^3}$，切忌漏掉阶乘因子 $2!$。`,
+      usage: R`第二章拉氏反变换与第三章稳态误差混合输入拆分。`
+    },
+    {
+      chapter: "laplace", must: true, isTable: true,
+      name: "拉氏变换基本运算定理（微积分、频移、时移、卷积）",
+      math: R`<table class="nice-table">
+        <thead><tr><th>运算</th><th>时域</th><th>复频域</th><th>条件与细节</th></tr></thead>
+        <tbody>
+          <tr><td>线性</td><td>$af(t)+bg(t)$</td><td>$aF(s)+bG(s)$</td><td>各项分别变换</td></tr>
+          <tr><td><strong>复频移</strong></td><td>$e^{-at}f(t)$</td><td>$F(s+a)$</td><td>每个 $s$（含分子）均换为 $s+a$</td></tr>
+          <tr><td><strong>时间延迟</strong></td><td>$f(t-\tau)u(t-\tau)$</td><td>$e^{-\tau s}F(s)$</td><td>$\tau\ge 0$；函数内每个 $t$ 须先写成 $t-\tau$</td></tr>
+          <tr><td>一阶导数</td><td>$\dot f(t)$</td><td>$sF(s)-f(0^+)$</td><td>对 $t\gt 0$ 普通导数；计入 $t=0$ 冲激则用 $0^-$</td></tr>
+          <tr><td>二阶导数</td><td>$\ddot f(t)$</td><td>$s^2F(s)-sf(0^+)-\dot f(0^+)$</td><td>零初始条件时初值项全消</td></tr>
+          <tr><td>积分</td><td>$\int_0^t f(\lambda)\,d\lambda$</td><td>$\dfrac{F(s)}{s}$</td><td>若积分初值为 $z_0$，另加 $\frac{z_0}{s}$</td></tr>
+          <tr><td>时域乘 $t$</td><td>$t f(t)$</td><td>$-\dfrac{dF(s)}{ds}$</td><td>对 $s$ 求导，带负号</td></tr>
+          <tr><td>时间尺度</td><td>$f(at)$</td><td>$\dfrac{1}{a}F(s/a)$</td><td>$a\gt 0$，勿漏系数 $1/a$</td></tr>
+          <tr><td>卷积</td><td>$(f*g)(t)$</td><td>$F(s)G(s)$</td><td>因果信号零初态响应 $C(s)=\Phi(s)R(s)$</td></tr>
+        </tbody>
+      </table>`,
+      symbols: R`$F(s)=\mathcal{L}\{f(t)\}$，$G(s)=\mathcal{L}\{g(t)\}$；$u(t)$ 广义导数为 $\delta(t)$，对应 $0^-$ 约定 $s(1/s)-u(0^-)=1$。`,
+      condition: R`求传递函数默认零初始条件；解非零初值微分方程须同时注意方程右端输入导数的初值项 $-x(0^+)$。`,
+      trap: R`截断正弦 $u(t-t_0)\sin(\omega t)$ 不能直接乘 $e^{-t_0 s}$，必须先令 $\tau=t-t_0$ 用和角公式展开成 $\sin(\omega\tau+\omega t_0)$ 再套延迟定理。`,
+      usage: R`解带初值微分方程、带延迟信号变换与系统响应推导。`
+    },
+    {
+      chapter: "laplace", must: true,
+      name: "二次分母配方反变换（共轭复极点母公式）",
+      math: R`$$\frac{M(s+a)+N}{(s+a)^2+\omega^2} \;\longleftrightarrow\; e^{-at}\!\left[M\cos(\omega t)+\frac{N}{\omega}\sin(\omega t)\right]\qquad (t\ge 0)$$`,
+      symbols: R`先将二次分母配成 $(s+a)^2+\omega^2$，再将一次分子改写成 $M(s+a)+N$，前项直接查衰减余弦，后项系数除以 $\omega$ 查衰减正弦。`,
+      condition: R`无须在复数域求共轭复留数，实数配方即可一步出实形式。`,
+      trap: R`核对 p.23 经典例题：$\frac{s+1}{s(s^2+s+1)}=\frac{1}{s}-\frac{s}{(s+1/2)^2+(\sqrt{3}/2)^2}=\frac{1}{s}-\frac{(s+1/2)-1/2}{(s+1/2)^2+(\sqrt{3}/2)^2}\leftrightarrow 1-e^{-t/2}\cos\frac{\sqrt{3}t}{2}+\frac{1}{\sqrt{3}}e^{-t/2}\sin\frac{\sqrt{3}t}{2}$，正弦项勿漏除以 $\omega=\frac{\sqrt{3}}{2}$。`,
+      usage: R`第二章 p.23 与第三章 p.51 欠阻尼二阶系统拉氏反变换。`
+    },
+    {
+      chapter: "laplace", must: true, isTable: true,
+      name: "响应输入与初/终值定理使用条件速查",
+      math: R`<table class="nice-table">
+        <thead><tr><th>目标</th><th>象函数 / 公式</th><th>严格适用前提</th></tr></thead>
+        <tbody>
+          <tr><td>单位脉冲 / 阶跃 / 斜坡响应</td><td>$C(s)=\Phi(s)$ / $\dfrac{\Phi(s)}{s}$ / $\dfrac{\Phi(s)}{s^2}$</td><td>零初始状态</td></tr>
+          <tr><td>初值 $c(0^+)$</td><td>$\lim_{s\to\infty} sC(s)$</td><td>$C(s)$ 为严格真分式（$t=0$ 无冲激项）</td></tr>
+          <tr><td>终值 $c(\infty)$</td><td>$\lim_{s\to 0} sC(s)$</td><td><strong>约分后 $sC(s)$ 全部极点实部严格 $\lt 0$</strong></td></tr>
+          <tr><td>正弦稳态响应</td><td>$A|G(j\omega_0)|\sin(\omega_0 t+\phi+\angle G(j\omega_0))$</td><td>系统稳定；<strong>严禁套用终值定理</strong>（含虚轴极点 $\pm j\omega_0$）</td></tr>
+        </tbody>
+      </table>`,
+      symbols: R`$\Phi(s)=C(s)/R(s)$ 为闭环传递函数。`,
+      condition: R`每次使用终值定理算稳态误差前，第 0 步必须先用劳斯判据确认闭环稳定。`,
+      trap: R`遇到 $Y(s)=\frac{3}{s(s-2)}$ 存在右半平面极点 $s=+2$，套终值定理算出的 $-\frac{3}{2}$ 完全错误（真实发散至 $+\infty$）。`,
+      usage: R`第二章初终值验算、第三章稳态误差、第五章正弦稳态。`
+    },
+
     // ===== 第二章 =====
     {
       chapter: "ch2", must: true,
