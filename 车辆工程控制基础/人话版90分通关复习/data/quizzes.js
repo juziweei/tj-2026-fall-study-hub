@@ -287,7 +287,7 @@
     },
     {
       id: "q-ch6-01", chapter: "ch6", type: "判断/辨析", highFreq: true,
-      source: "第21讲 投影 p.19–28 四种校正形式与物理约束", pptDeck: "ch6", pptPage: 19,
+      source: "第21讲 p.7–8 四种校正形式与物理约束", pptDeck: "ch6", pptPage: 7,
       stem: R`关于控制系统的四种典型校正方式（串联、反馈、顺馈复合、前馈复合），下列说法<strong>错误</strong>的是哪一项？`,
       options: [
         R`串联校正应放在前向通道能量较低的纯信号端以避免功率损耗，且需注意前后级的负载效应。`,
@@ -302,32 +302,108 @@
     },
     {
       id: "q-ch6-02", chapter: "ch6", type: "计算大题", highFreq: true,
-      source: "第21讲 投影 p.53–60 相位超前校正参数设计母题", pptDeck: "ch6", pptPage: 53,
+      source: "第21讲 p.17–18 相位超前校正参数设计母题", pptDeck: "ch6", pptPage: 17,
       stem: R`拟设计一个串联相位超前校正网络 $G_c(s) = \alpha\dfrac{\tau s + 1}{\alpha\tau s + 1}\ (0<\alpha<1)$，要求其提供的最大相角超前量 $\varphi_m = 30^\circ$，且最大超前频率精准落在校正后新系统的剪切频率 $\omega_c' = 6\,\mathrm{rad/s}$ 处。<br/>（1）求参数 $\alpha$ 与时间常数 $\tau$，写出 $G_c(s)$ 及两处转折频率；<br/>（2）若用无源 RC 网络实现且要求不降低原系统稳态精度，应额外串联多大倍数的增益补偿放大器？并求补偿后网络在 $\omega_m$ 处的幅值抬升（dB）；<br/>（3）解释为什么把 $\omega_m$ 放在新剪切频率 $\omega_c'$ 处“最划算”？`,
       answer: R`（1）$\alpha = \dfrac{1}{3} \approx 0.333$（满足 $>0.07$），$\tau = \dfrac{\sqrt{3}}{6} \approx \mathbf{0.289\,\mathrm{s}}$，$G_c(s) = \dfrac{1}{3}\cdot\dfrac{0.289s+1}{0.0962s+1}$，拐点 $\omega_1 = \dfrac{1}{\tau} = 2\sqrt{3}\approx 3.46\,\mathrm{rad/s}$、$\omega_2 = \dfrac{1}{\alpha\tau} = 6\sqrt{3}\approx 10.39\,\mathrm{rad/s}$；<br/>（2）需串联增益补偿倍数 <strong>$K_c = 1/\alpha = 3$</strong>；补偿后在 $\omega_m$ 处幅值抬升 $+10\lg 3 \approx \mathbf{+4.77\,\mathrm{dB}}$；<br/>（3）把 $\omega_m$ 对准新 $\omega_c'$ 时，为达到相同相位裕度所需 $\varphi_m$ 最小，从而 <strong>$\alpha$ 可以取到最大</strong>，增益衰减最小且对高频噪声的放大最轻微。`,
-      explanation: R`<strong>详细推导过程（注意避开投影 p.56 错印的 arcsin）：</strong><br/>
+      explanation: R`<strong>详细推导过程（注意避开 p.18 错印的 arcsin）：</strong><br/>
       1. <strong>由 $\varphi_m$ 反求 $\alpha$</strong>（不含 <code>arcsin</code>）：
-      $$\alpha = \frac{1 - \sin 30^\circ}{1 + \sin 30^\circ} = \frac{1 - 0.5}{1 + 0.5} = \frac{1}{3} \approx 0.333$$
-      检验 $\alpha = 0.333 > 0.07$，工程合理。<br/>
+      $$\alpha = \frac{1 - \sin 30^\circ}{1 + \sin 30^\circ} = \frac{1 - 0.5}{1 + 0.5} = \frac{1}{3} \approx 0.333 > 0.07$$
       2. <strong>由 $\omega_m = \omega_c' = 6\,\mathrm{rad/s}$ 反求 $\tau$</strong>：
-      $$\omega_m = \frac{1}{\tau\sqrt{\alpha}} \implies \tau = \frac{1}{\omega_m\sqrt{\alpha}} = \frac{1}{6\times\sqrt{1/3}} = \frac{\sqrt{3}}{6} \approx 0.289\,\mathrm{s}$$
-      $\alpha\tau = \dfrac{\sqrt{3}}{18} \approx 0.0962\,\mathrm{s}$。两处转折频率为 $1/\tau = 2\sqrt{3}\approx 3.46\,\mathrm{rad/s}$ 和 $1/(\alpha\tau) = 6\sqrt{3}\approx 10.39\,\mathrm{rad/s}$（验算几何中点 $\sqrt{2\sqrt{3}\times 6\sqrt{3}} = \sqrt{36} = 6 = \omega_m$，一致）。<br/>
-      3. <strong>增益补偿与 $\omega_m$ 处幅值</strong>：无源网络低频增益为 $\alpha = 1/3$，为保稳态精度不变须另串 $K_c = 1/\alpha = \mathbf{3}$ 倍放大器，等效 $G_{c,\text{补}}(s)=\dfrac{\tau s+1}{\alpha\tau s+1}$。在 $\omega_m$ 处 $|G_{c,\text{补}}(j\omega_m)| = 1/\sqrt{\alpha} = \sqrt{3}$，故幅值抬升 $20\lg\sqrt{3} = 10\lg 3 \approx \mathbf{+4.77\,\mathrm{dB}}$。<br/>
-      4. <strong>最划算原理（第 21 讲 87:20 原音重点）</strong>：把峰值超前角 $\varphi_m$ 精准放在最终剪切频率 $\omega_c'$ 上，每一度超前角都用在刀刃上，使所需 $\varphi_m$ 最小 $\implies \alpha$ 取最大 $\implies$ 额外增益补偿倍数 $1/\alpha$ 最小、高频噪声放大最轻。`
+      $$\omega_m = \frac{1}{\tau\sqrt{\alpha}} \implies \tau = \frac{1}{6\times\sqrt{1/3}} = \frac{\sqrt{3}}{6} \approx 0.289\,\mathrm{s},\qquad \alpha\tau \approx 0.0962\,\mathrm{s}$$
+      两处转折频率为 $1/\tau = 2\sqrt{3}\approx 3.46\,\mathrm{rad/s}$ 和 $1/(\alpha\tau) = 6\sqrt{3}\approx 10.39\,\mathrm{rad/s}$（几何中点 $\sqrt{3.46\times 10.39}=6=\omega_m$）。<br/>
+      3. <strong>增益补偿与 $\omega_m$ 处幅值</strong>：须另串 $K_c = 1/\alpha = \mathbf{3}$ 倍放大器，等效 $G_{c,\text{补}}(s)=\dfrac{\tau s+1}{\alpha\tau s+1}$，在 $\omega_m$ 处抬升 $20\lg\sqrt{3} = 10\lg 3 \approx \mathbf{+4.77\,\mathrm{dB}}$。<br/>
+      4. <strong>最划算原理（第 21 讲 87:20 原音重点）</strong>：把峰值超前角精准放在最终剪切频率 $\omega_c'$ 上，使所需 $\varphi_m$ 最小 $\implies \alpha$ 取最大 $\implies$ 额外增益补偿与高频噪声放大最轻。`
     },
     {
       id: "q-ch6-03", chapter: "ch6", type: "建模/框图大题", highFreq: true,
-      source: "第21讲 投影 p.72–74 无源超前 RC 电路推导与优缺点", pptDeck: "ch6", pptPage: 74,
+      source: "第21–22讲 p.19–20 无源超前 RC 电路推导与优缺点", pptDeck: "ch6", pptPage: 20,
       stem: R`图 6-3 所示无源超前校正网络中，电阻 $R_1$ 与电容 $C_1$ 并联后，再与接地电阻 $R_2$ 串联分压（输入 $U_i$，输出取自 $R_2$ 两端 $U_o$）。<br/>（1）用复阻抗法推导其传递函数 $G_c(s)=U_o(s)/U_i(s)$，写出 $\alpha$ 与 $\tau$ 表达式；<br/>（2）若取 $R_1 = 90\,\mathrm{k\Omega},\; R_2 = 10\,\mathrm{k\Omega},\; C_1 = 2\,\mathrm{\mu F}$，求该网络能提供的最大超前角 $\varphi_m$ 与对应频率 $\omega_m$；<br/>（3）简述无源校正网络在工程中为何不能直接单独串联使用（写出两条主要缺点）。`,
       answer: R`（1）$G_c(s) = \alpha\dfrac{\tau s + 1}{\alpha\tau s + 1}$，其中 $\alpha = \dfrac{R_2}{R_1+R_2} < 1,\; \tau = R_1 C_1$；<br/>（2）$\alpha = \mathbf{0.1}$，$\tau = 0.18\,\mathrm{s}$，$\varphi_m = \arcsin\!\left(\dfrac{0.9}{1.1}\right) \approx \mathbf{54.9^\circ}$，$\omega_m = \dfrac{1}{0.18\sqrt{0.1}} \approx \mathbf{17.57\,\mathrm{rad/s}}$；<br/>（3）① 输入阻抗低、输出阻抗高，易产生<strong>负载效应</strong>（需加隔离放大器）；② 只有信号衰减（$\alpha<1$）无放大能力（需加 $1/\alpha$ 增益补偿放大器）。`,
       explanation: R`<strong>详细推导过程（第二章复阻抗 + 第六章超前网络联动）：</strong><br/>
-      1. <strong>复阻抗分压</strong>：并联支路 $Z_1(s) = \dfrac{R_1 \cdot \frac{1}{C_1 s}}{R_1 + \frac{1}{C_1 s}} = \dfrac{R_1}{R_1 C_1 s + 1}$。于是：
-      $$G_c(s) = \frac{R_2}{Z_1(s) + R_2} = \frac{R_2(R_1 C_1 s + 1)}{R_1 + R_2(R_1 C_1 s + 1)} = \frac{R_2}{R_1 + R_2}\cdot\frac{R_1 C_1 s + 1}{\dfrac{R_2}{R_1+R_2}R_1 C_1 s + 1} = \alpha\frac{\tau s + 1}{\alpha\tau s + 1}$$
+      1. 并联支路 $Z_1(s) = \dfrac{R_1}{R_1 C_1 s + 1}$，分压得：
+      $$G_c(s) = \frac{R_2}{Z_1(s) + R_2} = \frac{R_2}{R_1 + R_2}\cdot\frac{R_1 C_1 s + 1}{\dfrac{R_2}{R_1+R_2}R_1 C_1 s + 1} = \alpha\frac{\tau s + 1}{\alpha\tau s + 1}$$
       即得 $\alpha = \dfrac{R_2}{R_1+R_2} < 1$，$\tau = R_1 C_1$。<br/>
-      2. <strong>代入数值（工程典型值 $\alpha = 0.1$）</strong>：
-      $$\alpha = \frac{10}{90 + 10} = 0.1,\qquad \tau = (90\times 10^3)\times(2\times 10^{-6}) = 0.18\,\mathrm{s}$$
-      $$\varphi_m = \arcsin\!\left(\frac{1-0.1}{1+0.1}\right) = \arcsin(0.8182) \approx \mathbf{54.9^\circ},\qquad \omega_m = \frac{1}{0.18\times\sqrt{0.1}} \approx \mathbf{17.57\,\mathrm{rad/s}}$$
-      3. <strong>工程主要缺点（投影 p.72 原话）</strong>：无源 RC 网络虽然特性稳定，但<strong>输出阻抗高、输入阻抗低</strong>会引发负载效应需隔离放大器，且<strong>只能衰减不能放大</strong>需额外补偿 $1/\alpha = 10$ 倍增益。`
+      2. 代入数值：$\alpha = 0.1$，$\tau = 0.18\,\mathrm{s}$，$\varphi_m = \arcsin(0.9/1.1) \approx \mathbf{54.9^\circ}$，$\omega_m = 1/(0.18\sqrt{0.1}) \approx \mathbf{17.57\,\mathrm{rad/s}}$。<br/>
+      3. 无源网络虽特性稳定，但输入阻抗低、输出阻抗高且相互耦合导致负载效应，且只能衰减不能放大；有源运放网络可消除负载效应并自带增益。`
+    },
+    {
+      id: "q-ch6-04", chapter: "ch6", type: "简答/推导", highFreq: true,
+      source: "第22讲 p.21–23 相位滞后校正机理、铁律与有源电路勘误", pptDeck: "ch6", pptPage: 22,
+      stem: R`（1）相位滞后校正网络 $G_c(s)=\dfrac{\tau s+1}{\beta\tau s+1}\ (\beta>1)$ 全频段相角均为负，为什么串入系统后反而能提高相位裕量？设计时对 $\omega_2=1/\tau$ 与新剪切频率 $\omega_c'$ 有什么硬性要求？<br/>（2）推导图 6-7 有源滞后校正电路（输入电阻 $R_1$，反相反馈支路为 $R_2$ 串联 $(R_3\parallel C)$）的传递函数，核对 $\beta$ 表达式。`,
+      answer: R`（1）滞后校正不是靠相角，而是靠<strong>高频幅值衰减 $-20\lg\beta\,\mathrm{dB}$</strong>，在允许提高开环增益保稳态精度的同时把剪切频率 $\omega_c$ <strong>拉回左侧低频区</strong>换取高相位裕量；硬性铁律：<strong>$\omega_2 = 1/\tau \ll \omega_c'$</strong>（常取 $\omega_c'/10$），避免滞后负相角破坏 $\omega_c'$ 处的相位裕量。<br/>（2）$G_c(s) = -K\dfrac{\tau s+1}{\beta\tau s+1}$，其中 $K=\dfrac{R_2+R_3}{R_1},\; \tau=\dfrac{R_2 R_3}{R_2+R_3}C,\; \mathbf{\beta = \dfrac{R_2+R_3}{R_2} > 1}$（注意修正课件 p.23 误印的分母 $R_1$）。`,
+      explanation: R`<strong>推导核对：</strong><br/>
+      1. 反相运放 $Z_1 = R_1$，$Z_f = R_2 + \dfrac{R_3}{R_3 Cs+1} = \dfrac{R_2 + R_3 + R_2 R_3 Cs}{R_3 Cs+1} = (R_2+R_3)\dfrac{\frac{R_2 R_3}{R_2+R_3}Cs+1}{R_3 Cs+1}$。<br/>
+      2. $G_c(s) = -\dfrac{Z_f}{Z_1} = -\dfrac{R_2+R_3}{R_1}\cdot\dfrac{\tau s+1}{\beta\tau s+1}$。对照分母系数 $\beta\tau = R_3 C$，故 $\beta = \dfrac{R_3 C}{\tau} = \dfrac{R_2+R_3}{R_2} > 1$（仅取决于反馈网络 $R_2, R_3$，与 $R_1$ 无关）。`
+    },
+    {
+      id: "q-ch6-05", chapter: "ch6", type: "判断/辨析", highFreq: true,
+      source: "第22讲 p.29–36 P/PD/PI/PID 对比与工程禁用原则", pptDeck: "ch6", pptPage: 33,
+      stem: R`（第 22 讲 85:04–91:24 重点自测）为什么工程中不单独使用纯积分（I）控制和纯微分（D）控制？采用 PI 控制时为什么要求其转折频率远离剪切频率 $\omega_c$？理想 PD 控制与相位超前校正网络在高频特性上有何关键差异？`,
+      answer: R`① 纯 I 全频段引入 $-90^\circ$ 相角滞后与 $-20\,\mathrm{dB/dec}$ 斜率极易失稳（劳斯表缺项）；纯 D 稳态无输出且剧烈放大高频噪声。<br/>② PI 须使零点转折频率 $\omega_1 \ll \omega_c$，将积分滞后严格限制在低频段，避免恶化中频段斜率与相位裕量。<br/>③ 理想 PD 高频保持 $+20\,\mathrm{dB/dec}$ <strong>“收不住”</strong>易放大高频噪声致执行器饱和，而相位超前网络有高频极点能把斜率拉回 $0\,\mathrm{dB/dec}$。`,
+      explanation: R`<strong>串起完整 PID 逻辑：</strong><br/>
+      · P 控制仅平移幅频（$K_p>1$ 提精度、变快，但降 $\gamma$ 与阻尼比 $\zeta$）；<br/>
+      · PD 对应超前（提动态，高频收不住）；<br/>
+      · PI 对应滞后（提型别稳态精度，零点补回中高频相角，务必 $\omega_1 = 1/(K_p T_i) \ll \omega_c$）；<br/>
+      · 完整 PID 为 1 个原点极点 + 2 个负实零点，必须保证<strong>低频 I、中高频 D（$T_i > T_d$）</strong>。`
+    },
+    {
+      id: "q-ch6-06", chapter: "ch6", type: "计算大题", highFreq: true,
+      source: "第23–24讲 p.38–39 例 6-1 串联相位超前校正（分析法）", pptDeck: "ch6", pptPage: 38,
+      stem: R`设 I 型单位负反馈系统固有部分 $G_0(s)=\dfrac{K}{s(s+1)}$，要求设计串联校正装置，使校正后系统满足 $K=12$、$\gamma \ge 40^\circ$、$\omega_c \ge 4\,\mathrm{rad/s}$。`,
+      answer: R`补偿增益后的超前校正装置 $G_c(s) = \dfrac{s/2.63 + 1}{s/7.9 + 1}$（$\alpha = 1/3$，附加 $3$ 倍增益补偿）；校验得 $\omega_c' = 4.55\,\mathrm{rad/s} > 4$，$\gamma' = 42.4^\circ > 40^\circ$ 合格。`,
+      explanation: R`<strong>标准分析法六步演算：</strong><br/>
+      1. <strong>未校正分析</strong>：$K=12$，在 $\omega > 1$ 段斜率 $-40\,\mathrm{dB/dec}$，由 $20\lg 12 - 40\lg\omega_{c1} = 0 \implies \omega_{c1} = \sqrt{12} \approx 3.46\,\mathrm{rad/s} < 4$；$\gamma_0 = 90^\circ - \arctan(3.464) \approx 16.12^\circ < 40^\circ$，选用<strong>相位超前校正</strong>。<br/>
+      2. <strong>定 $\varphi_m$ 与 $\alpha$</strong>：取修正角 $\varepsilon = 6.12^\circ$，$\varphi_m = 40^\circ - 16.12^\circ + 6.12^\circ = 30^\circ \implies \alpha = \dfrac{1-\sin 30^\circ}{1+\sin 30^\circ} = \dfrac{1}{3} \approx 0.333$。<br/>
+      3. <strong>找新剪切频率 $\omega_c' = \omega_m$</strong>：超前网络补偿后在 $\omega_m$ 处抬升 $10\lg(1/\alpha) = +4.77\,\mathrm{dB}$，令原系统 $L_0(\omega_c') = -4.77\,\mathrm{dB}$：$-40\lg(\omega_c'/3.46) = -4.77 \implies \omega_c' = 4.55\,\mathrm{rad/s} > 4$。<br/>
+      4. <strong>定两转折频率</strong>：$\omega_1 = 4.55\sqrt{1/3} \approx 2.63\,\mathrm{rad/s}$，$\omega_2 = 4.55/\sqrt{1/3} \approx 7.9\,\mathrm{rad/s}$，故 $G_c(s) = \dfrac{s/2.63+1}{s/7.9+1}$。<br/>
+      5. <strong>相角校验</strong>：$\gamma' = 90^\circ - \arctan(4.55) + \arctan(4.55/2.63) - \arctan(4.55/7.9) = \mathbf{42.4^\circ} > 40^\circ$，合格！`
+    },
+    {
+      id: "q-ch6-07", chapter: "ch6", type: "计算大题", highFreq: true,
+      source: "第23讲 40:50–84:50 课堂补充例 6-2（尾一求 K + 超前迭代 + 滞后同题对比）", pptDeck: "ch6", pptPage: 40,
+      stem: R`（第 23 讲重要补充例题）单位负反馈系统固有部分 $G_0(s) = \dfrac{K}{s(s+1)(s+5)}$，要求满足静态速度误差系数 $K_v = 2\,\mathrm{s^{-1}}$ 且相位裕量 $\gamma \ge 45^\circ$。<br/>（1）求满足稳态指标的 $K$ 值（切忌直接写 $K=2$！）；<br/>（2）说明用串联超前校正设计时为何首次取 $\varepsilon = 5^\circ$ 不合格，迭代增大 $\varepsilon$ 后的最终结果；<br/>（3）若改用串联滞后校正重做本题，$\omega_c'$ 与超前版有何显著差异？`,
+      answer: R`（1）先化尾一 $G_0(s)=\dfrac{K/5}{s(s+1)(0.2s+1)}$，故 $K_v = K/5 = 2 \implies \mathbf{K = 10}$；<br/>（2）未校正 $\omega_c = 1.2\,\mathrm{rad/s},\; \gamma_0 = 27^\circ$。首次取 $\varepsilon=5^\circ$（$\varphi_m=23^\circ$）检验仅得 $\gamma'=35^\circ < 45^\circ$；加大至 $\varepsilon=19^\circ$（$\varphi_m=37^\circ$）二次设计得 $\omega_c' = \mathbf{1.817\,\mathrm{rad/s}},\; \gamma' = \mathbf{45.7^\circ} \ge 45^\circ$ 合格；<br/>（3）改用滞后校正（$\varepsilon=5^\circ \Rightarrow \varphi_0(\omega_c')=-130^\circ$）同样满足 $\gamma \ge 45^\circ$，但新剪切频率降至 $\omega_c' = \mathbf{0.65\,\mathrm{rad/s}}$，带宽与响应速度明显下降。`,
+      explanation: R`<strong>课堂例 6-2 的三大必考点：</strong><br/>
+      1. <strong>尾一化防错（43:40 重点）</strong>：$G_0(s)$ 分母含 $(s+5)$ 不是标准尾一型，必须用定义 $K_v = \lim_{s\to 0} sG_0(s) = K/5 = 2 \implies K=10$。<br/>
+      2. <strong>超前迭代逻辑（52:20–58:30）</strong>：因为分母有<strong>两个</strong>惯性环节 $(s+1)(0.2s+1)$，在 $\omega_c$ 附近相频下降比二阶系统陡得多，$\omega_c$ 右移后相角掉得厉害，只留 $\varepsilon=5^\circ$ 根本不够（检验仅 $35^\circ$），必须回第 (3) 步<strong>加大 $\varepsilon$ 至 $19^\circ$</strong> 迭代才过线（得 $\omega_c'=1.817,\; \gamma'=45.7^\circ$）。<br/>
+      3. <strong>超前 vs 滞后同题对比（79:30–84:50）</strong>：若不要求高带宽，滞后校正把 $\omega_c$ 拉左到 $0.65\,\mathrm{rad/s}$ 即可稳稳达标，且无需额外增益放大器，但快速性远不如超前版的 $1.817\,\mathrm{rad/s}$。`
+    },
+    {
+      id: "q-ch6-08", chapter: "ch6", type: "计算大题", highFreq: true,
+      source: "第23讲 p.41–42 例 6-2（课堂例 6-3）串联相位滞后校正设计", pptDeck: "ch6", pptPage: 41,
+      stem: R`已知未校正单位负反馈系统 $G_0(s)=\dfrac{K}{s(s+1)(0.25s+1)}$，要求串联校正后满足 $K \ge 5$、$\gamma \ge 40^\circ$、$\omega_c \ge 0.5\,\mathrm{rad/s}$。用分析法设计串联相位滞后校正装置。`,
+      answer: R`滞后校正装置 $G_c(s) = \dfrac{7.7s + 1}{77s + 1}$（$\beta = 10,\; \omega_2 = 0.13\,\mathrm{rad/s},\; \omega_1 = 0.013\,\mathrm{rad/s}$）；检验得 $\omega_c' = 0.52\,\mathrm{rad/s} > 0.5$，$\gamma' = 42.53^\circ > 40^\circ$ 合格。`,
+      explanation: R`<strong>标准滞后分析法五步演算：</strong><br/>
+      1. <strong>未校正分析</strong>：取 $K=5$，$\omega_{c1} = \sqrt{5} \approx 2.24\,\mathrm{rad/s}$，$\gamma_0 = 90^\circ - \arctan(2.24) - \arctan(0.56) = -5.1^\circ < 0^\circ$（原系统不稳定，但带宽裕余很大，选滞后校正）。<br/>
+      2. <strong>由相频反解 $\omega_c'$</strong>：取滞后残留补偿 $\varepsilon = 15^\circ$，$\gamma_2 = 40^\circ + 15^\circ = 55^\circ$，解 $90^\circ - \arctan\omega_{c2} - \arctan(0.25\omega_{c2}) = 55^\circ$（取正切 $\frac{1.25\omega}{1-0.25\omega^2}=\tan 35^\circ$）得 $\omega_{c2} = \mathbf{0.52\,\mathrm{rad/s}} > 0.5$。<br/>
+      3. <strong>求 $\beta$</strong>：在 $\omega_{c2}=0.52 < 1$（原 $-20\,\mathrm{dB/dec}$ 段）处 $L_0(0.52) = 20\lg(5/0.52) = 19.66\,\mathrm{dB} = 20\lg\beta \implies \beta = 9.62 \approx \mathbf{10}$。<br/>
+      4. <strong>定滞后拐点</strong>：按 $\omega_2 \ll \omega_c'$ 取 $\omega_2 = 0.52/4 = 0.13\,\mathrm{rad/s} \implies \tau = 7.7\,\mathrm{s}$；$\omega_1 = 0.13/10 = 0.013 \implies \beta\tau = 77\,\mathrm{s}$，故 $G_c(s) = \dfrac{7.7s+1}{77s+1}$。<br/>
+      5. <strong>校验相角裕度</strong>：$\gamma' = 90^\circ - \arctan(77\times 0.52) - \arctan(0.52) - \arctan(0.13) + \arctan(7.7\times 0.52) = \mathbf{42.53^\circ} > 40^\circ$，合格！`
+    },
+    {
+      id: "q-ch6-09", chapter: "ch6", type: "计算大题", highFreq: true,
+      source: "第24讲 p.44–50 例 6-3（课堂例 6-4）期望频率特性法滞后-超前校正（含勘误）", pptDeck: "ch6", pptPage: 44,
+      stem: R`固有单位负反馈系统 $G_0(s)=\dfrac{K}{s(0.5s+1)(0.167s+1)}$，要求 $K \ge 180$、$\gamma \ge 40^\circ$、$3\,\mathrm{rad/s} \le \omega_c < 5\,\mathrm{rad/s}$。<br/>（1）说明为何单用超前校正和单用滞后校正均无法满足要求；<br/>（2）用期望频率特性法设计滞后-超前校正装置 $G_c(s)$，写出完整校验算式（注意补全 p.50 漏项）。`,
+      answer: R`（1）原 $\omega_{c0}=12.9,\; \gamma_0=-56.35^\circ$，单超前会让 $\omega_c$ 更超上限且补不回 $>100^\circ$ 相角；单滞后使 $\omega_c'=0.97 < 3$ 带宽不够；<br/>（2）$G_c(s) = \dfrac{(1.43s+1)(0.5s+1)}{(73.3s+1)(0.0097s+1)}$（$\beta=51.3$），与原系统抵消 $(0.5s+1)$ 后在 $\omega_c=3.5\,\mathrm{rad/s}$ 校验得 $\gamma' = \mathbf{46.7^\circ} > 40^\circ$。`,
+      explanation: R`<strong>期望频率特性法四步精髓：</strong><br/>
+      1. <strong>定中频</strong>：取折中 $\omega_c = 3.5\,\mathrm{rad/s} \in [3,5)$，画斜率 $-20\,\mathrm{dB/dec}$ 中频母线。<br/>
+      2. <strong>接低频</strong>：保持原 $-20\,\mathrm{dB/dec}$ 低频线保 $K=180$，用 $-40\,\mathrm{dB/dec}$ 过渡到中频左端点 $\omega_4 = \omega_c/5 = 0.7\,\mathrm{rad/s}$。<br/>
+      3. <strong>接高频</strong>：直接<strong>借用原系统高频拐点 $\omega_3 = 6\,\mathrm{rad/s}$</strong> 转 $-40$ 再转 $-60\,\mathrm{dB/dec}$（中频宽 $6/0.7 \approx 8.6$ 倍频程且不增多余极点）。<br/>
+      4. <strong>做减法 $L_e - L_0$ 求参数</strong>：得两零点 $\tau_1 = 1/0.7 \approx 1.43\,\mathrm{s}$、$\tau_2 = 1/2 = 0.5\,\mathrm{s}$；在 $\omega=0.7$ 处对比高度 $L_e(0.7)=20\lg(3.5/0.7)=14.0\,\mathrm{dB}$ 与 $L_0(0.7)=20\lg 180 + 20\lg(1/0.7)=48.2\,\mathrm{dB}$，差值 $-34.2\,\mathrm{dB} \implies 20\lg\beta = 34.2 \implies \beta = 51.3$。<br/>
+      5. <strong>校验（修正 p.50 漏项）</strong>：$G(s)=\dfrac{180(1.43s+1)}{s(73.3s+1)(0.167s+1)(0.0097s+1)}$，务必带上分子零点正相角：
+      $$\gamma' = 90^\circ + \arctan(1.43\times 3.5) - \arctan(73.3\times 3.5) - \arctan(0.167\times 3.5) - \arctan(0.0097\times 3.5) = 90^\circ + 78.70^\circ - 89.78^\circ - 30.31^\circ - 1.94^\circ = \mathbf{46.67^\circ \approx 46.7^\circ} > 40^\circ$$`
+    },
+    {
+      id: "q-ch6-10", chapter: "ch6", type: "推导/综合大题", highFreq: true,
+      source: "第24讲 88:34 老师强调必会推导 + p.59–69 复合控制与例 6-5", pptDeck: "ch6", pptPage: 59,
+      stem: R`（1）单位负反馈系统前向串联 $G_1(s)$ 与 $G_2(s)$，从参考输入 $R(s)$ 引出顺馈通路 $G_{CL}(s)$ 加在 $G_1$ 与 $G_2$ 之间。推导系统误差传递函数 $\Phi_e(s)=E(s)/R(s)$ 与闭环传递函数 $\Phi(s)=C(s)/R(s)$，写出完全不变性条件，并说明顺馈补偿为何不影响闭环稳定性；<br/>（2）若 $G_2(s)=\dfrac{K_v}{s(T_2 s+1)}$（如例 6-5 中 $K_v=100,\; T_2=0.262$），应如何选择顺馈传函 $G_{CL}(s)=\lambda_1 s + \lambda_2 s^2$ 的参数 $\lambda_1, \lambda_2$ 实现无差跟踪？`,
+      answer: R`（1）$\Phi_e(s) = \dfrac{1 - G_{CL}(s)G_2(s)}{1 + G_1(s)G_2(s)}$，$\Phi(s) = \dfrac{[G_1(s)+G_{CL}(s)]G_2(s)}{1+G_1(s)G_2(s)}$；全补偿条件 <strong>$G_{CL}(s) = \dfrac{1}{G_2(s)}$</strong>；因闭环特征多项式 $1+G_1 G_2$ 未变，故不改变闭环稳定性。<br/>（2）$\lambda_1 = \dfrac{1}{K_v} = \mathbf{0.01}$，$\lambda_2 = \dfrac{T_2}{K_v} = \mathbf{0.00262}$。`,
+      explanation: R`<strong>标准推导（戴老师第 24 讲点名必会）：</strong><br/>
+      1. <strong>节点/叠加方程</strong>：$E(s) = R(s) - C(s)$，而 $C(s) = G_2(s)\big[G_1(s)E(s) + G_{CL}(s)R(s)\big]$。代入消去 $C(s)$：
+      $$E(s) = R(s) - G_1 G_2 E(s) - G_{CL} G_2 R(s) \implies (1 + G_1 G_2)E(s) = (1 - G_{CL} G_2)R(s)$$
+      立即得 $\Phi_e(s) = \dfrac{1 - G_{CL}G_2}{1 + G_1 G_2}$，$\Phi(s) = 1 - \Phi_e(s) = \dfrac{(G_1+G_{CL})G_2}{1+G_1 G_2}$。<br/>
+      2. <strong>完全不变性与稳定性解耦</strong>：令 $1 - G_{CL}G_2 = 0 \implies G_{CL} = 1/G_2$，此时 $E(s)\equiv 0$；且闭环分母 $1+G_1 G_2$ 与无顺馈时完全相同，说明顺馈补偿只加闭环零点、不挪闭环极点，彻底解耦精度与稳定性。<br/>
+      3. <strong>代入例 6-5</strong>：$G_{CL}(s) = \dfrac{1}{G_2(s)} = \dfrac{s(T_2 s+1)}{K_v} = \dfrac{1}{K_v}s + \dfrac{T_2}{K_v}s^2 \implies \lambda_1 = \dfrac{1}{100} = 0.01,\; \lambda_2 = \dfrac{0.262}{100} = 0.00262$。`
     }
   ];
 })();

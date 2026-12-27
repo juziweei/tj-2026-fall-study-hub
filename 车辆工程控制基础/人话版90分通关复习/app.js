@@ -17,7 +17,7 @@
 
   const state = Object.assign(
     {
-      view: "u-ch5-1",
+      view: "u-ch6-1",
       sidebarHidden: false,
       search: "",
       onlyKey: false,
@@ -26,6 +26,18 @@
     loadState()
   );
   state.search = "";
+  (function applyUrlView() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qv = sp.get("view") || (window.location.hash ? window.location.hash.slice(1) : "");
+      if (qv && /^(overview|formulas|traps|u-(?:ch[0-9-]+|hw-ch[0-9]+|exam))$/.test(qv)) {
+        state.view = qv;
+      }
+      if (sp.get("sidebar") === "0") {
+        state.sidebarHidden = true;
+      }
+    } catch (e) {}
+  })();
 
   function getData() {
     const d = window.CTRL_DATA || {};
@@ -70,7 +82,9 @@
       { key: "ch2", label: "第二章 数学模型与框图" },
       { key: "ch3", label: "第三章 时域分析" },
       { key: "ch5", label: "第五章 频域分析" },
-      { key: "ch6", label: "第六章 综合与校正" }
+      { key: "ch6", label: "第六章 综合与校正" },
+      { key: "hw", label: "课后作业精讲（1–6 章）" },
+      { key: "exam", label: "往年期末真题与纠错" }
     ];
 
     let html = `<div class="nav-group">
@@ -78,6 +92,7 @@
       <button class="nav-btn ${state.view === "overview" ? "active" : ""}" data-view="overview">考前说明与全书目录</button>
       <button class="nav-btn ${state.view === "formulas" ? "active" : ""}" data-view="formulas">常用公式速查</button>
       <button class="nav-btn ${state.view === "traps" ? "active" : ""}" data-view="traps">易错点与课件勘误</button>
+      <a class="nav-btn" href="../第二轮复习_薄弱点与带图例题本.html" target="_blank" rel="noopener" style="display:block;text-decoration:none;">二轮薄弱点与例题本 ↗</a>
     </div>`;
 
     groups.forEach((g) => {
@@ -163,25 +178,36 @@
   function renderSlideEntry(s, idx, unitLabel) {
     const { quizzes } = getData();
     const level = s.level || "normal";
-    const levelBadge =
-      level === "key"
-        ? `<span class="level-tag level-key">重点精讲</span>`
-        : level === "brief"
-        ? `<span class="level-tag level-brief">过渡 / 略看</span>`
-        : "";
+    const badgeLabel = s.levelText || (level === "key" ? "重点精讲" : level === "brief" ? "过渡 / 略看" : "");
+    const levelBadge = badgeLabel
+      ? `<span class="level-tag ${level === "key" ? "level-key" : "level-brief"}">${esc(badgeLabel)}</span>`
+      : "";
     const related = (s.quizIds || [])
       .map((id) => quizzes.find((q) => q.id === id))
       .filter(Boolean);
     const cap = `${unitLabel ? unitLabel + " · " : ""}${s.pageLabel || ""} ${s.title || ""}`.trim();
+
+    let mediaHtml = "";
+    if (s.images && s.images.length) {
+      mediaHtml = `<div class="slide-frame slide-frame-multi">${s.images
+        .map((im, k) => {
+          const src = typeof im === "string" ? im : im.src;
+          const icap = (typeof im === "object" && im.cap) ? im.cap : cap;
+          return `<figure class="hw-fig"><img src="${esc(src)}" alt="${esc(icap)}" loading="${idx < 2 && k === 0 ? "eager" : "lazy"}" data-zoom-src="${esc(src)}" data-zoom-cap="${esc(icap)}" />${icap ? `<figcaption>${esc(icap)}</figcaption>` : ""}</figure>`;
+        })
+        .join("")}</div>`;
+    } else if (s.src) {
+      mediaHtml = `<div class="slide-frame">
+        <img src="${esc(s.src)}" alt="${esc(cap)}" loading="${idx < 2 ? "eager" : "lazy"}" data-zoom-src="${esc(s.src)}" data-zoom-cap="${esc(cap)}" />
+      </div>`;
+    }
 
     let html = `<article class="slide-entry ${level === "brief" ? "is-brief" : ""}" id="slide-${esc(s.id)}">
       <div class="slide-head">
         <h2 class="slide-head-title"><span class="slide-page-num">${esc(s.pageLabel || "")}</span>${esc(s.title || "")}</h2>
         ${levelBadge}
       </div>
-      <div class="slide-frame">
-        <img src="${esc(s.src)}" alt="${esc(cap)}" loading="${idx < 2 ? "eager" : "lazy"}" data-zoom-src="${esc(s.src)}" data-zoom-cap="${esc(cap)}" />
-      </div>`;
+      ${mediaHtml}`;
 
     if (s.explainHtml) {
       html += `<div class="slide-explain">${s.explainHtml}</div>`;
@@ -225,17 +251,28 @@
     const prev = idx > 0 ? units[idx - 1] : null;
     const next = idx >= 0 && idx < units.length - 1 ? units[idx + 1] : null;
 
+    const isPractice = !!u.isPractice;
+    const allBtnLabel = isPractice ? `全部题目（${allSlides.length} 题）` : `全部页面（${allSlides.length} 页）`;
+    const keyBtnLabel = isPractice ? `仅看必做 / 必考（${keyCount} 题）` : `仅看重点页（${keyCount} 页）`;
+    const practiceBtns = isPractice
+      ? `<div class="filter-row">
+          <button class="filter-btn" type="button" data-sol-toggle="close">折叠解答（刷题）</button>
+          <button class="filter-btn" type="button" data-sol-toggle="open">展开全部解答</button>
+        </div>`
+      : "";
+
     let html = `<div class="page-header">
       <h1>${esc(u.title)}</h1>
       <div class="page-meta">${esc(u.pptLabel || "")}${u.replayLabel ? ` · ${esc(u.replayLabel)}` : ""}</div>
       <div class="unit-toolbar">
         <div class="filter-row">
-          <button class="filter-btn ${!state.onlyKey ? "active" : ""}" type="button" data-key-filter="all">全部页面（${allSlides.length} 页）</button>
-          <button class="filter-btn ${state.onlyKey ? "active" : ""}" type="button" data-key-filter="key">仅看重点页（${keyCount} 页）</button>
+          <button class="filter-btn ${!state.onlyKey ? "active" : ""}" type="button" data-key-filter="all">${allBtnLabel}</button>
+          <button class="filter-btn ${state.onlyKey ? "active" : ""}" type="button" data-key-filter="key">${keyBtnLabel}</button>
         </div>
+        ${practiceBtns}
       </div>
       <details class="toc-inline">
-        <summary>本节逐页速跳（共 ${shown.length} 页）</summary>
+        <summary>${isPractice ? `本区逐题速跳（共 ${shown.length} 题）` : `本节逐页速跳（共 ${shown.length} 页）`}</summary>
         <div class="toc-jump-list">
           ${shown
             .map(
@@ -268,10 +305,38 @@
 
     return `<div class="page-header">
       <h1>车辆工程控制基础 · 考前说明与全书目录</h1>
-      <div class="page-meta">授课教师：戴海峰 · 已覆盖第 1–3、5、6 章全部 ${totalSlides} 页单张 4:3 课件（同步至 2026-12-09 第 21 讲）</div>
+      <div class="page-meta">授课教师：戴海峰 · 已覆盖第 1–3、5、6 章全部 ${totalSlides} 页原版单页课件（同步至 2026-12-26 第六章全 70 页完整版）</div>
     </div>
 
     <div class="doc-section" style="margin-top:0;">
+      <div class="doc-label">第六章期末 5 大必考得分点（已同步正式 70 页讲义 + 第 21–24 讲全套回放）</div>
+      <div class="doc-body">
+        <ol style="margin-top:0;">
+          <li><strong>校正实质与理想三频段（6.1）</strong>：不可变/可变部分、纯调 $K$ 矛盾、图 6-1 四种校正工程限制、低频高陡（$\\le\\text{II}$ 型）/中频 $-20\\,\\text{dB/dec}$ 宽带 $\\approx 10\\times$/高频陡降抗噪。</li>
+          <li><strong>串联网络与 PID 对应（6.2）</strong>：超前（$0<\\alpha<1$，避 p.18 错印 <code>arcsin</code>）、滞后（$\\beta>1$，铁律 $1/\\tau\\ll\\omega_c'$，避 p.23 错印 $\\beta$）、无源/有源电路阻抗解耦、PD（高频收不住）/PI（防纯 I 失稳）/PID（$T_i>T_d$）。</li>
+          <li><strong>分析法设计大题（6.3）</strong>：务必先化尾一求准 $K$ $\\rightarrow$ 超前六步（不达标<strong>加大 $\\varepsilon$</strong>，例 6-1 &amp; 课堂例 6-2）、滞后五步（不达标<strong>减小 $\\omega_2$</strong>，例 6-2/6-3）。</li>
+          <li><strong>期望频率特性法大题（6.3）</strong>：中频 $-20$、低中频 $-40$ 过渡、高频借用原系统拐点 $\\rightarrow$ $L_c=L_e-L_0$ 求滞后-超前参数并校验 $\\gamma'$（例 6-3/6-4，避 p.50 漏分子零点项勘误）。</li>
+          <li><strong>复合控制推导大题（6.5 · 第 24 讲重点）</strong>：现场推顺馈 $\\Phi_e=\\frac{1-G_{CL}G_2}{1+G_1G_2}$、全补偿 $G_{CL}=1/G_2$、前馈全抗扰 $G_c=-G_n/G_2$，以及不改变闭环特征方程的证明（含例 6-5）。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <div class="doc-label">二轮复习快捷入口 &amp; 第五章期末 6 大必考得分点</div>
+      <div class="doc-body">
+        <p style="margin-top:0;">配套个人薄弱点刷题本已补齐第五章全套考点、10 道带图母题与 11 处课件勘误：<a href="../第二轮复习_薄弱点与带图例题本.html" target="_blank" rel="noopener"><strong>打开《第二轮复习_薄弱点与带图例题本》↗</strong></a> ｜ <a href="../期末90分冲刺实战手册.html" target="_blank" rel="noopener"><strong>打开《期末 90+ 冲刺实战手册》↗</strong></a></p>
+        <ol>
+          <li><strong>正弦稳态输出（5.1）</strong>：先判稳 → 代 $s=j\\omega_0$（因子法算相角防象限错，<strong>严禁终值定理</strong>）。</li>
+          <li><strong>Nyquist 手绘与反判（5.2）</strong>：八大典型环节 + 起止角（$\\nu$ 与 $n-m$）+ I 型渐近线 + 2/3 括号穿轴速算 + 看图反判 $T_1, T_2$。</li>
+          <li><strong>Bode 正画与实验辨识（5.2.2–5.3）</strong>：尾一化 → 锚点 $(1, 20\\lg K)$ → 折线加减斜率；辨识先写通式 → 定 $K, \\zeta$ → 相频校验补纯延迟 $\\tau$（必换弧度）。</li>
+          <li><strong>Nyquist / Bode 判稳（5.5）</strong>：$Z = P - 2N_+$（$P$ 不含原点积分）、两图正穿越方向相反、Bode 只算 $L(\\omega) &gt; 0\\,\\text{dB}$、含积分<strong>卷面内必画顺时针大圆弧</strong>。</li>
+          <li><strong>双稳定裕度计算（5.6）</strong>：交叉查（$\\omega_c\\to\\gamma$、$\\omega_g\\to K_g$）、折线方程求 $\\omega_c$、反三角互余 $ab=1$ 求 $\\omega_g$、增益平移 $+20\\lg k\\,\\text{dB}$（注意 p.58 漏负号与紫线画歪双勘误）。</li>
+          <li><strong>闭环频响与理想三频段（5.3）</strong>：分清 $\\omega_c / \\omega_g / \\omega_b$、低频高陡（型别 $\\le \\text{II}$）、中频 $-20\\,\\text{dB/dec}$ 宽带 $\\ge 10$ 倍频程、高频陡降抗噪。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="doc-section">
       <div class="doc-label">考试安排与基本要求</div>
       <div class="doc-body">
         <ul>
@@ -473,6 +538,16 @@
         if (det.open) renderMath(det);
       });
     });
+
+    container.querySelectorAll("[data-sol-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const shouldOpen = btn.getAttribute("data-sol-toggle") === "open";
+        container.querySelectorAll("details.hw-sol-details").forEach((d) => {
+          d.open = shouldOpen;
+          if (shouldOpen) renderMath(d);
+        });
+      });
+    });
   }
 
   function openLightbox(src, cap) {
@@ -510,6 +585,7 @@
     const toggleBtn = document.getElementById("toggle-sidebar-btn");
     toggleBtn?.addEventListener("click", () => {
       if (window.innerWidth <= 860) {
+        document.getElementById("app-shell")?.classList.remove("sidebar-hidden");
         document.getElementById("sidebar")?.classList.toggle("open");
         document.getElementById("sidebar-backdrop")?.classList.toggle("open");
       } else {

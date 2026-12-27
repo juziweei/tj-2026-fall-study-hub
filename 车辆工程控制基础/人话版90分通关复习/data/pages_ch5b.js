@@ -732,7 +732,7 @@
             <li><strong>增益交界频率（又称幅值穿越频率、剪切频率）$\omega_c$</strong>：开环轨迹与<strong>单位圆</strong>的交点频率，满足 $|G(j\omega_c)H(j\omega_c)| = 1$（即 $L(\omega_c)=0\,\text{dB}$）。</li>
             <li><strong>相位交界频率（又称相位穿越频率）$\omega_g$</strong>：开环轨迹与<strong>负实轴</strong>的交点频率，满足 $\varphi(\omega_g) = -180^\circ$。</li>
           </ul>
-          <p>对照左侧图中开环稳定（$P=0$）的两条曲线：<strong>稳定系统（曲线 1）</strong>顺着 $\omega$ 增大先撞单位圆（$\omega_c$）再撞负实轴（$\omega_g$），即 <strong>$\omega_c < \omega_g$</strong>；<strong>不稳定系统（曲线 2）</strong>则先在单位圆外撞负实轴（$\omega_g$）再缩进单位圆（$\omega_c$），即 <strong>$\omega_c > \omega_g$</strong>。</p>`
+          <p>对照左侧图中开环稳定（$P=0$）的两条曲线（图中两对 $\omega_c, \omega_g$ 分别属于曲线 1 和曲线 2）：<strong>稳定系统（曲线 1，里圈内道）</strong>顺着 $\omega$ 增大箭头先在第三象限撞单位圆（$\omega_c$）、后在 $-1$ 右侧撞负实轴（$\omega_g$），即 <strong>$\omega_c < \omega_g$</strong>；<strong>不稳定系统（曲线 2，外圈甩大弯）</strong>先在 $-1$ 左侧撞负实轴（$\omega_g$）、再拐进第二象限撞单位圆（$\omega_c$），即 <strong>$\omega_c > \omega_g$</strong>。</p>`
         },
         {
           id: "ch5-s109",
@@ -780,7 +780,7 @@
             <li>不稳定系统：交点在单位圆外（$|GH|>1$，即 $L(\omega_g)>0\,\text{dB}$），因此倍数形式 <strong>$K_g < 1$</strong>，分贝形式 <strong>$K_g(\text{dB}) < 0\,\text{dB}$</strong>。</li>
           </ul>
           <p>工程上一般要求 <strong>$K_g > 6\,\text{dB}$</strong>（即增益至少还能承受 2 倍放大才不失稳）。</p>`,
-          noteHtml: R`<p><strong>防代反口诀“交叉查——幅找相、相找幅”：</strong>算<strong>相位</strong>裕量 $\gamma$ 代的是<strong>幅值</strong>过 1（$0\,\text{dB}$）的 $\omega_c$；算<strong>幅值</strong>裕量 $K_g$ 代的是<strong>相位</strong>过 $-180^\circ$ 的 $\omega_g$。千万不要把两个频率代入反了。</p>`
+          noteHtml: R`<p><strong>公式一步推回 + 防代反口诀：</strong>① <strong>$K_g$ 不是交点函数值，而是倒数</strong>：令 $K_g\cdot|GH(j\omega_g)|=1$（再放大几倍刚好撞 $-1$）得 $K_g=1/|GH(j\omega_g)|$，两边取 $20\lg$ 利用 $\lg(1/x)=-\lg x$ 即得 $K_g(\text{dB})=-20\lg|GH(j\omega_g)|=-L(\omega_g)$；② <strong>“交叉查——幅找相、相找幅”</strong>：算相位裕量 $\gamma$ 代幅值过 $0\,\text{dB}$ 的 $\omega_c$，算幅值裕量 $K_g$ 代相位过 $-180^\circ$ 的 $\omega_g$。</p>`
         },
         {
           id: "ch5-s112",
@@ -844,7 +844,7 @@
               $$\frac{0 - L(\omega_g)}{\lg\sqrt{2} - \lg\sqrt{5}} = -40 \implies L(\omega_g) = -40\lg\sqrt{\frac{5}{2}} = -20\lg 2.5 \approx -7.96\,\text{dB}$$
               因此折线法幅值裕度为 $K_g = -L(\omega_g) \approx +7.95\,\text{dB}$。双裕量均为正，<strong>$a=10$ 时闭环稳定</strong>。</li>
           </ol>`,
-          noteHtml: R`<p><strong>折线值与精确值对照：</strong>若不用折线直接代原式精确计算，在 $\omega_g=\sqrt{5}$ 处 $|G(j\omega_g)H(j\omega_g)| = \frac{10}{6\times 5}=\frac{1}{3}$，精确幅值裕度为 $K_{g,\text{精}} = 20\lg 3 \approx +9.54\,\text{dB}$；精确解 $|GH|=1$ 得 $\omega_{c,\text{精}}\approx 1.227$、$\gamma_{\text{精}}\approx +25.4^\circ$。因为转折点处真实幅频比折线略低，所以折线法算出的结果略偏保守（误差约 1.5 dB / 5 度），但稳定性结论完全一致。</p>`,
+          noteHtml: R`<p><strong>反三角互余 3 秒自证 + 折线值与精确值对照：</strong>① 画一个直角边为 $x,y$ 的直角三角形，两锐角互余 $\alpha+\beta=90^\circ$，对邻边互换故 $\tan\alpha\cdot\tan\beta=\frac{x}{y}\cdot\frac{y}{x}=1$，即 $\arctan a+\arctan b=90^\circ \iff a\cdot b=1$（同门余角式 $90^\circ-\arctan x=\arctan(1/x)$）；② 若直接代原式精确计算，在 $\omega_g=\sqrt{5}$ 处 $|G(j\omega_g)H(j\omega_g)| = \frac{10}{6\times 5}=\frac{1}{3}$，精确幅值裕度为 $K_{g,\text{精}} = 20\lg 3 \approx +9.54\,\text{dB}$；精确解 $|GH|=1$ 得 $\omega_{c,\text{精}}\approx 1.227$、$\gamma_{\text{精}}\approx +25.4^\circ$。折线法结果略偏保守（误差约 1.5 dB / 5 度），但稳定性结论完全一致且老师明确认可。</p>`,
           teacher: [
             {
               time: "第20讲 22:00–22:26",
@@ -870,10 +870,10 @@
             <li><strong>新幅值裕度 $K_g$</strong>：在 $\omega_g$ 处幅频高度由原来的 $-7.95\,\text{dB}$ 上移 $20\,\text{dB}$ 变成 $+12.05\,\text{dB}$，故
               $$K_g = -L_{\text{新}}(\omega_g) = -(20 - 7.95) = \mathbf{-12.05\,\text{dB}}$$
               （精确值同样直接减 $20\,\text{dB}$：$9.54 - 20 = \mathbf{-10.46\,\text{dB}}$。）</li>
-            <li><strong>新剪切频率 $\omega_c$ 与相位裕度 $\gamma$</strong>：抬高 $20\,\text{dB}$ 后，$\omega=1$ 处高度为 $20\lg 20 \approx 26.02\,\text{dB}$，$\omega=5$ 处高度为 $26.02 - 40\lg 5 \approx -1.94\,\text{dB} < 0$，折线仍在 $[1,5]$ 段过 $0\,\text{dB}$。解 $\dfrac{0-20\lg 20}{\lg\omega_c - 0} = -40$ 得 $\omega_c = \sqrt{20} \approx 4.472\,\text{rad/s} > \omega_g$；代入相频得 $\gamma \approx 90^\circ - \arctan(4.472) - \arctan(0.894) \approx \mathbf{-29.2^\circ}$（精确值 $\omega_c\approx 3.84,\; \gamma\approx -23.7^\circ$）。</li>
+            <li><strong>新剪切频率 $\omega_c$ 与相位裕度 $\gamma$</strong>：抬高 $20\,\text{dB}$ 后，$\omega=1$ 处高度为 $20\lg 20 \approx 26.02\,\text{dB}$，$\omega=5$ 处高度为 $26.02 - 40\lg 5 \approx -1.94\,\text{dB} < 0$，折线仍在 $[1,5]$ 段过 $0\,\text{dB}$。解 $\dfrac{0-20\lg 20}{\lg\omega_c - 0} = -40$ 得 $\omega_c = \sqrt{20} \approx 4.472\,\text{rad/s} > \omega_g$；代入相频得 $\gamma \approx 90^\circ - \arctan(4.472) - \arctan(0.894) \approx \mathbf{-29.2^\circ}$（精确值 $\omega_c\approx 3.91,\; \gamma\approx -23.7^\circ$）。</li>
           </ol>
           <p>双裕量均变为负值，<strong>$a=100$ 时闭环不稳定</strong>（用三阶劳斯判据验算闭环特征方程 $s^3+6s^2+5s+a=0$，稳定条件恰为 $0 < a < 30$，结果完全吻合）。</p>`,
-          noteHtml: R`<p><strong>重要课件印刷勘误（p.58 上）：</strong>本页右侧式子明明在括号前写了负号 <code>Kg = -(20 - 7.95)</code>，但在约等号后面漏印了负号，误写成了 <code>≈ 12 dB</code>。此时幅频曲线在 $\omega_g$ 处远高于 $0\,\text{dB}$、系统已经失稳，分贝幅值裕度必须带负号，正确答案是 <strong>$-12.05\,\text{dB}$</strong>（精确值为 $-10.46\,\text{dB}$）。</p>`,
+          noteHtml: R`<p><strong>重要课件双勘误（p.58 上）：</strong>① <strong>右侧漏印负号</strong>：式子明明在括号前写了负号 <code>Kg = -(20 - 7.95)</code>，但在约等号后面漏印了负号误写成了 <code>≈ 12 dB</code>，失稳时分贝幅值裕度必须带负号，正确答案是 <strong>$-12.05\,\text{dB}$</strong>（精确值为 $-10.46\,\text{dB}$）；② <strong>左侧紫线拐点画歪</strong>：增益增大只做<strong>严格垂直上移</strong>，不改变分母 $(s+1)(0.2s+1)$，因此紫线两个拐点理应与红线<strong>上下垂直对齐在 $\omega=1$ 和 $\omega=5$</strong>（课件作图时误将紫线往右上角斜拖了）。</p>`,
           teacher: [
             {
               time: "第20讲 29:19–31:34",
@@ -946,7 +946,8 @@
             <li><strong>截止频率 $\omega_b$ 与带宽 $[0, \omega_b]$</strong>：闭环幅频曲线下降到零频幅值的 $\dfrac{1}{\sqrt{2}} \approx 0.707$ 倍（即对数幅频比低频值<strong>下降 $-3\,\text{dB}$</strong>）所对应的频率，称为截止频率 $\omega_b$；从 $0$ 到 $\omega_b$ 的频率区间称为系统<strong>带宽</strong>；</li>
             <li><strong>剪切率</strong>：闭环对数幅频在截止频率 $\omega_b$ 附近的衰减斜率，反映高频截止的干脆程度。</li>
           </ol>
-          <p><strong>带宽的双刃剑效应（必懂工程权衡）：</strong>第一，<strong>带宽越宽，系统能跟上的快速变化信号越多，时域响应速度越快</strong>（上升时间、调节时间与带宽近似成反比，且闭环带宽 $\omega_b$ 与开环剪切频率 $\omega_c$ 近似成正比）；第二，<strong>带宽越宽，混在传感器里的高频噪声也越容易原封不动传进系统</strong>。因此带宽绝不是越大越好，必须在快速性与抗干扰之间折中。</p>`
+          <p><strong>带宽的双刃剑效应（必懂工程权衡）：</strong>第一，<strong>带宽越宽，系统允许通过的高频成分越充分，时域响应速度越快</strong>（上升时间、调节时间与带宽近似成反比，且闭环带宽 $\omega_b$ 与开环剪切频率 $\omega_c$ 同增同减、近似成正比）；第二，<strong>带宽越宽，开始衰减（跌破 $0\,\text{dB}$）的位置越靠右，留给高频噪声往下衰减的横轴距离越短，高频噪声越容易漏进输出</strong>。因此带宽必须在快速性与抗干扰之间折中。</p>`,
+          noteHtml: R`<p><strong>3 条高频排雷提醒：</strong>① <strong>无视老教材多余符号</strong>：右下角原图里混印的 <code>ω₁/4</code>、<code>NM₀</code>、<code>ω₁</code>、<code>ω₀.₅</code> 课件文字未提、老师未讲，考试绝不考，直接无视；② <strong>分清第五章 3 个 $\omega$</strong>：判稳看 <strong>$\omega_c < \omega_g$</strong>（别跟 $\omega_b$ 混），$\omega_b$ 与 $\omega_c$ 是同增同减的正比兄弟；③ <strong>$M_r - M_0$ 不等于超调量</strong>：$M_r = M_{\max}/M(0)$ 是频域比值，与时域超调量 $\sigma\%$ 仅正相关而数值不相等（如 $0.707\le\zeta<1$ 时域有超调但 $M_r=1$）。</p>`
         },
         {
           id: "ch5-s121",
@@ -1036,7 +1037,7 @@
           teacher: [
             {
               time: "第20讲 68:25–86:20",
-              text: R`老师专门用 p.63 这两个例子推导出：光让 $\omega_c$ 这一个点处斜率是 $-20\,\text{dB/dec}$ 远远不够，<strong>左右转折频率 $\omega_1, \omega_2$ 离 $\omega_c$ 越远（中频段越平坦宽阔，工程上一般要求总宽度 $\ge 10$ 倍频程），相位裕量 $\gamma$ 才越大</strong>。`
+              text: R`老师在课堂明确给 p.62–63 定位：“<strong>这些都是课本上没有的，只是补充帮大家理解为什么会有前面那两个结论（中频 $-20\,\text{dB/dec}$、型别不超 II 型）——最好能理解，不考死背长推导，但结论一定要记住！</strong>”左右拐点 $\omega_1, \omega_2$ 离 $\omega_c$ 越远（中频宽一般要求 $\ge 10$ 倍频程），相位裕量 $\gamma$ 才越大。`
             }
           ],
           quizIds: ["q-ch5-12"]
@@ -1073,8 +1074,9 @@
             <li><strong>中频段斜率</strong>：以 <strong>$-20\,\text{dB/dec}$</strong> 穿过 $0\,\text{dB}$ 轴为宜（保证良好平稳性与足够相位裕量）；</li>
             <li><strong>低频段与高频段斜率</strong>：两端一般具有较大斜率绝对值——<strong>低频段起点高（增益大）、斜率陡（型别高，但不超 II 型）</strong>以提高稳态精度；<strong>高频段斜率陡（如 $-40, -60\,\text{dB/dec}$）</strong>以迅速衰减高频噪声干扰；</li>
             <li><strong>中频段宽度</strong>：必须具有较宽的频带（左右拐点 $\omega_1, \omega_2$ 离 $\omega_c$ 足够远，一般最好 $\ge 10$ 倍频程），中频段越宽平坦，相位裕量越大、抗参数摄动能力越强；</li>
-            <li><strong>剪切频率 $\omega_c$ 的选择</strong>：取决于快速性与抗噪能力的折中——要求加快动态响应速度时 $\omega_c$ 应选大一些，但 $\omega_c$ 增大会拓宽闭环带宽，降低高频抗干扰能力。</li>
+            <li><strong>剪切频率 $\omega_c$ 的选择</strong>：取决于快速性与抗噪能力的折中——要求加快动态响应速度时 $\omega_c$ 应选大一些（同步拉宽闭环带宽 $\omega_b$），但 $\omega_c$ 越大、跌破 $0\,\text{dB}$ 开始衰减的位置越靠右，高频段衰减距离变短，高频干扰越容易漏进输出端。</li>
           </ol>`,
+          noteHtml: R`<p><strong>一句话背走全页（第六章校正标尺）：</strong>低频高陡管精准（型别一般 $\le \text{II}$ 型），中频 <code>-20 dB/dec</code> 宽带（$\ge 10\times$）稳又快，高频陡掉（<code>-40 / -60</code>）砍噪声！</p>`,
           teacher: [
             {
               time: "第20讲收官 & 讲义红字",

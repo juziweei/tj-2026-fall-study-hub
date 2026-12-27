@@ -420,6 +420,62 @@ code {
   border-radius: 4px;
   font-size: 14.2px;
   color: var(--ink-2);
+  overflow-x: auto;
+}
+.example-sol h4 {
+  margin: 14px 0 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.example-sol h4:first-child { margin-top: 2px; }
+.example-sol p { margin: 6px 0; }
+.example-sol ul, .example-sol ol { margin: 6px 0 10px; padding-left: 20px; }
+.example-sol li { margin-bottom: 5px; }
+.example-sol table { border-collapse: collapse; margin: 10px 0; font-size: 13.5px; width: 100%; }
+.example-sol table th, .example-sol table td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+.example-sol table th { background: #ffffff; color: var(--ink); font-weight: 600; }
+.hw-stem-box {
+  padding: 10px 14px;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.hw-stem-box p { margin: 4px 0; }
+.hw-ans-lead {
+  padding: 8px 12px;
+  background: #ffffff;
+  border-left: 3px solid var(--ink);
+  border-radius: 3px;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.slide-frame-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: #fafafa;
+}
+.hw-fig {
+  margin: 0;
+  text-align: center;
+}
+.hw-fig img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 3px;
+  cursor: zoom-in;
+}
+.hw-fig figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
 }
 
 /* Overview & Formulas */
@@ -513,6 +569,7 @@ code {
 .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
 
 @media (max-width: 860px) {
+  .shell.sidebar-hidden .sidebar { display: flex; }
   .sidebar { position: fixed; left: -100%; transition: left 0.2s ease; }
   .sidebar.open { left: 0; }
   .sidebar-backdrop.open { display: block; }

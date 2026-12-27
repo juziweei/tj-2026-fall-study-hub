@@ -163,43 +163,102 @@
     },
     {
       chapter: "ch5", must: true,
+      name: "Nyquist 穿轴频率 5 秒速算表 & 反三角互余定理",
+      math: R`$$\text{2 括号：}\omega=\frac{1}{\sqrt{T_1T_2}}\text{ 或 }\sqrt{p_1p_2};\qquad \text{3 括号（尾一）：}\omega_1=\frac{1}{\sqrt{\sum T_iT_j}},\;\omega_2=\sqrt{\frac{T_1+T_2+T_3}{T_1T_2T_3}}$$
+      $$\text{反三角互余（}a,b,x>0\text{）：}\quad \arctan a + \arctan b = 90^\circ \iff a\cdot b = 1,\qquad 90^\circ - \arctan x = \arctan\!\left(\frac{1}{x}\right)$$`,
+      symbols: R`仅当分子为纯常数 $K$ 时，无视最前 $s^\nu$，只看分母惯性括号奇偶次分家正负交替 $=0$（先穿较小 $\omega_1$，后穿较大 $\omega_2$）；互余定理来自直角三角形 $\tan\alpha\cdot\tan\beta=\frac{x}{y}\cdot\frac{y}{x}=1$。`,
+      condition: R`穿轴速算表要求分子不含 $s$（若含零点 $1+j\omega\tau$ 须算「分子×分母共轭」或令总相角等于目标半轴角）；互余定理要求 $a,b,x>0$（正锐角）。`,
+      trap: R`① 量纲防记反：$T$ 单位为 $\text{s}$（分母多 2 次），$p$ 单位为 $\text{s}^{-1}$（分子多 2 次）；② 例 5-10 算 $\omega_g$：$\arctan\omega_g+\arctan(0.2\omega_g)=90^\circ \implies 0.2\omega_g^2=1 \implies \omega_g=\sqrt{5}$ 5 秒秒杀。`,
+      usage: R`Nyquist 手绘求交轴点、5.6 算相位交界频率 $\omega_g$、p.63 化简相位裕度 $\gamma$。`
+    },
+    {
+      chapter: "ch5", must: true,
       name: "双稳定裕度：相位裕度 γ 与幅值裕度 Kg",
       math: R`$$|L(j\omega_c)| = 1 \text{ (0 dB)} \implies \gamma = 180^\circ + \varphi(\omega_c)$$
       $$\varphi(\omega_g) = -180^\circ \implies K_g = \frac{1}{|L(j\omega_g)|},\quad K_{g,\text{dB}} = -20\lg|L(j\omega_g)| = -L(\omega_g)$$`,
-      symbols: R`$\omega_c$ 剪切（增益交界）频率；$\omega_g$ 相位交界频率。`,
-      condition: R`常规开环稳定 $P=0$ 单次交越系统：稳定要求 $\gamma > 0^\circ$ 且 $K_{g,\text{dB}} > 0\,\text{dB}$（工程推荐 $30^\circ\sim 60^\circ$、$>6\,\text{dB}$）。`,
-      trap: R`① <strong>课件 p.58 漏印负号。</strong>失稳时幅值裕度分贝必为负数。② 老师允许用折线几何关系算 $\omega_c$；③ 增益放大 $k$ 倍时 $\omega_g$ 不变，$K_{g,\text{dB}}$ 直接减 $20\lg k\,\text{dB}$。`,
+      symbols: R`$\omega_c$ 剪切（增益交界）频率；$\omega_g$ 相位交界频率；口诀“交叉查——幅找相、相找幅”。`,
+      condition: R`常规开环稳定 $P=0$ 单次交越系统：稳定要求 $\omega_c<\omega_g$、$\gamma > 0^\circ$ 且 $K_{g,\text{dB}} > 0\,\text{dB}$（工程推荐 $30^\circ\sim 60^\circ$、$>6\,\text{dB}$）；$P>0$ 时闭环稳定裕度可为负。`,
+      trap: R`① <strong>课件 p.58 双勘误：</strong>右侧漏负号（失稳必为 <strong>$-12.05\,\text{dB}$</strong>），左侧紫线拐点画歪（应严格上下对齐 $\omega=1,5$）；② 老师允许用折线直线方程算 $\omega_c$；③ 增益放大 $k$ 倍时 $\omega_g$ 不变，$K_{g,\text{dB}}$ 直接减 $20\lg k\,\text{dB}$。`,
       usage: R`第五章 p.57–58 例 5-10 及第六章校正指标检验。`
     },
     {
+      chapter: "ch5", must: true,
+      name: "闭环频响 -3 dB 带宽 ωb 与三兄弟 (ωc / ωg / ωb) 区分",
+      math: R`$$M(\omega_b) = |\Phi(j\omega_b)| = \frac{M(0)}{\sqrt{2}} \approx 0.707\,M(0)\;\;(-3\,\text{dB}),\qquad M_r = \frac{M_{\max}}{M(0)}$$`,
+      symbols: R`<strong>$\omega_c$</strong>（开环撞圆/穿 0 dB）；<strong>$\omega_g$</strong>（开环撞负实轴/穿 $-180^\circ$）；<strong>$\omega_b$</strong>（闭环 $-3\,\text{dB}$ 截止频率，带宽 $[0,\omega_b]$）。`,
+      condition: R`单位负反馈 $\Phi(j\omega)=\dfrac{G(j\omega)}{1+G(j\omega)}$：低频 $|G|\gg 1\Rightarrow \Phi\approx 1$；高频 $|G|\ll 1\Rightarrow \Phi\approx G$。`,
+      trap: R`① <strong>判稳看 $\omega_c < \omega_g$（别跟 $\omega_b$ 搞混！）</strong>；$\omega_b$ 与 $\omega_c$ 是同增同减的正比兄弟；② $M_r$ 与超调量 $\sigma\%$ 仅正相关（<strong>不是 $M_r-M_0=$ 超调量</strong>）；③ 带宽越宽响应越快，但开始衰减位置靠右、高频噪声更易漏进输出。`,
+      usage: R`第五章 5.3 闭环性能指标、三频段概念判断与简答题。`
+    },
+    {
       chapter: "ch6", must: true,
-      name: "理想开环三频段中频宽度与综合法（第20–21讲）",
-      math: R`$$L_c(\omega) = L_d(\omega) - L_0(\omega);\qquad \text{中频 }-20\,\text{dB/dec}\text{ 宽带}\ge 10\times\text{（1 decade）}$$
+      name: "理想开环三频段准则与期望频率特性法（综合法）",
+      math: R`$$L_c(\omega) = L_e(\omega) - L_0(\omega);\qquad \text{中频 }-20\,\mathrm{dB/dec}\text{ 宽带}\approx 10\times\text{（1 decade）}$$
       $$\text{典型中频裕度：}\quad \gamma_{\text{左}}=\arctan\!\left(\frac{\omega_c}{\omega_1}\right),\qquad \gamma_{\text{右}}=\arctan\!\left(\frac{\omega_2}{\omega_c}\right)$$`,
-      symbols: R`$L_d(\omega)$ 为期望开环对数幅频特性，$L_0(\omega)$ 为原系统特性；$\omega_1<\omega_c<\omega_2$ 为中频段左右转折频率。`,
-      condition: R`最小相位系统频域整形：低频高且陡（但型别 $\le\text{II}$ 型，斜率绝对值 $\le 40\,\text{dB/dec}$），中频 $-20\,\text{dB/dec}$ 穿 0 dB，高频速降抗噪。`,
-      trap: R`① III 型系统起步 $-270^\circ$ 必然难以稳定；② 光在 $\omega_c$ 一点处斜率 $-20$ 不够，必须让左右拐点离 $\omega_c$ 足够远（中频宽 $\ge 10$ 倍频程）才能稳住 $\gamma=30^\circ\sim 60^\circ$。`,
-      usage: R`第五章收尾 p.62–64 与第六章综合法画期望 Bode 折线。`
+      symbols: R`$L_e(\omega)$ 为期望开环对数幅频特性，$L_0(\omega)$ 为原系统特性；$\omega_1 < \omega_c < \omega_2$ 为中频段左右转折频率。`,
+      condition: R`最小相位系统频域整形：低频高且陡（型别 $\le\text{II}$ 型，斜率绝对值 $\le 40\,\mathrm{dB/dec}$），中频 $-20\,\mathrm{dB/dec}$ 穿 $0\,\mathrm{dB}$，高频速降抗噪。`,
+      trap: R`① III 型系统起步 $-270^\circ$ 极难稳定；② 构造 $L_e(\omega)$ 时高频拐点尽量<strong>借用原系统高频惯性拐点</strong>以防校正装置阶次过高；③ <strong>考试常不直接给 $K$，而是给稳态误差要求，必须先反求 $K$</strong>。`,
+      usage: R`第六章综合法（例 6-3/6-4、例 6-5）画期望 Bode 折线一步求 $G_c(s)$。`
     },
     {
       chapter: "ch6", must: true,
       name: "串联相位超前校正网络核心公式（0 < α < 1）",
       math: R`$$G_c(s) = \alpha\frac{\tau s + 1}{\alpha\tau s + 1} = \frac{s + 1/\tau}{s + 1/(\alpha\tau)}\quad (0 < \alpha < 1)$$
-      $$\omega_m = \frac{1}{\tau\sqrt{\alpha}},\qquad \sin\varphi_m = \frac{1-\alpha}{1+\alpha} \iff \alpha = \frac{1-\sin\varphi_m}{1+\sin\varphi_m},\qquad L_{c,\text{补}}(\omega_m) = -10\lg\alpha = 10\lg\frac{1}{\alpha}$$`,
-      symbols: R`$\alpha$ 分度/衰减系数（$0<\alpha<1$）；$\tau$ 时间常数；$\omega_m$ 最大超前角对应频率（两拐点 $1/\tau$ 与 $1/(\alpha\tau)$ 几何中点）；$\varphi_m$ 最大超前角。`,
-      condition: R`用串联超前网络提高相位裕度 $\gamma$ 与剪切频率 $\omega_c$；为保稳态精度须串接增益为 $1/\alpha$ 的补偿放大器。`,
-      trap: R`① <strong>课件投影 p.56 错印勘误：</strong>$\alpha = \frac{1-\sin\varphi_m}{1+\sin\varphi_m}$ <strong>不含 <code>arcsin</code>。</strong>② 实际选用 <strong>$\alpha > 0.07$（一般取 $\alpha = 0.1$）</strong>，过小既严重衰减又放大高频噪声；③ 必须把 $\omega_m$ 对准<strong>校正后的新剪切频率 $\omega_c'$</strong>（满足 $L_0(\omega_c')=10\lg\alpha$）最划算。`,
-      usage: R`第六章核心计算大题：给定所需超前角 $\varphi_m$ 与新剪切频率 $\omega_c'$ 设计 $G_c(s)$。`
+      $$\omega_m = \frac{1}{\tau\sqrt{\alpha}},\qquad \sin\varphi_m = \frac{1-\alpha}{1+\alpha} \iff \alpha = \frac{1-\sin\varphi_m}{1+\sin\varphi_m},\qquad L_{c,\text{补}}(\omega_m) = 10\lg\frac{1}{\alpha}$$`,
+      symbols: R`$\alpha$ 分度系数（$0 < \alpha < 1$）；$\tau$ 时间常数；$\omega_m$ 最大超前角对应频率（两拐点 $1/\tau$ 与 $1/(\alpha\tau)$ 几何中点）；$\varphi_m$ 最大超前角。`,
+      condition: R`提高相位裕度 $\gamma$ 与剪切频率 $\omega_c$（改善动态）；为保稳态精度须串接增益 $1/\alpha$ 放大器。`,
+      trap: R`① <strong>课件 p.18 错印勘误：</strong>$\alpha = \frac{1-\sin\varphi_m}{1+\sin\varphi_m}$ <strong>不含 <code>arcsin</code></strong>！② 工程须取 <strong>$\alpha > 0.07$（常用 $0.1$）</strong>，过小既衰减严重又放大高频噪声；③ 必须令 $\omega_m = \omega_c'$（原系统 $L_0(\omega_c') = -10\lg(1/\alpha)$）最划算。`,
+      usage: R`第六章超前参数设计与分析法例 6-1、课堂例 6-2。`
+    },
+    {
+      chapter: "ch6", must: true,
+      name: "串联相位滞后校正网络与设计铁律（β > 1）",
+      math: R`$$G_c(s) = \frac{\tau s + 1}{\beta\tau s + 1}\quad (\beta > 1),\qquad \omega_m = \frac{1}{\tau\sqrt{\beta}},\qquad \varphi_m = \arcsin\!\left(\frac{1-\beta}{1+\beta}\right) < 0$$
+      $$\text{高频衰减：}-20\lg\beta\,\mathrm{dB};\qquad \text{设计铁律：}\omega_2 = \frac{1}{\tau} \ll \omega_c'\;\Big(\text{常取 }\frac{\omega_c'}{4}\sim\frac{\omega_c'}{10}\Big)$$`,
+      symbols: R`$\beta > 1$ 滞后系数（常用 $\beta=10$）；拐点 $\omega_1 = 1/(\beta\tau) < \omega_2 = 1/\tau$；低频增益 $0\,\mathrm{dB}$、高频低通衰减 $-20\lg\beta\,\mathrm{dB}$。`,
+      condition: R`原系统允许降低带宽（$\omega_c$ 左移），在保持高稳态精度（高 $K$）的同时换取足够相位裕量。`,
+      trap: R`① 滞后校正靠<strong>高频幅值衰减把 $\omega_c$ 拉左</strong>，不是靠相角；② 若 $\omega_2 = 1/\tau$ 离 $\omega_c'$ 不够远，滞后负相角会直接吞掉新 $\omega_c'$ 处的相位裕量。`,
+      usage: R`第六章滞后校正机理辨析与分析法例 6-2（课堂例 6-3）。`
+    },
+    {
+      chapter: "ch6", must: true,
+      name: "串联超前 vs 串联滞后分析法关键方程与迭代抓手",
+      math: R`$$\text{超前：}\varphi_m = \gamma^* - \gamma_0 + \varepsilon\;(5^\circ\sim 20^\circ),\quad L_0(\omega_c') = -10\lg\frac{1}{\alpha},\quad \omega_1=\omega_c'\sqrt{\alpha},\;\omega_2=\frac{\omega_c'}{\sqrt{\alpha}}$$
+      $$\text{滞后：}\varphi_0(\omega_c') = -180^\circ + \gamma^* + \varepsilon\;(5^\circ\sim 15^\circ),\quad 20\lg\beta = L_0(\omega_c'),\quad \omega_2 \approx \frac{\omega_c'}{4}\sim\frac{\omega_c'}{10},\;\omega_1=\frac{\omega_2}{\beta}$$
+      $$\text{双惯性反解 }\omega_c'\text{ 速算：}\arctan(T_1\omega)+\arctan(T_2\omega)=\theta \iff \frac{(T_1+T_2)\omega}{1-T_1 T_2\omega^2}=\tan\theta$$`,
+      symbols: R`$\gamma^*$ 目标相角裕度，$\gamma_0$ 未校正相角裕度，$\varepsilon$ 修正角，$\omega_c'$ 校正后新剪切频率；速算式利用 $\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}$ 化为一元二次方程取正根。`,
+      condition: R`第 0 步先将 $G_0(s)$ 化为<strong>尾一标准型</strong>，由稳态指标求准开环增益 $K$（例如 $K_v = K/5 \Rightarrow K=10$）。`,
+      trap: R`<strong>检验 $\gamma' < \gamma^*$ 时的迭代方向与机理：</strong>超前校正因 $\omega_m$ 已对准 $\omega_c'$，只能<strong>加大 $\varepsilon$（减小 $\alpha$）</strong>拔高最大正相角峰值；滞后校正因 $\omega_c'$ 与 $\beta$ 已锁定，只需<strong>减小 $\omega_2$</strong>（推离 $\omega_c'$）即可压低残留负相角 $\arctan(\omega_c'/\omega_2)-\arctan(\beta\omega_c'/\omega_2)$ 而无需重算 $\beta$。若原系统不稳定或 $\omega_c$ 附近相频极陡，单级超前失效。`,
+      usage: R`第六章 6.3 串联校正分析法必考计算大题。`
+    },
+    {
+      chapter: "ch6", must: true,
+      name: "滞后-超前校正网络与 PID 控制器频域分工",
+      math: R`$$G_{\text{滞-超}}(s) = \frac{(\tau_1 s+1)(\tau_2 s+1)}{(\beta\tau_1 s+1)(\frac{1}{\beta}\tau_2 s+1)}\;(\beta>1,\;\tau_1>\tau_2);\qquad G_{\text{PID}}(s) = K_p\!\left(1+\frac{1}{T_I s}+T_D s\right)$$`,
+      symbols: R`滞后-超前呈<strong>带阻特性</strong>（谷底 $-20\lg\beta\,\mathrm{dB}$）；PID 含 1 个原点极点（提型别稳态精度）+ 2 个负实零点（提动态）。`,
+      condition: R`必须满足<strong>低频滞后/积分、中高频超前/微分</strong>（$\tau_1 > \tau_2$，PID 中 $T_i > T_d$）；PI 拐点须远小于 $\omega_c$。`,
+      trap: R`① <strong>纯 I、纯 D 均不单独使用</strong>；② 理想 PD 高频 $+20\,\mathrm{dB/dec}$ 收不住易放噪声；③ <strong>课件 p.33 混用并联/串联 PI 式、p.34 分母误印 $T_2 s$（应为 $T_i s$）</strong>。`,
+      usage: R`PID 与串联网络对应辨析、期望频率特性法例 6-3（课堂例 6-4）。`
     },
     {
       chapter: "ch6", must: false,
-      name: "无源与有源超前 RC 校正电路传递函数（图 6-3 / 6-4）",
-      math: R`$$\text{无源（}R_1\parallel C_1\text{ 与 }R_2\text{ 分压）：}\quad \alpha = \frac{R_2}{R_1+R_2} < 1,\quad \tau = R_1 C_1$$
-      $$\text{有源运放（图 6-4）：}\quad G_c(s) = -K\frac{Ts+1}{T_1 s+1},\quad K=\frac{R_2+R_3}{R_1},\; T_1=R_4 C,\; T=\left(\frac{R_2 R_3}{R_2+R_3}+R_4\right)C$$`,
-      symbols: R`无源 RC 由纯电阻电容构成，输出只能衰减（$\alpha<1$）；有源 RC 含理想运放，可同时提供可调增益 $K$。`,
-      condition: R`无源网络不计后级负载效应（实际工程须加隔离放大器与增益补偿放大器）；有源网络按理想运放虚短虚断。`,
-      trap: R`无源网络优点是特性稳定，两大缺点重点：① <strong>输入阻抗低、输出阻抗高（易产生负载效应）</strong>；② <strong>只有衰减无放大</strong>。`,
-      usage: R`第六章硬件电路实现与第二章复阻抗建模联动考题。`
+      name: "无源与有源超前/滞后 RC 校正电路（图 6-3/6-4/6-6/6-7）",
+      math: R`$$\text{无源超前：}\alpha=\frac{R_2}{R_1+R_2},\;\tau=R_1 C_1;\qquad \text{无源滞后：}\beta=\frac{R_1+R_2}{R_2},\;\tau=R_2 C$$
+      $$\text{有源滞后（图 6-7 勘误修正）：}K=\frac{R_2+R_3}{R_1},\;\tau=\frac{R_2 R_3}{R_2+R_3}C,\;\mathbf{\beta=\frac{R_2+R_3}{R_2} > 1}$$`,
+      symbols: R`无源 RC 纯电阻电容（输入阻抗低、输出阻抗高、有负载效应且只能衰减）；有源运放实现输入/输出阻抗解耦且增益可调。`,
+      condition: R`理想运放虚短虚断；算完用 $s=0$（电容开路）与 $s\to\infty$（电容短路）5 秒验算直流/高频极限。`,
+      trap: R`<strong>课件 p.23 图 6-7 错印勘误：</strong>PPT 将有源滞后的 $\beta$ 误印成 $(R_2+R_3)/R_1$，严格推导应为 <strong>$\beta = (R_2+R_3)/R_2 > 1$</strong>（与 $R_1$ 无关）。`,
+      usage: R`第六章硬件电路实现与第二章复阻抗/运放建模联动考题。`
+    },
+    {
+      chapter: "ch6", must: true,
+      name: "复合控制：按输入顺馈补偿与按扰动前馈补偿（不变性原理）",
+      math: R`$$\text{按输入顺馈（图 6-18）：}\Phi_e(s)=\frac{E(s)}{R(s)}=\frac{1 - G_{CL}(s)G_2(s)}{1 + G_1(s)G_2(s)} \implies \text{全补偿 }G_{CL}(s)=\frac{1}{G_2(s)}$$
+      $$\text{按扰动前馈（图 p.63）：}\Phi_n(s)=\frac{[G_2 G_c + G_n]G_3}{1+G_1 G_2 G_3 H} \implies \text{全抗扰 }G_c(s)=-\frac{G_n(s)}{G_2(s)}$$`,
+      symbols: R`顺馈针对给定 $R(s)$，前馈针对可测扰动 $N(s)$；部分补偿 $G_{CL}=\lambda_2 s^2 + \lambda_1 s$ 可在闭环极点不变下将等效型别升至 II/III 型；纯微分工程近似 $\frac{\tau s}{Ts+1}\ (\tau\gg T)$。`,
+      condition: R`前馈前提是<strong>外部扰动可测</strong>；顺馈/前馈属开环通道，要求元件参数高度稳定。`,
+      trap: R`① <strong>第 24 讲老师强调必会现场推导！</strong>不要死背下标，一律按节点方程/叠加原理令误差分子 $=0$；② <strong>顺馈与前馈均不改变闭环特征方程</strong>，因此不影响稳定性，从根本上解耦精度与稳定矛盾。`,
+      usage: R`第六章 6.5 复合控制推导大题与例 6-5 串联+顺馈综合设计。`
     }
   ];
 })();

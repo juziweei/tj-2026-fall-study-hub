@@ -549,7 +549,7 @@
             </li>
           </ol>
           <p>把渐近线 $-7$、负实轴交点 $-1.43$ 和从第二象限以 $-270^\circ$ 切入原点三处连起来，整张标准图就一气呵成。</p>`,
-          noteHtml: R`<p><strong>高频易错点：</strong>画 I 型带惯性系统时，千万别把起点贴着负虚轴（$U=0$）画；必须向右留出宽度，标出左侧铅垂渐近线 $U(0^+) = -K\sum T_i$。同时注意若分子不是常数（含有零点 $1+j\omega\tau$），则不能只令分母虚部为零，必须先做有理化再令总虚部 $V(\omega)=0$，或令总相频 $\varphi(\omega)=-180^\circ$ 求解。</p>`,
+          noteHtml: R`<p><strong>高频易错点 &amp; 5 秒穿轴速算技：</strong>① 画 I 型带惯性系统时，千万别把起点贴着负虚轴（$U=0$）画，必须标出铅垂渐近线 $U(0^+) = K(\sum\tau - \sum T_i)$；② <strong>分子为纯常数时穿轴频率 5 秒速算</strong>：无视最前 $s^\nu$，只看分母惯性括号——2 括号尾一 $\omega = \dfrac{1}{\sqrt{T_1T_2}}$（非尾一 $\sqrt{p_1p_2}$），3 括号尾一先穿 $\omega_1=\dfrac{1}{\sqrt{\sum T_iT_j}}$、后穿 $\omega_2=\sqrt{\dfrac{T_1+T_2+T_3}{T_1T_2T_3}}$（通用法：奇偶次分家正负交替 $=0$）；③ 若分子含零点 $(1+j\omega\tau)$，不能只令分母虚部为 0，应算「分子×分母共轭」或令总相角等于目标半轴角。</p>`,
           quizIds: ["q-ch5-03"]
         },
         {
@@ -572,7 +572,7 @@
             <li><strong>当 $T_1 < T_2$ 时（红线，第二象限）</strong>：$\arctan(T_1\omega) < \arctan(T_2\omega)$，分母滞后赢了，总相角始终 <strong>$\varphi(\omega) < -180^\circ$</strong>（介于 $-270^\circ$ 与 $-180^\circ$ 之间），整条曲线弯向负实轴<strong>上方（第二象限）</strong>回原点。</li>
           </ul>
           <p>提前剧透 5.5 节的稳定性意义：蓝线（$T_1>T_2$）在负实轴下方，补完无穷远顺时针 $180^\circ$ 大圆弧后把 $(-1, j0)$ 留在外面，<strong>闭环稳定</strong>；红线（$T_1 < T_2$）走在上方，补弧后会把 $(-1, j0)$ 包进去，<strong>闭环不稳定</strong>。所以给 II 型系统加一个足够靠右的零点（$T_1 > T_2$，相当于相位超前）就能把原本不稳定的系统救活。</p>`,
-          noteHtml: R`<p><strong>课件表述勘误（p.18 下右下角）：</strong>最后两行印成了“$T_1 < T_2$ 时：$\varphi(\infty) < -180^\circ$”和“$T_1>T_2$ 时：$\varphi(\infty) > -180^\circ$”，这里的 $\varphi(\infty)$ 实为笔误，准确应指<strong>在整个正频率区间 $0<\omega<\infty$ 内 $\varphi(\omega) < -180^\circ$ 或 $\varphi(\omega) > -180^\circ$</strong>（两端极限都是趋近 $-180^\circ$）。</p>`,
+          noteHtml: R`<p><strong>课件表述勘误（p.18 下右下角）+ 5 秒劳斯验算：</strong>最后两行印成了“$T_1 < T_2$ 时：$\varphi(\infty) < -180^\circ$”和“$T_1>T_2$ 时：$\varphi(\infty) > -180^\circ$”，实为笔误，应指<strong>在整个正频率区间 $0<\omega<\infty$ 内 $\varphi(\omega) < -180^\circ$ 或 $\varphi(\omega) > -180^\circ$</strong>。考场可用<strong>三阶劳斯「中积 &gt; 边积」</strong> 5 秒验算稳定条件：闭环特征方程 $T_2 s^3 + s^2 + KT_1 s + K = 0 \implies 1\cdot(KT_1) > T_2\cdot K \iff T_1 > T_2$，严丝合缝。</p>`,
           teacher: [
             {
               time: "第15讲 89:48–90:26",
