@@ -215,10 +215,11 @@ function listen(l,start){
  setStudioLayout(false);
  const prev=history.state?.from||'course/'+l.c.id;
  root.innerHTML=back(prev,prev.startsWith('course')?l.c.name:'返回列表')+'<section class="panel player"><div class="line" style="margin:0 0 6px"><a href="#course/'+l.c.id+'">'+tag(l.c)+l.date+'</a>'+saveBtn(l)+'</div><h1>'+esc(l.title)+'</h1><div class="range">'+esc(l.scope||l.slot)+' · LOOK '+l.id+'</div>'+
- (l.audio?'<audio controls preload="metadata" src="'+esc(l.audio)+'"></audio>':'<p class="range">'+(LIB.cloud?'云端在线版已保留全部时间轴、逐句字幕、课堂投影与本讲笔记（2GB 整堂原始录音仅保留于本地电脑版）。':'可查看本场记录及时间轴。')+'</p>')+
+ (l.audio?'<audio controls preload="metadata" src="'+esc(l.audio)+'"></audio>':'<p class="range">'+(l.localTranscript?'本讲已整理时间轴和重点笔记，原回放见同济 LOOK。':LIB.cloud?'云端在线版已保留全部时间轴、逐句字幕、课堂投影与本讲笔记（2GB 整堂原始录音仅保留于本地电脑版）。':'可查看本场记录及时间轴。')+'</p>')+
  '<div class="actions"><a class="primary" href="'+docHref(l.c,l.note,l.title)+'">'+icon('file',15)+(l.exam?'站内看考试记录':'站内看本讲笔记')+'</a>'+link(l.note,'新窗口打开')+(l.deck?link(l.deck,'对应课件'):'')+'<a class="quiet" href="#files/'+l.c.id+'">全部课件</a>'+(l.srt?'<a class="quiet" download href="'+esc(l.srt)+'">字幕 SRT</a>':'')+(l.audio?'<select id="rate" aria-label="播放速度">'+[.75,1,1.25,1.5,1.75,2].map(n=>'<option value="'+n+'">'+n+' ×</option>').join('')+'</select><button class="quiet" id="restart">从头听</button>':'')+'</div></section>'+
  '<div class="viewer"><section class="panel"><div class="screen"></div><div class="sub"></div></section><section class="panel"><div class="trackhead"><button id="tl" class="on">时间轴</button>'+(l.sub.length?'<button id="cc">字幕</button><input id="needle" type="search" placeholder="查找本讲" aria-label="搜索本讲字幕">':'')+'</div><div class="track"></div></section></div><p class="range">课堂音频来自同济 LOOK。字幕由本机自动转写，术语和数值请对照课件与录音。</p>';
  if(l.exam) $('.viewer + .range').textContent='本场为期中考试，仅保留时间轴和考试记录。';
+ else if(l.localTranscript) $('.viewer + .range').textContent='完整课堂转写保存在本地；本页提供整理后的时间轴和复习笔记。';
  else if(!l.sub.length) $('.viewer + .range').textContent='本讲可按时间轴回听。自动字幕正在本机转写。';
  let a=$('audio'),tab='tl',t=Number(start??pos[l.id]??0),pic=-1,active=null,lastSave=0;
  const indexAt=(list,time)=>list.findLastIndex(i=>i[0]<=time);

@@ -90,6 +90,7 @@
 
     let html = `<div class="nav-group">
       <div class="nav-group-label">考前与速查</div>
+      <a class="nav-btn" href="../%E5%9B%9E%E6%94%BE%E7%AC%94%E8%AE%B0/2026-12-28_%E7%AC%AC25%E8%AE%B2_%E5%A4%8D%E5%90%88%E6%A0%A1%E6%AD%A3%E4%B8%8E%E6%9C%9F%E6%9C%AB%E5%88%92%E9%87%8D%E7%82%B9.html">12 月 28 日老师划重点</a>
       <button class="nav-btn ${state.view === "overview" ? "active" : ""}" data-view="overview">考前硬规则与红黑榜</button>
       <button class="nav-btn ${state.view === "formulas" ? "active" : ""}" data-view="formulas">拉氏变换与公式速查</button>
       <button class="nav-btn ${state.view === "traps" ? "active" : ""}" data-view="traps">易错点与课件勘误</button>
@@ -312,13 +313,14 @@
     </div>
 
     <div class="doc-section" style="margin-top:0;">
+      <p><a href="../%E5%9B%9E%E6%94%BE%E7%AC%94%E8%AE%B0/2026-12-28_%E7%AC%AC25%E8%AE%B2_%E5%A4%8D%E5%90%88%E6%A0%A1%E6%AD%A3%E4%B8%8E%E6%9C%9F%E6%9C%AB%E5%88%92%E9%87%8D%E7%82%B9.html"><strong>二轮复习 · 12 月 28 日老师划重点</strong></a> · 第五、六章及作业入口、往年题型与原回放时间。</p>
       <div class="doc-label">1. 考场硬性规定与卷面已知</div>
       <div class="doc-body">
         <table class="nice-table">
           <thead><tr><th style="width:110px;">事项</th><th>课堂核实口径</th><th style="width:140px;">出处</th></tr></thead>
           <tbody>
             <tr><td><strong>考核权重</strong></td><td>平时 40%（考勤、作业、2 次实验）+ 期末闭卷 60%。</td><td>第 01/19 讲</td></tr>
-            <tr><td><strong>计算器</strong></td><td><strong>必带科学计算器</strong>（严禁手机），用于 $\\arccos\\zeta$（弧度）、$e^x$、$20\\lg$、$\\arctan$、$\\arcsin$。</td><td>第 19 讲 91:09</td></tr>
+            <tr><td><strong>计算器</strong></td><td><strong>必带科学计算器</strong>（严禁手机），用于 $\\arccos\\zeta$（弧度）、$e^x$、$20\\lg$、$\\arctan$、$\\arcsin$。</td><td>第 19 讲 91:09；第 25 讲 40:41–41:28（还需带尺）</td></tr>
             <tr><td><strong>拉氏附表</strong></td><td>试卷附《常见拉普拉斯正反变换表》，但 5 个基础变换须脱口而出：$\\delta\\leftrightarrow 1$、$1(t)\\leftrightarrow\\frac{1}{s}$、$t\\leftrightarrow\\frac{1}{s^2}$、<strong>$\\frac{1}{2}t^2\\leftrightarrow\\frac{1}{s^3}$</strong>、$Ae^{at}\\leftrightarrow\\frac{A}{s-a}$。</td><td>第 05/09 讲</td></tr>
           </tbody>
         </table>
@@ -342,7 +344,7 @@
     </div>
 
     <div class="doc-section">
-      <div class="doc-label">3. 戴老师 10 条高频必考与硬扣分红线</div>
+      <div class="doc-label">3. 戴老师的高频考点与卷面提醒</div>
       <div class="doc-body">
         <table class="nice-table">
           <thead><tr><th style="width:42px;">#</th><th style="width:155px;">考点</th><th>出题口径与扣分红线</th><th style="width:110px;">讲次</th></tr></thead>
